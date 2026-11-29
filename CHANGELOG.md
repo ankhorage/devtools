@@ -1,5 +1,11 @@
 # Changelog
 
+## 2.12.6
+
+### Patch Changes
+
+- 7fddd2a: Synchronize managed repository runtime policy with Bun 1.4.5.
+
 ## 2.12.5
 
 ### Patch Changes
