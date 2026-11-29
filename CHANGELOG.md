@@ -1,5 +1,11 @@
 # Changelog
 
+## 2.12.8
+
+### Patch Changes
+
+- b56ef26: Ignore Devtools-managed skill scripts during Knip discovery.
+
 ## 2.12.7
 
 ### Patch Changes
