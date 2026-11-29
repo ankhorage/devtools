@@ -1,5 +1,11 @@
 # Changelog
 
+## 2.12.10
+
+### Patch Changes
+
+- 35eae9e: Skip React Native packed-platform verification for React-only applications without a declared React Native or Expo contract.
+
 ## 2.12.9
 
 ### Patch Changes
