@@ -29,7 +29,13 @@ const LEGACY_ESM_CONFIG = `export { default } from '@ankhorage/devtools/prettier
 `;
 const LEGACY_COMMONJS_CONFIG = `module.exports = require('@ankhorage/devtools/prettier');
 `;
-const REQUIRED_PRETTIER_IGNORE_ENTRIES = ['node_modules', 'dist', 'README.md', 'paradox/'] as const;
+const REQUIRED_PRETTIER_IGNORE_ENTRIES = [
+  'node_modules',
+  'dist',
+  'README.md',
+  'paradox/',
+  'ankh.project-revision.json',
+] as const;
 
 /*** Defines the Prettier files and ignore policy managed for consuming repositories. */
 export const prettierManagedFiles = [
