@@ -1,5 +1,11 @@
 # Changelog
 
+## 2.12.7
+
+### Patch Changes
+
+- 1b131a8: Ignore binary generated project revision artifacts in the managed Prettier policy.
+
 ## 2.12.6
 
 ### Patch Changes
