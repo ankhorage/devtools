@@ -462,7 +462,7 @@ jobs:
           const expo = declared ?? (major === undefined ? undefined : '~' + major + '.0.0');
           const react = dependencies.react ?? peerDependencies.react;
           const reactNative = dependencies['react-native'] ?? peerDependencies['react-native'];
-          if (expo === undefined && react === undefined && reactNative === undefined) process.exit(0);
+          if (expo === undefined && reactNative === undefined) process.exit(0);
           if (typeof react !== 'string' || typeof reactNative !== 'string') {
             throw new Error(`React Native platform verification requires declared React and React Native versions; received React=${String(react)}, React Native=${String(reactNative)}.`);
           }

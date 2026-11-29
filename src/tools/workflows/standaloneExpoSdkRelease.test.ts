@@ -203,6 +203,18 @@ test('uses Surface published React Native contract without inventing Expo', () =
   });
 });
 
+test('skips React-only Next.js applications without a declared React Native contract', () => {
+  expect(
+    selectExpoToolchain({
+      dependencies: { next: '^16.0.0', react: '^19.3.0', 'react-dom': '^19.3.0' },
+    }),
+  ).toEqual({
+    code: 0,
+    output: '',
+    stderr: '',
+  });
+});
+
 test('selects the compatible temporary community CLI for React Native 0.81 through 0.88', () => {
   expect(selectReactNativeVerificationDependencies('0.88.1')).toEqual({
     code: 0,
