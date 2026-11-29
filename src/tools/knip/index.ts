@@ -39,12 +39,14 @@ export interface DevtoolsKnipMonorepoConfigOptions {
 
 const DEFAULT_MONOREPO_WORKSPACE_GLOBS = ['packages/*', 'apps/*'] as const;
 const MANAGED_EXAMPLES_ESLINT_CONFIG = 'eslint.examples.config.mjs';
+const MANAGED_SKILL_SCRIPT_GLOB = '.agents/skills/*/scripts/*.ts';
 const OPTIONAL_EXAMPLES_ENTRY = 'examples/*/index.ts';
 
 /*** Build shared Knip configuration while preserving repository-specific discovery. */
 export function createKnipConfig(options: DevtoolsKnipConfigOptions = {}): KnipConfig {
   const entry = filterOptionalPath(options.entry, OPTIONAL_EXAMPLES_ENTRY, hasExamplesIndexEntry());
   const ignoredFiles = [
+    MANAGED_SKILL_SCRIPT_GLOB,
     ...(filterOptionalPath(
       options.ignoreFiles,
       MANAGED_EXAMPLES_ESLINT_CONFIG,
