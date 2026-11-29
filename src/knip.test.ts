@@ -8,8 +8,8 @@ import { EXAMPLES_ESLINT_OWNERSHIP_MARKER } from './constants/eslint.js';
 import { createKnipConfig, createKnipMonorepoConfig } from './tools/knip/index.js';
 
 describe('createKnipConfig', () => {
-  it('keeps zero-config discovery by default', () => {
-    expect(createKnipConfig()).toEqual({});
+  it('keeps zero-config discovery while ignoring managed skill scripts', () => {
+    expect(createKnipConfig()).toEqual({ ignoreFiles: ['.agents/skills/*/scripts/*.ts'] });
   });
 
   it('uses explicit repo-specific config when provided', () => {
@@ -28,7 +28,7 @@ describe('createKnipConfig', () => {
       ignore: ['fixtures/**'],
       ignoreBinaries: ['eslint', 'prettier'],
       ignoreDependencies: ['optional-package'],
-      ignoreFiles: ['examples/package/prettier.config.cjs'],
+      ignoreFiles: ['.agents/skills/*/scripts/*.ts', 'examples/package/prettier.config.cjs'],
     });
   });
 
@@ -39,12 +39,14 @@ describe('createKnipConfig', () => {
     try {
       writeFileSync(examplesConfig, 'export default [];\n');
       process.chdir(target);
-      expect(createKnipConfig()).toEqual({});
+      expect(createKnipConfig()).toEqual({ ignoreFiles: ['.agents/skills/*/scripts/*.ts'] });
 
       writeFileSync(examplesConfig, `${EXAMPLES_ESLINT_OWNERSHIP_MARKER}export default [];\n`);
-      expect(createKnipConfig()).toEqual({ ignoreFiles: ['eslint.examples.config.mjs'] });
+      expect(createKnipConfig()).toEqual({
+        ignoreFiles: ['.agents/skills/*/scripts/*.ts', 'eslint.examples.config.mjs'],
+      });
       expect(createKnipConfig({ ignoreFiles: ['fixture.ts'] })).toEqual({
-        ignoreFiles: ['fixture.ts', 'eslint.examples.config.mjs'],
+        ignoreFiles: ['.agents/skills/*/scripts/*.ts', 'fixture.ts', 'eslint.examples.config.mjs'],
       });
     } finally {
       process.chdir(originalDirectory);
@@ -64,13 +66,16 @@ it('omits missing optional starter paths and retains present paths', () => {
     process.chdir(target);
     expect(createKnipConfig(optionalPaths)).toEqual({
       entry: ['src/index.ts'],
-      ignoreFiles: ['eslint.config.mjs'],
+      ignoreFiles: ['.agents/skills/*/scripts/*.ts', 'eslint.config.mjs'],
     });
 
     mkdirSync(join(target, 'examples', 'basic'), { recursive: true });
     writeFileSync(join(target, 'examples', 'basic', 'index.ts'), 'export {};\n');
     writeFileSync(join(target, 'eslint.examples.config.mjs'), 'export default [];\n');
-    expect(createKnipConfig(optionalPaths)).toEqual(optionalPaths);
+    expect(createKnipConfig(optionalPaths)).toEqual({
+      ...optionalPaths,
+      ignoreFiles: ['.agents/skills/*/scripts/*.ts', ...optionalPaths.ignoreFiles],
+    });
   } finally {
     process.chdir(originalDirectory);
     rmSync(target, { recursive: true, force: true });
