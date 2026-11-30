@@ -1,5 +1,11 @@
 # Changelog
 
+## 2.12.11
+
+### Patch Changes
+
+- d31c02c: Update Devtools-owned dependencies: `@ankhorage/contracts`.
+
 ## 2.12.10
 
 ### Patch Changes
