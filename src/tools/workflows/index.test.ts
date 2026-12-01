@@ -88,7 +88,7 @@ test('dispatches every published Ankhorage package to the trusted Renovate rollo
   if (release === undefined) throw new Error('Expected the managed release workflow renderer.');
 
   expect(release).toContain(
-    'actions/create-github-app-token@bcd2ba49218906704ab6c1aa796996da409d3eb1',
+    'actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc',
   );
   expect(release).toContain('repositories: renovate');
   expect(release).toContain('permission-contents: write');
