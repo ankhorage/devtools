@@ -4,6 +4,7 @@ import { join } from 'node:path';
 import type { RepositoryMetadataBuildTarget } from '@ankhorage/contracts/metadata';
 import { isRecord, readOwnProperty } from '@ankhorage/utility/object';
 
+import { formatJsonAsync } from '../../../tools/prettier/formatJsonAsync.js';
 import type { ManagedFileDefinition } from '../../managed-files/managedFiles.js';
 import { readRepositoryMetadataFactAsync } from '../../repository-metadata/application/readRepositoryMetadataFactAsync.js';
 
@@ -138,7 +139,7 @@ async function resolveBaseConfigDefinitionAsync(
     return undefined;
   return {
     relativePath,
-    contents: renderBaseConfig(),
+    contents: await renderBaseConfigAsync(),
     isApplicable: () => isActive,
     ownershipMarker: OWNERSHIP_MARKER,
   };
@@ -155,7 +156,8 @@ async function resolveTargetConfigDefinitionAsync(
   }
   return {
     relativePath,
-    contents: target === undefined ? `${OWNERSHIP_MARKER}{}\n` : renderTargetConfig(target),
+    contents:
+      target === undefined ? `${OWNERSHIP_MARKER}{}\n` : await renderTargetConfigAsync(target),
     isApplicable: () => target !== undefined,
     ownershipMarker: OWNERSHIP_MARKER,
   };
@@ -257,11 +259,32 @@ async function hasOwnershipMarkerAsync(
 }
 
 /*** Render shared strict NodeNext compiler options for every declared TypeScript artifact. */
-function renderBaseConfig(): string {
-  return `${OWNERSHIP_MARKER}${JSON.stringify({ $schema: 'https://json.schemastore.org/tsconfig', compilerOptions: { declaration: true, forceConsistentCasingInFileNames: true, module: 'NodeNext', moduleResolution: 'NodeNext', skipLibCheck: false, strict: true, target: 'ES2022' } }, null, 2)}\n`;
+async function renderBaseConfigAsync(): Promise<string> {
+  return `${OWNERSHIP_MARKER}${await formatJsonAsync(
+    JSON.stringify({
+      $schema: 'https://json.schemastore.org/tsconfig',
+      compilerOptions: {
+        declaration: true,
+        forceConsistentCasingInFileNames: true,
+        module: 'NodeNext',
+        moduleResolution: 'NodeNext',
+        skipLibCheck: false,
+        strict: true,
+        target: 'ES2022',
+      },
+    }),
+  )}`;
 }
 
 /*** Render one target-specific output configuration while leaving repository builders in control. */
-function renderTargetConfig(target: ResolvedTypeScriptTarget): string {
-  return `${OWNERSHIP_MARKER}${JSON.stringify({ extends: './tsconfig.base.json', compilerOptions: { jsx: target.jsx, outDir: target.target.outDir }, exclude: ['node_modules', target.target.outDir], ...(target.sources.entries.length === 0 ? {} : { files: target.sources.entries }), ...(target.sources.include.length === 0 ? {} : { include: target.sources.include }) }, null, 2)}\n`;
+async function renderTargetConfigAsync(target: ResolvedTypeScriptTarget): Promise<string> {
+  return `${OWNERSHIP_MARKER}${await formatJsonAsync(
+    JSON.stringify({
+      extends: './tsconfig.base.json',
+      compilerOptions: { jsx: target.jsx, outDir: target.target.outDir },
+      exclude: ['node_modules', target.target.outDir],
+      ...(target.sources.entries.length === 0 ? {} : { files: target.sources.entries }),
+      ...(target.sources.include.length === 0 ? {} : { include: target.sources.include }),
+    }),
+  )}`;
 }
