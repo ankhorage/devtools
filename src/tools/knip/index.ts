@@ -46,7 +46,7 @@ const OPTIONAL_EXAMPLES_ENTRY = 'examples/*/index.ts';
 export function createKnipConfig(options: DevtoolsKnipConfigOptions = {}): KnipConfig {
   const entry = filterOptionalPath(options.entry, OPTIONAL_EXAMPLES_ENTRY, hasExamplesIndexEntry());
   const ignoredFiles = [
-    MANAGED_SKILL_SCRIPT_GLOB,
+    ...(hasManagedSkillScripts() ? [MANAGED_SKILL_SCRIPT_GLOB] : []),
     ...(filterOptionalPath(
       options.ignoreFiles,
       MANAGED_EXAMPLES_ESLINT_CONFIG,
@@ -81,6 +81,20 @@ function hasExamplesIndexEntry(): boolean {
   if (!existsSync('examples')) return false;
   return readdirSync('examples', { withFileTypes: true }).some(
     (entry) => entry.isDirectory() && existsSync(join('examples', entry.name, 'index.ts')),
+  );
+}
+
+/*** Report whether a managed skill contains a TypeScript script. */
+function hasManagedSkillScripts(): boolean {
+  const skillsDirectory = '.agents/skills';
+  if (!existsSync(skillsDirectory)) return false;
+  return readdirSync(skillsDirectory, { withFileTypes: true }).some(
+    (skill) =>
+      skill.isDirectory() &&
+      existsSync(join(skillsDirectory, skill.name, 'scripts')) &&
+      readdirSync(join(skillsDirectory, skill.name, 'scripts'), { withFileTypes: true }).some(
+        (script) => script.isFile() && script.name.endsWith('.ts'),
+      ),
   );
 }
 
