@@ -118,6 +118,9 @@ describe('managed repository skill ownership', () => {
     expect(skill).toContain('Implementation-owning Ankhorage packages are feature-first');
     expect(skill).toContain('src/features/<feature>/');
     expect(skill).toContain('src/cli/commands/config/validate.ts');
+    expect(skill).toContain('`@ankhorage/zora` is the sole first-party consumer');
+    expect(skill).toContain('must not import Surface, including a Surface subpath');
+    expect(skill).toMatch(/Surface is a transitive dependency of\s+applications through ZORA/u);
     expect(skill).not.toContain('A package may start flat.');
     expect(profiles).toContain('Runtime-owning libraries are still feature-first');
     expect(profiles).toContain('src/features/<feature>/');
