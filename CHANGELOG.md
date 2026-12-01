@@ -1,5 +1,11 @@
 # Changelog
 
+## 2.12.18
+
+### Patch Changes
+
+- 587adff: Update Devtools-owned dependencies: `knip`.
+
 ## 2.12.17
 
 ### Patch Changes
