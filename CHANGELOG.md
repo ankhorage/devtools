@@ -1,5 +1,12 @@
 # Changelog
 
+## 2.12.17
+
+### Patch Changes
+
+- b02dc69: Format managed TypeScript configuration files with the canonical Prettier policy.
+- 2cde0ca: Make GitHub release finalization verify existing releases and safely recover concurrent creation.
+
 ## 2.12.16
 
 ### Patch Changes

@@ -75,6 +75,7 @@ graph LR
   module_src_tools_package_resolvePackageCapabilitiesAsync_ts["src/tools/package/resolvePackageCapabilitiesAsync.ts"]
   module_src_tools_package_syncBunDependencies_ts["src/tools/package/syncBunDependencies.ts"]
   module_src_tools_package_syncChangesetsConfigAsync_ts["src/tools/package/syncChangesetsConfigAsync.ts"]
+  module_src_tools_prettier_formatJsonAsync_ts["src/tools/prettier/formatJsonAsync.ts"]
   module_src_tools_prettier_formatYamlAsync_ts["src/tools/prettier/formatYamlAsync.ts"]
   module_src_tools_prettier_managed_ts["src/tools/prettier/managed.ts"]
   module_src_tools_skills_assetTestFixture_ts["src/tools/skills/assetTestFixture.ts"]
@@ -175,6 +176,7 @@ graph LR
   module_src_features_apm_release_validation_composition_validatePackedApmReleaseAsync_ts --> module_src_types_apm_release_validation_ts
   module_src_features_build_targets_application_resolveBuildTargetManagedFilesAsync_ts --> module_src_features_managed_files_managedFiles_ts
   module_src_features_build_targets_application_resolveBuildTargetManagedFilesAsync_ts --> module_src_features_repository_metadata_application_readRepositoryMetadataFactAsync_ts
+  module_src_features_build_targets_application_resolveBuildTargetManagedFilesAsync_ts --> module_src_tools_prettier_formatJsonAsync_ts
   module_src_features_ci_impact_ciImpact_ts --> module_src_features_ci_impact_ciImpactGitHub_ts
   module_src_features_ci_impact_ciImpactGitHub_ts --> module_src_features_ci_impact_ciImpact_ts
   module_src_features_repository_metadata_application_runRepositoryMetadataCommandAsync_ts --> module_src_features_repository_metadata_application_readRepositoryMetadataFactAsync_ts
