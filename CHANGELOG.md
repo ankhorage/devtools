@@ -1,5 +1,11 @@
 # Changelog
 
+## 2.12.15
+
+### Patch Changes
+
+- 65beb93: Document ZORA as the sole Surface consumer in the canonical managed project-structure skill.
+
 ## 2.12.14
 
 ### Patch Changes
