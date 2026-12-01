@@ -17,14 +17,7 @@ export async function renderRenovateWorkflowAsync(
   if (target === null) return template;
 
   const release = readSingleRenovateWorkflowRelease(target, 'target workflow', false);
-  if (release === undefined) {
-    if (readLegacyRenovateWorkflowDigests(target) !== 1) {
-      throw new Error(
-        'Expected exactly one immutable Renovate workflow release in the target workflow.',
-      );
-    }
-    return template;
-  }
+  if (release === undefined) return template;
   return template.replace(
     RENOVATE_WORKFLOW_REFERENCE_PATTERN,
     (_reference, prefix: string, _templateDigest: string, _marker: string, suffix: string) =>
@@ -38,19 +31,18 @@ function readSingleRenovateWorkflowRelease(
   source: string,
   required = true,
 ): RenovateWorkflowRelease | undefined {
-  const matches = [...contents.matchAll(RENOVATE_WORKFLOW_REFERENCE_PATTERN)];
-  const match = matches.length === 1 ? matches[0] : undefined;
-  if (match === undefined) {
-    if (!required && matches.length === 0) return undefined;
+  const references = [...contents.matchAll(RENOVATE_WORKFLOW_ANY_REFERENCE_PATTERN)];
+  const reference = references.length === 1 ? references[0]?.[0] : undefined;
+  if (reference === undefined) {
+    throw new Error(`Expected exactly one immutable Renovate workflow release in the ${source}.`);
+  }
+  const match = RENOVATE_WORKFLOW_REFERENCE_PATTERN.exec(reference);
+  if (match === null) {
+    if (!required && LEGACY_RENOVATE_WORKFLOW_REFERENCE_PATTERN.test(reference)) return undefined;
     throw new Error(`Expected exactly one immutable Renovate workflow release in the ${source}.`);
   }
   const [, _prefix, digest, marker] = match;
   return { digest, marker };
-}
-
-/*** Counts legacy immutable pins so synchronization can migrate them to the canonical release. */
-function readLegacyRenovateWorkflowDigests(contents: string): number {
-  return [...contents.matchAll(LEGACY_RENOVATE_WORKFLOW_REFERENCE_PATTERN)].length;
 }
 
 /*** Reads an existing managed workflow without treating first-time creation as an error. */
@@ -69,9 +61,11 @@ function isNodeError(error: unknown): error is NodeJS.ErrnoException {
 }
 
 const RENOVATE_WORKFLOW_REFERENCE_PATTERN =
-  /^([ \t]*uses:[ \t]+ankhorage\/renovate\/\.github\/workflows\/changeset\.yml@)([0-9a-f]{40})([ \t]+# renovate: workflow=\d+\.\d+\.\d+)([ \t]*)$/gmu;
+  /^([ \t]*uses:[ \t]+ankhorage\/renovate\/\.github\/workflows\/changeset\.yml@)([0-9a-f]{40})([ \t]+# renovate: workflow=v\d+\.\d+\.\d+)([ \t]*)$/mu;
 const LEGACY_RENOVATE_WORKFLOW_REFERENCE_PATTERN =
-  /^[ \t]*uses:[ \t]+ankhorage\/renovate\/\.github\/workflows\/changeset\.yml@[0-9a-f]{40}[ \t]*$/gmu;
+  /^[ \t]*uses:[ \t]+ankhorage\/renovate\/\.github\/workflows\/changeset\.yml@[0-9a-f]{40}[ \t]*$/mu;
+const RENOVATE_WORKFLOW_ANY_REFERENCE_PATTERN =
+  /^[ \t]*uses:[ \t]+ankhorage\/renovate\/\.github\/workflows\/changeset\.yml@[^\r\n]*$/gmu;
 const RENOVATE_WORKFLOW_RELATIVE_PATH = '.github/workflows/renovate.yml';
 
 interface RenovateWorkflowRelease {

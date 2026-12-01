@@ -271,6 +271,7 @@ test('preserves a valid Renovate-managed digest across status, dry-run, and sync
     `$1${PRESERVED_RENOVATE_DIGEST}`,
   );
   const workflowPath = join(target, definition.relativePath);
+  const legacy = bootstrap.replace(/ # renovate: workflow=v\d+\.\d+\.\d+/u, '');
   const outdated = preserved.replace('contents: read', 'contents: none');
   await writeFile(workflowPath, outdated);
 
@@ -288,8 +289,6 @@ test('preserves a valid Renovate-managed digest across status, dry-run, and sync
   expect(await syncManagedFiles(target, [definition], { dryRun: false })).toEqual([
     { relativePath: definition.relativePath, action: 'unchanged' },
   ]);
-  const legacy = bootstrap.replace(/ # renovate: workflow=\d+\.\d+\.\d+/u, '');
-
   await writeFile(workflowPath, legacy);
   expect(await syncManagedFiles(target, [definition], { dryRun: false })).toEqual([
     { relativePath: definition.relativePath, action: 'updated' },
@@ -306,6 +305,7 @@ test('rejects mutable and ambiguous Renovate workflow references', async () => {
   const bootstrap = await definition.render?.(target);
   if (bootstrap === undefined) throw new Error('Expected the Renovate workflow renderer.');
   const workflowPath = join(target, definition.relativePath);
+  const legacy = bootstrap.replace(/ # renovate: workflow=v\d+\.\d+\.\d+/u, '');
 
   await writeFile(
     workflowPath,
@@ -317,8 +317,26 @@ test('rejects mutable and ambiguous Renovate workflow references', async () => {
 
   await writeFile(
     workflowPath,
-    `${bootstrap}    uses: ankhorage/renovate/.github/workflows/changeset.yml@${PRESERVED_RENOVATE_DIGEST} # renovate: workflow=0.3.17\n`,
+    `${bootstrap}    uses: ankhorage/renovate/.github/workflows/changeset.yml@${PRESERVED_RENOVATE_DIGEST} # renovate: workflow=v0.3.17\n`,
   );
+  expect(definition.render?.(target)).rejects.toThrow(
+    'Expected exactly one immutable Renovate workflow release in the target workflow.',
+  );
+
+  await writeFile(workflowPath, `${bootstrap}${legacy}`);
+  expect(definition.render?.(target)).rejects.toThrow(
+    'Expected exactly one immutable Renovate workflow release in the target workflow.',
+  );
+
+  await writeFile(
+    workflowPath,
+    `${bootstrap}    uses: ankhorage/renovate/.github/workflows/changeset.yml@main\n`,
+  );
+  expect(definition.render?.(target)).rejects.toThrow(
+    'Expected exactly one immutable Renovate workflow release in the target workflow.',
+  );
+
+  await writeFile(workflowPath, bootstrap.replace('workflow=v0.3.17', 'workflow=0.3.17'));
   expect(definition.render?.(target)).rejects.toThrow(
     'Expected exactly one immutable Renovate workflow release in the target workflow.',
   );

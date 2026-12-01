@@ -46,7 +46,7 @@ describe('Devtools Renovate owner synchronization', () => {
     expect(first.release).toContain('node ./dist/cli/bin/apm-release.js sync .');
     expect(first.release).toContain('node ./dist/cli/bin/structure.js build .');
     expect(first.renovate).toMatch(
-      /changeset\.yml@[0-9a-f]{40} # renovate: workflow=\d+\.\d+\.\d+/u,
+      /changeset\.yml@[0-9a-f]{40} # renovate: workflow=v\d+\.\d+\.\d+/u,
     );
     expect(await readFile(unrelatedPath, 'utf8')).toBe('leave me alone\n');
 
