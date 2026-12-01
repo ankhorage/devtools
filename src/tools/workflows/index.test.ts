@@ -288,6 +288,16 @@ test('preserves a valid Renovate-managed digest across status, dry-run, and sync
   expect(await syncManagedFiles(target, [definition], { dryRun: false })).toEqual([
     { relativePath: definition.relativePath, action: 'unchanged' },
   ]);
+  const legacy = bootstrap.replace(/ # renovate: workflow=\d+\.\d+\.\d+/u, '');
+
+  await writeFile(workflowPath, legacy);
+  expect(await syncManagedFiles(target, [definition], { dryRun: false })).toEqual([
+    { relativePath: definition.relativePath, action: 'updated' },
+  ]);
+  expect(await readFile(workflowPath, 'utf8')).toBe(bootstrap);
+  expect(await syncManagedFiles(target, [definition], { dryRun: false })).toEqual([
+    { relativePath: definition.relativePath, action: 'unchanged' },
+  ]);
 });
 
 test('rejects mutable and ambiguous Renovate workflow references', async () => {
@@ -302,15 +312,15 @@ test('rejects mutable and ambiguous Renovate workflow references', async () => {
     bootstrap.replace(/changeset\.yml@[0-9a-f]{40}/u, 'changeset.yml@main'),
   );
   expect(definition.render?.(target)).rejects.toThrow(
-    'Expected exactly one immutable Renovate digest in the target workflow.',
+    'Expected exactly one immutable Renovate workflow release in the target workflow.',
   );
 
   await writeFile(
     workflowPath,
-    `${bootstrap}    uses: ankhorage/renovate/.github/workflows/changeset.yml@${PRESERVED_RENOVATE_DIGEST}\n`,
+    `${bootstrap}    uses: ankhorage/renovate/.github/workflows/changeset.yml@${PRESERVED_RENOVATE_DIGEST} # renovate: workflow=0.3.17\n`,
   );
   expect(definition.render?.(target)).rejects.toThrow(
-    'Expected exactly one immutable Renovate digest in the target workflow.',
+    'Expected exactly one immutable Renovate workflow release in the target workflow.',
   );
 });
 

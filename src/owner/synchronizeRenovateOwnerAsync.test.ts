@@ -45,7 +45,9 @@ describe('Devtools Renovate owner synchronization', () => {
     );
     expect(first.release).toContain('node ./dist/cli/bin/apm-release.js sync .');
     expect(first.release).toContain('node ./dist/cli/bin/structure.js build .');
-    expect(first.renovate).toMatch(/changeset\.yml@[0-9a-f]{40}/u);
+    expect(first.renovate).toMatch(
+      /changeset\.yml@[0-9a-f]{40} # renovate: workflow=\d+\.\d+\.\d+/u,
+    );
     expect(await readFile(unrelatedPath, 'utf8')).toBe('leave me alone\n');
 
     await synchronizeRenovateOwnerAsync('sync', target, { runLockfileAsync });
@@ -79,7 +81,7 @@ describe('Devtools Renovate owner synchronization', () => {
   });
 });
 
-test('preserves the Renovate-managed digest during owner synchronization', async () => {
+test('preserves the Renovate-managed workflow release during owner synchronization', async () => {
   const target = await createTarget();
   await synchronizeRenovateOwnerAsync('sync', target, { runLockfileAsync });
   const workflowPath = join(target, '.github/workflows/renovate.yml');
