@@ -61,6 +61,26 @@ test.each(['different-commit', 'non-commit-target', 'remote-lookup-failure'] as 
   },
 );
 
+test.each(['existing-release', 'missing-release', 'concurrent-release-creation'] as const)(
+  'accepts a %s only after it resolves to the release commit',
+  async (releaseMode) => {
+    const fixture = await createFixtureAsync();
+
+    runFinalization(fixture, await extractFinalizationScript(), releaseMode);
+  },
+);
+
+test.each([
+  'release-lookup-failure',
+  'release-create-failure',
+  'concurrent-release-mismatch',
+] as const)('fails closed for %s', async (releaseMode) => {
+  const fixture = await createFixtureAsync();
+  const script = await extractFinalizationScript();
+
+  expect(() => runFinalization(fixture, script, releaseMode)).toThrow();
+});
+
 /*** Creates a local Git repository and bare origin for one release-finalization test. */
 async function createFixtureAsync(): Promise<{
   readonly bin: string;
@@ -82,12 +102,61 @@ async function createFixtureAsync(): Promise<{
   git(remote, ['init', '--bare']);
   git(directory, ['remote', 'add', 'origin', remote]);
   git(directory, ['push', 'origin', 'HEAD:main']);
-  await writeFile(
-    join(bin, 'gh'),
-    '#!/usr/bin/env bash\nif [ "$1" = "release" ] && [ "$2" = "view" ]; then exit 1; fi\nexit 0\n',
-  );
+  await writeFile(join(bin, 'gh'), createGitHubCliFixtureScript());
   await chmod(join(bin, 'gh'), 0o755);
   return { bin, directory, releaseSha, remote };
+}
+
+/*** Creates the fake GitHub CLI behavior required by release-finalization tests. */
+function createGitHubCliFixtureScript(): string {
+  return `#!/usr/bin/env bash
+set -euo pipefail
+if [ "$1" = api ]; then
+  if [ "$GH_RELEASE_MODE" = release-lookup-failure ]; then
+    echo 'HTTP 401: Bad credentials' >&2
+    exit 1
+  fi
+  if [ "$GH_RELEASE_MODE" = missing-release ] && [ ! -f "$GH_STATE/release-created" ]; then
+    echo 'HTTP 404: Not Found' >&2
+    exit 1
+  fi
+  if [ "$GH_RELEASE_MODE" = concurrent-release-creation ] && [ ! -f "$GH_STATE/release-created" ]; then
+    echo 'HTTP 404: Not Found' >&2
+    exit 1
+  fi
+  if [ "$GH_RELEASE_MODE" = concurrent-release-mismatch ] && [ ! -f "$GH_STATE/release-created" ]; then
+    echo 'HTTP 404: Not Found' >&2
+    exit 1
+  fi
+  if [ "$GH_RELEASE_MODE" = release-create-failure ] && [ ! -f "$GH_STATE/release-created" ]; then
+    echo 'gh: Not Found (HTTP 404)' >&2
+    exit 1
+  fi
+  if [[ "$*" == *.target_commitish ]]; then
+    if [ "$GH_RELEASE_MODE" = concurrent-release-mismatch ]; then
+      echo "$(git rev-parse HEAD^ 2>/dev/null || echo deadbeef)"
+    else
+      echo "$RELEASE_SHA"
+    fi
+    exit 0
+  fi
+  echo '{}'; exit 0
+fi
+if [ "$1" = release ] && [ "$2" = create ]; then
+  if [ "$GH_RELEASE_MODE" = release-create-failure ]; then
+    echo 'HTTP 401: Bad credentials' >&2
+    exit 1
+  fi
+  if [ "$GH_RELEASE_MODE" = concurrent-release-creation ] || [ "$GH_RELEASE_MODE" = concurrent-release-mismatch ]; then
+    touch "$GH_STATE/release-created"
+    echo 'HTTP 422: Validation Failed' >&2
+    exit 1
+  fi
+  touch "$GH_STATE/release-created"
+  exit 0
+fi
+exit 0
+`;
 }
 
 /*** Publishes one existing tag shape to the fixture origin. */
@@ -137,6 +206,7 @@ async function arrangeFailureAsync(
 function runFinalization(
   fixture: Awaited<ReturnType<typeof createFixtureAsync>>,
   script: string,
+  releaseMode = 'missing-release',
 ): void {
   execFileSync('bash', ['-e', '-c', script], {
     cwd: fixture.directory,
@@ -144,6 +214,8 @@ function runFinalization(
     env: {
       ...process.env,
       GITHUB_REPOSITORY: 'fixture/repository',
+      GH_RELEASE_MODE: releaseMode,
+      GH_STATE: fixture.bin,
       GH_TOKEN: 'fixture-token',
       PATH: `${fixture.bin}:${process.env.PATH}`,
       PUBLISHED_PACKAGE_VERSION: '1.0.0',
