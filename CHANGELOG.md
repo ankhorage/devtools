@@ -1,5 +1,11 @@
 # Changelog
 
+## 2.12.13
+
+### Patch Changes
+
+- 6f97247: Resolve annotated release tags to their commit targets and update managed GitHub Actions to Node 24-native releases.
+
 ## 2.12.12
 
 ### Patch Changes
