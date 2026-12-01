@@ -312,7 +312,7 @@ test('rejects mutable and ambiguous Renovate workflow references', async () => {
     `${bootstrap}    uses: ankhorage/renovate/.github/workflows/changeset.yml@${PRESERVED_RENOVATE_DIGEST} # renovate: workflow=v0.3.17\n`,
     `${bootstrap}${legacy}`,
     `${bootstrap}    uses: ankhorage/renovate/.github/workflows/changeset.yml@main\n`,
-    bootstrap.replace('workflow=v0.3.17', 'workflow=0.3.17'),
+    bootstrap.replace(/workflow=v(?=\d+\.\d+\.\d+)/u, 'workflow='),
   ];
 
   for (const reference of invalidReferences) {
