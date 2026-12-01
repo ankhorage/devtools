@@ -50,6 +50,15 @@ test('renders an artifact-only lane for a private non-npm consumer', async () =>
   expect(release).toContain('releases/tags/${tag}" --jq .id');
   expect(release).toContain('releases/${release_id}/assets?per_page=100');
   expect(release).toContain('Duplicate release asset name');
+  expect(release).toContain('actions/checkout@v7');
+  expect(release).toContain('actions/upload-artifact@v7');
+  expect(release).toContain('actions/download-artifact@v8');
+  expect(release).toContain(
+    'actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc',
+  );
+  expect(release).not.toContain('actions/checkout@v4');
+  expect(release).not.toContain('actions/upload-artifact@v4');
+  expect(release).not.toContain('actions/download-artifact@v4');
   expect(release).not.toContain('releases/tags/${tag}/assets');
 });
 

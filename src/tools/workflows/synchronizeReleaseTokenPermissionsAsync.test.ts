@@ -119,7 +119,7 @@ jobs:
       - name: Create the scoped release token
         id: release-token
         continue-on-error: true
-        uses: actions/create-github-app-token@bcd2ba49218906704ab6c1aa796996da409d3eb1 # v3.2.0
+        uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
         with:
           client-id: \${{ vars.ANKHORAGE_RENOVATE_SYNC_CLIENT_ID }}
           private-key: \${{ secrets.ANKHORAGE_RENOVATE_SYNC_PRIVATE_KEY }}
@@ -166,7 +166,7 @@ jobs:
     steps:
       - name: Create the scoped release token
         id: release-token
-        uses: actions/create-github-app-token@bcd2ba49218906704ab6c1aa796996da409d3eb1 # v3.2.0
+        uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
         with:
           client-id: \${{ vars.ANKHORAGE_RENOVATE_SYNC_CLIENT_ID }}
           private-key: \${{ secrets.ANKHORAGE_RENOVATE_SYNC_PRIVATE_KEY }}
@@ -175,11 +175,11 @@ jobs:
           permission-contents: write
 
       - name: Checkout exact release commit
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Create the scoped rollout token
         id: rollout-token
-        uses: actions/create-github-app-token@bcd2ba49218906704ab6c1aa796996da409d3eb1 # v3.2.0
+        uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
         with:
           client-id: \${{ vars.ANKHORAGE_RENOVATE_SYNC_CLIENT_ID }}
           private-key: \${{ secrets.ANKHORAGE_RENOVATE_SYNC_PRIVATE_KEY }}
@@ -223,7 +223,7 @@ const MALFORMED_WORKFLOWS = [
   [
     'substituted token action',
     STUDIO_RELEASE_WORKFLOW.replace(
-      'uses: actions/create-github-app-token@bcd2ba49218906704ab6c1aa796996da409d3eb1 # v3.2.0',
+      'uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0',
       'uses: actions/create-github-app-token@main',
     ),
   ],

@@ -32,7 +32,7 @@ jobs:
       - name: Create the scoped release token
         id: release-token
         continue-on-error: true
-        uses: actions/create-github-app-token@bcd2ba49218906704ab6c1aa796996da409d3eb1 # v3.2.0
+        uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
         with:
           client-id: ${{ vars.ANKHORAGE_RENOVATE_SYNC_CLIENT_ID }}
           private-key: ${{ secrets.ANKHORAGE_RENOVATE_SYNC_PRIVATE_KEY }}
@@ -47,7 +47,7 @@ jobs:
           echo "::error title=Release App repository access required::The Release App needs Checks: Read and Contents: Read for ${GITHUB_REPOSITORY}."
           exit 1
       - name: Checkout exact trusted main commit
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           fetch-depth: 0
           token: ${{ steps.release-token.outputs.token }}
@@ -109,7 +109,7 @@ jobs:
           NODE
       - name: Checkout canonical release commit for recovery
         if: steps.release.outputs.versioned == 'true'
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           fetch-depth: 0
           ref: ${{ steps.release.outputs.release_sha }}
@@ -229,7 +229,7 @@ jobs:
           done
       - name: Retain exact artifact for finalization
         if: steps.release.outputs.versioned == 'true'
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: release-${{ steps.release.outputs.package_version }}
           if-no-files-found: error
@@ -244,7 +244,7 @@ jobs:
     steps:
       - name: Create the scoped release token
         id: release-token
-        uses: actions/create-github-app-token@bcd2ba49218906704ab6c1aa796996da409d3eb1 # v3.2.0
+        uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
         with:
           client-id: ${{ vars.ANKHORAGE_RENOVATE_SYNC_CLIENT_ID }}
           private-key: ${{ secrets.ANKHORAGE_RENOVATE_SYNC_PRIVATE_KEY }}
@@ -252,13 +252,13 @@ jobs:
           repositories: ${{ github.event.repository.name }}
           permission-contents: write
       - name: Checkout exact release commit
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           fetch-depth: 0
           ref: ${{ needs.release.outputs.release_sha }}
           token: ${{ steps.release-token.outputs.token }}
       - name: Download exact artifact
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@v8
         with:
           name: release-${{ needs.release.outputs.package_version }}
           path: release-artifact

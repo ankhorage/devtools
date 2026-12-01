@@ -64,7 +64,7 @@ function renderAtlasAuditSteps(policy: WorkflowPolicy): string {
 
       - name: Upload Atlas audit
         if: always() && hashFiles('${policy.atlasAudit.artifactPath}') != ''
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: ${policy.atlasAudit.artifactName}
           path: ${policy.atlasAudit.artifactPath}
