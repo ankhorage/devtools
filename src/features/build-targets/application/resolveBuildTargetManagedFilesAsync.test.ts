@@ -24,11 +24,16 @@ test('generates isolated native and web TypeScript roots from explicit source in
     'tsconfig.web.json',
   ]);
   await syncManagedFiles(target, definitions, { dryRun: false });
+  const firstConfigContents = await Promise.all(
+    ['tsconfig.base.json', 'tsconfig.native.json', 'tsconfig.web.json'].map(async (path) =>
+      readFile(join(target, path), 'utf8'),
+    ),
+  );
   expect(await readFile(join(target, 'tsconfig.native.json'), 'utf8')).toContain(
-    '"files": [\n    "src/index.ts"\n  ]',
+    '"files": ["src/index.ts"]',
   );
   expect(await readFile(join(target, 'tsconfig.web.json'), 'utf8')).toContain(
-    '"files": [\n    "src/web.ts"\n  ]',
+    '"files": ["src/web.ts"]',
   );
   expect(await readFile(join(target, 'tsconfig.web.json'), 'utf8')).not.toContain('"include"');
   expect(await inspectManagedFiles(target, definitions)).toEqual([
@@ -36,6 +41,13 @@ test('generates isolated native and web TypeScript roots from explicit source in
     { relativePath: 'tsconfig.native.json', state: 'current' },
     { relativePath: 'tsconfig.web.json', state: 'current' },
   ]);
+  await syncManagedFiles(target, definitions, { dryRun: false });
+  const secondConfigContents = await Promise.all(
+    ['tsconfig.base.json', 'tsconfig.native.json', 'tsconfig.web.json'].map(async (path) =>
+      readFile(join(target, path), 'utf8'),
+    ),
+  );
+  expect(secondConfigContents).toEqual(firstConfigContents);
 });
 
 test('supports one declared TypeScript target without dereferencing the absent target', async () => {
@@ -136,7 +148,7 @@ test('accepts the ZORA web artifact shape and custom Bun builder through explici
     (definition) => definition.relativePath === 'tsconfig.web.json',
   );
 
-  expect(webDefinition?.contents).toContain('"include": [\n    "src/features/web/**/*.ts"\n  ]');
+  expect(webDefinition?.contents).toContain('"include": ["src/features/web/**/*.ts"]');
   expect(webDefinition?.contents).not.toContain('"files"');
 });
 
