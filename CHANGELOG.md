@@ -1,5 +1,11 @@
 # Changelog
 
+## 2.12.14
+
+### Patch Changes
+
+- 2b007c3: Update Devtools-owned dependencies: `@ankhorage/contracts`.
+
 ## 2.12.13
 
 ### Patch Changes
