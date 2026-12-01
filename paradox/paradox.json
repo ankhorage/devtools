@@ -18,7 +18,7 @@
     {
       "id": "npm",
       "label": "npm",
-      "value": "v2.12.15",
+      "value": "v2.12.16",
       "color": "cb3837"
     },
     {
@@ -6370,7 +6370,7 @@
     },
     {
       "name": "renderRenovateWorkflowAsync",
-      "description": "Renders the canonical workflow while retaining Renovate's exact trusted digest.",
+      "description": "Renders the canonical workflow while retaining Renovate's exact trusted release.",
       "see": [],
       "security": [],
       "sourceLocation": {
@@ -6380,13 +6380,13 @@
       }
     },
     {
-      "name": "readSingleRenovateWorkflowDigest",
-      "description": "Reads one exact immutable digest from the canonical Renovate workflow reference.",
+      "name": "readSingleRenovateWorkflowRelease",
+      "description": "Reads one exact immutable Renovate release from the canonical workflow reference.",
       "see": [],
       "security": [],
       "sourceLocation": {
         "filePath": "src/tools/workflows/renderRenovateWorkflowAsync.ts",
-        "line": 28,
+        "line": 29,
         "column": 1
       }
     },
@@ -6397,7 +6397,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/tools/workflows/renderRenovateWorkflowAsync.ts",
-        "line": 38,
+        "line": 49,
         "column": 1
       }
     },
@@ -6408,7 +6408,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/tools/workflows/renderRenovateWorkflowAsync.ts",
-        "line": 48,
+        "line": 59,
         "column": 1
       }
     },
@@ -10584,8 +10584,8 @@
       },
       {
         "fromSymbol": "renderRenovateWorkflowAsync",
-        "toSymbol": "readSingleRenovateWorkflowDigest",
-        "callExpression": "readSingleRenovateWorkflowDigest",
+        "toSymbol": "readSingleRenovateWorkflowRelease",
+        "callExpression": "readSingleRenovateWorkflowRelease",
         "sourcePath": "src/tools/workflows/renderRenovateWorkflowAsync.ts"
       },
       {

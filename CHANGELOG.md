@@ -1,5 +1,11 @@
 # Changelog
 
+## 2.12.16
+
+### Patch Changes
+
+- d1ac4ed: Synchronize Renovate workflows with immutable released workflow pins.
+
 ## 2.12.15
 
 ### Patch Changes
