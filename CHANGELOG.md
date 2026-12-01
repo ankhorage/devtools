@@ -1,5 +1,11 @@
 # Changelog
 
+## 2.12.12
+
+### Patch Changes
+
+- 5063edc: Omit the managed skill-script Knip ignore glob when the repository has no matching scripts.
+
 ## 2.12.11
 
 ### Patch Changes

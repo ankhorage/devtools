@@ -18,7 +18,7 @@
     {
       "id": "npm",
       "label": "npm",
-      "value": "v2.12.11",
+      "value": "v2.12.12",
       "color": "cb3837"
     },
     {
@@ -1456,7 +1456,7 @@
       "modulePath": "src/tools/knip/index.ts",
       "sourceLocation": {
         "filePath": "src/tools/knip/index.ts",
-        "line": 88,
+        "line": 102,
         "column": 1
       },
       "exportPaths": [
@@ -5258,13 +5258,24 @@
       }
     },
     {
+      "name": "hasManagedSkillScripts",
+      "description": "Report whether a managed skill contains a TypeScript script.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/tools/knip/index.ts",
+        "line": 88,
+        "column": 1
+      }
+    },
+    {
       "name": "createKnipMonorepoConfig",
       "description": "Build shared monorepo Knip configuration.",
       "see": [],
       "security": [],
       "sourceLocation": {
         "filePath": "src/tools/knip/index.ts",
-        "line": 88,
+        "line": 102,
         "column": 1
       }
     },
@@ -5275,7 +5286,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/tools/knip/index.ts",
-        "line": 112,
+        "line": 126,
         "column": 1
       }
     },
@@ -9259,6 +9270,12 @@
       },
       {
         "fromSymbol": "createKnipConfig",
+        "toSymbol": "hasManagedSkillScripts",
+        "callExpression": "hasManagedSkillScripts",
+        "sourcePath": "src/tools/knip/index.ts"
+      },
+      {
+        "fromSymbol": "createKnipConfig",
         "toSymbol": "existsSync",
         "callExpression": "existsSync",
         "sourcePath": "src/tools/knip/index.ts"
@@ -9291,6 +9308,24 @@
         "fromSymbol": "src/tools/knip/index.ts",
         "toSymbol": "join",
         "callExpression": "join",
+        "sourcePath": "src/tools/knip/index.ts"
+      },
+      {
+        "fromSymbol": "hasManagedSkillScripts",
+        "toSymbol": "existsSync",
+        "callExpression": "existsSync",
+        "sourcePath": "src/tools/knip/index.ts"
+      },
+      {
+        "fromSymbol": "hasManagedSkillScripts",
+        "toSymbol": "readdirSync",
+        "callExpression": "readdirSync",
+        "sourcePath": "src/tools/knip/index.ts"
+      },
+      {
+        "fromSymbol": "src/tools/knip/index.ts",
+        "toSymbol": "readdirSync",
+        "callExpression": "readdirSync",
         "sourcePath": "src/tools/knip/index.ts"
       },
       {

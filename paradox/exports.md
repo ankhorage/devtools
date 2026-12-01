@@ -86,7 +86,7 @@ Build shared Knip configuration while preserving repository-specific discovery.
 
 Kind: `function`
 Module: `src/tools/knip/index.ts`
-Source: `src/tools/knip/index.ts:88:1`
+Source: `src/tools/knip/index.ts:102:1`
 
 Build shared monorepo Knip configuration.
 

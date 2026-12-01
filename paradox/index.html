@@ -390,7 +390,7 @@
   </li><li>
     <button class="nav-button" type="button" data-target="src/tools/knip/index.ts">
       src/tools/knip/index.ts
-      <small>5 functions</small>
+      <small>6 functions</small>
     </button>
   </li><li>
     <button class="nav-button" type="button" data-target="src/tools/package/index.ts">
@@ -1396,7 +1396,7 @@ lifecycle scripts. expectedIntegrity rejects a stale candidate before any owner 
   </article><article class="item" id="symbol-createknipmonorepoconfig" data-search="createKnipMonorepoConfig  function src/tools/knip/index.ts Build shared monorepo Knip configuration. DevtoolsKnipMonorepoConfigOptions (options?: DevtoolsKnipMonorepoConfigOptions) =&gt; KnipConfig">
     <h4>createKnipMonorepoConfig</h4>
     
-    <p class="muted">function • <code>src/tools/knip/index.ts:88:1</code></p>
+    <p class="muted">function • <code>src/tools/knip/index.ts:102:1</code></p>
     <p>Build shared monorepo Knip configuration.</p>
     
     <p><strong>Export paths:</strong> <code>src/tools/knip/index.ts</code></p>
@@ -3270,6 +3270,7 @@ lifecycle scripts. expectedIntegrity rejects a stale candidate before any owner 
   participant participant_filterOptionalPath as filterOptionalPath
   participant participant_hasExamplesIndexEntry as hasExamplesIndexEntry
   participant participant_hasManagedExamplesEslintConfig as hasManagedExamplesEslintConfig
+  participant participant_hasManagedSkillScripts as hasManagedSkillScripts
   participant participant_readdirSync as readdirSync
   participant participant_readFileSync as readFileSync
   participant_createKnipConfig-&gt;&gt;participant_filterOptionalPath: filterOptionalPath()
@@ -3280,6 +3281,12 @@ lifecycle scripts. expectedIntegrity rejects a stale candidate before any owner 
   participant_hasExamplesIndexEntry-&gt;&gt;participant_readdirSync: readdirSync()
   participant_readdirSync--&gt;&gt;participant_hasExamplesIndexEntry: return
   participant_hasExamplesIndexEntry--&gt;&gt;participant_createKnipConfig: return
+  participant_createKnipConfig-&gt;&gt;participant_hasManagedSkillScripts: hasManagedSkillScripts()
+  participant_hasManagedSkillScripts-&gt;&gt;participant_existsSync: existsSync()
+  participant_existsSync--&gt;&gt;participant_hasManagedSkillScripts: return
+  participant_hasManagedSkillScripts-&gt;&gt;participant_readdirSync: readdirSync()
+  participant_readdirSync--&gt;&gt;participant_hasManagedSkillScripts: return
+  participant_hasManagedSkillScripts--&gt;&gt;participant_createKnipConfig: return
   participant_createKnipConfig-&gt;&gt;participant_existsSync: existsSync()
   participant_existsSync--&gt;&gt;participant_createKnipConfig: return
   participant_createKnipConfig-&gt;&gt;participant_hasManagedExamplesEslintConfig: hasManagedExamplesEslintConfig()
@@ -3297,6 +3304,7 @@ lifecycle scripts. expectedIntegrity rejects a stale candidate before any owner 
   participant participant_filterOptionalPath as filterOptionalPath
   participant participant_hasExamplesIndexEntry as hasExamplesIndexEntry
   participant participant_hasManagedExamplesEslintConfig as hasManagedExamplesEslintConfig
+  participant participant_hasManagedSkillScripts as hasManagedSkillScripts
   participant participant_readdirSync as readdirSync
   participant participant_readFileSync as readFileSync
   participant_createKnipConfig-&gt;&gt;participant_filterOptionalPath: filterOptionalPath()
@@ -3307,6 +3315,12 @@ lifecycle scripts. expectedIntegrity rejects a stale candidate before any owner 
   participant_hasExamplesIndexEntry-&gt;&gt;participant_readdirSync: readdirSync()
   participant_readdirSync--&gt;&gt;participant_hasExamplesIndexEntry: return
   participant_hasExamplesIndexEntry--&gt;&gt;participant_createKnipConfig: return
+  participant_createKnipConfig-&gt;&gt;participant_hasManagedSkillScripts: hasManagedSkillScripts()
+  participant_hasManagedSkillScripts-&gt;&gt;participant_existsSync: existsSync()
+  participant_existsSync--&gt;&gt;participant_hasManagedSkillScripts: return
+  participant_hasManagedSkillScripts-&gt;&gt;participant_readdirSync: readdirSync()
+  participant_readdirSync--&gt;&gt;participant_hasManagedSkillScripts: return
+  participant_hasManagedSkillScripts--&gt;&gt;participant_createKnipConfig: return
   participant_createKnipConfig-&gt;&gt;participant_existsSync: existsSync()
   participant_existsSync--&gt;&gt;participant_createKnipConfig: return
   participant_createKnipConfig-&gt;&gt;participant_hasManagedExamplesEslintConfig: hasManagedExamplesEslintConfig()
@@ -3315,68 +3329,6 @@ lifecycle scripts. expectedIntegrity rejects a stale candidate before any owner 
   participant_hasManagedExamplesEslintConfig-&gt;&gt;participant_readFileSync: readFileSync()
   participant_readFileSync--&gt;&gt;participant_hasManagedExamplesEslintConfig: return
   participant_hasManagedExamplesEslintConfig--&gt;&gt;participant_createKnipConfig: return
-</pre>
-    </details>
-  </article><article class="item" data-search="createKnipMonorepoConfig sequence diagrams/sequences/create-knip-monorepo-config.mmd">
-    <h3>createKnipMonorepoConfig sequence</h3>
-    <p class="muted"><code>diagrams/sequences/create-knip-monorepo-config.mmd</code></p>
-    <div class="mermaid">sequenceDiagram
-  participant participant_createKnipConfig as createKnipConfig
-  participant participant_createKnipMonorepoConfig as createKnipMonorepoConfig
-  participant participant_existsSync as existsSync
-  participant participant_filterOptionalPath as filterOptionalPath
-  participant participant_hasExamplesIndexEntry as hasExamplesIndexEntry
-  participant participant_hasManagedExamplesEslintConfig as hasManagedExamplesEslintConfig
-  participant participant_readdirSync as readdirSync
-  participant participant_readFileSync as readFileSync
-  participant_createKnipMonorepoConfig-&gt;&gt;participant_createKnipConfig: createKnipConfig()
-  participant_createKnipConfig-&gt;&gt;participant_filterOptionalPath: filterOptionalPath()
-  participant_filterOptionalPath--&gt;&gt;participant_createKnipConfig: return
-  participant_createKnipConfig-&gt;&gt;participant_hasExamplesIndexEntry: hasExamplesIndexEntry()
-  participant_hasExamplesIndexEntry-&gt;&gt;participant_existsSync: existsSync()
-  participant_existsSync--&gt;&gt;participant_hasExamplesIndexEntry: return
-  participant_hasExamplesIndexEntry-&gt;&gt;participant_readdirSync: readdirSync()
-  participant_readdirSync--&gt;&gt;participant_hasExamplesIndexEntry: return
-  participant_hasExamplesIndexEntry--&gt;&gt;participant_createKnipConfig: return
-  participant_createKnipConfig-&gt;&gt;participant_existsSync: existsSync()
-  participant_existsSync--&gt;&gt;participant_createKnipConfig: return
-  participant_createKnipConfig-&gt;&gt;participant_hasManagedExamplesEslintConfig: hasManagedExamplesEslintConfig()
-  participant_hasManagedExamplesEslintConfig-&gt;&gt;participant_existsSync: existsSync()
-  participant_existsSync--&gt;&gt;participant_hasManagedExamplesEslintConfig: return
-  participant_hasManagedExamplesEslintConfig-&gt;&gt;participant_readFileSync: readFileSync()
-  participant_readFileSync--&gt;&gt;participant_hasManagedExamplesEslintConfig: return
-  participant_hasManagedExamplesEslintConfig--&gt;&gt;participant_createKnipConfig: return
-  participant_createKnipConfig--&gt;&gt;participant_createKnipMonorepoConfig: return
-</div>
-    <details>
-      <summary>View Mermaid source</summary>
-      <pre>sequenceDiagram
-  participant participant_createKnipConfig as createKnipConfig
-  participant participant_createKnipMonorepoConfig as createKnipMonorepoConfig
-  participant participant_existsSync as existsSync
-  participant participant_filterOptionalPath as filterOptionalPath
-  participant participant_hasExamplesIndexEntry as hasExamplesIndexEntry
-  participant participant_hasManagedExamplesEslintConfig as hasManagedExamplesEslintConfig
-  participant participant_readdirSync as readdirSync
-  participant participant_readFileSync as readFileSync
-  participant_createKnipMonorepoConfig-&gt;&gt;participant_createKnipConfig: createKnipConfig()
-  participant_createKnipConfig-&gt;&gt;participant_filterOptionalPath: filterOptionalPath()
-  participant_filterOptionalPath--&gt;&gt;participant_createKnipConfig: return
-  participant_createKnipConfig-&gt;&gt;participant_hasExamplesIndexEntry: hasExamplesIndexEntry()
-  participant_hasExamplesIndexEntry-&gt;&gt;participant_existsSync: existsSync()
-  participant_existsSync--&gt;&gt;participant_hasExamplesIndexEntry: return
-  participant_hasExamplesIndexEntry-&gt;&gt;participant_readdirSync: readdirSync()
-  participant_readdirSync--&gt;&gt;participant_hasExamplesIndexEntry: return
-  participant_hasExamplesIndexEntry--&gt;&gt;participant_createKnipConfig: return
-  participant_createKnipConfig-&gt;&gt;participant_existsSync: existsSync()
-  participant_existsSync--&gt;&gt;participant_createKnipConfig: return
-  participant_createKnipConfig-&gt;&gt;participant_hasManagedExamplesEslintConfig: hasManagedExamplesEslintConfig()
-  participant_hasManagedExamplesEslintConfig-&gt;&gt;participant_existsSync: existsSync()
-  participant_existsSync--&gt;&gt;participant_hasManagedExamplesEslintConfig: return
-  participant_hasManagedExamplesEslintConfig-&gt;&gt;participant_readFileSync: readFileSync()
-  participant_readFileSync--&gt;&gt;participant_hasManagedExamplesEslintConfig: return
-  participant_hasManagedExamplesEslintConfig--&gt;&gt;participant_createKnipConfig: return
-  participant_createKnipConfig--&gt;&gt;participant_createKnipMonorepoConfig: return
 </pre>
     </details>
   </article>
@@ -4819,13 +4771,17 @@ lifecycle scripts. expectedIntegrity rejects a stale candidate before any owner 
     <h3>hasExamplesIndexEntry</h3>
     <p class="muted"><code>src/tools/knip/index.ts:80:1</code></p>
     <p>Report whether a conventional starter example entry exists.</p>
+</article><article class="item" data-search="hasManagedSkillScripts src/tools/knip/index.ts Report whether a managed skill contains a TypeScript script.">
+    <h3>hasManagedSkillScripts</h3>
+    <p class="muted"><code>src/tools/knip/index.ts:88:1</code></p>
+    <p>Report whether a managed skill contains a TypeScript script.</p>
 </article><article class="item" data-search="createKnipMonorepoConfig src/tools/knip/index.ts Build shared monorepo Knip configuration.">
     <h3>createKnipMonorepoConfig</h3>
-    <p class="muted"><code>src/tools/knip/index.ts:88:1</code></p>
+    <p class="muted"><code>src/tools/knip/index.ts:102:1</code></p>
     <p>Build shared monorepo Knip configuration.</p>
 </article><article class="item" data-search="hasManagedExamplesEslintConfig src/tools/knip/index.ts Report whether the examples ESLint config is owned by Devtools.">
     <h3>hasManagedExamplesEslintConfig</h3>
-    <p class="muted"><code>src/tools/knip/index.ts:112:1</code></p>
+    <p class="muted"><code>src/tools/knip/index.ts:126:1</code></p>
     <p>Report whether the examples ESLint config is owned by Devtools.</p>
 </article>
     </section>
