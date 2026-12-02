@@ -1,5 +1,11 @@
 # Changelog
 
+## 2.12.20
+
+### Patch Changes
+
+- 265108c: Converge release package metadata after compatible Devtools dependency refreshes before validating it.
+
 ## 2.12.19
 
 ### Patch Changes
