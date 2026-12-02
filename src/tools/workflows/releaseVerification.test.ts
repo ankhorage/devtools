@@ -88,8 +88,10 @@ function expectRepositoryCapabilityMaterialization(release: string): void {
   expect(release)
     .toContain(`if node -e "const p=require('./package.json'); process.exit(p.name === '@ankhorage/devtools' ? 0 : 1)"; then
               bun ./dist/cli/bin/repository.js package sync .
+              bun ./dist/cli/bin/repository.js package sync .
               bun ./dist/cli/bin/repository.js package status .
             else
+              bun ./node_modules/.bin/ankhorage-repository package sync .
               bun ./node_modules/.bin/ankhorage-repository package sync .
               bun ./node_modules/.bin/ankhorage-repository package status .
             fi`);
