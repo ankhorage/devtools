@@ -1,5 +1,11 @@
 # Changelog
 
+## 2.12.21
+
+### Patch Changes
+
+- d5201df: Update Devtools-owned dependencies: `@next/eslint-plugin-next`.
+
 ## 2.12.20
 
 ### Patch Changes
