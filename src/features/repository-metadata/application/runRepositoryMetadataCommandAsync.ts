@@ -19,13 +19,18 @@ export async function runRepositoryMetadataCommandAsync(
     const targetDirectory = resolve(context.cwd, input.targetPath ?? '.');
     await assertDirectoryAsync(targetDirectory);
     const fact = await readRepositoryMetadataFactAsync(targetDirectory);
+    let plannedDocument: RepositoryMetadata | undefined;
 
     if (operation === 'init' && !fact.exists) {
       const result = await initializeMetadataAsync(targetDirectory, fact.path, input);
-      context.writeStdout(`${result} ${fact.path}\n`);
+      plannedDocument = result.document;
+      context.writeStdout(`${result.marker} ${fact.path}\n`);
     }
 
-    const status = await readRepositoryMetadataFactAsync(targetDirectory);
+    const status =
+      input.dryRun && !fact.exists && operation === 'init'
+        ? { ...fact, document: plannedDocument, exists: true }
+        : await readRepositoryMetadataFactAsync(targetDirectory);
     const evaluation = evaluateRepositoryMetadataPreflight({
       cliCommands: [],
       imports: [],
@@ -117,30 +122,50 @@ async function initializeMetadataAsync(
   targetDirectory: string,
   relativePath: string,
   input: MetadataArguments,
-): Promise<string> {
+): Promise<{ readonly document: RepositoryMetadata | undefined; readonly marker: string }> {
   const destination = join(targetDirectory, relativePath);
-  if (input.dryRun) return '+';
+  const template = await metadataTemplateAsync(targetDirectory, input);
+  if (input.dryRun) return { document: template.document, marker: '+' };
   await mkdir(dirname(destination), { recursive: true });
   await writeFile(
     destination,
-    `${JSON.stringify(await metadataTemplateAsync(targetDirectory, input), null, 2)}\n`,
+    `${JSON.stringify(template.contents, null, 2)}\n`,
   );
-  return '+';
+  return { document: template.document, marker: '+' };
 }
 
 /*** Build a template from only independently verifiable local repository facts. */
 async function metadataTemplateAsync(
   targetDirectory: string,
   input: MetadataArguments,
-): Promise<unknown> {
+): Promise<{ readonly contents: Record<string, unknown>; readonly document: RepositoryMetadata | undefined }> {
   const manifest = await readManifestAsync(targetDirectory);
-  return {
-    schemaVersion: 1,
-    kind: input.kind ?? 'tooling',
+  const kind = input.kind ?? 'tooling';
+  const contents = {
+    schemaVersion: 1 as const,
+    kind,
     title: input.title ?? (typeof manifest.name === 'string' ? manifest.name : ''),
     summary: input.summary ?? '',
     purpose: input.purpose ?? '',
   };
+  return {
+    contents,
+    document: isRepositoryMetadataKind(kind) ? { ...contents, kind } : undefined,
+  };
+}
+
+/*** Recognize the complete authored repository profile vocabulary before simulating a dry run. */
+function isRepositoryMetadataKind(value: string): value is RepositoryMetadata['kind'] {
+  return [
+    'adapter',
+    'application',
+    'configuration',
+    'contract',
+    'infrastructure',
+    'library',
+    'tooling',
+    'website',
+  ].includes(value);
 }
 
 /*** Read package metadata defensively; absence never fabricates author-owned content. */
