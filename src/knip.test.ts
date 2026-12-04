@@ -44,7 +44,7 @@ describe('createKnipConfig', () => {
         ignoreFiles: ['examples/package/prettier.config.cjs'],
       }),
     ).toEqual({
-      entry: ['scripts/release.ts'],
+      entry: ['scripts/release.ts', 'eslint.config.mjs'],
       project: ['scripts/**/*.ts'],
       ignore: ['fixtures/**'],
       ignoreBinaries: ['eslint', 'prettier'],
@@ -74,6 +74,44 @@ describe('createKnipConfig', () => {
       rmSync(target, { recursive: true, force: true });
     }
   });
+});
+
+it('registers managed-tool files and a script-built canonical Worker as entrypoints', () => {
+  const target = mkdtempSync(join(tmpdir(), 'devtools-knip-'));
+  const current = process.cwd();
+
+  try {
+    mkdirSync(join(target, 'src/worker'), { recursive: true });
+    for (const entry of [
+      '.prettierrc.js',
+      'eslint.config.mjs',
+      'eslint.local.config.mjs',
+      'prettier.local.config.js',
+      'src/worker/index.ts',
+    ]) {
+      writeFileSync(join(target, entry), '');
+    }
+    writeFileSync(
+      join(target, 'package.json'),
+      JSON.stringify({
+        scripts: { 'build:worker': 'bun build src/worker/index.ts --target browser' },
+      }),
+    );
+    process.chdir(target);
+
+    expect(createKnipConfig()).toEqual({
+      entry: [
+        '.prettierrc.js',
+        'eslint.config.mjs',
+        'eslint.local.config.mjs',
+        'prettier.local.config.js',
+        'src/worker/index.ts',
+      ],
+    });
+  } finally {
+    process.chdir(current);
+    rmSync(target, { recursive: true, force: true });
+  }
 });
 
 it('omits missing optional starter paths and retains present paths', () => {
