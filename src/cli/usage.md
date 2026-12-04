@@ -34,21 +34,24 @@ The package owns the supported Changesets CLI, ESLint, TypeScript ESLint, Pretti
 
 ## Bootstrap
 
-For a fresh standalone Node ESM TypeScript package, supply an authored package manifest and
-`src/index.ts`. Put the package identity, description, repository links, license identifier,
-keywords and explicit `publishConfig.access` of `public` in the manifest. Author repository
-metadata with `ankh devtools metadata init .` and complete the indicated fields.
+For a fresh standalone Node ESM TypeScript package, supply the package identity, description,
+repository links, license identifier,
+keywords, and an explicit `--release-profile npm` or `--release-profile none` decision. The npm
+profile creates public npm publication metadata and Changesets; the `none` profile creates a private
+package without Changesets. GitHub visibility is separate: only pass `--github-visibility public`
+or `--github-visibility private` when reconciliation should require that remote visibility. Author
+repository metadata with `ankh devtools metadata init .` and complete the indicated fields.
 
 ```bash
-ankh devtools init . --base-branch main --license-file /path/to/license.txt --copyright-owner "Copyright Owner"
+ankh devtools init . --release-profile npm --base-branch main --license-file /path/to/license.txt --copyright-owner "Copyright Owner"
 ankh devtools sync .
 ankh devtools status .
 ankh doctor validate .
 ```
 
-Use `--dry-run` to preview initialization. The explicit base branch is required for creating
-Changesets configuration and must match the managed release workflow. The license source must
-contain the specified copyright owner. Existing license and Changesets files are preserved.
+Use `--dry-run` to preview initialization. The explicit base branch applies only to the npm release
+profile and must match the managed release workflow. The license source must contain the specified
+copyright owner. Existing license and Changesets files are preserved.
 The default build emits Node ESM and declarations from `src/index.ts`. Author package tests
 before running `bun run test`.
 

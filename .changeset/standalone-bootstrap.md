@@ -2,4 +2,4 @@
 '@ankhorage/devtools': minor
 ---
 
-Initialize standalone public TypeScript packages with explicit publication, metadata, and license inputs.
+Initialize standalone TypeScript packages with explicit npm publication profiles, independent GitHub visibility, metadata, and license inputs.

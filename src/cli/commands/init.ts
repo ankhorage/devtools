@@ -13,6 +13,10 @@ import {
 import { bootstrapFiles } from '../../features/repository-bootstrap/bootstrapFiles.js';
 import { initializeBootstrapChangesetsAsync } from '../../features/repository-bootstrap/initializeBootstrapChangesetsAsync.js';
 import { planBootstrapManifest } from '../../features/repository-bootstrap/planBootstrapManifest.js';
+import {
+  type BootstrapReleaseProfile,
+  resolveBootstrapReleaseProfile,
+} from '../../features/repository-bootstrap/resolveBootstrapReleaseProfile.js';
 import { runRepositoryMetadataCommandAsync } from '../../features/repository-metadata/application/runRepositoryMetadataCommandAsync.js';
 import { readCurrentDevtoolsVersion } from '../../tools/package/index.js';
 import { readPackageManifestAsync } from '../../tools/package/readPackageManifestAsync.js';
@@ -26,9 +30,11 @@ interface BootstrapArguments {
   readonly licenseText: string | undefined;
   readonly manifest: Record<string, unknown>;
   readonly metadata: readonly string[];
+  readonly releaseProfile: BootstrapReleaseProfile | undefined;
   readonly reconcileGitHub: boolean;
   readonly repository: string | undefined;
   readonly target: string;
+  readonly visibility: 'private' | 'public' | undefined;
 }
 
 const bootstrapOptions = {
@@ -36,15 +42,16 @@ const bootstrapOptions = {
   'copyright-owner': { type: 'string' },
   'dry-run': { type: 'boolean' },
   'license-file': { type: 'string' },
+  'github-visibility': { type: 'string' },
   description: { type: 'string' },
   homepage: { type: 'string' },
   kind: { type: 'string' },
   keywords: { type: 'string' },
   license: { type: 'string' },
   name: { type: 'string' },
-  private: { type: 'boolean' },
   purpose: { type: 'string' },
   'reconcile-github': { type: 'boolean' },
+  'release-profile': { type: 'string' },
   repository: { type: 'string' },
   summary: { type: 'string' },
   title: { type: 'string' },
@@ -119,15 +126,29 @@ async function parseBootstrapArgumentsAsync(
     ),
     manifest: existing === undefined ? createInitialManifest(collected) : {},
     metadata: metadataArguments(collected),
+    releaseProfile: resolveOptionalReleaseProfile(
+      stringValue(collected['release-profile']),
+      existing === undefined,
+    ),
     reconcileGitHub: collected['reconcile-github'] === true,
     repository: stringValue(collected.repository),
     target,
+    visibility: parseGitHubVisibility(stringValue(collected['github-visibility'])),
   };
 }
 
 /*** Retain only string-valued command inputs at text-only boundaries. */
 function stringValue(value: string | boolean | undefined): string | undefined {
   return typeof value === 'string' ? value : undefined;
+}
+
+/*** Require a release profile for fresh packages while preserving existing release choices by default. */
+function resolveOptionalReleaseProfile(
+  value: string | undefined,
+  required: boolean,
+): BootstrapReleaseProfile | undefined {
+  if (value === undefined && !required) return undefined;
+  return resolveBootstrapReleaseProfile(value);
 }
 
 /*** Prompt only for missing fresh-package identity values when the command has an interactive terminal. */
@@ -145,6 +166,7 @@ async function collectBootstrapInputsAsync(
       'license',
       'license-file',
       'copyright-owner',
+      'release-profile',
       'kind',
       'title',
       'summary',
@@ -190,7 +212,7 @@ async function reconcileRepositoryAsync(
     name,
     owner,
     projectPath: input.target,
-    visibility: manifest.private === true ? 'private' : 'public',
+    ...(input.visibility === undefined ? {} : { visibility: input.visibility }),
   });
 }
 
@@ -206,7 +228,8 @@ function createInitialManifest(
   values: Record<string, string | boolean | undefined>,
 ): Record<string, unknown> {
   const repository = requiredString(values.repository, '--repository');
-  const isPrivate = values.private === true;
+  const releaseProfile = resolveBootstrapReleaseProfile(stringValue(values['release-profile']));
+  const publishesToNpm = releaseProfile === 'npm';
   return {
     bugs: { url: `https://github.com/${repository}/issues` },
     description: requiredString(values.description, '--description'),
@@ -219,8 +242,8 @@ function createInitialManifest(
       .filter((keyword) => keyword !== ''),
     license: requiredString(values.license, '--license'),
     name: requiredString(values.name, '--name'),
-    private: isPrivate,
-    ...(isPrivate ? {} : { publishConfig: { access: 'public' } }),
+    private: !publishesToNpm,
+    ...(publishesToNpm ? { publishConfig: { access: 'public' } } : {}),
     repository: { type: 'git', url: `git+https://github.com/${repository}.git` },
     version: values.version ?? '0.1.0',
   };
@@ -251,10 +274,18 @@ async function initializeFilesAsync(
     target,
     input.baseBranch,
     input.dryRun,
+    input.releaseProfile === 'npm',
   );
   for (const { relativePath, action } of [...results, ...changesets]) {
     context.writeStdout(`${relativePath} ${action.replace('would-', 'would ')}\n`);
   }
+}
+
+/*** Validate an optional GitHub visibility request independently from the package release profile. */
+function parseGitHubVisibility(value: string | undefined): 'private' | 'public' | undefined {
+  if (value === undefined) return undefined;
+  if (value === 'private' || value === 'public') return value;
+  throw new Error('Expected --github-visibility to be public or private.');
 }
 
 /*** Read released Devtools toolchain ranges that a standalone package may declare. */

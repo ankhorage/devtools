@@ -5,7 +5,9 @@ export async function initializeBootstrapChangesetsAsync(
   targetDirectory: string,
   baseBranch: string,
   dryRun: boolean,
+  enabled: boolean,
 ) {
+  if (!enabled) return [];
   const config = {
     $schema: 'https://unpkg.com/@changesets/config@4.0.1/schema.json',
     baseBranch,
