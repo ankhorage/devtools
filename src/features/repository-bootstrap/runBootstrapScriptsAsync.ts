@@ -1,8 +1,17 @@
 import { spawn } from 'node:child_process';
 
-/*** Generate documentation and format a materialized standalone package in canonical order. */
+/*** Materialize and validate a standalone package before an optional initial Git publication. */
 export async function runBootstrapScriptsAsync(targetDirectory: string): Promise<void> {
-  for (const script of ['docs', 'format']) {
+  for (const script of [
+    'docs',
+    'format',
+    'build',
+    'typecheck',
+    'test',
+    'lint',
+    'knip:check',
+    'format:check',
+  ]) {
     await runBunScriptAsync(targetDirectory, script);
   }
 }
