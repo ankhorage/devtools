@@ -1,6 +1,5 @@
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { join, resolve } from 'node:path';
-import { createInterface } from 'node:readline/promises';
 import { parseArgs } from 'node:util';
 
 import { isRecord } from '@ankhorage/utility/object';
@@ -24,6 +23,7 @@ import { readPackageManifestAsync } from '../../tools/package/readPackageManifes
 import type { DevtoolsRepositoryCommandContext } from '../../types/provider-command.js';
 import { findDevtoolsCommandByPath } from '../commands.js';
 import { runRepositoryCommand } from '../runRepositoryCommand.js';
+import { collectBootstrapInputsAsync } from './init/collectBootstrapInputsAsync.js';
 
 interface BootstrapArguments {
   readonly baseBranch: string;
@@ -139,7 +139,8 @@ async function parseBootstrapArgumentsAsync(
   if (positionals.length > 1) throw new Error('Only one target path may be provided.');
   const target = await resolveManagedTargetDirectory(cwd, positionals[0]);
   const existing = await readPackageManifestAsync(target);
-  const collected = existing === undefined ? await collectBootstrapInputsAsync(values) : values;
+  const collected =
+    existing === undefined ? await collectBootstrapInputsAsync(values, target) : values;
   if (existing === undefined) {
     requiredString(collected.title, '--title');
     requiredString(collected.kind, '--kind');
@@ -178,37 +179,6 @@ function resolveOptionalReleaseProfile(
 ): BootstrapReleaseProfile | undefined {
   if (value === undefined && !required) return undefined;
   return resolveBootstrapReleaseProfile(value);
-}
-
-/*** Prompt only for missing fresh-package identity values when the command has an interactive terminal. */
-async function collectBootstrapInputsAsync(
-  values: Record<string, string | boolean | undefined>,
-): Promise<Record<string, string | boolean | undefined>> {
-  if (!process.stdin.isTTY) return values;
-  const terminal = createInterface({ input: process.stdin, output: process.stdout });
-  try {
-    return await [
-      'name',
-      'description',
-      'repository',
-      'keywords',
-      'license',
-      'license-file',
-      'copyright-owner',
-      'release-profile',
-      'kind',
-      'title',
-      'summary',
-      'purpose',
-    ].reduce(async (pending, field) => {
-      const collected = await pending;
-      if (typeof collected[field] === 'string') return collected;
-      const value = await terminal.question(`${field}: `);
-      return { ...collected, [field]: value };
-    }, Promise.resolve(values));
-  } finally {
-    terminal.close();
-  }
 }
 
 /*** Forward explicit authored metadata to the canonical metadata initializer. */
