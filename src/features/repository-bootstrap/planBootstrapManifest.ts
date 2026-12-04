@@ -7,7 +7,7 @@ const defaults = {
   typecheck: 'tsc --noEmit -p tsconfig.json',
   test: 'bun test',
   docs: 'paradox',
-  status: 'ankhorage-repository status',
+  status: 'ankhorage-repository package status',
 } as const;
 
 /*** Plan manifest additions for a standalone package using explicit bootstrap identity inputs. */

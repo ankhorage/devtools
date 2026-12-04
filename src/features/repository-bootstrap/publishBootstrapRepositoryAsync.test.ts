@@ -104,6 +104,7 @@ test('publishes only the explicit validated bootstrap allowlist', async () => {
   await writeFile(join(target, '.changeset', 'config.json'), '{}\n');
   await writeFile(join(target, '.prettierignore'), 'dist\n');
   await writeFile(join(target, 'renovate.json5'), '{}\n');
+  await writeFile(join(target, 'LICENSE'), 'Copyright Example\n');
   await writeFile(join(target, 'docs', 'index.html'), '<!doctype html>\n');
   await writeFile(join(target, '.env'), 'secret\n');
   await writeFile(join(target, 'src', 'unrelated.ts'), 'export const secret = true;\n');
@@ -135,6 +136,7 @@ test('publishes only the explicit validated bootstrap allowlist', async () => {
       '.changeset/config.json',
       '.prettierignore',
       'docs/index.html',
+      'LICENSE',
       'renovate.json5',
       'src/index.ts',
     ],

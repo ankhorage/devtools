@@ -22,6 +22,7 @@ import { bootstrapFiles } from './bootstrapFiles.js';
 const GENERATED_BOOTSTRAP_ARTIFACTS = [
   '.changeset/README.md',
   '.changeset/config.json',
+  'LICENSE',
   'README.md',
   'bun.lock',
   'docs/components.md',
