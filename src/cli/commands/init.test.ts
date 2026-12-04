@@ -3,6 +3,8 @@ import { join } from 'node:path';
 
 import { afterEach, expect, test } from 'bun:test';
 
+import { isRecord } from '@ankhorage/utility/object';
+
 import { init } from './init.js';
 
 const temporaryDirectories: string[] = [];
@@ -84,7 +86,8 @@ test('initializes a genuinely empty directory from a selected SPDX license templ
 
   expect(result).toEqual({ exitCode: 0 });
   expect(await readFile(join(target, 'LICENSE'), 'utf8')).toContain('Example Owner');
-  expect(JSON.parse(await readFile(join(target, 'package.json'), 'utf8'))).toMatchObject({
+  const manifest: unknown = JSON.parse(await readFile(join(target, 'package.json'), 'utf8'));
+  expect(isRecord(manifest) ? manifest : {}).toMatchObject({
     name: '@example/scoped-package',
     repository: { url: 'git+https://github.com/example/scoped-package.git' },
   });
@@ -114,6 +117,8 @@ test('preserves an explicitly supplied license file', async () => {
       'explicit-license-package',
       '--purpose',
       'Exercise explicit license file handling.',
+      '--project-type',
+      'package',
       '--release-profile',
       'none',
       '--repository',
@@ -136,6 +141,54 @@ test('preserves an explicitly supplied license file', async () => {
   expect(await readFile(join(target, 'LICENSE'), 'utf8')).toBe(
     'Copyright Example Owner\nCustom license\n',
   );
+});
+
+test('materializes the released ZORA application before managed bootstrap preserves its files', async () => {
+  const target = await mkdtemp('/tmp/devtools-bootstrap-application-');
+  temporaryDirectories.push(target);
+  const context = { cwd: target, writeStderr: () => undefined, writeStdout: () => undefined };
+
+  const result = await init(
+    [
+      '--copyright-owner',
+      'Example Owner',
+      '--description',
+      'A generated application',
+      '--keywords',
+      'example',
+      '--kind',
+      'application',
+      '--license',
+      'MIT',
+      '--name',
+      '@example/application',
+      '--purpose',
+      'Exercise released application materialization.',
+      '--release-profile',
+      'none',
+      '--repository',
+      'example/application',
+      '--summary',
+      'Application bootstrap coverage.',
+      '--title',
+      'Application',
+    ],
+    context,
+    {
+      publishBootstrapRepositoryAsync: () => Promise.resolve(),
+      runBootstrapScriptsAsync: () => Promise.resolve(),
+      runRepositoryCommand: () => Promise.resolve({ exitCode: 0 }),
+      runRepositoryMetadataCommandAsync: () => Promise.resolve({ exitCode: 0 }),
+    },
+  );
+
+  expect(result).toEqual({ exitCode: 0 });
+  expect(await Bun.file(join(target, 'src', 'app', 'index.tsx')).exists()).toBe(true);
+  expect(await Bun.file(join(target, 'src', 'index.ts')).exists()).toBe(false);
+  expect(JSON.parse(await readFile(join(target, 'package.json'), 'utf8'))).toMatchObject({
+    dependencies: { '@ankhorage/zora': expect.any(String) },
+    name: '@example/application',
+  });
 });
 
 const publicationArguments = [
