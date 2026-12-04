@@ -1,5 +1,11 @@
 # Changelog
 
+## 2.13.4
+
+### Patch Changes
+
+- a911695: Support opt-in native initial Git publication after standalone bootstrap validation.
+
 ## 2.13.3
 
 ### Patch Changes
