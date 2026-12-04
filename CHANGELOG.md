@@ -1,5 +1,11 @@
 # Changelog
 
+## 2.12.23
+
+### Patch Changes
+
+- 4ad992a: Update Devtools-owned dependencies: `knip`.
+
 ## 2.12.22
 
 ### Patch Changes
