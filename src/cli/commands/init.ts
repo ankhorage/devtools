@@ -3,7 +3,7 @@ import { join, resolve } from 'node:path';
 import { createInterface } from 'node:readline/promises';
 import { parseArgs } from 'node:util';
 
-import { reconcileGitHubRepositoryAsync } from '@ankhorage/repository/github';
+import { connectGitHubRepositoryAsync } from '@ankhorage/repository/github';
 import { isRecord } from '@ankhorage/utility/object';
 
 import {
@@ -17,6 +17,7 @@ import {
   type BootstrapReleaseProfile,
   resolveBootstrapReleaseProfile,
 } from '../../features/repository-bootstrap/resolveBootstrapReleaseProfile.js';
+import { runBootstrapScriptsAsync } from '../../features/repository-bootstrap/runBootstrapScriptsAsync.js';
 import { runRepositoryMetadataCommandAsync } from '../../features/repository-metadata/application/runRepositoryMetadataCommandAsync.js';
 import { readCurrentDevtoolsVersion } from '../../tools/package/index.js';
 import { readPackageManifestAsync } from '../../tools/package/readPackageManifestAsync.js';
@@ -76,7 +77,6 @@ export async function init(
       await mkdir(input.target, { recursive: true });
       await writeFile(join(input.target, 'package.json'), `${JSON.stringify(planned, null, 2)}\n`);
     }
-    await reconcileRepositoryAsync(input, planned);
     const options = input.dryRun ? ['--dry-run'] : [];
     const metadata = await runRepositoryMetadataCommandAsync(
       'init',
@@ -89,6 +89,10 @@ export async function init(
       ...context,
       bootstrap: true,
     });
+    if (!input.dryRun && result.exitCode === 0 && metadata.exitCode === 0) {
+      await runBootstrapScriptsAsync(input.target);
+      await connectRepositoryAsync(input, planned);
+    }
     return { exitCode: result.exitCode === 0 && (input.dryRun || metadata.exitCode === 0) ? 0 : 1 };
   } catch (error) {
     context.writeStderr(`${error instanceof Error ? error.message : String(error)}\n`);
@@ -193,12 +197,12 @@ function metadataArguments(
   );
 }
 
-/*** Reconcile an explicitly requested GitHub remote through Repository's released public API. */
-async function reconcileRepositoryAsync(
+/*** Publish an explicitly requested GitHub remote through Repository's released public API. */
+async function connectRepositoryAsync(
   input: BootstrapArguments,
   manifest: Record<string, unknown>,
 ): Promise<void> {
-  if (!input.reconcileGitHub || input.dryRun) return;
+  if (!input.reconcileGitHub) return;
   const repository = input.repository ?? repositoryName(manifest.repository);
   if (repository === undefined) return;
   const match = /^([^/]+)\/([^/]+)$/u.exec(repository);
@@ -206,14 +210,17 @@ async function reconcileRepositoryAsync(
     throw new Error('Expected --repository in the form owner/name for GitHub reconciliation.');
   }
   const [, owner, name] = match;
-  await reconcileGitHubRepositoryAsync({
-    description: typeof manifest.description === 'string' ? manifest.description : undefined,
-    homepage: typeof manifest.homepage === 'string' ? manifest.homepage : undefined,
+  const result = await connectGitHubRepositoryAsync({
     name,
     owner,
     projectPath: input.target,
     ...(input.visibility === undefined ? {} : { visibility: input.visibility }),
   });
+  if ('message' in result) {
+    throw new Error(
+      `GitHub repository connection failed during ${result.stage}: ${result.message}`,
+    );
+  }
 }
 
 /*** Derive a GitHub owner/name only from the standard authored repository URL. */

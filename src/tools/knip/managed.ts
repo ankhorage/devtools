@@ -4,7 +4,7 @@ import type { ManagedFileDefinition } from '../../features/managed-files/managed
 export function getKnipManagedFiles(standaloneBootstrap = false): readonly ManagedFileDefinition[] {
   const options = standaloneBootstrap
     ? `{
-  entry: ['src/index.ts', 'eslint.config.mjs', '.prettierrc.js', 'paradox.config.ts'],
+  entry: ['src/index.ts', 'eslint.config.mjs', '.prettierrc.js', 'paradox.config.json'],
 }`
     : '';
   return [

@@ -23,7 +23,7 @@ test('plans compatible entrypoints and keeps authored scripts and dependency ran
   const toolchain = {
     typescript: '~6.0.2',
     '@types/node': '^26.6.11',
-    '@ankhorage/paradox': '^0.6.0',
+    '@ankhorage/paradox': '^0.7.0',
   };
   const result = planBootstrapManifest(authored, toolchain);
   expect(result.scripts).toMatchObject({

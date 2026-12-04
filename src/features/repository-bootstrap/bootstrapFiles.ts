@@ -2,6 +2,18 @@ import type { ManagedFileDefinition } from '../managed-files/managedFiles.js';
 
 export const bootstrapFiles = [
   {
+    relativePath: 'paradox.config.json',
+    mode: 'create-only',
+    contents: `{
+  "$schema": "https://unpkg.com/@ankhorage/paradox@0.7.0/schema/paradox.config.schema.json",
+  "mode": "write",
+  "output": {
+    "dir": "docs"
+  }
+}
+`,
+  },
+  {
     relativePath: 'src/index.ts',
     mode: 'create-only',
     contents: 'export {};\n',

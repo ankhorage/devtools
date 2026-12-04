@@ -33,7 +33,7 @@ const REQUIRED_PRETTIER_IGNORE_ENTRIES = [
   'node_modules',
   'dist',
   'README.md',
-  'paradox/',
+  'docs/',
   'ankh.project-revision.json',
 ] as const;
 
