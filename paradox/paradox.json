@@ -18,7 +18,7 @@
     {
       "id": "npm",
       "label": "npm",
-      "value": "v2.13.5",
+      "value": "v2.14.0",
       "color": "cb3837"
     },
     {
@@ -257,12 +257,14 @@
       "isEntrypoint": false,
       "dependencies": [
         "src/cli/commands.ts",
+        "src/cli/commands/init/collectBootstrapInputsAsync.ts",
         "src/cli/runRepositoryCommand.ts",
         "src/features/managed-files/managedFiles.ts",
         "src/features/repository-bootstrap/bootstrapFiles.ts",
         "src/features/repository-bootstrap/initializeBootstrapChangesetsAsync.ts",
         "src/features/repository-bootstrap/planBootstrapManifest.ts",
         "src/features/repository-bootstrap/publishBootstrapRepositoryAsync.ts",
+        "src/features/repository-bootstrap/renderBootstrapLicense.ts",
         "src/features/repository-bootstrap/resolveBootstrapReleaseProfile.ts",
         "src/features/repository-bootstrap/runBootstrapScriptsAsync.ts",
         "src/features/repository-metadata/application/runRepositoryMetadataCommandAsync.ts",
@@ -272,6 +274,14 @@
       ],
       "exports": [
         "init"
+      ]
+    },
+    {
+      "path": "src/cli/commands/init/collectBootstrapInputsAsync.ts",
+      "isEntrypoint": false,
+      "dependencies": [],
+      "exports": [
+        "collectBootstrapInputsAsync"
       ]
     },
     {
@@ -626,6 +636,14 @@
       ],
       "exports": [
         "publishBootstrapRepositoryAsync"
+      ]
+    },
+    {
+      "path": "src/features/repository-bootstrap/renderBootstrapLicense.ts",
+      "isEntrypoint": false,
+      "dependencies": [],
+      "exports": [
+        "renderBootstrapLicense"
       ]
     },
     {
@@ -1983,7 +2001,7 @@
       "modulePath": "src/cli/index.ts",
       "sourceLocation": {
         "filePath": "src/cli/index.ts",
-        "line": 45,
+        "line": 46,
         "column": 7
       },
       "exportPaths": [
@@ -2300,7 +2318,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/cli/commands/init.ts",
-        "line": 69,
+        "line": 70,
         "column": 1
       }
     },
@@ -2311,7 +2329,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/cli/commands/init.ts",
-        "line": 119,
+        "line": 120,
         "column": 1
       }
     },
@@ -2322,7 +2340,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/cli/commands/init.ts",
-        "line": 130,
+        "line": 131,
         "column": 1
       }
     },
@@ -2333,7 +2351,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/cli/commands/init.ts",
-        "line": 171,
+        "line": 174,
         "column": 1
       }
     },
@@ -2344,18 +2362,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/cli/commands/init.ts",
-        "line": 175,
-        "column": 1
-      }
-    },
-    {
-      "name": "collectBootstrapInputsAsync",
-      "description": "Prompt only for missing fresh-package identity values when the command has an interactive terminal.",
-      "see": [],
-      "security": [],
-      "sourceLocation": {
-        "filePath": "src/cli/commands/init.ts",
-        "line": 184,
+        "line": 178,
         "column": 1
       }
     },
@@ -2366,7 +2373,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/cli/commands/init.ts",
-        "line": 215,
+        "line": 187,
         "column": 1
       }
     },
@@ -2377,7 +2384,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/cli/commands/init.ts",
-        "line": 226,
+        "line": 198,
         "column": 1
       }
     },
@@ -2388,7 +2395,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/cli/commands/init.ts",
-        "line": 252,
+        "line": 224,
         "column": 1
       }
     },
@@ -2399,7 +2406,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/cli/commands/init.ts",
-        "line": 259,
+        "line": 231,
         "column": 1
       }
     },
@@ -2410,7 +2417,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/cli/commands/init.ts",
-        "line": 284,
+        "line": 256,
         "column": 1
       }
     },
@@ -2421,7 +2428,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/cli/commands/init.ts",
-        "line": 291,
+        "line": 263,
         "column": 1
       }
     },
@@ -2432,7 +2439,238 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/cli/commands/init.ts",
-        "line": 301,
+        "line": 273,
+        "column": 1
+      }
+    },
+    {
+      "name": "readExplicitLicenseAsync",
+      "description": "Read an explicitly supplied license file while preserving its declared copyright owner.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/cli/commands/init.ts",
+        "line": 291,
+        "column": 1
+      }
+    },
+    {
+      "name": "collectBootstrapInputsAsync",
+      "description": "Prompt for a complete bootstrap plan only when standard input is an interactive terminal.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/cli/commands/init/collectBootstrapInputsAsync.ts",
+        "line": 24,
+        "column": 1
+      }
+    },
+    {
+      "name": "collectProjectIdentityAsync",
+      "description": "Gather a package name and GitHub identity with safe defaults from the target directory.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/cli/commands/init/collectBootstrapInputsAsync.ts",
+        "line": 43,
+        "column": 1
+      }
+    },
+    {
+      "name": "collectProjectMetadataAsync",
+      "description": "Gather only the authored package and repository metadata still absent from CLI arguments.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/cli/commands/init/collectBootstrapInputsAsync.ts",
+        "line": 79,
+        "column": 1
+      }
+    },
+    {
+      "name": "collectReleasePlanAsync",
+      "description": "Gather independent npm, GitHub visibility, and repository lifecycle choices.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/cli/commands/init/collectBootstrapInputsAsync.ts",
+        "line": 106,
+        "column": 1
+      }
+    },
+    {
+      "name": "askMissingTextAsync",
+      "description": "Ask for one missing text field while preserving a caller-provided CLI argument.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/cli/commands/init/collectBootstrapInputsAsync.ts",
+        "line": 139,
+        "column": 1
+      }
+    },
+    {
+      "name": "askMissingFieldsAsync",
+      "description": "Collect a cohesive group of text fields without repeating explicit arguments.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/cli/commands/init/collectBootstrapInputsAsync.ts",
+        "line": 152,
+        "column": 1
+      }
+    },
+    {
+      "name": "selectTerminalOptionAsync",
+      "description": "Select an option using arrow keys and Enter in the native terminal.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/cli/commands/init/collectBootstrapInputsAsync.ts",
+        "line": 165,
+        "column": 1
+      }
+    },
+    {
+      "name": "render",
+      "description": null,
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/cli/commands/init/collectBootstrapInputsAsync.ts",
+        "line": 173,
+        "column": 9
+      }
+    },
+    {
+      "name": "renderOptions",
+      "description": "Render a menu in place after the initial selection display.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/cli/commands/init/collectBootstrapInputsAsync.ts",
+        "line": 195,
+        "column": 1
+      }
+    },
+    {
+      "name": "isCompleteBootstrapInvocation",
+      "description": "Avoid prompting when an invocation already declares every fresh-package input.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/cli/commands/init/collectBootstrapInputsAsync.ts",
+        "line": 207,
+        "column": 1
+      }
+    },
+    {
+      "name": "repositoryNameFromPackageName",
+      "description": "Derive a plain repository default from a scoped or unscoped npm package name.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/cli/commands/init/collectBootstrapInputsAsync.ts",
+        "line": 224,
+        "column": 1
+      }
+    },
+    {
+      "name": "waitForTerminalSelectionAsync",
+      "description": "Resolve a single arrow-key menu choice without retaining input listeners.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/cli/commands/init/collectBootstrapInputsAsync.ts",
+        "line": 229,
+        "column": 1
+      }
+    },
+    {
+      "name": "onKey",
+      "description": null,
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/cli/commands/init/collectBootstrapInputsAsync.ts",
+        "line": 235,
+        "column": 11
+      }
+    },
+    {
+      "name": "finish",
+      "description": null,
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/cli/commands/init/collectBootstrapInputsAsync.ts",
+        "line": 242,
+        "column": 11
+      }
+    },
+    {
+      "name": "selectMissingOptionAsync",
+      "description": "Select an option only when the corresponding explicit CLI argument is absent.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/cli/commands/init/collectBootstrapInputsAsync.ts",
+        "line": 251,
+        "column": 1
+      }
+    },
+    {
+      "name": "confirmBootstrapPlanAsync",
+      "description": "Render the complete plan and reject every response except an explicit affirmative.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/cli/commands/init/collectBootstrapInputsAsync.ts",
+        "line": 263,
+        "column": 1
+      }
+    },
+    {
+      "name": "askTerminalQuestionAsync",
+      "description": "Reject a line prompt when the terminal receives an interactive cancellation signal.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/cli/commands/init/collectBootstrapInputsAsync.ts",
+        "line": 275,
+        "column": 1
+      }
+    },
+    {
+      "name": "finish",
+      "description": null,
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/cli/commands/init/collectBootstrapInputsAsync.ts",
+        "line": 277,
+        "column": 11
+      }
+    },
+    {
+      "name": "cancel",
+      "description": null,
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/cli/commands/init/collectBootstrapInputsAsync.ts",
+        "line": 281,
+        "column": 11
+      }
+    },
+    {
+      "name": "requiredValue",
+      "description": "Read a previously collected string without accepting missing interactive identity.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/cli/commands/init/collectBootstrapInputsAsync.ts",
+        "line": 292,
         "column": 1
       }
     },
@@ -2498,7 +2736,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/cli/index.ts",
-        "line": 65,
+        "line": 66,
         "column": 1
       }
     },
@@ -2509,7 +2747,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/cli/index.ts",
-        "line": 77,
+        "line": 78,
         "column": 1
       }
     },
@@ -2520,7 +2758,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/cli/index.ts",
-        "line": 81,
+        "line": 82,
         "column": 1
       }
     },
@@ -3764,6 +4002,17 @@
       "sourceLocation": {
         "filePath": "src/features/repository-bootstrap/publishBootstrapRepositoryAsync.ts",
         "line": 158,
+        "column": 1
+      }
+    },
+    {
+      "name": "renderBootstrapLicense",
+      "description": "Render the SPDX license-list text selected for a fresh bootstrap repository.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/repository-bootstrap/renderBootstrapLicense.ts",
+        "line": 2,
         "column": 1
       }
     },
@@ -7503,6 +7752,11 @@
       },
       {
         "fromPath": "src/cli/commands/init.ts",
+        "toPath": "src/features/repository-bootstrap/renderBootstrapLicense.ts",
+        "sourcePath": "src/cli/commands/init.ts"
+      },
+      {
+        "fromPath": "src/cli/commands/init.ts",
         "toPath": "src/features/repository-bootstrap/resolveBootstrapReleaseProfile.ts",
         "sourcePath": "src/cli/commands/init.ts"
       },
@@ -7539,6 +7793,11 @@
       {
         "fromPath": "src/cli/commands/init.ts",
         "toPath": "src/cli/runRepositoryCommand.ts",
+        "sourcePath": "src/cli/commands/init.ts"
+      },
+      {
+        "fromPath": "src/cli/commands/init.ts",
+        "toPath": "src/cli/commands/init/collectBootstrapInputsAsync.ts",
         "sourcePath": "src/cli/commands/init.ts"
       },
       {
@@ -9169,12 +9428,6 @@
         "sourcePath": "src/cli/commands/init.ts"
       },
       {
-        "fromSymbol": "collectBootstrapInputsAsync",
-        "toSymbol": "createInterface",
-        "callExpression": "createInterface",
-        "sourcePath": "src/cli/commands/init.ts"
-      },
-      {
         "fromSymbol": "createInitialManifest",
         "toSymbol": "requiredString",
         "callExpression": "requiredString",
@@ -9242,12 +9495,24 @@
       },
       {
         "fromSymbol": "readLicenseInputsAsync",
+        "toSymbol": "readExplicitLicenseAsync",
+        "callExpression": "readExplicitLicenseAsync",
+        "sourcePath": "src/cli/commands/init.ts"
+      },
+      {
+        "fromSymbol": "readLicenseInputsAsync",
+        "toSymbol": "renderBootstrapLicense",
+        "callExpression": "renderBootstrapLicense",
+        "sourcePath": "src/cli/commands/init.ts"
+      },
+      {
+        "fromSymbol": "readExplicitLicenseAsync",
         "toSymbol": "readFile",
         "callExpression": "readFile",
         "sourcePath": "src/cli/commands/init.ts"
       },
       {
-        "fromSymbol": "readLicenseInputsAsync",
+        "fromSymbol": "readExplicitLicenseAsync",
         "toSymbol": "resolve",
         "callExpression": "resolve",
         "sourcePath": "src/cli/commands/init.ts"
@@ -11987,6 +12252,228 @@
         "toSymbol": "runApmReleaseCommandAsync",
         "callExpression": "runApmReleaseCommandAsync",
         "sourcePath": "src/cli/commands/apm/validate.ts"
+      },
+      {
+        "fromSymbol": "collectBootstrapInputsAsync",
+        "toSymbol": "isCompleteBootstrapInvocation",
+        "callExpression": "isCompleteBootstrapInvocation",
+        "sourcePath": "src/cli/commands/init/collectBootstrapInputsAsync.ts"
+      },
+      {
+        "fromSymbol": "collectBootstrapInputsAsync",
+        "toSymbol": "createInterface",
+        "callExpression": "createInterface",
+        "sourcePath": "src/cli/commands/init/collectBootstrapInputsAsync.ts"
+      },
+      {
+        "fromSymbol": "collectBootstrapInputsAsync",
+        "toSymbol": "collectProjectIdentityAsync",
+        "callExpression": "collectProjectIdentityAsync",
+        "sourcePath": "src/cli/commands/init/collectBootstrapInputsAsync.ts"
+      },
+      {
+        "fromSymbol": "collectBootstrapInputsAsync",
+        "toSymbol": "collectProjectMetadataAsync",
+        "callExpression": "collectProjectMetadataAsync",
+        "sourcePath": "src/cli/commands/init/collectBootstrapInputsAsync.ts"
+      },
+      {
+        "fromSymbol": "collectBootstrapInputsAsync",
+        "toSymbol": "collectReleasePlanAsync",
+        "callExpression": "collectReleasePlanAsync",
+        "sourcePath": "src/cli/commands/init/collectBootstrapInputsAsync.ts"
+      },
+      {
+        "fromSymbol": "collectBootstrapInputsAsync",
+        "toSymbol": "confirmBootstrapPlanAsync",
+        "callExpression": "confirmBootstrapPlanAsync",
+        "sourcePath": "src/cli/commands/init/collectBootstrapInputsAsync.ts"
+      },
+      {
+        "fromSymbol": "collectProjectIdentityAsync",
+        "toSymbol": "askMissingTextAsync",
+        "callExpression": "askMissingTextAsync",
+        "sourcePath": "src/cli/commands/init/collectBootstrapInputsAsync.ts"
+      },
+      {
+        "fromSymbol": "collectProjectIdentityAsync",
+        "toSymbol": "basename",
+        "callExpression": "basename",
+        "sourcePath": "src/cli/commands/init/collectBootstrapInputsAsync.ts"
+      },
+      {
+        "fromSymbol": "collectProjectIdentityAsync",
+        "toSymbol": "requiredValue",
+        "callExpression": "requiredValue",
+        "sourcePath": "src/cli/commands/init/collectBootstrapInputsAsync.ts"
+      },
+      {
+        "fromSymbol": "collectProjectIdentityAsync",
+        "toSymbol": "repositoryNameFromPackageName",
+        "callExpression": "repositoryNameFromPackageName",
+        "sourcePath": "src/cli/commands/init/collectBootstrapInputsAsync.ts"
+      },
+      {
+        "fromSymbol": "collectProjectIdentityAsync",
+        "toSymbol": "selectMissingOptionAsync",
+        "callExpression": "selectMissingOptionAsync",
+        "sourcePath": "src/cli/commands/init/collectBootstrapInputsAsync.ts"
+      },
+      {
+        "fromSymbol": "collectProjectMetadataAsync",
+        "toSymbol": "askMissingFieldsAsync",
+        "callExpression": "askMissingFieldsAsync",
+        "sourcePath": "src/cli/commands/init/collectBootstrapInputsAsync.ts"
+      },
+      {
+        "fromSymbol": "collectProjectMetadataAsync",
+        "toSymbol": "requiredValue",
+        "callExpression": "requiredValue",
+        "sourcePath": "src/cli/commands/init/collectBootstrapInputsAsync.ts"
+      },
+      {
+        "fromSymbol": "collectProjectMetadataAsync",
+        "toSymbol": "selectMissingOptionAsync",
+        "callExpression": "selectMissingOptionAsync",
+        "sourcePath": "src/cli/commands/init/collectBootstrapInputsAsync.ts"
+      },
+      {
+        "fromSymbol": "collectProjectMetadataAsync",
+        "toSymbol": "askMissingTextAsync",
+        "callExpression": "askMissingTextAsync",
+        "sourcePath": "src/cli/commands/init/collectBootstrapInputsAsync.ts"
+      },
+      {
+        "fromSymbol": "collectReleasePlanAsync",
+        "toSymbol": "selectMissingOptionAsync",
+        "callExpression": "selectMissingOptionAsync",
+        "sourcePath": "src/cli/commands/init/collectBootstrapInputsAsync.ts"
+      },
+      {
+        "fromSymbol": "collectReleasePlanAsync",
+        "toSymbol": "selectTerminalOptionAsync",
+        "callExpression": "selectTerminalOptionAsync",
+        "sourcePath": "src/cli/commands/init/collectBootstrapInputsAsync.ts"
+      },
+      {
+        "fromSymbol": "askMissingTextAsync",
+        "toSymbol": "askTerminalQuestionAsync",
+        "callExpression": "askTerminalQuestionAsync",
+        "sourcePath": "src/cli/commands/init/collectBootstrapInputsAsync.ts"
+      },
+      {
+        "fromSymbol": "src/cli/commands/init/collectBootstrapInputsAsync.ts",
+        "toSymbol": "askMissingTextAsync",
+        "callExpression": "askMissingTextAsync",
+        "sourcePath": "src/cli/commands/init/collectBootstrapInputsAsync.ts"
+      },
+      {
+        "fromSymbol": "render",
+        "toSymbol": "renderOptions",
+        "callExpression": "renderOptions",
+        "sourcePath": "src/cli/commands/init/collectBootstrapInputsAsync.ts"
+      },
+      {
+        "fromSymbol": "selectTerminalOptionAsync",
+        "toSymbol": "render",
+        "callExpression": "render",
+        "sourcePath": "src/cli/commands/init/collectBootstrapInputsAsync.ts"
+      },
+      {
+        "fromSymbol": "selectTerminalOptionAsync",
+        "toSymbol": "waitForTerminalSelectionAsync",
+        "callExpression": "waitForTerminalSelectionAsync",
+        "sourcePath": "src/cli/commands/init/collectBootstrapInputsAsync.ts"
+      },
+      {
+        "fromSymbol": "src/cli/commands/init/collectBootstrapInputsAsync.ts",
+        "toSymbol": "render",
+        "callExpression": "render",
+        "sourcePath": "src/cli/commands/init/collectBootstrapInputsAsync.ts"
+      },
+      {
+        "fromSymbol": "onKey",
+        "toSymbol": "finish",
+        "callExpression": "finish",
+        "sourcePath": "src/cli/commands/init/collectBootstrapInputsAsync.ts"
+      },
+      {
+        "fromSymbol": "src/cli/commands/init/collectBootstrapInputsAsync.ts",
+        "toSymbol": "rejectSelection",
+        "callExpression": "rejectSelection",
+        "sourcePath": "src/cli/commands/init/collectBootstrapInputsAsync.ts"
+      },
+      {
+        "fromSymbol": "src/cli/commands/init/collectBootstrapInputsAsync.ts",
+        "toSymbol": "resolveSelection",
+        "callExpression": "resolveSelection",
+        "sourcePath": "src/cli/commands/init/collectBootstrapInputsAsync.ts"
+      },
+      {
+        "fromSymbol": "src/cli/commands/init/collectBootstrapInputsAsync.ts",
+        "toSymbol": "selected",
+        "callExpression": "selected",
+        "sourcePath": "src/cli/commands/init/collectBootstrapInputsAsync.ts"
+      },
+      {
+        "fromSymbol": "onKey",
+        "toSymbol": "setSelected",
+        "callExpression": "setSelected",
+        "sourcePath": "src/cli/commands/init/collectBootstrapInputsAsync.ts"
+      },
+      {
+        "fromSymbol": "onKey",
+        "toSymbol": "selected",
+        "callExpression": "selected",
+        "sourcePath": "src/cli/commands/init/collectBootstrapInputsAsync.ts"
+      },
+      {
+        "fromSymbol": "finish",
+        "toSymbol": "result",
+        "callExpression": "result",
+        "sourcePath": "src/cli/commands/init/collectBootstrapInputsAsync.ts"
+      },
+      {
+        "fromSymbol": "selectMissingOptionAsync",
+        "toSymbol": "selectTerminalOptionAsync",
+        "callExpression": "selectTerminalOptionAsync",
+        "sourcePath": "src/cli/commands/init/collectBootstrapInputsAsync.ts"
+      },
+      {
+        "fromSymbol": "confirmBootstrapPlanAsync",
+        "toSymbol": "askTerminalQuestionAsync",
+        "callExpression": "askTerminalQuestionAsync",
+        "sourcePath": "src/cli/commands/init/collectBootstrapInputsAsync.ts"
+      },
+      {
+        "fromSymbol": "finish",
+        "toSymbol": "complete",
+        "callExpression": "complete",
+        "sourcePath": "src/cli/commands/init/collectBootstrapInputsAsync.ts"
+      },
+      {
+        "fromSymbol": "cancel",
+        "toSymbol": "finish",
+        "callExpression": "finish",
+        "sourcePath": "src/cli/commands/init/collectBootstrapInputsAsync.ts"
+      },
+      {
+        "fromSymbol": "src/cli/commands/init/collectBootstrapInputsAsync.ts",
+        "toSymbol": "rejectAnswer",
+        "callExpression": "rejectAnswer",
+        "sourcePath": "src/cli/commands/init/collectBootstrapInputsAsync.ts"
+      },
+      {
+        "fromSymbol": "src/cli/commands/init/collectBootstrapInputsAsync.ts",
+        "toSymbol": "finish",
+        "callExpression": "finish",
+        "sourcePath": "src/cli/commands/init/collectBootstrapInputsAsync.ts"
+      },
+      {
+        "fromSymbol": "src/cli/commands/init/collectBootstrapInputsAsync.ts",
+        "toSymbol": "resolveAnswer",
+        "callExpression": "resolveAnswer",
+        "sourcePath": "src/cli/commands/init/collectBootstrapInputsAsync.ts"
       },
       {
         "fromSymbol": "runMetadataCommandAsync",

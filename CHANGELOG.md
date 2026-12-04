@@ -1,5 +1,11 @@
 # Changelog
 
+## 2.14.0
+
+### Minor Changes
+
+- 7eb790b: Add an interactive terminal wizard for standalone project bootstrap planning.
+
 ## 2.13.5
 
 ### Patch Changes

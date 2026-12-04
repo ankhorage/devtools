@@ -58,18 +58,22 @@ graph TD
   module_src_cli_commands_init_ts["src/cli/commands/init.ts"]
   package__ankhorage_devtools -.-> module_src_cli_commands_init_ts
   module_src_cli_commands_init_ts --> module_src_cli_commands_ts
+  module_src_cli_commands_init_ts --> module_src_cli_commands_init_collectBootstrapInputsAsync_ts
   module_src_cli_commands_init_ts --> module_src_cli_runRepositoryCommand_ts
   module_src_cli_commands_init_ts --> module_src_features_managed_files_managedFiles_ts
   module_src_cli_commands_init_ts --> module_src_features_repository_bootstrap_bootstrapFiles_ts
   module_src_cli_commands_init_ts --> module_src_features_repository_bootstrap_initializeBootstrapChangesetsAsync_ts
   module_src_cli_commands_init_ts --> module_src_features_repository_bootstrap_planBootstrapManifest_ts
   module_src_cli_commands_init_ts --> module_src_features_repository_bootstrap_publishBootstrapRepositoryAsync_ts
+  module_src_cli_commands_init_ts --> module_src_features_repository_bootstrap_renderBootstrapLicense_ts
   module_src_cli_commands_init_ts --> module_src_features_repository_bootstrap_resolveBootstrapReleaseProfile_ts
   module_src_cli_commands_init_ts --> module_src_features_repository_bootstrap_runBootstrapScriptsAsync_ts
   module_src_cli_commands_init_ts --> module_src_features_repository_metadata_application_runRepositoryMetadataCommandAsync_ts
   module_src_cli_commands_init_ts --> module_src_tools_package_index_ts
   module_src_cli_commands_init_ts --> module_src_tools_package_readPackageManifestAsync_ts
   module_src_cli_commands_init_ts --> module_src_types_provider_command_ts
+  module_src_cli_commands_init_collectBootstrapInputsAsync_ts["src/cli/commands/init/collectBootstrapInputsAsync.ts"]
+  package__ankhorage_devtools -.-> module_src_cli_commands_init_collectBootstrapInputsAsync_ts
   module_src_cli_commands_metadata_runMetadataCommandAsync_ts["src/cli/commands/metadata/runMetadataCommandAsync.ts"]
   package__ankhorage_devtools -.-> module_src_cli_commands_metadata_runMetadataCommandAsync_ts
   module_src_cli_commands_metadata_runMetadataCommandAsync_ts --> module_src_features_repository_metadata_application_runRepositoryMetadataCommandAsync_ts
@@ -204,6 +208,8 @@ graph TD
   module_src_features_repository_bootstrap_publishBootstrapRepositoryAsync_ts --> module_src_tools_skills_managed_ts
   module_src_features_repository_bootstrap_publishBootstrapRepositoryAsync_ts --> module_src_tools_vscode_index_ts
   module_src_features_repository_bootstrap_publishBootstrapRepositoryAsync_ts --> module_src_tools_workflows_index_ts
+  module_src_features_repository_bootstrap_renderBootstrapLicense_ts["src/features/repository-bootstrap/renderBootstrapLicense.ts"]
+  package__ankhorage_devtools -.-> module_src_features_repository_bootstrap_renderBootstrapLicense_ts
   module_src_features_repository_bootstrap_resolveBootstrapReleaseProfile_ts["src/features/repository-bootstrap/resolveBootstrapReleaseProfile.ts"]
   package__ankhorage_devtools -.-> module_src_features_repository_bootstrap_resolveBootstrapReleaseProfile_ts
   module_src_features_repository_bootstrap_runBootstrapScriptsAsync_ts["src/features/repository-bootstrap/runBootstrapScriptsAsync.ts"]
