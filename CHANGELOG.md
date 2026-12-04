@@ -1,5 +1,11 @@
 # Changelog
 
+## 2.13.0
+
+### Minor Changes
+
+- 0518bab: Initialize standalone TypeScript packages with explicit npm publication profiles, independent GitHub visibility, metadata, and license inputs.
+
 ## 2.12.23
 
 ### Patch Changes

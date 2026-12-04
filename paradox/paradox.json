@@ -18,7 +18,7 @@
     {
       "id": "npm",
       "label": "npm",
-      "value": "v2.12.23",
+      "value": "v2.13.0",
       "color": "cb3837"
     },
     {
@@ -253,6 +253,27 @@
       ]
     },
     {
+      "path": "src/cli/commands/init.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/cli/commands.ts",
+        "src/cli/runRepositoryCommand.ts",
+        "src/features/managed-files/managedFiles.ts",
+        "src/features/repository-bootstrap/bootstrapFiles.ts",
+        "src/features/repository-bootstrap/initializeBootstrapChangesetsAsync.ts",
+        "src/features/repository-bootstrap/planBootstrapManifest.ts",
+        "src/features/repository-bootstrap/resolveBootstrapReleaseProfile.ts",
+        "src/features/repository-bootstrap/runBootstrapScriptsAsync.ts",
+        "src/features/repository-metadata/application/runRepositoryMetadataCommandAsync.ts",
+        "src/tools/package/index.ts",
+        "src/tools/package/readPackageManifestAsync.ts",
+        "src/types/provider-command.ts"
+      ],
+      "exports": [
+        "init"
+      ]
+    },
+    {
       "path": "src/cli/commands/metadata/runMetadataCommandAsync.ts",
       "isEntrypoint": false,
       "dependencies": [
@@ -308,17 +329,6 @@
       ]
     },
     {
-      "path": "src/cli/initializeChangesetsAsync.ts",
-      "isEntrypoint": false,
-      "dependencies": [
-        "src/cli/commands.ts",
-        "src/cli/runExternalTool.ts"
-      ],
-      "exports": [
-        "initializeChangesetsAsync"
-      ]
-    },
-    {
       "path": "src/cli/runChangesetAsync.ts",
       "isEntrypoint": false,
       "dependencies": [
@@ -348,6 +358,7 @@
         "src/cli/commands.ts",
         "src/cli/commands/apm/sync.ts",
         "src/cli/commands/apm/validate.ts",
+        "src/cli/commands/init.ts",
         "src/cli/commands/metadata/runMetadataCommandAsync.ts",
         "src/cli/commands/structure/build.ts",
         "src/cli/commands/structure/check.ts",
@@ -364,9 +375,9 @@
       "isEntrypoint": false,
       "dependencies": [
         "src/cli/commands.ts",
-        "src/cli/initializeChangesetsAsync.ts",
         "src/features/build-targets/application/resolveBuildTargetManagedFilesAsync.ts",
         "src/features/managed-files/managedFiles.ts",
+        "src/features/repository-bootstrap/bootstrapFiles.ts",
         "src/tools/agents/index.ts",
         "src/tools/eslint/managed.ts",
         "src/tools/gitignore/index.ts",
@@ -374,7 +385,6 @@
         "src/tools/package/index.ts",
         "src/tools/package/inspectMissingPackageScriptsAsync.ts",
         "src/tools/package/syncBunDependencies.ts",
-        "src/tools/package/syncChangesetsConfigAsync.ts",
         "src/tools/prettier/managed.ts",
         "src/tools/skills/managed.ts",
         "src/tools/vscode/index.ts",
@@ -567,6 +577,51 @@
         "ManagedFileSyncResult",
         "resolveManagedTargetDirectory",
         "syncManagedFiles"
+      ]
+    },
+    {
+      "path": "src/features/repository-bootstrap/bootstrapFiles.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/features/managed-files/managedFiles.ts"
+      ],
+      "exports": [
+        "bootstrapFiles"
+      ]
+    },
+    {
+      "path": "src/features/repository-bootstrap/initializeBootstrapChangesetsAsync.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/features/managed-files/managedFiles.ts"
+      ],
+      "exports": [
+        "initializeBootstrapChangesetsAsync"
+      ]
+    },
+    {
+      "path": "src/features/repository-bootstrap/planBootstrapManifest.ts",
+      "isEntrypoint": false,
+      "dependencies": [],
+      "exports": [
+        "planBootstrapManifest"
+      ]
+    },
+    {
+      "path": "src/features/repository-bootstrap/resolveBootstrapReleaseProfile.ts",
+      "isEntrypoint": false,
+      "dependencies": [],
+      "exports": [
+        "BootstrapReleaseProfile",
+        "resolveBootstrapReleaseProfile"
+      ]
+    },
+    {
+      "path": "src/features/repository-bootstrap/runBootstrapScriptsAsync.ts",
+      "isEntrypoint": false,
+      "dependencies": [],
+      "exports": [
+        "runBootstrapScriptsAsync"
       ]
     },
     {
@@ -849,7 +904,15 @@
         "src/features/managed-files/managedFiles.ts"
       ],
       "exports": [
-        "knipManagedFiles"
+        "getKnipManagedFiles"
+      ]
+    },
+    {
+      "path": "src/tools/package/assertToolchainVersions.ts",
+      "isEntrypoint": false,
+      "dependencies": [],
+      "exports": [
+        "assertToolchainVersions"
       ]
     },
     {
@@ -858,10 +921,12 @@
       "dependencies": [
         "src/features/managed-files/managedFiles.ts",
         "src/policy/applyBunRuntimePolicy.ts",
+        "src/tools/package/assertToolchainVersions.ts",
         "src/tools/package/isCompatibleDevtoolsRange.ts",
         "src/tools/package/isPublicPublishingPackage.ts",
         "src/tools/package/readPackageManifestAsync.ts",
-        "src/tools/package/resolvePackageCapabilitiesAsync.ts"
+        "src/tools/package/resolvePackageCapabilitiesAsync.ts",
+        "src/tools/package/standaloneTypeScriptScripts.ts"
       ],
       "exports": [
         "applyManagedPackageContract",
@@ -925,6 +990,15 @@
       ]
     },
     {
+      "path": "src/tools/package/standaloneTypeScriptScripts.ts",
+      "isEntrypoint": false,
+      "dependencies": [],
+      "exports": [
+        "applyStandaloneTypeScriptScripts",
+        "hasStandaloneTypeScriptScripts"
+      ]
+    },
+    {
       "path": "src/tools/package/syncBunDependencies.ts",
       "isEntrypoint": false,
       "dependencies": [
@@ -934,17 +1008,6 @@
       "exports": [
         "planBunDependencySync",
         "syncBunDependencies"
-      ]
-    },
-    {
-      "path": "src/tools/package/syncChangesetsConfigAsync.ts",
-      "isEntrypoint": false,
-      "dependencies": [
-        "src/features/managed-files/managedFiles.ts",
-        "src/tools/package/index.ts"
-      ],
-      "exports": [
-        "syncChangesetsConfigAsync"
       ]
     },
     {
@@ -1041,10 +1104,19 @@
       "path": "src/tools/vscode/index.ts",
       "isEntrypoint": false,
       "dependencies": [
-        "src/features/managed-files/managedFiles.ts"
+        "src/features/managed-files/managedFiles.ts",
+        "src/tools/vscode/renderLaunchConfigAsync.ts"
       ],
       "exports": [
         "vscodeManagedFiles"
+      ]
+    },
+    {
+      "path": "src/tools/vscode/renderLaunchConfigAsync.ts",
+      "isEntrypoint": false,
+      "dependencies": [],
+      "exports": [
+        "renderLaunchConfigAsync"
       ]
     },
     {
@@ -1081,6 +1153,7 @@
         "src/tools/workflows/renderWorkflowAsync.ts"
       ],
       "exports": [
+        "releaseWorkflowForBootstrap",
         "workflowManagedFiles"
       ]
     },
@@ -2094,7 +2167,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/cli/commands.ts",
-        "line": 236,
+        "line": 243,
         "column": 1
       }
     },
@@ -2105,7 +2178,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/cli/commands.ts",
-        "line": 240,
+        "line": 247,
         "column": 1
       }
     },
@@ -2116,7 +2189,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/cli/commands.ts",
-        "line": 252,
+        "line": 259,
         "column": 1
       }
     },
@@ -2127,7 +2200,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/cli/commands.ts",
-        "line": 264,
+        "line": 271,
         "column": 1
       }
     },
@@ -2138,7 +2211,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/cli/commands.ts",
-        "line": 282,
+        "line": 289,
         "column": 1
       }
     },
@@ -2194,6 +2267,160 @@
       "sourceLocation": {
         "filePath": "src/cli/commands/apm/validate.ts",
         "line": 5,
+        "column": 1
+      }
+    },
+    {
+      "name": "init",
+      "description": "Initialize an empty or sparse directory through the canonical Sync reconciliation path.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/cli/commands/init.ts",
+        "line": 63,
+        "column": 1
+      }
+    },
+    {
+      "name": "parseBootstrapArgumentsAsync",
+      "description": "Parse explicit non-interactive identity inputs before creating project files.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/cli/commands/init.ts",
+        "line": 104,
+        "column": 1
+      }
+    },
+    {
+      "name": "stringValue",
+      "description": "Retain only string-valued command inputs at text-only boundaries.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/cli/commands/init.ts",
+        "line": 145,
+        "column": 1
+      }
+    },
+    {
+      "name": "resolveOptionalReleaseProfile",
+      "description": "Require a release profile for fresh packages while preserving existing release choices by default.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/cli/commands/init.ts",
+        "line": 150,
+        "column": 1
+      }
+    },
+    {
+      "name": "collectBootstrapInputsAsync",
+      "description": "Prompt only for missing fresh-package identity values when the command has an interactive terminal.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/cli/commands/init.ts",
+        "line": 159,
+        "column": 1
+      }
+    },
+    {
+      "name": "metadataArguments",
+      "description": "Forward explicit authored metadata to the canonical metadata initializer.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/cli/commands/init.ts",
+        "line": 190,
+        "column": 1
+      }
+    },
+    {
+      "name": "reconcileRepositoryAsync",
+      "description": "Reconcile an explicitly requested GitHub remote through Repository's released public API.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/cli/commands/init.ts",
+        "line": 201,
+        "column": 1
+      }
+    },
+    {
+      "name": "repositoryName",
+      "description": "Derive a GitHub owner/name only from the standard authored repository URL.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/cli/commands/init.ts",
+        "line": 224,
+        "column": 1
+      }
+    },
+    {
+      "name": "createInitialManifest",
+      "description": "Construct required initial package identity only from confirmed CLI inputs.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/cli/commands/init.ts",
+        "line": 231,
+        "column": 1
+      }
+    },
+    {
+      "name": "requiredString",
+      "description": "Require a non-empty explicit CLI value for fresh project identity.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/cli/commands/init.ts",
+        "line": 257,
+        "column": 1
+      }
+    },
+    {
+      "name": "initializeFilesAsync",
+      "description": "Create deterministic standalone files and Changesets configuration without overwriting authored files.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/cli/commands/init.ts",
+        "line": 264,
+        "column": 1
+      }
+    },
+    {
+      "name": "parseGitHubVisibility",
+      "description": "Validate an optional GitHub visibility request independently from the package release profile.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/cli/commands/init.ts",
+        "line": 289,
+        "column": 1
+      }
+    },
+    {
+      "name": "readBootstrapToolchainAsync",
+      "description": "Read released Devtools toolchain ranges that a standalone package may declare.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/cli/commands/init.ts",
+        "line": 296,
+        "column": 1
+      }
+    },
+    {
+      "name": "readLicenseInputsAsync",
+      "description": "Read an explicit license file only when a project does not already own LICENSE.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/cli/commands/init.ts",
+        "line": 306,
         "column": 1
       }
     },
@@ -2282,17 +2509,6 @@
       "sourceLocation": {
         "filePath": "src/cli/index.ts",
         "line": 81,
-        "column": 1
-      }
-    },
-    {
-      "name": "initializeChangesetsAsync",
-      "description": "Run the interactive Changesets initialization only with a usable terminal.",
-      "see": [],
-      "security": [],
-      "sourceLocation": {
-        "filePath": "src/cli/initializeChangesetsAsync.ts",
-        "line": 5,
         "column": 1
       }
     },
@@ -2534,7 +2750,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/cli/runProviderCommand.ts",
-        "line": 11,
+        "line": 12,
         "column": 1
       }
     },
@@ -2545,7 +2761,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/cli/runRepositoryCommand.ts",
-        "line": 45,
+        "line": 46,
         "column": 1
       }
     },
@@ -2556,7 +2772,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/cli/runRepositoryCommand.ts",
-        "line": 67,
+        "line": 68,
         "column": 1
       }
     },
@@ -2567,7 +2783,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/cli/runRepositoryCommand.ts",
-        "line": 105,
+        "line": 106,
         "column": 1
       }
     },
@@ -2578,7 +2794,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/cli/runRepositoryCommand.ts",
-        "line": 124,
+        "line": 125,
         "column": 1
       }
     },
@@ -2589,7 +2805,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/cli/runRepositoryCommand.ts",
-        "line": 151,
+        "line": 152,
         "column": 1
       }
     },
@@ -2600,7 +2816,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/cli/runRepositoryCommand.ts",
-        "line": 195,
+        "line": 194,
         "column": 1
       }
     },
@@ -2611,7 +2827,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/cli/runRepositoryCommand.ts",
-        "line": 222,
+        "line": 229,
         "column": 1
       }
     },
@@ -2622,7 +2838,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/cli/runRepositoryCommand.ts",
-        "line": 239,
+        "line": 246,
         "column": 1
       }
     },
@@ -2633,7 +2849,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/cli/runRepositoryCommand.ts",
-        "line": 249,
+        "line": 256,
         "column": 1
       }
     },
@@ -2644,7 +2860,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/cli/runRepositoryCommand.ts",
-        "line": 262,
+        "line": 269,
         "column": 1
       }
     },
@@ -2655,7 +2871,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/cli/runRepositoryCommand.ts",
-        "line": 281,
+        "line": 288,
         "column": 1
       }
     },
@@ -3260,7 +3476,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/managed-files/managedFiles.ts",
-        "line": 39,
+        "line": 40,
         "column": 1
       }
     },
@@ -3271,7 +3487,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/managed-files/managedFiles.ts",
-        "line": 60,
+        "line": 61,
         "column": 1
       }
     },
@@ -3282,7 +3498,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/managed-files/managedFiles.ts",
-        "line": 71,
+        "line": 72,
         "column": 1
       }
     },
@@ -3293,7 +3509,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/managed-files/managedFiles.ts",
-        "line": 90,
+        "line": 100,
         "column": 1
       }
     },
@@ -3304,7 +3520,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/managed-files/managedFiles.ts",
-        "line": 140,
+        "line": 150,
         "column": 1
       }
     },
@@ -3315,7 +3531,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/managed-files/managedFiles.ts",
-        "line": 150,
+        "line": 160,
         "column": 1
       }
     },
@@ -3326,7 +3542,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/managed-files/managedFiles.ts",
-        "line": 164,
+        "line": 175,
         "column": 1
       }
     },
@@ -3337,7 +3553,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/managed-files/managedFiles.ts",
-        "line": 173,
+        "line": 184,
         "column": 1
       }
     },
@@ -3348,7 +3564,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/managed-files/managedFiles.ts",
-        "line": 220,
+        "line": 238,
         "column": 1
       }
     },
@@ -3359,7 +3575,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/managed-files/managedFiles.ts",
-        "line": 235,
+        "line": 253,
         "column": 1
       }
     },
@@ -3370,7 +3586,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/managed-files/managedFiles.ts",
-        "line": 251,
+        "line": 281,
         "column": 1
       }
     },
@@ -3381,7 +3597,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/managed-files/managedFiles.ts",
-        "line": 271,
+        "line": 301,
         "column": 1
       }
     },
@@ -3392,7 +3608,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/managed-files/managedFiles.ts",
-        "line": 286,
+        "line": 316,
         "column": 1
       }
     },
@@ -3403,7 +3619,106 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/managed-files/managedFiles.ts",
-        "line": 291,
+        "line": 321,
+        "column": 1
+      }
+    },
+    {
+      "name": "shouldInitializeParadoxConfigAsync",
+      "description": "Create JSON configuration only when the package has no other supported Paradox configuration.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/repository-bootstrap/bootstrapFiles.ts",
+        "line": 69,
+        "column": 1
+      }
+    },
+    {
+      "name": "initializeBootstrapChangesetsAsync",
+      "description": "Initialize the Changesets files without invoking the interactive upstream command.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/repository-bootstrap/initializeBootstrapChangesetsAsync.ts",
+        "line": 4,
+        "column": 1
+      }
+    },
+    {
+      "name": "planBootstrapManifest",
+      "description": "Plan manifest additions for a standalone package using explicit bootstrap identity inputs.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/repository-bootstrap/planBootstrapManifest.ts",
+        "line": 12,
+        "column": 1
+      }
+    },
+    {
+      "name": "missingToolchain",
+      "description": "Select absent standalone compiler and documentation dependencies from the released toolchain.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/repository-bootstrap/planBootstrapManifest.ts",
+        "line": 63,
+        "column": 1
+      }
+    },
+    {
+      "name": "planPrivateManifest",
+      "description": "Preserve private package publication intent while applying deterministic standalone defaults.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/repository-bootstrap/planBootstrapManifest.ts",
+        "line": 79,
+        "column": 1
+      }
+    },
+    {
+      "name": "assertAuthoredFields",
+      "description": "Report absent owner inputs using the Rules-owned field list.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/repository-bootstrap/planBootstrapManifest.ts",
+        "line": 101,
+        "column": 1
+      }
+    },
+    {
+      "name": "resolveBootstrapReleaseProfile",
+      "description": "Resolve the explicitly selected release profile before bootstrap creates release-owned files.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/repository-bootstrap/resolveBootstrapReleaseProfile.ts",
+        "line": 4,
+        "column": 1
+      }
+    },
+    {
+      "name": "runBootstrapScriptsAsync",
+      "description": "Generate documentation and format a materialized standalone package in canonical order.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/repository-bootstrap/runBootstrapScriptsAsync.ts",
+        "line": 4,
+        "column": 1
+      }
+    },
+    {
+      "name": "runBunScriptAsync",
+      "description": "Run one package script and preserve its direct output and failure status.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/repository-bootstrap/runBootstrapScriptsAsync.ts",
+        "line": 11,
         "column": 1
       }
     },
@@ -3678,7 +3993,29 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/repository-metadata/application/runRepositoryMetadataCommandAsync.ts",
-        "line": 52,
+        "line": 56,
+        "column": 1
+      }
+    },
+    {
+      "name": "isMetadataValueOption",
+      "description": "Identify metadata initialization options that require a following authored value.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/repository-metadata/application/runRepositoryMetadataCommandAsync.ts",
+        "line": 92,
+        "column": 1
+      }
+    },
+    {
+      "name": "assignMetadataValue",
+      "description": "Apply one explicit metadata input without accepting arbitrary option names.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/repository-metadata/application/runRepositoryMetadataCommandAsync.ts",
+        "line": 99,
         "column": 1
       }
     },
@@ -3689,7 +4026,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/repository-metadata/application/runRepositoryMetadataCommandAsync.ts",
-        "line": 71,
+        "line": 111,
         "column": 1
       }
     },
@@ -3700,7 +4037,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/repository-metadata/application/runRepositoryMetadataCommandAsync.ts",
-        "line": 76,
+        "line": 116,
         "column": 1
       }
     },
@@ -3711,7 +4048,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/repository-metadata/application/runRepositoryMetadataCommandAsync.ts",
-        "line": 92,
+        "line": 132,
         "column": 1
       }
     },
@@ -3722,7 +4059,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/repository-metadata/application/runRepositoryMetadataCommandAsync.ts",
-        "line": 103,
+        "line": 147,
         "column": 1
       }
     },
@@ -3733,7 +4070,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/repository-metadata/application/runRepositoryMetadataCommandAsync.ts",
-        "line": 111,
+        "line": 155,
         "column": 1
       }
     },
@@ -3744,7 +4081,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/repository-metadata/application/runRepositoryMetadataCommandAsync.ts",
-        "line": 120,
+        "line": 164,
         "column": 1
       }
     },
@@ -3755,7 +4092,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/repository-metadata/application/runRepositoryMetadataCommandAsync.ts",
-        "line": 136,
+        "line": 180,
         "column": 1
       }
     },
@@ -3766,7 +4103,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/repository-metadata/application/runRepositoryMetadataCommandAsync.ts",
-        "line": 144,
+        "line": 188,
         "column": 1
       }
     },
@@ -5014,24 +5351,13 @@
       }
     },
     {
-      "name": "renderInitialLocalConfig",
-      "description": null,
-      "see": [],
-      "security": [],
-      "sourceLocation": {
-        "filePath": "src/tools/eslint/managed.ts",
-        "line": 110,
-        "column": 1
-      }
-    },
-    {
       "name": "renderManagedEslintConfigAsync",
       "description": "Render canonical TypeScript and JavaScript scopes for the target's application profile.",
       "see": [],
       "security": [],
       "sourceLocation": {
         "filePath": "src/tools/eslint/managed.ts",
-        "line": 123,
+        "line": 113,
         "column": 1
       }
     },
@@ -5042,7 +5368,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/tools/eslint/managed.ts",
-        "line": 131,
+        "line": 119,
         "column": 1
       }
     },
@@ -5053,7 +5379,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/tools/eslint/managed.ts",
-        "line": 141,
+        "line": 129,
         "column": 1
       }
     },
@@ -5064,7 +5390,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/tools/eslint/managed.ts",
-        "line": 148,
+        "line": 136,
         "column": 1
       }
     },
@@ -5075,7 +5401,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/tools/eslint/managed.ts",
-        "line": 152,
+        "line": 140,
         "column": 1
       }
     },
@@ -5086,7 +5412,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/tools/eslint/managed.ts",
-        "line": 157,
+        "line": 145,
         "column": 1
       }
     },
@@ -5097,7 +5423,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/tools/eslint/managed.ts",
-        "line": 163,
+        "line": 151,
         "column": 1
       }
     },
@@ -5108,7 +5434,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/tools/eslint/managed.ts",
-        "line": 184,
+        "line": 172,
         "column": 1
       }
     },
@@ -5119,7 +5445,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/tools/eslint/managed.ts",
-        "line": 189,
+        "line": 177,
         "column": 1
       }
     },
@@ -5207,7 +5533,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/tools/gitignore/index.ts",
-        "line": 25,
+        "line": 16,
         "column": 1
       }
     },
@@ -5218,7 +5544,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/tools/gitignore/index.ts",
-        "line": 34,
+        "line": 25,
         "column": 1
       }
     },
@@ -5229,7 +5555,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/tools/gitignore/index.ts",
-        "line": 44,
+        "line": 35,
         "column": 1
       }
     },
@@ -5300,13 +5626,46 @@
       }
     },
     {
+      "name": "getKnipManagedFiles",
+      "description": "Create the shared Knip starter with entrypoints appropriate to the selected package profile.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/tools/knip/managed.ts",
+        "line": 4,
+        "column": 1
+      }
+    },
+    {
+      "name": "assertToolchainVersions",
+      "description": "Reject a synchronized toolchain plan that would lower an authored version floor.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/tools/package/assertToolchainVersions.ts",
+        "line": 6,
+        "column": 1
+      }
+    },
+    {
+      "name": "assertVersionFloor",
+      "description": "Compare the stable floor of an authored toolchain declaration with the proposed version.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/tools/package/assertToolchainVersions.ts",
+        "line": 24,
+        "column": 1
+      }
+    },
+    {
       "name": "inspectPackageManifest",
       "description": "Inspect whether the Devtools-owned package manifest contract is current.",
       "see": [],
       "security": [],
       "sourceLocation": {
         "filePath": "src/tools/package/index.ts",
-        "line": 73,
+        "line": 71,
         "column": 1
       }
     },
@@ -5317,7 +5676,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/tools/package/index.ts",
-        "line": 96,
+        "line": 94,
         "column": 1
       }
     },
@@ -5328,7 +5687,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/tools/package/index.ts",
-        "line": 142,
+        "line": 144,
         "column": 1
       }
     },
@@ -5339,7 +5698,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/tools/package/index.ts",
-        "line": 177,
+        "line": 179,
         "column": 1
       }
     },
@@ -5350,7 +5709,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/tools/package/index.ts",
-        "line": 186,
+        "line": 188,
         "column": 1
       }
     },
@@ -5361,7 +5720,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/tools/package/index.ts",
-        "line": 215,
+        "line": 217,
         "column": 1
       }
     },
@@ -5372,7 +5731,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/tools/package/index.ts",
-        "line": 232,
+        "line": 237,
         "column": 1
       }
     },
@@ -5383,7 +5742,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/tools/package/index.ts",
-        "line": 243,
+        "line": 248,
         "column": 1
       }
     },
@@ -5394,7 +5753,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/tools/package/index.ts",
-        "line": 253,
+        "line": 258,
         "column": 1
       }
     },
@@ -5405,7 +5764,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/tools/package/index.ts",
-        "line": 262,
+        "line": 267,
         "column": 1
       }
     },
@@ -5416,7 +5775,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/tools/package/index.ts",
-        "line": 272,
+        "line": 277,
         "column": 1
       }
     },
@@ -5427,7 +5786,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/tools/package/index.ts",
-        "line": 284,
+        "line": 289,
         "column": 1
       }
     },
@@ -5438,7 +5797,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/tools/package/index.ts",
-        "line": 294,
+        "line": 299,
         "column": 1
       }
     },
@@ -5449,7 +5808,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/tools/package/index.ts",
-        "line": 304,
+        "line": 309,
         "column": 1
       }
     },
@@ -5460,7 +5819,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/tools/package/index.ts",
-        "line": 312,
+        "line": 317,
         "column": 1
       }
     },
@@ -5471,7 +5830,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/tools/package/index.ts",
-        "line": 325,
+        "line": 330,
         "column": 1
       }
     },
@@ -5482,29 +5841,29 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/tools/package/index.ts",
-        "line": 340,
+        "line": 345,
         "column": 1
       }
     },
     {
       "name": "serializePackageManifest",
-      "description": "Serialize a package manifest using the repository formatting contract.",
+      "description": null,
       "see": [],
       "security": [],
       "sourceLocation": {
         "filePath": "src/tools/package/index.ts",
-        "line": 352,
+        "line": 355,
         "column": 1
       }
     },
     {
       "name": "toRecord",
-      "description": "Copy a JSON-like value to a mutable record or return an empty record.",
+      "description": null,
       "see": [],
       "security": [],
       "sourceLocation": {
         "filePath": "src/tools/package/index.ts",
-        "line": 357,
+        "line": 358,
         "column": 1
       }
     },
@@ -5674,6 +6033,28 @@
       }
     },
     {
+      "name": "applyStandaloneTypeScriptScripts",
+      "description": "Add missing executable scripts for an existing standalone TypeScript source layout.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/tools/package/standaloneTypeScriptScripts.ts",
+        "line": 11,
+        "column": 1
+      }
+    },
+    {
+      "name": "hasStandaloneTypeScriptScripts",
+      "description": "Check whether a standalone TypeScript package has every required script.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/tools/package/standaloneTypeScriptScripts.ts",
+        "line": 21,
+        "column": 1
+      }
+    },
+    {
       "name": "planBunDependencySync",
       "description": null,
       "see": [],
@@ -5707,17 +6088,6 @@
       }
     },
     {
-      "name": "syncChangesetsConfigAsync",
-      "description": "Initialize opted-in release repositories via the centrally installed Changesets CLI.",
-      "see": [],
-      "security": [],
-      "sourceLocation": {
-        "filePath": "src/tools/package/syncChangesetsConfigAsync.ts",
-        "line": 5,
-        "column": 1
-      }
-    },
-    {
       "name": "formatJsonAsync",
       "description": "Format JSON with the published Devtools Prettier policy.",
       "see": [],
@@ -5746,18 +6116,18 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/tools/prettier/managed.ts",
-        "line": 58,
+        "line": 59,
         "column": 1
       }
     },
     {
       "name": "renderInitialLocalConfig",
-      "description": "Preserves an existing repository Prettier config as its initial local extension.",
+      "description": "Render the empty local extension for the package module type.",
       "see": [],
       "security": [],
       "sourceLocation": {
         "filePath": "src/tools/prettier/managed.ts",
-        "line": 63,
+        "line": 64,
         "column": 1
       }
     },
@@ -5768,7 +6138,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/tools/prettier/managed.ts",
-        "line": 75,
+        "line": 71,
         "column": 1
       }
     },
@@ -5779,7 +6149,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/tools/prettier/managed.ts",
-        "line": 100,
+        "line": 96,
         "column": 1
       }
     },
@@ -5790,7 +6160,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/tools/prettier/managed.ts",
-        "line": 114,
+        "line": 110,
         "column": 1
       }
     },
@@ -5801,7 +6171,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/tools/prettier/managed.ts",
-        "line": 119,
+        "line": 115,
         "column": 1
       }
     },
@@ -5812,7 +6182,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/tools/prettier/managed.ts",
-        "line": 124,
+        "line": 120,
         "column": 1
       }
     },
@@ -6202,6 +6572,28 @@
       }
     },
     {
+      "name": "renderLaunchConfigAsync",
+      "description": "Render the universal launch asset while retaining repository-owned launch configurations.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/tools/vscode/renderLaunchConfigAsync.ts",
+        "line": 7,
+        "column": 1
+      }
+    },
+    {
+      "name": "hasUniversalLaunch",
+      "description": "Recognize the managed universal launch shape independently of its display name.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/tools/vscode/renderLaunchConfigAsync.ts",
+        "line": 19,
+        "column": 1
+      }
+    },
+    {
       "name": "createCiImpactRunnerDefinition",
       "description": "Create the CI impact runner only when the canonical managed CI workflow dispatches it.",
       "see": [],
@@ -6230,7 +6622,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/tools/workflows/index.ts",
-        "line": 34,
+        "line": 39,
         "column": 1
       }
     },
@@ -6241,7 +6633,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/tools/workflows/index.ts",
-        "line": 51,
+        "line": 56,
         "column": 1
       }
     },
@@ -6252,7 +6644,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/tools/workflows/index.ts",
-        "line": 78,
+        "line": 83,
         "column": 1
       }
     },
@@ -6263,7 +6655,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/tools/workflows/index.ts",
-        "line": 89,
+        "line": 94,
         "column": 1
       }
     },
@@ -6702,16 +7094,6 @@
         "sourcePath": "src/cli/index.ts"
       },
       {
-        "fromPath": "src/cli/initializeChangesetsAsync.ts",
-        "toPath": "src/cli/commands.ts",
-        "sourcePath": "src/cli/initializeChangesetsAsync.ts"
-      },
-      {
-        "fromPath": "src/cli/initializeChangesetsAsync.ts",
-        "toPath": "src/cli/runExternalTool.ts",
-        "sourcePath": "src/cli/initializeChangesetsAsync.ts"
-      },
-      {
         "fromPath": "src/cli/runChangesetAsync.ts",
         "toPath": "src/cli/commands.ts",
         "sourcePath": "src/cli/runChangesetAsync.ts"
@@ -6744,6 +7126,11 @@
       {
         "fromPath": "src/cli/runProviderCommand.ts",
         "toPath": "src/cli/commands/apm/validate.ts",
+        "sourcePath": "src/cli/runProviderCommand.ts"
+      },
+      {
+        "fromPath": "src/cli/runProviderCommand.ts",
+        "toPath": "src/cli/commands/init.ts",
         "sourcePath": "src/cli/runProviderCommand.ts"
       },
       {
@@ -6783,6 +7170,11 @@
       },
       {
         "fromPath": "src/cli/runRepositoryCommand.ts",
+        "toPath": "src/features/repository-bootstrap/bootstrapFiles.ts",
+        "sourcePath": "src/cli/runRepositoryCommand.ts"
+      },
+      {
+        "fromPath": "src/cli/runRepositoryCommand.ts",
         "toPath": "src/tools/agents/index.ts",
         "sourcePath": "src/cli/runRepositoryCommand.ts"
       },
@@ -6818,11 +7210,6 @@
       },
       {
         "fromPath": "src/cli/runRepositoryCommand.ts",
-        "toPath": "src/tools/package/syncChangesetsConfigAsync.ts",
-        "sourcePath": "src/cli/runRepositoryCommand.ts"
-      },
-      {
-        "fromPath": "src/cli/runRepositoryCommand.ts",
         "toPath": "src/tools/prettier/managed.ts",
         "sourcePath": "src/cli/runRepositoryCommand.ts"
       },
@@ -6854,11 +7241,6 @@
       {
         "fromPath": "src/cli/runRepositoryCommand.ts",
         "toPath": "src/cli/commands.ts",
-        "sourcePath": "src/cli/runRepositoryCommand.ts"
-      },
-      {
-        "fromPath": "src/cli/runRepositoryCommand.ts",
-        "toPath": "src/cli/initializeChangesetsAsync.ts",
         "sourcePath": "src/cli/runRepositoryCommand.ts"
       },
       {
@@ -6962,6 +7344,66 @@
         "sourcePath": "src/cli/bin/structure.ts"
       },
       {
+        "fromPath": "src/cli/commands/init.ts",
+        "toPath": "src/features/managed-files/managedFiles.ts",
+        "sourcePath": "src/cli/commands/init.ts"
+      },
+      {
+        "fromPath": "src/cli/commands/init.ts",
+        "toPath": "src/features/repository-bootstrap/bootstrapFiles.ts",
+        "sourcePath": "src/cli/commands/init.ts"
+      },
+      {
+        "fromPath": "src/cli/commands/init.ts",
+        "toPath": "src/features/repository-bootstrap/initializeBootstrapChangesetsAsync.ts",
+        "sourcePath": "src/cli/commands/init.ts"
+      },
+      {
+        "fromPath": "src/cli/commands/init.ts",
+        "toPath": "src/features/repository-bootstrap/planBootstrapManifest.ts",
+        "sourcePath": "src/cli/commands/init.ts"
+      },
+      {
+        "fromPath": "src/cli/commands/init.ts",
+        "toPath": "src/features/repository-bootstrap/resolveBootstrapReleaseProfile.ts",
+        "sourcePath": "src/cli/commands/init.ts"
+      },
+      {
+        "fromPath": "src/cli/commands/init.ts",
+        "toPath": "src/features/repository-bootstrap/runBootstrapScriptsAsync.ts",
+        "sourcePath": "src/cli/commands/init.ts"
+      },
+      {
+        "fromPath": "src/cli/commands/init.ts",
+        "toPath": "src/features/repository-metadata/application/runRepositoryMetadataCommandAsync.ts",
+        "sourcePath": "src/cli/commands/init.ts"
+      },
+      {
+        "fromPath": "src/cli/commands/init.ts",
+        "toPath": "src/tools/package/index.ts",
+        "sourcePath": "src/cli/commands/init.ts"
+      },
+      {
+        "fromPath": "src/cli/commands/init.ts",
+        "toPath": "src/tools/package/readPackageManifestAsync.ts",
+        "sourcePath": "src/cli/commands/init.ts"
+      },
+      {
+        "fromPath": "src/cli/commands/init.ts",
+        "toPath": "src/types/provider-command.ts",
+        "sourcePath": "src/cli/commands/init.ts"
+      },
+      {
+        "fromPath": "src/cli/commands/init.ts",
+        "toPath": "src/cli/commands.ts",
+        "sourcePath": "src/cli/commands/init.ts"
+      },
+      {
+        "fromPath": "src/cli/commands/init.ts",
+        "toPath": "src/cli/runRepositoryCommand.ts",
+        "sourcePath": "src/cli/commands/init.ts"
+      },
+      {
         "fromPath": "src/features/ci-impact/ciImpact.ts",
         "toPath": "src/features/ci-impact/ciImpactGitHub.ts",
         "sourcePath": "src/features/ci-impact/ciImpact.ts"
@@ -6970,6 +7412,16 @@
         "fromPath": "src/features/ci-impact/ciImpactGitHub.ts",
         "toPath": "src/features/ci-impact/ciImpact.ts",
         "sourcePath": "src/features/ci-impact/ciImpactGitHub.ts"
+      },
+      {
+        "fromPath": "src/features/repository-bootstrap/bootstrapFiles.ts",
+        "toPath": "src/features/managed-files/managedFiles.ts",
+        "sourcePath": "src/features/repository-bootstrap/bootstrapFiles.ts"
+      },
+      {
+        "fromPath": "src/features/repository-bootstrap/initializeBootstrapChangesetsAsync.ts",
+        "toPath": "src/features/managed-files/managedFiles.ts",
+        "sourcePath": "src/features/repository-bootstrap/initializeBootstrapChangesetsAsync.ts"
       },
       {
         "fromPath": "src/tools/agents/index.ts",
@@ -7058,6 +7510,11 @@
       },
       {
         "fromPath": "src/tools/package/index.ts",
+        "toPath": "src/tools/package/assertToolchainVersions.ts",
+        "sourcePath": "src/tools/package/index.ts"
+      },
+      {
+        "fromPath": "src/tools/package/index.ts",
         "toPath": "src/tools/package/isCompatibleDevtoolsRange.ts",
         "sourcePath": "src/tools/package/index.ts"
       },
@@ -7074,6 +7531,11 @@
       {
         "fromPath": "src/tools/package/index.ts",
         "toPath": "src/tools/package/resolvePackageCapabilitiesAsync.ts",
+        "sourcePath": "src/tools/package/index.ts"
+      },
+      {
+        "fromPath": "src/tools/package/index.ts",
+        "toPath": "src/tools/package/standaloneTypeScriptScripts.ts",
         "sourcePath": "src/tools/package/index.ts"
       },
       {
@@ -7102,16 +7564,6 @@
         "sourcePath": "src/tools/package/syncBunDependencies.ts"
       },
       {
-        "fromPath": "src/tools/package/syncChangesetsConfigAsync.ts",
-        "toPath": "src/features/managed-files/managedFiles.ts",
-        "sourcePath": "src/tools/package/syncChangesetsConfigAsync.ts"
-      },
-      {
-        "fromPath": "src/tools/package/syncChangesetsConfigAsync.ts",
-        "toPath": "src/tools/package/index.ts",
-        "sourcePath": "src/tools/package/syncChangesetsConfigAsync.ts"
-      },
-      {
         "fromPath": "src/tools/prettier/managed.ts",
         "toPath": "src/features/managed-files/managedFiles.ts",
         "sourcePath": "src/tools/prettier/managed.ts"
@@ -7134,6 +7586,11 @@
       {
         "fromPath": "src/tools/vscode/index.ts",
         "toPath": "src/features/managed-files/managedFiles.ts",
+        "sourcePath": "src/tools/vscode/index.ts"
+      },
+      {
+        "fromPath": "src/tools/vscode/index.ts",
+        "toPath": "src/tools/vscode/renderLaunchConfigAsync.ts",
         "sourcePath": "src/tools/vscode/index.ts"
       },
       {
@@ -7512,18 +7969,6 @@
         "sourcePath": "src/cli/index.ts"
       },
       {
-        "fromSymbol": "initializeChangesetsAsync",
-        "toSymbol": "runExternalTool",
-        "callExpression": "runExternalTool",
-        "sourcePath": "src/cli/initializeChangesetsAsync.ts"
-      },
-      {
-        "fromSymbol": "initializeChangesetsAsync",
-        "toSymbol": "getDevtoolsToolCommand",
-        "callExpression": "getDevtoolsToolCommand",
-        "sourcePath": "src/cli/initializeChangesetsAsync.ts"
-      },
-      {
         "fromSymbol": "src/cli/runChangesetAsync.ts",
         "toSymbol": "promisify",
         "callExpression": "promisify",
@@ -7825,6 +8270,12 @@
       },
       {
         "fromSymbol": "runProviderCommand",
+        "toSymbol": "init",
+        "callExpression": "init",
+        "sourcePath": "src/cli/runProviderCommand.ts"
+      },
+      {
+        "fromSymbol": "runProviderCommand",
         "toSymbol": "sync",
         "callExpression": "sync",
         "sourcePath": "src/cli/runProviderCommand.ts"
@@ -7975,12 +8426,6 @@
       },
       {
         "fromSymbol": "runSync",
-        "toSymbol": "syncChangesetsConfigAsync",
-        "callExpression": "syncChangesetsConfigAsync",
-        "sourcePath": "src/cli/runRepositoryCommand.ts"
-      },
-      {
-        "fromSymbol": "runSync",
         "toSymbol": "syncPackageManifest",
         "callExpression": "syncPackageManifest",
         "sourcePath": "src/cli/runRepositoryCommand.ts"
@@ -8023,6 +8468,12 @@
       },
       {
         "fromSymbol": "runSync",
+        "toSymbol": "inspectChangesetsConfigAsync",
+        "callExpression": "inspectChangesetsConfigAsync",
+        "sourcePath": "src/cli/runRepositoryCommand.ts"
+      },
+      {
+        "fromSymbol": "runSync",
         "toSymbol": "writeStatusOutput",
         "callExpression": "writeStatusOutput",
         "sourcePath": "src/cli/runRepositoryCommand.ts"
@@ -8031,6 +8482,18 @@
         "fromSymbol": "runSync",
         "toSymbol": "inspectMissingPackageScriptsAsync",
         "callExpression": "inspectMissingPackageScriptsAsync",
+        "sourcePath": "src/cli/runRepositoryCommand.ts"
+      },
+      {
+        "fromSymbol": "getManagedFilesAsync",
+        "toSymbol": "getKnipManagedFiles",
+        "callExpression": "getKnipManagedFiles",
+        "sourcePath": "src/cli/runRepositoryCommand.ts"
+      },
+      {
+        "fromSymbol": "getManagedFilesAsync",
+        "toSymbol": "join",
+        "callExpression": "join",
         "sourcePath": "src/cli/runRepositoryCommand.ts"
       },
       {
@@ -8346,6 +8809,264 @@
         "sourcePath": "src/cli/bin/structure.ts"
       },
       {
+        "fromSymbol": "init",
+        "toSymbol": "parseBootstrapArgumentsAsync",
+        "callExpression": "parseBootstrapArgumentsAsync",
+        "sourcePath": "src/cli/commands/init.ts"
+      },
+      {
+        "fromSymbol": "init",
+        "toSymbol": "readPackageManifestAsync",
+        "callExpression": "readPackageManifestAsync",
+        "sourcePath": "src/cli/commands/init.ts"
+      },
+      {
+        "fromSymbol": "init",
+        "toSymbol": "planBootstrapManifest",
+        "callExpression": "planBootstrapManifest",
+        "sourcePath": "src/cli/commands/init.ts"
+      },
+      {
+        "fromSymbol": "init",
+        "toSymbol": "readBootstrapToolchainAsync",
+        "callExpression": "readBootstrapToolchainAsync",
+        "sourcePath": "src/cli/commands/init.ts"
+      },
+      {
+        "fromSymbol": "init",
+        "toSymbol": "initializeFilesAsync",
+        "callExpression": "initializeFilesAsync",
+        "sourcePath": "src/cli/commands/init.ts"
+      },
+      {
+        "fromSymbol": "init",
+        "toSymbol": "mkdir",
+        "callExpression": "mkdir",
+        "sourcePath": "src/cli/commands/init.ts"
+      },
+      {
+        "fromSymbol": "init",
+        "toSymbol": "writeFile",
+        "callExpression": "writeFile",
+        "sourcePath": "src/cli/commands/init.ts"
+      },
+      {
+        "fromSymbol": "init",
+        "toSymbol": "join",
+        "callExpression": "join",
+        "sourcePath": "src/cli/commands/init.ts"
+      },
+      {
+        "fromSymbol": "init",
+        "toSymbol": "runRepositoryMetadataCommandAsync",
+        "callExpression": "runRepositoryMetadataCommandAsync",
+        "sourcePath": "src/cli/commands/init.ts"
+      },
+      {
+        "fromSymbol": "init",
+        "toSymbol": "findDevtoolsCommandByPath",
+        "callExpression": "findDevtoolsCommandByPath",
+        "sourcePath": "src/cli/commands/init.ts"
+      },
+      {
+        "fromSymbol": "init",
+        "toSymbol": "runRepositoryCommand",
+        "callExpression": "runRepositoryCommand",
+        "sourcePath": "src/cli/commands/init.ts"
+      },
+      {
+        "fromSymbol": "init",
+        "toSymbol": "runBootstrapScriptsAsync",
+        "callExpression": "runBootstrapScriptsAsync",
+        "sourcePath": "src/cli/commands/init.ts"
+      },
+      {
+        "fromSymbol": "init",
+        "toSymbol": "reconcileRepositoryAsync",
+        "callExpression": "reconcileRepositoryAsync",
+        "sourcePath": "src/cli/commands/init.ts"
+      },
+      {
+        "fromSymbol": "init",
+        "toSymbol": "writeStderr",
+        "callExpression": "context.writeStderr",
+        "sourcePath": "src/cli/commands/init.ts"
+      },
+      {
+        "fromSymbol": "parseBootstrapArgumentsAsync",
+        "toSymbol": "parseArgs",
+        "callExpression": "parseArgs",
+        "sourcePath": "src/cli/commands/init.ts"
+      },
+      {
+        "fromSymbol": "parseBootstrapArgumentsAsync",
+        "toSymbol": "resolveManagedTargetDirectory",
+        "callExpression": "resolveManagedTargetDirectory",
+        "sourcePath": "src/cli/commands/init.ts"
+      },
+      {
+        "fromSymbol": "parseBootstrapArgumentsAsync",
+        "toSymbol": "readPackageManifestAsync",
+        "callExpression": "readPackageManifestAsync",
+        "sourcePath": "src/cli/commands/init.ts"
+      },
+      {
+        "fromSymbol": "parseBootstrapArgumentsAsync",
+        "toSymbol": "collectBootstrapInputsAsync",
+        "callExpression": "collectBootstrapInputsAsync",
+        "sourcePath": "src/cli/commands/init.ts"
+      },
+      {
+        "fromSymbol": "parseBootstrapArgumentsAsync",
+        "toSymbol": "requiredString",
+        "callExpression": "requiredString",
+        "sourcePath": "src/cli/commands/init.ts"
+      },
+      {
+        "fromSymbol": "parseBootstrapArgumentsAsync",
+        "toSymbol": "stringValue",
+        "callExpression": "stringValue",
+        "sourcePath": "src/cli/commands/init.ts"
+      },
+      {
+        "fromSymbol": "parseBootstrapArgumentsAsync",
+        "toSymbol": "readLicenseInputsAsync",
+        "callExpression": "readLicenseInputsAsync",
+        "sourcePath": "src/cli/commands/init.ts"
+      },
+      {
+        "fromSymbol": "parseBootstrapArgumentsAsync",
+        "toSymbol": "createInitialManifest",
+        "callExpression": "createInitialManifest",
+        "sourcePath": "src/cli/commands/init.ts"
+      },
+      {
+        "fromSymbol": "parseBootstrapArgumentsAsync",
+        "toSymbol": "metadataArguments",
+        "callExpression": "metadataArguments",
+        "sourcePath": "src/cli/commands/init.ts"
+      },
+      {
+        "fromSymbol": "parseBootstrapArgumentsAsync",
+        "toSymbol": "resolveOptionalReleaseProfile",
+        "callExpression": "resolveOptionalReleaseProfile",
+        "sourcePath": "src/cli/commands/init.ts"
+      },
+      {
+        "fromSymbol": "parseBootstrapArgumentsAsync",
+        "toSymbol": "parseGitHubVisibility",
+        "callExpression": "parseGitHubVisibility",
+        "sourcePath": "src/cli/commands/init.ts"
+      },
+      {
+        "fromSymbol": "resolveOptionalReleaseProfile",
+        "toSymbol": "resolveBootstrapReleaseProfile",
+        "callExpression": "resolveBootstrapReleaseProfile",
+        "sourcePath": "src/cli/commands/init.ts"
+      },
+      {
+        "fromSymbol": "collectBootstrapInputsAsync",
+        "toSymbol": "createInterface",
+        "callExpression": "createInterface",
+        "sourcePath": "src/cli/commands/init.ts"
+      },
+      {
+        "fromSymbol": "reconcileRepositoryAsync",
+        "toSymbol": "repositoryName",
+        "callExpression": "repositoryName",
+        "sourcePath": "src/cli/commands/init.ts"
+      },
+      {
+        "fromSymbol": "reconcileRepositoryAsync",
+        "toSymbol": "reconcileGitHubRepositoryAsync",
+        "callExpression": "reconcileGitHubRepositoryAsync",
+        "sourcePath": "src/cli/commands/init.ts"
+      },
+      {
+        "fromSymbol": "repositoryName",
+        "toSymbol": "isRecord",
+        "callExpression": "isRecord",
+        "sourcePath": "src/cli/commands/init.ts"
+      },
+      {
+        "fromSymbol": "createInitialManifest",
+        "toSymbol": "requiredString",
+        "callExpression": "requiredString",
+        "sourcePath": "src/cli/commands/init.ts"
+      },
+      {
+        "fromSymbol": "createInitialManifest",
+        "toSymbol": "resolveBootstrapReleaseProfile",
+        "callExpression": "resolveBootstrapReleaseProfile",
+        "sourcePath": "src/cli/commands/init.ts"
+      },
+      {
+        "fromSymbol": "createInitialManifest",
+        "toSymbol": "stringValue",
+        "callExpression": "stringValue",
+        "sourcePath": "src/cli/commands/init.ts"
+      },
+      {
+        "fromSymbol": "initializeFilesAsync",
+        "toSymbol": "syncManagedFiles",
+        "callExpression": "syncManagedFiles",
+        "sourcePath": "src/cli/commands/init.ts"
+      },
+      {
+        "fromSymbol": "initializeFilesAsync",
+        "toSymbol": "initializeBootstrapChangesetsAsync",
+        "callExpression": "initializeBootstrapChangesetsAsync",
+        "sourcePath": "src/cli/commands/init.ts"
+      },
+      {
+        "fromSymbol": "initializeFilesAsync",
+        "toSymbol": "writeStdout",
+        "callExpression": "context.writeStdout",
+        "sourcePath": "src/cli/commands/init.ts"
+      },
+      {
+        "fromSymbol": "readBootstrapToolchainAsync",
+        "toSymbol": "readPackageManifestAsync",
+        "callExpression": "readPackageManifestAsync",
+        "sourcePath": "src/cli/commands/init.ts"
+      },
+      {
+        "fromSymbol": "readBootstrapToolchainAsync",
+        "toSymbol": "resolve",
+        "callExpression": "resolve",
+        "sourcePath": "src/cli/commands/init.ts"
+      },
+      {
+        "fromSymbol": "readBootstrapToolchainAsync",
+        "toSymbol": "isRecord",
+        "callExpression": "isRecord",
+        "sourcePath": "src/cli/commands/init.ts"
+      },
+      {
+        "fromSymbol": "readBootstrapToolchainAsync",
+        "toSymbol": "readCurrentDevtoolsVersion",
+        "callExpression": "readCurrentDevtoolsVersion",
+        "sourcePath": "src/cli/commands/init.ts"
+      },
+      {
+        "fromSymbol": "readLicenseInputsAsync",
+        "toSymbol": "join",
+        "callExpression": "join",
+        "sourcePath": "src/cli/commands/init.ts"
+      },
+      {
+        "fromSymbol": "readLicenseInputsAsync",
+        "toSymbol": "readFile",
+        "callExpression": "readFile",
+        "sourcePath": "src/cli/commands/init.ts"
+      },
+      {
+        "fromSymbol": "readLicenseInputsAsync",
+        "toSymbol": "resolve",
+        "callExpression": "resolve",
+        "sourcePath": "src/cli/commands/init.ts"
+      },
+      {
         "fromSymbol": "planCiImpact",
         "toSymbol": "selectSuites",
         "callExpression": "selectSuites",
@@ -8581,6 +9302,12 @@
       },
       {
         "fromSymbol": "isCurrentFileAsync",
+        "toSymbol": "canReplace",
+        "callExpression": "definition.canReplace",
+        "sourcePath": "src/features/managed-files/managedFiles.ts"
+      },
+      {
+        "fromSymbol": "isCurrentFileAsync",
         "toSymbol": "readCanonicalContents",
         "callExpression": "readCanonicalContents",
         "sourcePath": "src/features/managed-files/managedFiles.ts"
@@ -8686,6 +9413,72 @@
         "toSymbol": "isNodeError",
         "callExpression": "isNodeError",
         "sourcePath": "src/features/managed-files/managedFiles.ts"
+      },
+      {
+        "fromSymbol": "initializeBootstrapChangesetsAsync",
+        "toSymbol": "syncManagedFiles",
+        "callExpression": "syncManagedFiles",
+        "sourcePath": "src/features/repository-bootstrap/initializeBootstrapChangesetsAsync.ts"
+      },
+      {
+        "fromSymbol": "planBootstrapManifest",
+        "toSymbol": "planPrivateManifest",
+        "callExpression": "planPrivateManifest",
+        "sourcePath": "src/features/repository-bootstrap/planBootstrapManifest.ts"
+      },
+      {
+        "fromSymbol": "planBootstrapManifest",
+        "toSymbol": "isRecord",
+        "callExpression": "isRecord",
+        "sourcePath": "src/features/repository-bootstrap/planBootstrapManifest.ts"
+      },
+      {
+        "fromSymbol": "planBootstrapManifest",
+        "toSymbol": "assertAuthoredFields",
+        "callExpression": "assertAuthoredFields",
+        "sourcePath": "src/features/repository-bootstrap/planBootstrapManifest.ts"
+      },
+      {
+        "fromSymbol": "planBootstrapManifest",
+        "toSymbol": "missingToolchain",
+        "callExpression": "missingToolchain",
+        "sourcePath": "src/features/repository-bootstrap/planBootstrapManifest.ts"
+      },
+      {
+        "fromSymbol": "src/features/repository-bootstrap/planBootstrapManifest.ts",
+        "toSymbol": "readOwnProperty",
+        "callExpression": "readOwnProperty",
+        "sourcePath": "src/features/repository-bootstrap/planBootstrapManifest.ts"
+      },
+      {
+        "fromSymbol": "planPrivateManifest",
+        "toSymbol": "isRecord",
+        "callExpression": "isRecord",
+        "sourcePath": "src/features/repository-bootstrap/planBootstrapManifest.ts"
+      },
+      {
+        "fromSymbol": "runBootstrapScriptsAsync",
+        "toSymbol": "runBunScriptAsync",
+        "callExpression": "runBunScriptAsync",
+        "sourcePath": "src/features/repository-bootstrap/runBootstrapScriptsAsync.ts"
+      },
+      {
+        "fromSymbol": "src/features/repository-bootstrap/runBootstrapScriptsAsync.ts",
+        "toSymbol": "spawn",
+        "callExpression": "spawn",
+        "sourcePath": "src/features/repository-bootstrap/runBootstrapScriptsAsync.ts"
+      },
+      {
+        "fromSymbol": "src/features/repository-bootstrap/runBootstrapScriptsAsync.ts",
+        "toSymbol": "rejectResult",
+        "callExpression": "rejectResult",
+        "sourcePath": "src/features/repository-bootstrap/runBootstrapScriptsAsync.ts"
+      },
+      {
+        "fromSymbol": "src/features/repository-bootstrap/runBootstrapScriptsAsync.ts",
+        "toSymbol": "resolveResult",
+        "callExpression": "resolveResult",
+        "sourcePath": "src/features/repository-bootstrap/runBootstrapScriptsAsync.ts"
       },
       {
         "fromSymbol": "renderAgentsFile",
@@ -9042,24 +9835,6 @@
         "sourcePath": "src/tools/eslint/managed.ts"
       },
       {
-        "fromSymbol": "renderInitialLocalConfig",
-        "toSymbol": "readFile",
-        "callExpression": "readFile",
-        "sourcePath": "src/tools/eslint/managed.ts"
-      },
-      {
-        "fromSymbol": "renderInitialLocalConfig",
-        "toSymbol": "resolve",
-        "callExpression": "resolve",
-        "sourcePath": "src/tools/eslint/managed.ts"
-      },
-      {
-        "fromSymbol": "renderInitialLocalConfig",
-        "toSymbol": "isNodeError",
-        "callExpression": "isNodeError",
-        "sourcePath": "src/tools/eslint/managed.ts"
-      },
-      {
         "fromSymbol": "renderManagedEslintConfigAsync",
         "toSymbol": "readPackageManifestAsync",
         "callExpression": "readPackageManifestAsync",
@@ -9069,12 +9844,6 @@
         "fromSymbol": "renderManagedEslintConfigAsync",
         "toSymbol": "isNextApplication",
         "callExpression": "isNextApplication",
-        "sourcePath": "src/tools/eslint/managed.ts"
-      },
-      {
-        "fromSymbol": "renderManagedEslintConfigAsync",
-        "toSymbol": "renderEslintConfig",
-        "callExpression": "renderEslintConfig",
         "sourcePath": "src/tools/eslint/managed.ts"
       },
       {
@@ -9372,6 +10141,30 @@
         "sourcePath": "src/tools/knip/index.ts"
       },
       {
+        "fromSymbol": "assertToolchainVersions",
+        "toSymbol": "isRecord",
+        "callExpression": "isRecord",
+        "sourcePath": "src/tools/package/assertToolchainVersions.ts"
+      },
+      {
+        "fromSymbol": "assertToolchainVersions",
+        "toSymbol": "assertVersionFloor",
+        "callExpression": "assertVersionFloor",
+        "sourcePath": "src/tools/package/assertToolchainVersions.ts"
+      },
+      {
+        "fromSymbol": "assertVersionFloor",
+        "toSymbol": "parseSemanticVersion",
+        "callExpression": "parseSemanticVersion",
+        "sourcePath": "src/tools/package/assertToolchainVersions.ts"
+      },
+      {
+        "fromSymbol": "assertVersionFloor",
+        "toSymbol": "compareSemanticVersions",
+        "callExpression": "compareSemanticVersions",
+        "sourcePath": "src/tools/package/assertToolchainVersions.ts"
+      },
+      {
         "fromSymbol": "inspectPackageManifest",
         "toSymbol": "readPackageManifest",
         "callExpression": "readPackageManifest",
@@ -9387,6 +10180,12 @@
         "fromSymbol": "syncPackageManifest",
         "toSymbol": "readPackageManifest",
         "callExpression": "readPackageManifest",
+        "sourcePath": "src/tools/package/index.ts"
+      },
+      {
+        "fromSymbol": "syncPackageManifest",
+        "toSymbol": "assertToolchainVersions",
+        "callExpression": "assertToolchainVersions",
         "sourcePath": "src/tools/package/index.ts"
       },
       {
@@ -9399,6 +10198,18 @@
         "fromSymbol": "syncPackageManifest",
         "toSymbol": "applyManagedPackageContract",
         "callExpression": "applyManagedPackageContract",
+        "sourcePath": "src/tools/package/index.ts"
+      },
+      {
+        "fromSymbol": "syncPackageManifest",
+        "toSymbol": "resolve",
+        "callExpression": "resolve",
+        "sourcePath": "src/tools/package/index.ts"
+      },
+      {
+        "fromSymbol": "syncPackageManifest",
+        "toSymbol": "applyStandaloneTypeScriptScripts",
+        "callExpression": "applyStandaloneTypeScriptScripts",
         "sourcePath": "src/tools/package/index.ts"
       },
       {
@@ -9417,12 +10228,6 @@
         "fromSymbol": "syncPackageManifest",
         "toSymbol": "writeFile",
         "callExpression": "writeFile",
-        "sourcePath": "src/tools/package/index.ts"
-      },
-      {
-        "fromSymbol": "syncPackageManifest",
-        "toSymbol": "resolve",
-        "callExpression": "resolve",
         "sourcePath": "src/tools/package/index.ts"
       },
       {
@@ -9519,6 +10324,18 @@
         "fromSymbol": "isManagedPackageContractCurrentAsync",
         "toSymbol": "isManagedPackageContractCurrent",
         "callExpression": "isManagedPackageContractCurrent",
+        "sourcePath": "src/tools/package/index.ts"
+      },
+      {
+        "fromSymbol": "isManagedPackageContractCurrentAsync",
+        "toSymbol": "resolve",
+        "callExpression": "resolve",
+        "sourcePath": "src/tools/package/index.ts"
+      },
+      {
+        "fromSymbol": "isManagedPackageContractCurrentAsync",
+        "toSymbol": "hasStandaloneTypeScriptScripts",
+        "callExpression": "hasStandaloneTypeScriptScripts",
         "sourcePath": "src/tools/package/index.ts"
       },
       {
@@ -9780,6 +10597,18 @@
         "sourcePath": "src/tools/package/resolvePackageCapabilitiesAsync.ts"
       },
       {
+        "fromSymbol": "applyStandaloneTypeScriptScripts",
+        "toSymbol": "isRecord",
+        "callExpression": "isRecord",
+        "sourcePath": "src/tools/package/standaloneTypeScriptScripts.ts"
+      },
+      {
+        "fromSymbol": "hasStandaloneTypeScriptScripts",
+        "toSymbol": "isRecord",
+        "callExpression": "isRecord",
+        "sourcePath": "src/tools/package/standaloneTypeScriptScripts.ts"
+      },
+      {
         "fromSymbol": "planBunDependencySync",
         "toSymbol": "existsSync",
         "callExpression": "existsSync",
@@ -9834,18 +10663,6 @@
         "sourcePath": "src/tools/package/syncBunDependencies.ts"
       },
       {
-        "fromSymbol": "syncChangesetsConfigAsync",
-        "toSymbol": "inspectChangesetsConfigAsync",
-        "callExpression": "inspectChangesetsConfigAsync",
-        "sourcePath": "src/tools/package/syncChangesetsConfigAsync.ts"
-      },
-      {
-        "fromSymbol": "syncChangesetsConfigAsync",
-        "toSymbol": "initialize",
-        "callExpression": "initialize",
-        "sourcePath": "src/tools/package/syncChangesetsConfigAsync.ts"
-      },
-      {
         "fromSymbol": "src/tools/prettier/formatJsonAsync.ts",
         "toSymbol": "createRequire",
         "callExpression": "createRequire",
@@ -9891,30 +10708,6 @@
         "fromSymbol": "renderInitialLocalConfig",
         "toSymbol": "readPackageType",
         "callExpression": "readPackageType",
-        "sourcePath": "src/tools/prettier/managed.ts"
-      },
-      {
-        "fromSymbol": "renderInitialLocalConfig",
-        "toSymbol": "readFile",
-        "callExpression": "readFile",
-        "sourcePath": "src/tools/prettier/managed.ts"
-      },
-      {
-        "fromSymbol": "renderInitialLocalConfig",
-        "toSymbol": "resolve",
-        "callExpression": "resolve",
-        "sourcePath": "src/tools/prettier/managed.ts"
-      },
-      {
-        "fromSymbol": "renderInitialLocalConfig",
-        "toSymbol": "isSharedOnlyConfig",
-        "callExpression": "isSharedOnlyConfig",
-        "sourcePath": "src/tools/prettier/managed.ts"
-      },
-      {
-        "fromSymbol": "renderInitialLocalConfig",
-        "toSymbol": "isNodeError",
-        "callExpression": "isNodeError",
         "sourcePath": "src/tools/prettier/managed.ts"
       },
       {
@@ -10408,6 +11201,30 @@
         "toSymbol": "createThemeConfig",
         "callExpression": "createThemeConfig",
         "sourcePath": "src/tools/skills/zoraDesignerOwnerFixtures.ts"
+      },
+      {
+        "fromSymbol": "renderLaunchConfigAsync",
+        "toSymbol": "readFile",
+        "callExpression": "readFile",
+        "sourcePath": "src/tools/vscode/renderLaunchConfigAsync.ts"
+      },
+      {
+        "fromSymbol": "renderLaunchConfigAsync",
+        "toSymbol": "join",
+        "callExpression": "join",
+        "sourcePath": "src/tools/vscode/renderLaunchConfigAsync.ts"
+      },
+      {
+        "fromSymbol": "renderLaunchConfigAsync",
+        "toSymbol": "hasUniversalLaunch",
+        "callExpression": "hasUniversalLaunch",
+        "sourcePath": "src/tools/vscode/renderLaunchConfigAsync.ts"
+      },
+      {
+        "fromSymbol": "hasUniversalLaunch",
+        "toSymbol": "isRecord",
+        "callExpression": "isRecord",
+        "sourcePath": "src/tools/vscode/renderLaunchConfigAsync.ts"
       },
       {
         "fromSymbol": "isApplicable",
@@ -11547,6 +12364,18 @@
         "fromSymbol": "runRepositoryMetadataCommandAsync",
         "toSymbol": "getErrorMessage",
         "callExpression": "getErrorMessage",
+        "sourcePath": "src/features/repository-metadata/application/runRepositoryMetadataCommandAsync.ts"
+      },
+      {
+        "fromSymbol": "parseMetadataArguments",
+        "toSymbol": "isMetadataValueOption",
+        "callExpression": "isMetadataValueOption",
+        "sourcePath": "src/features/repository-metadata/application/runRepositoryMetadataCommandAsync.ts"
+      },
+      {
+        "fromSymbol": "parseMetadataArguments",
+        "toSymbol": "assignMetadataValue",
+        "callExpression": "assignMetadataValue",
         "sourcePath": "src/features/repository-metadata/application/runRepositoryMetadataCommandAsync.ts"
       },
       {
