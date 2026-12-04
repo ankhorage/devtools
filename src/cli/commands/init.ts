@@ -1,7 +1,8 @@
-import { access, readFile, writeFile } from 'node:fs/promises';
+import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { join, resolve } from 'node:path';
 import { parseArgs } from 'node:util';
 
+import { reconcileGitHubRepositoryAsync } from '@ankhorage/repository/github';
 import { isRecord } from '@ankhorage/utility/object';
 
 import {
@@ -12,136 +13,230 @@ import { bootstrapFiles } from '../../features/repository-bootstrap/bootstrapFil
 import { initializeBootstrapChangesetsAsync } from '../../features/repository-bootstrap/initializeBootstrapChangesetsAsync.js';
 import { planBootstrapManifest } from '../../features/repository-bootstrap/planBootstrapManifest.js';
 import { runRepositoryMetadataCommandAsync } from '../../features/repository-metadata/application/runRepositoryMetadataCommandAsync.js';
-import { assertToolchainVersions } from '../../tools/package/assertToolchainVersions.js';
 import { readCurrentDevtoolsVersion } from '../../tools/package/index.js';
 import { readPackageManifestAsync } from '../../tools/package/readPackageManifestAsync.js';
 import type { DevtoolsRepositoryCommandContext } from '../../types/provider-command.js';
 import { findDevtoolsCommandByPath } from '../commands.js';
 import { runRepositoryCommand } from '../runRepositoryCommand.js';
 
-/*** Initialize a standalone public TypeScript package using the managed synchronization owners. */
+interface BootstrapArguments {
+  readonly baseBranch: string;
+  readonly dryRun: boolean;
+  readonly licenseText: string | undefined;
+  readonly manifest: Record<string, unknown>;
+  readonly metadata: readonly string[];
+  readonly reconcileGitHub: boolean;
+  readonly repository: string | undefined;
+  readonly target: string;
+}
+
+const bootstrapOptions = {
+  'base-branch': { type: 'string' },
+  'copyright-owner': { type: 'string' },
+  'dry-run': { type: 'boolean' },
+  'license-file': { type: 'string' },
+  description: { type: 'string' },
+  homepage: { type: 'string' },
+  kind: { type: 'string' },
+  keywords: { type: 'string' },
+  license: { type: 'string' },
+  name: { type: 'string' },
+  private: { type: 'boolean' },
+  purpose: { type: 'string' },
+  'reconcile-github': { type: 'boolean' },
+  repository: { type: 'string' },
+  summary: { type: 'string' },
+  title: { type: 'string' },
+  version: { type: 'string' },
+} as const;
+
+/*** Initialize an empty or sparse directory through the canonical Sync reconciliation path. */
 export async function init(
   argv: readonly string[],
   context: DevtoolsRepositoryCommandContext,
 ): Promise<{ readonly exitCode: number }> {
   try {
-    const { target, dryRun, values } = await parseBootstrapArgumentsAsync(argv, context.cwd);
-    const manifest = await readPackageManifestAsync(target);
-    if (manifest === undefined) throw new Error('Supply an authored package.json.');
-    assertToolchainVersions(manifest, readCurrentDevtoolsVersion());
-    if (!(await fileExistsAsync(join(target, 'src/index.ts')))) {
-      throw new Error('Supply the authored source entrypoint src/index.ts.');
-    }
-    const toolchain = await readBootstrapToolchainAsync();
-    const planned = planBootstrapManifest(manifest, toolchain);
-    const license = await readLicenseInputsAsync(
-      target,
-      values['license-file'],
-      values['copyright-owner'],
+    const input = await parseBootstrapArgumentsAsync(argv, context.cwd);
+    const existing = await readPackageManifestAsync(input.target);
+    const planned = planBootstrapManifest(
+      existing ?? {},
+      await readBootstrapToolchainAsync(),
+      input.manifest,
     );
-    const baseBranch = values['base-branch'];
-    if (baseBranch !== 'main' && !(await fileExistsAsync(join(target, '.changeset/config.json')))) {
-      throw new Error('Supply --base-branch main for the managed npm release workflow.');
+    await initializeFilesAsync(input.target, input, context);
+    if (!input.dryRun && JSON.stringify(existing) !== JSON.stringify(planned)) {
+      await mkdir(input.target, { recursive: true });
+      await writeFile(join(input.target, 'package.json'), `${JSON.stringify(planned, null, 2)}\n`);
     }
-
-    await initializeFilesAsync(
-      target,
-      { license, dryRun, baseBranch: baseBranch ?? 'main' },
+    await reconcileRepositoryAsync(input, planned);
+    const options = input.dryRun ? ['--dry-run'] : [];
+    const metadata = await runRepositoryMetadataCommandAsync(
+      'init',
+      [input.target, ...input.metadata, ...options],
       context,
     );
-    if (!dryRun && JSON.stringify(manifest) !== JSON.stringify(planned)) {
-      await writeFile(join(target, 'package.json'), `${JSON.stringify(planned, null, 2)}\n`);
-    }
-
-    const options = dryRun ? ['--dry-run'] : [];
-    const metadata = await runRepositoryMetadataCommandAsync('init', [target, ...options], context);
     const sync = findDevtoolsCommandByPath(['sync']);
     if (sync?.kind !== 'repository') throw new Error('The managed sync command is unavailable.');
-    const result = await runRepositoryCommand(sync, [target, ...options], {
+    const result = await runRepositoryCommand(sync, [input.target, ...options], {
       ...context,
       bootstrap: true,
     });
-    if (result.exitCode !== 0 || metadata.exitCode !== 0) return { exitCode: 1 };
-    await ensureReadmeAsync(target, dryRun, context);
-    return { exitCode: 0 };
+    return { exitCode: result.exitCode === 0 && (input.dryRun || metadata.exitCode === 0) ? 0 : 1 };
   } catch (error) {
     context.writeStderr(`${error instanceof Error ? error.message : String(error)}\n`);
     return { exitCode: 1 };
   }
 }
 
-/*** Parse authored initialization inputs before making repository changes. */
-async function parseBootstrapArgumentsAsync(argv: readonly string[], cwd: string) {
+/*** Parse explicit non-interactive identity inputs before creating project files. */
+async function parseBootstrapArgumentsAsync(
+  argv: readonly string[],
+  cwd: string,
+): Promise<BootstrapArguments> {
   const { values, positionals } = parseArgs({
     args: [...argv],
     allowPositionals: true,
-    options: {
-      'dry-run': { type: 'boolean' },
-      'base-branch': { type: 'string' },
-      'license-file': { type: 'string' },
-      'copyright-owner': { type: 'string' },
-    },
+    options: bootstrapOptions,
   });
   if (positionals.length > 1) throw new Error('Only one target path may be provided.');
   const target = await resolveManagedTargetDirectory(cwd, positionals[0]);
-  const dryRun = values['dry-run'] === true;
-  return { target, dryRun, values };
+  const existing = await readPackageManifestAsync(target);
+  if (existing === undefined) {
+    requiredString(values.title, '--title');
+    requiredString(values.kind, '--kind');
+    requiredString(values.summary, '--summary');
+    requiredString(values.purpose, '--purpose');
+  }
+  return {
+    baseBranch: values['base-branch'] ?? 'main',
+    dryRun: values['dry-run'] === true,
+    licenseText: await readLicenseInputsAsync(
+      target,
+      values['license-file'],
+      values['copyright-owner'],
+    ),
+    manifest: existing === undefined ? createInitialManifest(values) : {},
+    metadata: metadataArguments(values),
+    reconcileGitHub: values['reconcile-github'] === true,
+    repository: values.repository,
+    target,
+  };
 }
 
-/*** Create the standalone files and initialize Changesets without modifying existing files. */
+/*** Forward explicit authored metadata to the canonical metadata initializer. */
+function metadataArguments(
+  values: Record<string, string | boolean | undefined>,
+): readonly string[] {
+  return [values.kind, values.title, values.summary, values.purpose].flatMap((value, index) =>
+    typeof value === 'string'
+      ? [['--kind', '--title', '--summary', '--purpose'][index], value]
+      : [],
+  );
+}
+
+/*** Reconcile an explicitly requested GitHub remote through Repository's released public API. */
+async function reconcileRepositoryAsync(
+  input: BootstrapArguments,
+  manifest: Record<string, unknown>,
+): Promise<void> {
+  if (!input.reconcileGitHub || input.dryRun) return;
+  const repository = input.repository ?? repositoryName(manifest.repository);
+  if (repository === undefined) return;
+  const match = /^([^/]+)\/([^/]+)$/u.exec(repository);
+  if (match === null) {
+    throw new Error('Expected --repository in the form owner/name for GitHub reconciliation.');
+  }
+  const [, owner, name] = match;
+  await reconcileGitHubRepositoryAsync({
+    description: typeof manifest.description === 'string' ? manifest.description : undefined,
+    homepage: typeof manifest.homepage === 'string' ? manifest.homepage : undefined,
+    name,
+    owner,
+    projectPath: input.target,
+    visibility: manifest.private === true ? 'private' : 'public',
+  });
+}
+
+/*** Derive a GitHub owner/name only from the standard authored repository URL. */
+function repositoryName(repository: unknown): string | undefined {
+  if (!isRecord(repository) || typeof repository.url !== 'string') return undefined;
+  const match = /^git\+https:\/\/github\.com\/([^/]+\/[^/]+)\.git$/u.exec(repository.url);
+  return match?.[1];
+}
+
+/*** Construct required initial package identity only from confirmed CLI inputs. */
+function createInitialManifest(
+  values: Record<string, string | boolean | undefined>,
+): Record<string, unknown> {
+  const repository = requiredString(values.repository, '--repository');
+  const isPrivate = values.private === true;
+  return {
+    bugs: { url: `https://github.com/${repository}/issues` },
+    description: requiredString(values.description, '--description'),
+    exports: { '.': { default: './dist/index.js', types: './dist/index.d.ts' } },
+    files: ['dist'],
+    homepage: values.homepage ?? `https://github.com/${repository}#readme`,
+    keywords: requiredString(values.keywords, '--keywords')
+      .split(',')
+      .map((keyword) => keyword.trim())
+      .filter((keyword) => keyword !== ''),
+    license: requiredString(values.license, '--license'),
+    name: requiredString(values.name, '--name'),
+    private: isPrivate,
+    ...(isPrivate ? {} : { publishConfig: { access: 'public' } }),
+    repository: { type: 'git', url: `git+https://github.com/${repository}.git` },
+    version: values.version ?? '0.1.0',
+  };
+}
+
+/*** Require a non-empty explicit CLI value for fresh project identity. */
+function requiredString(value: string | boolean | undefined, option: string): string {
+  if (typeof value !== 'string' || value.trim() === '')
+    throw new Error(`Supply ${option} for a new package.`);
+  return value;
+}
+
+/*** Create deterministic standalone files and Changesets configuration without overwriting authored files. */
 async function initializeFilesAsync(
   target: string,
-  options: {
-    readonly license: string | undefined;
-    readonly dryRun: boolean;
-    readonly baseBranch: string;
-  },
+  input: BootstrapArguments,
   context: DevtoolsRepositoryCommandContext,
 ): Promise<void> {
-  const { license, dryRun, baseBranch } = options;
-  const results = await syncManagedFiles(
-    target,
-    license === undefined
+  const files =
+    input.licenseText === undefined
       ? bootstrapFiles
-      : [...bootstrapFiles, { relativePath: 'LICENSE', mode: 'create-only', contents: license }],
-    { dryRun },
+      : [
+          ...bootstrapFiles,
+          { relativePath: 'LICENSE', mode: 'create-only' as const, contents: input.licenseText },
+        ];
+  const results = await syncManagedFiles(target, files, { dryRun: input.dryRun });
+  const changesets = await initializeBootstrapChangesetsAsync(
+    target,
+    input.baseBranch,
+    input.dryRun,
   );
-  const changesets = await initializeBootstrapChangesetsAsync(target, baseBranch, dryRun);
   for (const { relativePath, action } of [...results, ...changesets]) {
     context.writeStdout(`${relativePath} ${action.replace('would-', 'would ')}\n`);
   }
 }
 
-/*** Generate missing README with the authored documentation script after installation. */
-async function ensureReadmeAsync(
-  target: string,
-  dryRun: boolean,
-  context: DevtoolsRepositoryCommandContext,
-): Promise<void> {
-  if (!(await fileExistsAsync(join(target, 'README.md')))) {
-    context.writeStdout(
-      dryRun ? 'README.md would generate with Paradox\n' : 'Generating README.md with Paradox\n',
-    );
-    if (!dryRun) await generateReadmeAsync(target);
-  }
-}
-
-/*** Resolve version ranges from the released Devtools toolchain. */
+/*** Read released Devtools toolchain ranges that a standalone package may declare. */
 async function readBootstrapToolchainAsync(): Promise<Record<string, unknown>> {
   const ownManifest = await readPackageManifestAsync(resolve(import.meta.dirname, '../../..'));
   return {
     ...(isRecord(ownManifest?.dependencies) ? ownManifest.dependencies : {}),
     ...(isRecord(ownManifest?.devDependencies) ? ownManifest.devDependencies : {}),
+    '@ankhorage/devtools': `^${readCurrentDevtoolsVersion()}`,
   };
 }
 
-/*** Read explicitly supplied license text when the repository lacks a license. */
+/*** Read an explicit license file only when a project does not already own LICENSE. */
 async function readLicenseInputsAsync(
   target: string,
   licenseFile: string | undefined,
   copyrightOwner: string | undefined,
 ): Promise<string | undefined> {
-  if (await fileExistsAsync(join(target, 'LICENSE'))) return undefined;
+  if (await Bun.file(join(target, 'LICENSE')).exists()) return undefined;
   if (
     licenseFile === undefined ||
     copyrightOwner?.trim() === undefined ||
@@ -153,27 +248,4 @@ async function readLicenseInputsAsync(
   if (!contents.includes(copyrightOwner))
     throw new Error('The license text must include the explicit copyright owner.');
   return contents;
-}
-
-/*** Distinguish absent artifacts from other filesystem errors. */
-async function fileExistsAsync(path: string): Promise<boolean> {
-  try {
-    await access(path);
-    return true;
-  } catch (error) {
-    if (error instanceof Error && 'code' in error && error.code === 'ENOENT') return false;
-    throw error;
-  }
-}
-
-/*** Execute the consumer's declared Paradox documentation script after installation. */
-async function generateReadmeAsync(target: string): Promise<void> {
-  const child = Bun.spawn(['bun', 'run', 'docs'], {
-    cwd: target,
-    stdout: 'inherit',
-    stderr: 'inherit',
-  });
-  if ((await child.exited) !== 0 || !(await fileExistsAsync(join(target, 'README.md')))) {
-    throw new Error('The documentation script must generate README.md.');
-  }
 }

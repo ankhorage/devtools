@@ -42,6 +42,9 @@ test('reports missing authored fields and leaves private manifests unchanged', (
     'Supply authored package.json fields',
   );
   const privatePackage = { ...manifest, private: true };
-  expect(() => planBootstrapManifest(privatePackage, {})).toThrow('Set publishConfig.access');
+  expect(planBootstrapManifest(privatePackage, {})).toMatchObject({
+    private: true,
+    publishConfig: manifest.publishConfig,
+  });
   expect(privatePackage).toEqual({ ...manifest, private: true });
 });

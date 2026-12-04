@@ -2,6 +2,11 @@ import type { ManagedFileDefinition } from '../managed-files/managedFiles.js';
 
 export const bootstrapFiles = [
   {
+    relativePath: 'src/index.ts',
+    mode: 'create-only',
+    contents: 'export {};\n',
+  },
+  {
     relativePath: 'tsconfig.json',
     mode: 'create-only',
     contents: `{
@@ -31,19 +36,6 @@ export const bootstrapFiles = [
   },
   "exclude": ["**/*.test.ts", "**/*.spec.ts"]
 }
-`,
-  },
-  {
-    relativePath: 'paradox.config.ts',
-    mode: 'create-only',
-    contents: `import { defineParadoxConfig } from '@ankhorage/paradox';
-
-export default defineParadoxConfig({
-  mode: 'write',
-  collaborators: false,
-  package: { root: '.', entrypoints: ['src/index.ts'] },
-  output: { dir: './paradox' },
-});
 `,
   },
   {
