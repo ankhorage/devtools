@@ -1,5 +1,11 @@
 # Changelog
 
+## 2.13.3
+
+### Patch Changes
+
+- 0ea5287: Update Devtools-owned dependencies: `@ankhorage/doctor`, `@ankhorage/repository`.
+
 ## 2.13.2
 
 ### Patch Changes
