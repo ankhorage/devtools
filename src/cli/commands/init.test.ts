@@ -1,4 +1,4 @@
-import { mkdir, mkdtemp, rm, writeFile } from 'node:fs/promises';
+import { mkdir, mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 
 import { afterEach, expect, test } from 'bun:test';
@@ -41,6 +41,101 @@ test('never publishes when metadata or Sync validation fails', async () => {
     expect(syncCalls).toBe(1);
     expect(publications).toBe(0);
   }
+});
+
+test('initializes a genuinely empty directory from a selected SPDX license template', async () => {
+  const target = await mkdtemp('/tmp/devtools-bootstrap-empty-');
+  temporaryDirectories.push(target);
+  const context = { cwd: target, writeStderr: () => undefined, writeStdout: () => undefined };
+
+  const result = await init(
+    [
+      '--copyright-owner',
+      'Example Owner',
+      '--description',
+      'A scoped package',
+      '--keywords',
+      'example',
+      '--kind',
+      'tooling',
+      '--license',
+      'MIT',
+      '--name',
+      '@example/scoped-package',
+      '--purpose',
+      'Exercise fresh bootstrap.',
+      '--release-profile',
+      'npm',
+      '--repository',
+      'example/scoped-package',
+      '--summary',
+      'Fresh bootstrap coverage.',
+      '--title',
+      'Scoped package',
+    ],
+    context,
+    {
+      publishBootstrapRepositoryAsync: () => Promise.resolve(),
+      runBootstrapScriptsAsync: () => Promise.resolve(),
+      runRepositoryCommand: () => Promise.resolve({ exitCode: 0 }),
+      runRepositoryMetadataCommandAsync: () => Promise.resolve({ exitCode: 0 }),
+    },
+  );
+
+  expect(result).toEqual({ exitCode: 0 });
+  expect(await readFile(join(target, 'LICENSE'), 'utf8')).toContain('Example Owner');
+  expect(JSON.parse(await readFile(join(target, 'package.json'), 'utf8'))).toMatchObject({
+    name: '@example/scoped-package',
+    repository: { url: 'git+https://github.com/example/scoped-package.git' },
+  });
+});
+
+test('preserves an explicitly supplied license file', async () => {
+  const target = await mkdtemp('/tmp/devtools-bootstrap-license-file-');
+  temporaryDirectories.push(target);
+  await writeFile(join(target, 'custom-license.txt'), 'Copyright Example Owner\nCustom license\n');
+  const context = { cwd: target, writeStderr: () => undefined, writeStdout: () => undefined };
+
+  const result = await init(
+    [
+      '--copyright-owner',
+      'Example Owner',
+      '--description',
+      'An explicit license file package',
+      '--keywords',
+      'example',
+      '--kind',
+      'tooling',
+      '--license',
+      'LicenseRef-Custom',
+      '--license-file',
+      'custom-license.txt',
+      '--name',
+      'explicit-license-package',
+      '--purpose',
+      'Exercise explicit license file handling.',
+      '--release-profile',
+      'none',
+      '--repository',
+      'example/explicit-license-package',
+      '--summary',
+      'Explicit license file coverage.',
+      '--title',
+      'Explicit license file',
+    ],
+    context,
+    {
+      publishBootstrapRepositoryAsync: () => Promise.resolve(),
+      runBootstrapScriptsAsync: () => Promise.resolve(),
+      runRepositoryCommand: () => Promise.resolve({ exitCode: 0 }),
+      runRepositoryMetadataCommandAsync: () => Promise.resolve({ exitCode: 0 }),
+    },
+  );
+
+  expect(result).toEqual({ exitCode: 0 });
+  expect(await readFile(join(target, 'LICENSE'), 'utf8')).toBe(
+    'Copyright Example Owner\nCustom license\n',
+  );
 });
 
 const publicationArguments = [

@@ -1,6 +1,5 @@
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { join, resolve } from 'node:path';
-import { createInterface } from 'node:readline/promises';
 import { parseArgs } from 'node:util';
 
 import { isRecord } from '@ankhorage/utility/object';
@@ -13,6 +12,7 @@ import { bootstrapFiles } from '../../features/repository-bootstrap/bootstrapFil
 import { initializeBootstrapChangesetsAsync } from '../../features/repository-bootstrap/initializeBootstrapChangesetsAsync.js';
 import { planBootstrapManifest } from '../../features/repository-bootstrap/planBootstrapManifest.js';
 import { publishBootstrapRepositoryAsync } from '../../features/repository-bootstrap/publishBootstrapRepositoryAsync.js';
+import { renderBootstrapLicense } from '../../features/repository-bootstrap/renderBootstrapLicense.js';
 import {
   type BootstrapReleaseProfile,
   resolveBootstrapReleaseProfile,
@@ -24,6 +24,7 @@ import { readPackageManifestAsync } from '../../tools/package/readPackageManifes
 import type { DevtoolsRepositoryCommandContext } from '../../types/provider-command.js';
 import { findDevtoolsCommandByPath } from '../commands.js';
 import { runRepositoryCommand } from '../runRepositoryCommand.js';
+import { collectBootstrapInputsAsync } from './init/collectBootstrapInputsAsync.js';
 
 interface BootstrapArguments {
   readonly baseBranch: string;
@@ -139,7 +140,8 @@ async function parseBootstrapArgumentsAsync(
   if (positionals.length > 1) throw new Error('Only one target path may be provided.');
   const target = await resolveManagedTargetDirectory(cwd, positionals[0]);
   const existing = await readPackageManifestAsync(target);
-  const collected = existing === undefined ? await collectBootstrapInputsAsync(values) : values;
+  const collected =
+    existing === undefined ? await collectBootstrapInputsAsync(values, target) : values;
   if (existing === undefined) {
     requiredString(collected.title, '--title');
     requiredString(collected.kind, '--kind');
@@ -151,6 +153,7 @@ async function parseBootstrapArgumentsAsync(
     dryRun: collected['dry-run'] === true,
     licenseText: await readLicenseInputsAsync(
       target,
+      stringValue(collected.license),
       stringValue(collected['license-file']),
       stringValue(collected['copyright-owner']),
     ),
@@ -178,37 +181,6 @@ function resolveOptionalReleaseProfile(
 ): BootstrapReleaseProfile | undefined {
   if (value === undefined && !required) return undefined;
   return resolveBootstrapReleaseProfile(value);
-}
-
-/*** Prompt only for missing fresh-package identity values when the command has an interactive terminal. */
-async function collectBootstrapInputsAsync(
-  values: Record<string, string | boolean | undefined>,
-): Promise<Record<string, string | boolean | undefined>> {
-  if (!process.stdin.isTTY) return values;
-  const terminal = createInterface({ input: process.stdin, output: process.stdout });
-  try {
-    return await [
-      'name',
-      'description',
-      'repository',
-      'keywords',
-      'license',
-      'license-file',
-      'copyright-owner',
-      'release-profile',
-      'kind',
-      'title',
-      'summary',
-      'purpose',
-    ].reduce(async (pending, field) => {
-      const collected = await pending;
-      if (typeof collected[field] === 'string') return collected;
-      const value = await terminal.question(`${field}: `);
-      return { ...collected, [field]: value };
-    }, Promise.resolve(values));
-  } finally {
-    terminal.close();
-  }
 }
 
 /*** Forward explicit authored metadata to the canonical metadata initializer. */
@@ -300,17 +272,27 @@ async function readBootstrapToolchainAsync(): Promise<Record<string, unknown>> {
 /*** Read an explicit license file only when a project does not already own LICENSE. */
 async function readLicenseInputsAsync(
   target: string,
+  license: string | undefined,
   licenseFile: string | undefined,
   copyrightOwner: string | undefined,
 ): Promise<string | undefined> {
   if (await Bun.file(join(target, 'LICENSE')).exists()) return undefined;
-  if (
-    licenseFile === undefined ||
-    copyrightOwner?.trim() === undefined ||
-    copyrightOwner.trim() === ''
-  ) {
-    throw new Error('Supply --license-file and --copyright-owner to create LICENSE.');
-  }
+  if (copyrightOwner?.trim() === undefined || copyrightOwner.trim() === '')
+    throw new Error('Supply --copyright-owner to create LICENSE.');
+  if (licenseFile !== undefined)
+    return await readExplicitLicenseAsync(target, licenseFile, copyrightOwner);
+  const template = renderBootstrapLicense(license, copyrightOwner);
+  if (template === undefined)
+    throw new Error('Supply --license-file for a license without a built-in SPDX template.');
+  return template;
+}
+
+/*** Read an explicitly supplied license file while preserving its declared copyright owner. */
+async function readExplicitLicenseAsync(
+  target: string,
+  licenseFile: string,
+  copyrightOwner: string,
+): Promise<string> {
   const contents = await readFile(resolve(target, licenseFile), 'utf8');
   if (!contents.includes(copyrightOwner))
     throw new Error('The license text must include the explicit copyright owner.');
