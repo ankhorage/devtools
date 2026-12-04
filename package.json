@@ -1,6 +1,6 @@
 {
   "name": "@ankhorage/devtools",
-  "version": "2.13.0",
+  "version": "2.13.4",
   "description": "Shared tooling, repository automation, and agent standards for Ankhorage TypeScript projects",
   "license": "MIT",
   "homepage": "https://github.com/ankhorage/devtools#readme",
@@ -542,9 +542,9 @@
   "dependencies": {
     "@ankhorage/apm": "^0.8.15",
     "@ankhorage/capability": "^0.2.3",
-    "@ankhorage/contracts": "^28.0.0",
+    "@ankhorage/contracts": "^28.1.0",
     "@ankhorage/project-detector": "^0.3.6",
-    "@ankhorage/repository": "^0.13.0",
+    "@ankhorage/repository": "^0.14.1",
     "@ankhorage/rules-repository": "^0.6.2",
     "@ankhorage/utility": "^0.5.5",
     "@changesets/cli": "^3.1.0",
@@ -569,7 +569,7 @@
   },
   "devDependencies": {
     "@ankhorage/ankh": "^0.13.7",
-    "@ankhorage/doctor": "0.15.29",
+    "@ankhorage/doctor": "0.15.30",
     "@ankhorage/paradox": "^0.7.0",
     "@techstark/opencv-js": "^5.0.0-release.1",
     "@types/bun": "^1.4.5",

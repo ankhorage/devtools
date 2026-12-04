@@ -53,6 +53,31 @@ test('preserves existing metadata, supports deterministic dry-run, and handles n
   expect(output.join('')).toContain('metadata/repository.json');
 });
 
+test('accepts complete explicit dry-run metadata without creating the planned file', async () => {
+  const target = await createTargetAsync(false);
+  const output: string[] = [];
+
+  const result = await runRepositoryMetadataCommandAsync(
+    'init',
+    [
+      '--dry-run',
+      '--kind',
+      'tooling',
+      '--title',
+      'Fixture tooling',
+      '--summary',
+      'Provides deterministic fixture tooling.',
+      '--purpose',
+      'Verify planned metadata validation.',
+    ],
+    context(target, output),
+  );
+
+  expect(result.exitCode).toBe(0);
+  expect(await Bun.file(join(target, 'metadata/repository.json')).exists()).toBe(false);
+  expect(output.join('')).toContain('✓ metadata/repository.json current');
+});
+
 test('preserves invalid partial metadata while reporting it without network access or enforcement', async () => {
   const target = await createTargetAsync(true);
   const output: string[] = [];

@@ -18,7 +18,7 @@
     {
       "id": "npm",
       "label": "npm",
-      "value": "v2.13.0",
+      "value": "v2.13.4",
       "color": "cb3837"
     },
     {
@@ -262,6 +262,7 @@
         "src/features/repository-bootstrap/bootstrapFiles.ts",
         "src/features/repository-bootstrap/initializeBootstrapChangesetsAsync.ts",
         "src/features/repository-bootstrap/planBootstrapManifest.ts",
+        "src/features/repository-bootstrap/publishBootstrapRepositoryAsync.ts",
         "src/features/repository-bootstrap/resolveBootstrapReleaseProfile.ts",
         "src/features/repository-bootstrap/runBootstrapScriptsAsync.ts",
         "src/features/repository-metadata/application/runRepositoryMetadataCommandAsync.ts",
@@ -608,6 +609,26 @@
       ]
     },
     {
+      "path": "src/features/repository-bootstrap/publishBootstrapRepositoryAsync.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/features/build-targets/application/resolveBuildTargetManagedFilesAsync.ts",
+        "src/features/repository-bootstrap/bootstrapFiles.ts",
+        "src/tools/agents/index.ts",
+        "src/tools/eslint/managed.ts",
+        "src/tools/gitignore/index.ts",
+        "src/tools/knip/managed.ts",
+        "src/tools/package/index.ts",
+        "src/tools/prettier/managed.ts",
+        "src/tools/skills/managed.ts",
+        "src/tools/vscode/index.ts",
+        "src/tools/workflows/index.ts"
+      ],
+      "exports": [
+        "publishBootstrapRepositoryAsync"
+      ]
+    },
+    {
       "path": "src/features/repository-bootstrap/resolveBootstrapReleaseProfile.ts",
       "isEntrypoint": false,
       "dependencies": [],
@@ -619,7 +640,9 @@
     {
       "path": "src/features/repository-bootstrap/runBootstrapScriptsAsync.ts",
       "isEntrypoint": false,
-      "dependencies": [],
+      "dependencies": [
+        "src/tools/workflows/readCurrentDoctorVersion.ts"
+      ],
       "exports": [
         "runBootstrapScriptsAsync"
       ]
@@ -2277,7 +2300,18 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/cli/commands/init.ts",
-        "line": 63,
+        "line": 69,
+        "column": 1
+      }
+    },
+    {
+      "name": "resolveInitOperations",
+      "description": "Resolve bootstrap operations outside the command's validation flow.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/cli/commands/init.ts",
+        "line": 119,
         "column": 1
       }
     },
@@ -2288,7 +2322,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/cli/commands/init.ts",
-        "line": 104,
+        "line": 130,
         "column": 1
       }
     },
@@ -2299,7 +2333,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/cli/commands/init.ts",
-        "line": 145,
+        "line": 171,
         "column": 1
       }
     },
@@ -2310,7 +2344,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/cli/commands/init.ts",
-        "line": 150,
+        "line": 175,
         "column": 1
       }
     },
@@ -2321,7 +2355,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/cli/commands/init.ts",
-        "line": 159,
+        "line": 184,
         "column": 1
       }
     },
@@ -2332,29 +2366,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/cli/commands/init.ts",
-        "line": 190,
-        "column": 1
-      }
-    },
-    {
-      "name": "reconcileRepositoryAsync",
-      "description": "Reconcile an explicitly requested GitHub remote through Repository's released public API.",
-      "see": [],
-      "security": [],
-      "sourceLocation": {
-        "filePath": "src/cli/commands/init.ts",
-        "line": 201,
-        "column": 1
-      }
-    },
-    {
-      "name": "repositoryName",
-      "description": "Derive a GitHub owner/name only from the standard authored repository URL.",
-      "see": [],
-      "security": [],
-      "sourceLocation": {
-        "filePath": "src/cli/commands/init.ts",
-        "line": 224,
+        "line": 215,
         "column": 1
       }
     },
@@ -2365,7 +2377,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/cli/commands/init.ts",
-        "line": 231,
+        "line": 226,
         "column": 1
       }
     },
@@ -2376,7 +2388,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/cli/commands/init.ts",
-        "line": 257,
+        "line": 252,
         "column": 1
       }
     },
@@ -2387,7 +2399,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/cli/commands/init.ts",
-        "line": 264,
+        "line": 259,
         "column": 1
       }
     },
@@ -2398,7 +2410,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/cli/commands/init.ts",
-        "line": 289,
+        "line": 284,
         "column": 1
       }
     },
@@ -2409,7 +2421,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/cli/commands/init.ts",
-        "line": 296,
+        "line": 291,
         "column": 1
       }
     },
@@ -2420,7 +2432,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/cli/commands/init.ts",
-        "line": 306,
+        "line": 301,
         "column": 1
       }
     },
@@ -3630,7 +3642,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/repository-bootstrap/bootstrapFiles.ts",
-        "line": 69,
+        "line": 81,
         "column": 1
       }
     },
@@ -3652,7 +3664,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/repository-bootstrap/planBootstrapManifest.ts",
-        "line": 12,
+        "line": 14,
         "column": 1
       }
     },
@@ -3663,7 +3675,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/repository-bootstrap/planBootstrapManifest.ts",
-        "line": 63,
+        "line": 65,
         "column": 1
       }
     },
@@ -3674,7 +3686,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/repository-bootstrap/planBootstrapManifest.ts",
-        "line": 79,
+        "line": 81,
         "column": 1
       }
     },
@@ -3685,7 +3697,73 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/repository-bootstrap/planBootstrapManifest.ts",
-        "line": 101,
+        "line": 103,
+        "column": 1
+      }
+    },
+    {
+      "name": "publishBootstrapRepositoryAsync",
+      "description": "Natively publish exact validated bootstrap artifacts after an opt-in GitHub reconciliation.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/repository-bootstrap/publishBootstrapRepositoryAsync.ts",
+        "line": 49,
+        "column": 1
+      }
+    },
+    {
+      "name": "assertPublicationAuthorization",
+      "description": "Validate all requested GitHub mutations before invoking either GitHub operation.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/repository-bootstrap/publishBootstrapRepositoryAsync.ts",
+        "line": 83,
+        "column": 1
+      }
+    },
+    {
+      "name": "resolveRepository",
+      "description": "Resolve one optional explicit GitHub target without inventing repository identity.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/repository-bootstrap/publishBootstrapRepositoryAsync.ts",
+        "line": 103,
+        "column": 1
+      }
+    },
+    {
+      "name": "repositoryName",
+      "description": "Resolve the GitHub repository identity only from the standard authored manifest URL.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/repository-bootstrap/publishBootstrapRepositoryAsync.ts",
+        "line": 116,
+        "column": 1
+      }
+    },
+    {
+      "name": "listInitialPublicationPathsAsync",
+      "description": "List exact managed files and known artifacts written by completed bootstrap validation.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/repository-bootstrap/publishBootstrapRepositoryAsync.ts",
+        "line": 123,
+        "column": 1
+      }
+    },
+    {
+      "name": "isRegularFileAsync",
+      "description": "Accept one exact regular file without recursively authorizing a directory or symbolic link.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/repository-bootstrap/publishBootstrapRepositoryAsync.ts",
+        "line": 158,
         "column": 1
       }
     },
@@ -3702,12 +3780,12 @@
     },
     {
       "name": "runBootstrapScriptsAsync",
-      "description": "Generate documentation and format a materialized standalone package in canonical order.",
+      "description": "Materialize and validate a standalone package before an optional initial Git publication.",
       "see": [],
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/repository-bootstrap/runBootstrapScriptsAsync.ts",
-        "line": 4,
+        "line": 6,
         "column": 1
       }
     },
@@ -3718,7 +3796,29 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/repository-bootstrap/runBootstrapScriptsAsync.ts",
-        "line": 11,
+        "line": 35,
+        "column": 1
+      }
+    },
+    {
+      "name": "runCanonicalValidationAsync",
+      "description": "Run a canonical package-provided validation command without trusting an authored script alias.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/repository-bootstrap/runBootstrapScriptsAsync.ts",
+        "line": 40,
+        "column": 1
+      }
+    },
+    {
+      "name": "runBunCommandAsync",
+      "description": "Run one Bun command and preserve its direct output and failure status.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/repository-bootstrap/runBootstrapScriptsAsync.ts",
+        "line": 48,
         "column": 1
       }
     },
@@ -3993,7 +4093,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/repository-metadata/application/runRepositoryMetadataCommandAsync.ts",
-        "line": 56,
+        "line": 61,
         "column": 1
       }
     },
@@ -4004,7 +4104,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/repository-metadata/application/runRepositoryMetadataCommandAsync.ts",
-        "line": 92,
+        "line": 97,
         "column": 1
       }
     },
@@ -4015,7 +4115,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/repository-metadata/application/runRepositoryMetadataCommandAsync.ts",
-        "line": 99,
+        "line": 104,
         "column": 1
       }
     },
@@ -4026,7 +4126,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/repository-metadata/application/runRepositoryMetadataCommandAsync.ts",
-        "line": 111,
+        "line": 116,
         "column": 1
       }
     },
@@ -4037,7 +4137,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/repository-metadata/application/runRepositoryMetadataCommandAsync.ts",
-        "line": 116,
+        "line": 121,
         "column": 1
       }
     },
@@ -4048,7 +4148,18 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/repository-metadata/application/runRepositoryMetadataCommandAsync.ts",
-        "line": 132,
+        "line": 135,
+        "column": 1
+      }
+    },
+    {
+      "name": "isRepositoryMetadataKind",
+      "description": "Recognize the complete authored repository profile vocabulary before simulating a dry run.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/repository-metadata/application/runRepositoryMetadataCommandAsync.ts",
+        "line": 158,
         "column": 1
       }
     },
@@ -4059,7 +4170,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/repository-metadata/application/runRepositoryMetadataCommandAsync.ts",
-        "line": 147,
+        "line": 172,
         "column": 1
       }
     },
@@ -4070,7 +4181,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/repository-metadata/application/runRepositoryMetadataCommandAsync.ts",
-        "line": 155,
+        "line": 180,
         "column": 1
       }
     },
@@ -4081,7 +4192,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/repository-metadata/application/runRepositoryMetadataCommandAsync.ts",
-        "line": 164,
+        "line": 189,
         "column": 1
       }
     },
@@ -4092,7 +4203,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/repository-metadata/application/runRepositoryMetadataCommandAsync.ts",
-        "line": 180,
+        "line": 205,
         "column": 1
       }
     },
@@ -4103,7 +4214,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/repository-metadata/application/runRepositoryMetadataCommandAsync.ts",
-        "line": 188,
+        "line": 213,
         "column": 1
       }
     },
@@ -7365,6 +7476,11 @@
       },
       {
         "fromPath": "src/cli/commands/init.ts",
+        "toPath": "src/features/repository-bootstrap/publishBootstrapRepositoryAsync.ts",
+        "sourcePath": "src/cli/commands/init.ts"
+      },
+      {
+        "fromPath": "src/cli/commands/init.ts",
         "toPath": "src/features/repository-bootstrap/resolveBootstrapReleaseProfile.ts",
         "sourcePath": "src/cli/commands/init.ts"
       },
@@ -7422,6 +7538,66 @@
         "fromPath": "src/features/repository-bootstrap/initializeBootstrapChangesetsAsync.ts",
         "toPath": "src/features/managed-files/managedFiles.ts",
         "sourcePath": "src/features/repository-bootstrap/initializeBootstrapChangesetsAsync.ts"
+      },
+      {
+        "fromPath": "src/features/repository-bootstrap/publishBootstrapRepositoryAsync.ts",
+        "toPath": "src/tools/agents/index.ts",
+        "sourcePath": "src/features/repository-bootstrap/publishBootstrapRepositoryAsync.ts"
+      },
+      {
+        "fromPath": "src/features/repository-bootstrap/publishBootstrapRepositoryAsync.ts",
+        "toPath": "src/tools/eslint/managed.ts",
+        "sourcePath": "src/features/repository-bootstrap/publishBootstrapRepositoryAsync.ts"
+      },
+      {
+        "fromPath": "src/features/repository-bootstrap/publishBootstrapRepositoryAsync.ts",
+        "toPath": "src/tools/gitignore/index.ts",
+        "sourcePath": "src/features/repository-bootstrap/publishBootstrapRepositoryAsync.ts"
+      },
+      {
+        "fromPath": "src/features/repository-bootstrap/publishBootstrapRepositoryAsync.ts",
+        "toPath": "src/tools/knip/managed.ts",
+        "sourcePath": "src/features/repository-bootstrap/publishBootstrapRepositoryAsync.ts"
+      },
+      {
+        "fromPath": "src/features/repository-bootstrap/publishBootstrapRepositoryAsync.ts",
+        "toPath": "src/tools/package/index.ts",
+        "sourcePath": "src/features/repository-bootstrap/publishBootstrapRepositoryAsync.ts"
+      },
+      {
+        "fromPath": "src/features/repository-bootstrap/publishBootstrapRepositoryAsync.ts",
+        "toPath": "src/tools/prettier/managed.ts",
+        "sourcePath": "src/features/repository-bootstrap/publishBootstrapRepositoryAsync.ts"
+      },
+      {
+        "fromPath": "src/features/repository-bootstrap/publishBootstrapRepositoryAsync.ts",
+        "toPath": "src/tools/skills/managed.ts",
+        "sourcePath": "src/features/repository-bootstrap/publishBootstrapRepositoryAsync.ts"
+      },
+      {
+        "fromPath": "src/features/repository-bootstrap/publishBootstrapRepositoryAsync.ts",
+        "toPath": "src/tools/vscode/index.ts",
+        "sourcePath": "src/features/repository-bootstrap/publishBootstrapRepositoryAsync.ts"
+      },
+      {
+        "fromPath": "src/features/repository-bootstrap/publishBootstrapRepositoryAsync.ts",
+        "toPath": "src/tools/workflows/index.ts",
+        "sourcePath": "src/features/repository-bootstrap/publishBootstrapRepositoryAsync.ts"
+      },
+      {
+        "fromPath": "src/features/repository-bootstrap/publishBootstrapRepositoryAsync.ts",
+        "toPath": "src/features/build-targets/application/resolveBuildTargetManagedFilesAsync.ts",
+        "sourcePath": "src/features/repository-bootstrap/publishBootstrapRepositoryAsync.ts"
+      },
+      {
+        "fromPath": "src/features/repository-bootstrap/publishBootstrapRepositoryAsync.ts",
+        "toPath": "src/features/repository-bootstrap/bootstrapFiles.ts",
+        "sourcePath": "src/features/repository-bootstrap/publishBootstrapRepositoryAsync.ts"
+      },
+      {
+        "fromPath": "src/features/repository-bootstrap/runBootstrapScriptsAsync.ts",
+        "toPath": "src/tools/workflows/readCurrentDoctorVersion.ts",
+        "sourcePath": "src/features/repository-bootstrap/runBootstrapScriptsAsync.ts"
       },
       {
         "fromPath": "src/tools/agents/index.ts",
@@ -8810,6 +8986,12 @@
       },
       {
         "fromSymbol": "init",
+        "toSymbol": "resolveInitOperations",
+        "callExpression": "resolveInitOperations",
+        "sourcePath": "src/cli/commands/init.ts"
+      },
+      {
+        "fromSymbol": "init",
         "toSymbol": "parseBootstrapArgumentsAsync",
         "callExpression": "parseBootstrapArgumentsAsync",
         "sourcePath": "src/cli/commands/init.ts"
@@ -8859,7 +9041,7 @@
       {
         "fromSymbol": "init",
         "toSymbol": "runRepositoryMetadataCommandAsync",
-        "callExpression": "runRepositoryMetadataCommandAsync",
+        "callExpression": "operations.runRepositoryMetadataCommandAsync",
         "sourcePath": "src/cli/commands/init.ts"
       },
       {
@@ -8871,19 +9053,19 @@
       {
         "fromSymbol": "init",
         "toSymbol": "runRepositoryCommand",
-        "callExpression": "runRepositoryCommand",
+        "callExpression": "operations.runRepositoryCommand",
         "sourcePath": "src/cli/commands/init.ts"
       },
       {
         "fromSymbol": "init",
         "toSymbol": "runBootstrapScriptsAsync",
-        "callExpression": "runBootstrapScriptsAsync",
+        "callExpression": "operations.runBootstrapScriptsAsync",
         "sourcePath": "src/cli/commands/init.ts"
       },
       {
         "fromSymbol": "init",
-        "toSymbol": "reconcileRepositoryAsync",
-        "callExpression": "reconcileRepositoryAsync",
+        "toSymbol": "publishBootstrapRepositoryAsync",
+        "callExpression": "operations.publishBootstrapRepositoryAsync",
         "sourcePath": "src/cli/commands/init.ts"
       },
       {
@@ -8968,24 +9150,6 @@
         "fromSymbol": "collectBootstrapInputsAsync",
         "toSymbol": "createInterface",
         "callExpression": "createInterface",
-        "sourcePath": "src/cli/commands/init.ts"
-      },
-      {
-        "fromSymbol": "reconcileRepositoryAsync",
-        "toSymbol": "repositoryName",
-        "callExpression": "repositoryName",
-        "sourcePath": "src/cli/commands/init.ts"
-      },
-      {
-        "fromSymbol": "reconcileRepositoryAsync",
-        "toSymbol": "reconcileGitHubRepositoryAsync",
-        "callExpression": "reconcileGitHubRepositoryAsync",
-        "sourcePath": "src/cli/commands/init.ts"
-      },
-      {
-        "fromSymbol": "repositoryName",
-        "toSymbol": "isRecord",
-        "callExpression": "isRecord",
         "sourcePath": "src/cli/commands/init.ts"
       },
       {
@@ -9457,9 +9621,117 @@
         "sourcePath": "src/features/repository-bootstrap/planBootstrapManifest.ts"
       },
       {
+        "fromSymbol": "publishBootstrapRepositoryAsync",
+        "toSymbol": "assertPublicationAuthorization",
+        "callExpression": "assertPublicationAuthorization",
+        "sourcePath": "src/features/repository-bootstrap/publishBootstrapRepositoryAsync.ts"
+      },
+      {
+        "fromSymbol": "publishBootstrapRepositoryAsync",
+        "toSymbol": "reconcile",
+        "callExpression": "reconcile",
+        "sourcePath": "src/features/repository-bootstrap/publishBootstrapRepositoryAsync.ts"
+      },
+      {
+        "fromSymbol": "publishBootstrapRepositoryAsync",
+        "toSymbol": "listInitialPublicationPathsAsync",
+        "callExpression": "listInitialPublicationPathsAsync",
+        "sourcePath": "src/features/repository-bootstrap/publishBootstrapRepositoryAsync.ts"
+      },
+      {
+        "fromSymbol": "publishBootstrapRepositoryAsync",
+        "toSymbol": "publish",
+        "callExpression": "publish",
+        "sourcePath": "src/features/repository-bootstrap/publishBootstrapRepositoryAsync.ts"
+      },
+      {
+        "fromSymbol": "assertPublicationAuthorization",
+        "toSymbol": "resolveRepository",
+        "callExpression": "resolveRepository",
+        "sourcePath": "src/features/repository-bootstrap/publishBootstrapRepositoryAsync.ts"
+      },
+      {
+        "fromSymbol": "resolveRepository",
+        "toSymbol": "repositoryName",
+        "callExpression": "repositoryName",
+        "sourcePath": "src/features/repository-bootstrap/publishBootstrapRepositoryAsync.ts"
+      },
+      {
+        "fromSymbol": "repositoryName",
+        "toSymbol": "isRecord",
+        "callExpression": "isRecord",
+        "sourcePath": "src/features/repository-bootstrap/publishBootstrapRepositoryAsync.ts"
+      },
+      {
+        "fromSymbol": "listInitialPublicationPathsAsync",
+        "toSymbol": "getKnipManagedFiles",
+        "callExpression": "getKnipManagedFiles",
+        "sourcePath": "src/features/repository-bootstrap/publishBootstrapRepositoryAsync.ts"
+      },
+      {
+        "fromSymbol": "listInitialPublicationPathsAsync",
+        "toSymbol": "resolveBuildTargetManagedFilesAsync",
+        "callExpression": "resolveBuildTargetManagedFilesAsync",
+        "sourcePath": "src/features/repository-bootstrap/publishBootstrapRepositoryAsync.ts"
+      },
+      {
+        "fromSymbol": "listInitialPublicationPathsAsync",
+        "toSymbol": "inspectManagedSkills",
+        "callExpression": "inspectManagedSkills",
+        "sourcePath": "src/features/repository-bootstrap/publishBootstrapRepositoryAsync.ts"
+      },
+      {
+        "fromSymbol": "listInitialPublicationPathsAsync",
+        "toSymbol": "readCurrentDevtoolsVersion",
+        "callExpression": "readCurrentDevtoolsVersion",
+        "sourcePath": "src/features/repository-bootstrap/publishBootstrapRepositoryAsync.ts"
+      },
+      {
+        "fromSymbol": "src/features/repository-bootstrap/publishBootstrapRepositoryAsync.ts",
+        "toSymbol": "isRegularFileAsync",
+        "callExpression": "isRegularFileAsync",
+        "sourcePath": "src/features/repository-bootstrap/publishBootstrapRepositoryAsync.ts"
+      },
+      {
+        "fromSymbol": "isRegularFileAsync",
+        "toSymbol": "lstat",
+        "callExpression": "lstat",
+        "sourcePath": "src/features/repository-bootstrap/publishBootstrapRepositoryAsync.ts"
+      },
+      {
+        "fromSymbol": "isRegularFileAsync",
+        "toSymbol": "resolve",
+        "callExpression": "resolve",
+        "sourcePath": "src/features/repository-bootstrap/publishBootstrapRepositoryAsync.ts"
+      },
+      {
         "fromSymbol": "runBootstrapScriptsAsync",
         "toSymbol": "runBunScriptAsync",
         "callExpression": "runBunScriptAsync",
+        "sourcePath": "src/features/repository-bootstrap/runBootstrapScriptsAsync.ts"
+      },
+      {
+        "fromSymbol": "runBootstrapScriptsAsync",
+        "toSymbol": "runCanonicalValidationAsync",
+        "callExpression": "runCanonicalValidationAsync",
+        "sourcePath": "src/features/repository-bootstrap/runBootstrapScriptsAsync.ts"
+      },
+      {
+        "fromSymbol": "runBootstrapScriptsAsync",
+        "toSymbol": "readCurrentDoctorVersion",
+        "callExpression": "readCurrentDoctorVersion",
+        "sourcePath": "src/features/repository-bootstrap/runBootstrapScriptsAsync.ts"
+      },
+      {
+        "fromSymbol": "runBunScriptAsync",
+        "toSymbol": "runBunCommandAsync",
+        "callExpression": "runBunCommandAsync",
+        "sourcePath": "src/features/repository-bootstrap/runBootstrapScriptsAsync.ts"
+      },
+      {
+        "fromSymbol": "runCanonicalValidationAsync",
+        "toSymbol": "runBunCommandAsync",
+        "callExpression": "runBunCommandAsync",
         "sourcePath": "src/features/repository-bootstrap/runBootstrapScriptsAsync.ts"
       },
       {
@@ -12392,6 +12664,12 @@
       },
       {
         "fromSymbol": "initializeMetadataAsync",
+        "toSymbol": "metadataTemplateAsync",
+        "callExpression": "metadataTemplateAsync",
+        "sourcePath": "src/features/repository-metadata/application/runRepositoryMetadataCommandAsync.ts"
+      },
+      {
+        "fromSymbol": "initializeMetadataAsync",
         "toSymbol": "mkdir",
         "callExpression": "mkdir",
         "sourcePath": "src/features/repository-metadata/application/runRepositoryMetadataCommandAsync.ts"
@@ -12409,15 +12687,15 @@
         "sourcePath": "src/features/repository-metadata/application/runRepositoryMetadataCommandAsync.ts"
       },
       {
-        "fromSymbol": "initializeMetadataAsync",
-        "toSymbol": "metadataTemplateAsync",
-        "callExpression": "metadataTemplateAsync",
+        "fromSymbol": "metadataTemplateAsync",
+        "toSymbol": "readManifestAsync",
+        "callExpression": "readManifestAsync",
         "sourcePath": "src/features/repository-metadata/application/runRepositoryMetadataCommandAsync.ts"
       },
       {
         "fromSymbol": "metadataTemplateAsync",
-        "toSymbol": "readManifestAsync",
-        "callExpression": "readManifestAsync",
+        "toSymbol": "isRepositoryMetadataKind",
+        "callExpression": "isRepositoryMetadataKind",
         "sourcePath": "src/features/repository-metadata/application/runRepositoryMetadataCommandAsync.ts"
       },
       {

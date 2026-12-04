@@ -150,7 +150,7 @@
   </li><li>
     <button class="nav-button" type="button" data-target="src/cli/commands/init.ts">
       src/cli/commands/init.ts
-      <small>14 functions</small>
+      <small>13 functions</small>
     </button>
   </li><li>
     <button class="nav-button" type="button" data-target="src/cli/commands/metadata/runMetadataCommandAsync.ts">
@@ -288,6 +288,11 @@
       <small>4 functions</small>
     </button>
   </li><li>
+    <button class="nav-button" type="button" data-target="src/features/repository-bootstrap/publishBootstrapRepositoryAsync.ts">
+      src/features/repository-bootstrap/publishBootstrapRepositoryAsync.ts
+      <small>6 functions</small>
+    </button>
+  </li><li>
     <button class="nav-button" type="button" data-target="src/features/repository-bootstrap/resolveBootstrapReleaseProfile.ts">
       src/features/repository-bootstrap/resolveBootstrapReleaseProfile.ts
       <small>1 function</small>
@@ -295,7 +300,7 @@
   </li><li>
     <button class="nav-button" type="button" data-target="src/features/repository-bootstrap/runBootstrapScriptsAsync.ts">
       src/features/repository-bootstrap/runBootstrapScriptsAsync.ts
-      <small>2 functions</small>
+      <small>4 functions</small>
     </button>
   </li><li>
     <button class="nav-button" type="button" data-target="src/features/repository-metadata/application/readRepositoryMetadataFactAsync.ts">
@@ -305,7 +310,7 @@
   </li><li>
     <button class="nav-button" type="button" data-target="src/features/repository-metadata/application/runRepositoryMetadataCommandAsync.ts">
       src/features/repository-metadata/application/runRepositoryMetadataCommandAsync.ts
-      <small>12 functions</small>
+      <small>13 functions</small>
     </button>
   </li><li>
     <button class="nav-button" type="button" data-target="src/features/structure-descriptor-generation/adapters/outbound/createStructureGenerationWorkspacePort.ts">
@@ -569,7 +574,7 @@
       <div class="summary">
         <div><strong>20</strong><span class="muted">public exports</span></div>
         <div><strong>0</strong><span class="muted">components</span></div>
-        <div><strong>105</strong><span class="muted">modules</span></div>
+        <div><strong>106</strong><span class="muted">modules</span></div>
         <div><strong>5</strong><span class="muted">entrypoints</span></div>
       </div>
       <h3>Entrypoints</h3>
@@ -681,10 +686,10 @@
     <p class="muted">Referenced module</p>
     <p><strong>Dependencies:</strong> <code>src/cli/commands/apm/runApmReleaseCommandAsync.ts</code>, <code>src/types/provider-command.ts</code></p>
     <p><strong>Exports:</strong> <code>validate</code></p>
-  </article><article class="item" data-search="src/cli/commands/init.ts src/cli/commands.ts src/cli/runRepositoryCommand.ts src/features/managed-files/managedFiles.ts src/features/repository-bootstrap/bootstrapFiles.ts src/features/repository-bootstrap/initializeBootstrapChangesetsAsync.ts src/features/repository-bootstrap/planBootstrapManifest.ts src/features/repository-bootstrap/resolveBootstrapReleaseProfile.ts src/features/repository-bootstrap/runBootstrapScriptsAsync.ts src/features/repository-metadata/application/runRepositoryMetadataCommandAsync.ts src/tools/package/index.ts src/tools/package/readPackageManifestAsync.ts src/types/provider-command.ts init">
+  </article><article class="item" data-search="src/cli/commands/init.ts src/cli/commands.ts src/cli/runRepositoryCommand.ts src/features/managed-files/managedFiles.ts src/features/repository-bootstrap/bootstrapFiles.ts src/features/repository-bootstrap/initializeBootstrapChangesetsAsync.ts src/features/repository-bootstrap/planBootstrapManifest.ts src/features/repository-bootstrap/publishBootstrapRepositoryAsync.ts src/features/repository-bootstrap/resolveBootstrapReleaseProfile.ts src/features/repository-bootstrap/runBootstrapScriptsAsync.ts src/features/repository-metadata/application/runRepositoryMetadataCommandAsync.ts src/tools/package/index.ts src/tools/package/readPackageManifestAsync.ts src/types/provider-command.ts init">
     <h3>src/cli/commands/init.ts</h3>
     <p class="muted">Referenced module</p>
-    <p><strong>Dependencies:</strong> <code>src/cli/commands.ts</code>, <code>src/cli/runRepositoryCommand.ts</code>, <code>src/features/managed-files/managedFiles.ts</code>, <code>src/features/repository-bootstrap/bootstrapFiles.ts</code>, <code>src/features/repository-bootstrap/initializeBootstrapChangesetsAsync.ts</code>, <code>src/features/repository-bootstrap/planBootstrapManifest.ts</code>, <code>src/features/repository-bootstrap/resolveBootstrapReleaseProfile.ts</code>, <code>src/features/repository-bootstrap/runBootstrapScriptsAsync.ts</code>, <code>src/features/repository-metadata/application/runRepositoryMetadataCommandAsync.ts</code>, <code>src/tools/package/index.ts</code>, <code>src/tools/package/readPackageManifestAsync.ts</code>, <code>src/types/provider-command.ts</code></p>
+    <p><strong>Dependencies:</strong> <code>src/cli/commands.ts</code>, <code>src/cli/runRepositoryCommand.ts</code>, <code>src/features/managed-files/managedFiles.ts</code>, <code>src/features/repository-bootstrap/bootstrapFiles.ts</code>, <code>src/features/repository-bootstrap/initializeBootstrapChangesetsAsync.ts</code>, <code>src/features/repository-bootstrap/planBootstrapManifest.ts</code>, <code>src/features/repository-bootstrap/publishBootstrapRepositoryAsync.ts</code>, <code>src/features/repository-bootstrap/resolveBootstrapReleaseProfile.ts</code>, <code>src/features/repository-bootstrap/runBootstrapScriptsAsync.ts</code>, <code>src/features/repository-metadata/application/runRepositoryMetadataCommandAsync.ts</code>, <code>src/tools/package/index.ts</code>, <code>src/tools/package/readPackageManifestAsync.ts</code>, <code>src/types/provider-command.ts</code></p>
     <p><strong>Exports:</strong> <code>init</code></p>
   </article><article class="item" data-search="src/cli/commands/metadata/runMetadataCommandAsync.ts src/features/repository-metadata/application/runRepositoryMetadataCommandAsync.ts src/types/provider-command.ts runMetadataCommandAsync">
     <h3>src/cli/commands/metadata/runMetadataCommandAsync.ts</h3>
@@ -826,15 +831,20 @@
     <p class="muted">Referenced module</p>
     <p><strong>Dependencies:</strong> <span class="empty">None</span></p>
     <p><strong>Exports:</strong> <code>planBootstrapManifest</code></p>
+  </article><article class="item" data-search="src/features/repository-bootstrap/publishBootstrapRepositoryAsync.ts src/features/build-targets/application/resolveBuildTargetManagedFilesAsync.ts src/features/repository-bootstrap/bootstrapFiles.ts src/tools/agents/index.ts src/tools/eslint/managed.ts src/tools/gitignore/index.ts src/tools/knip/managed.ts src/tools/package/index.ts src/tools/prettier/managed.ts src/tools/skills/managed.ts src/tools/vscode/index.ts src/tools/workflows/index.ts publishBootstrapRepositoryAsync">
+    <h3>src/features/repository-bootstrap/publishBootstrapRepositoryAsync.ts</h3>
+    <p class="muted">Referenced module</p>
+    <p><strong>Dependencies:</strong> <code>src/features/build-targets/application/resolveBuildTargetManagedFilesAsync.ts</code>, <code>src/features/repository-bootstrap/bootstrapFiles.ts</code>, <code>src/tools/agents/index.ts</code>, <code>src/tools/eslint/managed.ts</code>, <code>src/tools/gitignore/index.ts</code>, <code>src/tools/knip/managed.ts</code>, <code>src/tools/package/index.ts</code>, <code>src/tools/prettier/managed.ts</code>, <code>src/tools/skills/managed.ts</code>, <code>src/tools/vscode/index.ts</code>, <code>src/tools/workflows/index.ts</code></p>
+    <p><strong>Exports:</strong> <code>publishBootstrapRepositoryAsync</code></p>
   </article><article class="item" data-search="src/features/repository-bootstrap/resolveBootstrapReleaseProfile.ts BootstrapReleaseProfile resolveBootstrapReleaseProfile">
     <h3>src/features/repository-bootstrap/resolveBootstrapReleaseProfile.ts</h3>
     <p class="muted">Referenced module</p>
     <p><strong>Dependencies:</strong> <span class="empty">None</span></p>
     <p><strong>Exports:</strong> <code>BootstrapReleaseProfile</code>, <code>resolveBootstrapReleaseProfile</code></p>
-  </article><article class="item" data-search="src/features/repository-bootstrap/runBootstrapScriptsAsync.ts runBootstrapScriptsAsync">
+  </article><article class="item" data-search="src/features/repository-bootstrap/runBootstrapScriptsAsync.ts src/tools/workflows/readCurrentDoctorVersion.ts runBootstrapScriptsAsync">
     <h3>src/features/repository-bootstrap/runBootstrapScriptsAsync.ts</h3>
     <p class="muted">Referenced module</p>
-    <p><strong>Dependencies:</strong> <span class="empty">None</span></p>
+    <p><strong>Dependencies:</strong> <code>src/tools/workflows/readCurrentDoctorVersion.ts</code></p>
     <p><strong>Exports:</strong> <code>runBootstrapScriptsAsync</code></p>
   </article><article class="item" data-search="src/features/repository-metadata/application/readRepositoryMetadataFactAsync.ts readRepositoryMetadataFactAsync RepositoryMetadataFact">
     <h3>src/features/repository-metadata/application/readRepositoryMetadataFactAsync.ts</h3>
@@ -1878,6 +1888,7 @@ lifecycle scripts. expectedIntegrity rejects a stale candidate before any owner 
   module_src_cli_commands_init_ts --&gt; module_src_features_repository_bootstrap_bootstrapFiles_ts
   module_src_cli_commands_init_ts --&gt; module_src_features_repository_bootstrap_initializeBootstrapChangesetsAsync_ts
   module_src_cli_commands_init_ts --&gt; module_src_features_repository_bootstrap_planBootstrapManifest_ts
+  module_src_cli_commands_init_ts --&gt; module_src_features_repository_bootstrap_publishBootstrapRepositoryAsync_ts
   module_src_cli_commands_init_ts --&gt; module_src_features_repository_bootstrap_resolveBootstrapReleaseProfile_ts
   module_src_cli_commands_init_ts --&gt; module_src_features_repository_bootstrap_runBootstrapScriptsAsync_ts
   module_src_cli_commands_init_ts --&gt; module_src_features_repository_metadata_application_runRepositoryMetadataCommandAsync_ts
@@ -2005,10 +2016,24 @@ lifecycle scripts. expectedIntegrity rejects a stale candidate before any owner 
   module_src_features_repository_bootstrap_initializeBootstrapChangesetsAsync_ts --&gt; module_src_features_managed_files_managedFiles_ts
   module_src_features_repository_bootstrap_planBootstrapManifest_ts[&quot;src/features/repository-bootstrap/planBootstrapManifest.ts&quot;]
   package__ankhorage_devtools -.-&gt; module_src_features_repository_bootstrap_planBootstrapManifest_ts
+  module_src_features_repository_bootstrap_publishBootstrapRepositoryAsync_ts[&quot;src/features/repository-bootstrap/publishBootstrapRepositoryAsync.ts&quot;]
+  package__ankhorage_devtools -.-&gt; module_src_features_repository_bootstrap_publishBootstrapRepositoryAsync_ts
+  module_src_features_repository_bootstrap_publishBootstrapRepositoryAsync_ts --&gt; module_src_features_build_targets_application_resolveBuildTargetManagedFilesAsync_ts
+  module_src_features_repository_bootstrap_publishBootstrapRepositoryAsync_ts --&gt; module_src_features_repository_bootstrap_bootstrapFiles_ts
+  module_src_features_repository_bootstrap_publishBootstrapRepositoryAsync_ts --&gt; module_src_tools_agents_index_ts
+  module_src_features_repository_bootstrap_publishBootstrapRepositoryAsync_ts --&gt; module_src_tools_eslint_managed_ts
+  module_src_features_repository_bootstrap_publishBootstrapRepositoryAsync_ts --&gt; module_src_tools_gitignore_index_ts
+  module_src_features_repository_bootstrap_publishBootstrapRepositoryAsync_ts --&gt; module_src_tools_knip_managed_ts
+  module_src_features_repository_bootstrap_publishBootstrapRepositoryAsync_ts --&gt; module_src_tools_package_index_ts
+  module_src_features_repository_bootstrap_publishBootstrapRepositoryAsync_ts --&gt; module_src_tools_prettier_managed_ts
+  module_src_features_repository_bootstrap_publishBootstrapRepositoryAsync_ts --&gt; module_src_tools_skills_managed_ts
+  module_src_features_repository_bootstrap_publishBootstrapRepositoryAsync_ts --&gt; module_src_tools_vscode_index_ts
+  module_src_features_repository_bootstrap_publishBootstrapRepositoryAsync_ts --&gt; module_src_tools_workflows_index_ts
   module_src_features_repository_bootstrap_resolveBootstrapReleaseProfile_ts[&quot;src/features/repository-bootstrap/resolveBootstrapReleaseProfile.ts&quot;]
   package__ankhorage_devtools -.-&gt; module_src_features_repository_bootstrap_resolveBootstrapReleaseProfile_ts
   module_src_features_repository_bootstrap_runBootstrapScriptsAsync_ts[&quot;src/features/repository-bootstrap/runBootstrapScriptsAsync.ts&quot;]
   package__ankhorage_devtools -.-&gt; module_src_features_repository_bootstrap_runBootstrapScriptsAsync_ts
+  module_src_features_repository_bootstrap_runBootstrapScriptsAsync_ts --&gt; module_src_tools_workflows_readCurrentDoctorVersion_ts
   module_src_features_repository_metadata_application_readRepositoryMetadataFactAsync_ts[&quot;src/features/repository-metadata/application/readRepositoryMetadataFactAsync.ts&quot;]
   package__ankhorage_devtools -.-&gt; module_src_features_repository_metadata_application_readRepositoryMetadataFactAsync_ts
   module_src_features_repository_metadata_application_runRepositoryMetadataCommandAsync_ts[&quot;src/features/repository-metadata/application/runRepositoryMetadataCommandAsync.ts&quot;]
@@ -2265,6 +2290,7 @@ lifecycle scripts. expectedIntegrity rejects a stale candidate before any owner 
   module_src_cli_commands_init_ts --&gt; module_src_features_repository_bootstrap_bootstrapFiles_ts
   module_src_cli_commands_init_ts --&gt; module_src_features_repository_bootstrap_initializeBootstrapChangesetsAsync_ts
   module_src_cli_commands_init_ts --&gt; module_src_features_repository_bootstrap_planBootstrapManifest_ts
+  module_src_cli_commands_init_ts --&gt; module_src_features_repository_bootstrap_publishBootstrapRepositoryAsync_ts
   module_src_cli_commands_init_ts --&gt; module_src_features_repository_bootstrap_resolveBootstrapReleaseProfile_ts
   module_src_cli_commands_init_ts --&gt; module_src_features_repository_bootstrap_runBootstrapScriptsAsync_ts
   module_src_cli_commands_init_ts --&gt; module_src_features_repository_metadata_application_runRepositoryMetadataCommandAsync_ts
@@ -2392,10 +2418,24 @@ lifecycle scripts. expectedIntegrity rejects a stale candidate before any owner 
   module_src_features_repository_bootstrap_initializeBootstrapChangesetsAsync_ts --&gt; module_src_features_managed_files_managedFiles_ts
   module_src_features_repository_bootstrap_planBootstrapManifest_ts[&quot;src/features/repository-bootstrap/planBootstrapManifest.ts&quot;]
   package__ankhorage_devtools -.-&gt; module_src_features_repository_bootstrap_planBootstrapManifest_ts
+  module_src_features_repository_bootstrap_publishBootstrapRepositoryAsync_ts[&quot;src/features/repository-bootstrap/publishBootstrapRepositoryAsync.ts&quot;]
+  package__ankhorage_devtools -.-&gt; module_src_features_repository_bootstrap_publishBootstrapRepositoryAsync_ts
+  module_src_features_repository_bootstrap_publishBootstrapRepositoryAsync_ts --&gt; module_src_features_build_targets_application_resolveBuildTargetManagedFilesAsync_ts
+  module_src_features_repository_bootstrap_publishBootstrapRepositoryAsync_ts --&gt; module_src_features_repository_bootstrap_bootstrapFiles_ts
+  module_src_features_repository_bootstrap_publishBootstrapRepositoryAsync_ts --&gt; module_src_tools_agents_index_ts
+  module_src_features_repository_bootstrap_publishBootstrapRepositoryAsync_ts --&gt; module_src_tools_eslint_managed_ts
+  module_src_features_repository_bootstrap_publishBootstrapRepositoryAsync_ts --&gt; module_src_tools_gitignore_index_ts
+  module_src_features_repository_bootstrap_publishBootstrapRepositoryAsync_ts --&gt; module_src_tools_knip_managed_ts
+  module_src_features_repository_bootstrap_publishBootstrapRepositoryAsync_ts --&gt; module_src_tools_package_index_ts
+  module_src_features_repository_bootstrap_publishBootstrapRepositoryAsync_ts --&gt; module_src_tools_prettier_managed_ts
+  module_src_features_repository_bootstrap_publishBootstrapRepositoryAsync_ts --&gt; module_src_tools_skills_managed_ts
+  module_src_features_repository_bootstrap_publishBootstrapRepositoryAsync_ts --&gt; module_src_tools_vscode_index_ts
+  module_src_features_repository_bootstrap_publishBootstrapRepositoryAsync_ts --&gt; module_src_tools_workflows_index_ts
   module_src_features_repository_bootstrap_resolveBootstrapReleaseProfile_ts[&quot;src/features/repository-bootstrap/resolveBootstrapReleaseProfile.ts&quot;]
   package__ankhorage_devtools -.-&gt; module_src_features_repository_bootstrap_resolveBootstrapReleaseProfile_ts
   module_src_features_repository_bootstrap_runBootstrapScriptsAsync_ts[&quot;src/features/repository-bootstrap/runBootstrapScriptsAsync.ts&quot;]
   package__ankhorage_devtools -.-&gt; module_src_features_repository_bootstrap_runBootstrapScriptsAsync_ts
+  module_src_features_repository_bootstrap_runBootstrapScriptsAsync_ts --&gt; module_src_tools_workflows_readCurrentDoctorVersion_ts
   module_src_features_repository_metadata_application_readRepositoryMetadataFactAsync_ts[&quot;src/features/repository-metadata/application/readRepositoryMetadataFactAsync.ts&quot;]
   package__ankhorage_devtools -.-&gt; module_src_features_repository_metadata_application_readRepositoryMetadataFactAsync_ts
   module_src_features_repository_metadata_application_runRepositoryMetadataCommandAsync_ts[&quot;src/features/repository-metadata/application/runRepositoryMetadataCommandAsync.ts&quot;]
@@ -2634,6 +2674,7 @@ lifecycle scripts. expectedIntegrity rejects a stale candidate before any owner 
   module_src_features_repository_bootstrap_bootstrapFiles_ts[&quot;src/features/repository-bootstrap/bootstrapFiles.ts&quot;]
   module_src_features_repository_bootstrap_initializeBootstrapChangesetsAsync_ts[&quot;src/features/repository-bootstrap/initializeBootstrapChangesetsAsync.ts&quot;]
   module_src_features_repository_bootstrap_planBootstrapManifest_ts[&quot;src/features/repository-bootstrap/planBootstrapManifest.ts&quot;]
+  module_src_features_repository_bootstrap_publishBootstrapRepositoryAsync_ts[&quot;src/features/repository-bootstrap/publishBootstrapRepositoryAsync.ts&quot;]
   module_src_features_repository_bootstrap_resolveBootstrapReleaseProfile_ts[&quot;src/features/repository-bootstrap/resolveBootstrapReleaseProfile.ts&quot;]
   module_src_features_repository_bootstrap_runBootstrapScriptsAsync_ts[&quot;src/features/repository-bootstrap/runBootstrapScriptsAsync.ts&quot;]
   module_src_features_repository_metadata_application_readRepositoryMetadataFactAsync_ts[&quot;src/features/repository-metadata/application/readRepositoryMetadataFactAsync.ts&quot;]
@@ -2717,6 +2758,7 @@ lifecycle scripts. expectedIntegrity rejects a stale candidate before any owner 
   module_src_cli_commands_init_ts --&gt; module_src_features_repository_bootstrap_bootstrapFiles_ts
   module_src_cli_commands_init_ts --&gt; module_src_features_repository_bootstrap_initializeBootstrapChangesetsAsync_ts
   module_src_cli_commands_init_ts --&gt; module_src_features_repository_bootstrap_planBootstrapManifest_ts
+  module_src_cli_commands_init_ts --&gt; module_src_features_repository_bootstrap_publishBootstrapRepositoryAsync_ts
   module_src_cli_commands_init_ts --&gt; module_src_features_repository_bootstrap_resolveBootstrapReleaseProfile_ts
   module_src_cli_commands_init_ts --&gt; module_src_features_repository_bootstrap_runBootstrapScriptsAsync_ts
   module_src_cli_commands_init_ts --&gt; module_src_features_repository_metadata_application_runRepositoryMetadataCommandAsync_ts
@@ -2789,6 +2831,18 @@ lifecycle scripts. expectedIntegrity rejects a stale candidate before any owner 
   module_src_features_ci_impact_ciImpactGitHub_ts --&gt; module_src_features_ci_impact_ciImpact_ts
   module_src_features_repository_bootstrap_bootstrapFiles_ts --&gt; module_src_features_managed_files_managedFiles_ts
   module_src_features_repository_bootstrap_initializeBootstrapChangesetsAsync_ts --&gt; module_src_features_managed_files_managedFiles_ts
+  module_src_features_repository_bootstrap_publishBootstrapRepositoryAsync_ts --&gt; module_src_features_build_targets_application_resolveBuildTargetManagedFilesAsync_ts
+  module_src_features_repository_bootstrap_publishBootstrapRepositoryAsync_ts --&gt; module_src_features_repository_bootstrap_bootstrapFiles_ts
+  module_src_features_repository_bootstrap_publishBootstrapRepositoryAsync_ts --&gt; module_src_tools_agents_index_ts
+  module_src_features_repository_bootstrap_publishBootstrapRepositoryAsync_ts --&gt; module_src_tools_eslint_managed_ts
+  module_src_features_repository_bootstrap_publishBootstrapRepositoryAsync_ts --&gt; module_src_tools_gitignore_index_ts
+  module_src_features_repository_bootstrap_publishBootstrapRepositoryAsync_ts --&gt; module_src_tools_knip_managed_ts
+  module_src_features_repository_bootstrap_publishBootstrapRepositoryAsync_ts --&gt; module_src_tools_package_index_ts
+  module_src_features_repository_bootstrap_publishBootstrapRepositoryAsync_ts --&gt; module_src_tools_prettier_managed_ts
+  module_src_features_repository_bootstrap_publishBootstrapRepositoryAsync_ts --&gt; module_src_tools_skills_managed_ts
+  module_src_features_repository_bootstrap_publishBootstrapRepositoryAsync_ts --&gt; module_src_tools_vscode_index_ts
+  module_src_features_repository_bootstrap_publishBootstrapRepositoryAsync_ts --&gt; module_src_tools_workflows_index_ts
+  module_src_features_repository_bootstrap_runBootstrapScriptsAsync_ts --&gt; module_src_tools_workflows_readCurrentDoctorVersion_ts
   module_src_features_repository_metadata_application_runRepositoryMetadataCommandAsync_ts --&gt; module_src_features_repository_metadata_application_readRepositoryMetadataFactAsync_ts
   module_src_features_repository_metadata_application_runRepositoryMetadataCommandAsync_ts --&gt; module_src_types_provider_command_ts
   module_src_features_structure_descriptor_generation_adapters_outbound_createStructureGenerationWorkspacePort_ts --&gt; module_src_features_structure_descriptor_generation_adapters_outbound_generateStructureArtifactFromTypescriptAsync_ts
@@ -2910,6 +2964,7 @@ lifecycle scripts. expectedIntegrity rejects a stale candidate before any owner 
   module_src_features_repository_bootstrap_bootstrapFiles_ts[&quot;src/features/repository-bootstrap/bootstrapFiles.ts&quot;]
   module_src_features_repository_bootstrap_initializeBootstrapChangesetsAsync_ts[&quot;src/features/repository-bootstrap/initializeBootstrapChangesetsAsync.ts&quot;]
   module_src_features_repository_bootstrap_planBootstrapManifest_ts[&quot;src/features/repository-bootstrap/planBootstrapManifest.ts&quot;]
+  module_src_features_repository_bootstrap_publishBootstrapRepositoryAsync_ts[&quot;src/features/repository-bootstrap/publishBootstrapRepositoryAsync.ts&quot;]
   module_src_features_repository_bootstrap_resolveBootstrapReleaseProfile_ts[&quot;src/features/repository-bootstrap/resolveBootstrapReleaseProfile.ts&quot;]
   module_src_features_repository_bootstrap_runBootstrapScriptsAsync_ts[&quot;src/features/repository-bootstrap/runBootstrapScriptsAsync.ts&quot;]
   module_src_features_repository_metadata_application_readRepositoryMetadataFactAsync_ts[&quot;src/features/repository-metadata/application/readRepositoryMetadataFactAsync.ts&quot;]
@@ -2993,6 +3048,7 @@ lifecycle scripts. expectedIntegrity rejects a stale candidate before any owner 
   module_src_cli_commands_init_ts --&gt; module_src_features_repository_bootstrap_bootstrapFiles_ts
   module_src_cli_commands_init_ts --&gt; module_src_features_repository_bootstrap_initializeBootstrapChangesetsAsync_ts
   module_src_cli_commands_init_ts --&gt; module_src_features_repository_bootstrap_planBootstrapManifest_ts
+  module_src_cli_commands_init_ts --&gt; module_src_features_repository_bootstrap_publishBootstrapRepositoryAsync_ts
   module_src_cli_commands_init_ts --&gt; module_src_features_repository_bootstrap_resolveBootstrapReleaseProfile_ts
   module_src_cli_commands_init_ts --&gt; module_src_features_repository_bootstrap_runBootstrapScriptsAsync_ts
   module_src_cli_commands_init_ts --&gt; module_src_features_repository_metadata_application_runRepositoryMetadataCommandAsync_ts
@@ -3065,6 +3121,18 @@ lifecycle scripts. expectedIntegrity rejects a stale candidate before any owner 
   module_src_features_ci_impact_ciImpactGitHub_ts --&gt; module_src_features_ci_impact_ciImpact_ts
   module_src_features_repository_bootstrap_bootstrapFiles_ts --&gt; module_src_features_managed_files_managedFiles_ts
   module_src_features_repository_bootstrap_initializeBootstrapChangesetsAsync_ts --&gt; module_src_features_managed_files_managedFiles_ts
+  module_src_features_repository_bootstrap_publishBootstrapRepositoryAsync_ts --&gt; module_src_features_build_targets_application_resolveBuildTargetManagedFilesAsync_ts
+  module_src_features_repository_bootstrap_publishBootstrapRepositoryAsync_ts --&gt; module_src_features_repository_bootstrap_bootstrapFiles_ts
+  module_src_features_repository_bootstrap_publishBootstrapRepositoryAsync_ts --&gt; module_src_tools_agents_index_ts
+  module_src_features_repository_bootstrap_publishBootstrapRepositoryAsync_ts --&gt; module_src_tools_eslint_managed_ts
+  module_src_features_repository_bootstrap_publishBootstrapRepositoryAsync_ts --&gt; module_src_tools_gitignore_index_ts
+  module_src_features_repository_bootstrap_publishBootstrapRepositoryAsync_ts --&gt; module_src_tools_knip_managed_ts
+  module_src_features_repository_bootstrap_publishBootstrapRepositoryAsync_ts --&gt; module_src_tools_package_index_ts
+  module_src_features_repository_bootstrap_publishBootstrapRepositoryAsync_ts --&gt; module_src_tools_prettier_managed_ts
+  module_src_features_repository_bootstrap_publishBootstrapRepositoryAsync_ts --&gt; module_src_tools_skills_managed_ts
+  module_src_features_repository_bootstrap_publishBootstrapRepositoryAsync_ts --&gt; module_src_tools_vscode_index_ts
+  module_src_features_repository_bootstrap_publishBootstrapRepositoryAsync_ts --&gt; module_src_tools_workflows_index_ts
+  module_src_features_repository_bootstrap_runBootstrapScriptsAsync_ts --&gt; module_src_tools_workflows_readCurrentDoctorVersion_ts
   module_src_features_repository_metadata_application_runRepositoryMetadataCommandAsync_ts --&gt; module_src_features_repository_metadata_application_readRepositoryMetadataFactAsync_ts
   module_src_features_repository_metadata_application_runRepositoryMetadataCommandAsync_ts --&gt; module_src_types_provider_command_ts
   module_src_features_structure_descriptor_generation_adapters_outbound_createStructureGenerationWorkspacePort_ts --&gt; module_src_features_structure_descriptor_generation_adapters_outbound_generateStructureArtifactFromTypescriptAsync_ts
@@ -3188,6 +3256,7 @@ lifecycle scripts. expectedIntegrity rejects a stale candidate before any owner 
   module_src_features_repository_bootstrap_bootstrapFiles_ts[&quot;src/features/repository-bootstrap/bootstrapFiles.ts&quot;]
   module_src_features_repository_bootstrap_initializeBootstrapChangesetsAsync_ts[&quot;src/features/repository-bootstrap/initializeBootstrapChangesetsAsync.ts&quot;]
   module_src_features_repository_bootstrap_planBootstrapManifest_ts[&quot;src/features/repository-bootstrap/planBootstrapManifest.ts&quot;]
+  module_src_features_repository_bootstrap_publishBootstrapRepositoryAsync_ts[&quot;src/features/repository-bootstrap/publishBootstrapRepositoryAsync.ts&quot;]
   module_src_features_repository_bootstrap_resolveBootstrapReleaseProfile_ts[&quot;src/features/repository-bootstrap/resolveBootstrapReleaseProfile.ts&quot;]
   module_src_features_repository_bootstrap_runBootstrapScriptsAsync_ts[&quot;src/features/repository-bootstrap/runBootstrapScriptsAsync.ts&quot;]
   module_src_features_repository_metadata_application_readRepositoryMetadataFactAsync_ts[&quot;src/features/repository-metadata/application/readRepositoryMetadataFactAsync.ts&quot;]
@@ -3350,6 +3419,7 @@ lifecycle scripts. expectedIntegrity rejects a stale candidate before any owner 
   module_src_features_repository_bootstrap_bootstrapFiles_ts[&quot;src/features/repository-bootstrap/bootstrapFiles.ts&quot;]
   module_src_features_repository_bootstrap_initializeBootstrapChangesetsAsync_ts[&quot;src/features/repository-bootstrap/initializeBootstrapChangesetsAsync.ts&quot;]
   module_src_features_repository_bootstrap_planBootstrapManifest_ts[&quot;src/features/repository-bootstrap/planBootstrapManifest.ts&quot;]
+  module_src_features_repository_bootstrap_publishBootstrapRepositoryAsync_ts[&quot;src/features/repository-bootstrap/publishBootstrapRepositoryAsync.ts&quot;]
   module_src_features_repository_bootstrap_resolveBootstrapReleaseProfile_ts[&quot;src/features/repository-bootstrap/resolveBootstrapReleaseProfile.ts&quot;]
   module_src_features_repository_bootstrap_runBootstrapScriptsAsync_ts[&quot;src/features/repository-bootstrap/runBootstrapScriptsAsync.ts&quot;]
   module_src_features_repository_metadata_application_readRepositoryMetadataFactAsync_ts[&quot;src/features/repository-metadata/application/readRepositoryMetadataFactAsync.ts&quot;]
@@ -3609,59 +3679,55 @@ lifecycle scripts. expectedIntegrity rejects a stale candidate before any owner 
       <h2>src/cli/commands/init.ts</h2>
       <article class="item" data-search="init src/cli/commands/init.ts Initialize an empty or sparse directory through the canonical Sync reconciliation path.">
     <h3>init</h3>
-    <p class="muted"><code>src/cli/commands/init.ts:63:1</code></p>
+    <p class="muted"><code>src/cli/commands/init.ts:69:1</code></p>
     <p>Initialize an empty or sparse directory through the canonical Sync reconciliation path.</p>
+</article><article class="item" data-search="resolveInitOperations src/cli/commands/init.ts Resolve bootstrap operations outside the command&#39;s validation flow.">
+    <h3>resolveInitOperations</h3>
+    <p class="muted"><code>src/cli/commands/init.ts:119:1</code></p>
+    <p>Resolve bootstrap operations outside the command&#39;s validation flow.</p>
 </article><article class="item" data-search="parseBootstrapArgumentsAsync src/cli/commands/init.ts Parse explicit non-interactive identity inputs before creating project files.">
     <h3>parseBootstrapArgumentsAsync</h3>
-    <p class="muted"><code>src/cli/commands/init.ts:104:1</code></p>
+    <p class="muted"><code>src/cli/commands/init.ts:130:1</code></p>
     <p>Parse explicit non-interactive identity inputs before creating project files.</p>
 </article><article class="item" data-search="stringValue src/cli/commands/init.ts Retain only string-valued command inputs at text-only boundaries.">
     <h3>stringValue</h3>
-    <p class="muted"><code>src/cli/commands/init.ts:145:1</code></p>
+    <p class="muted"><code>src/cli/commands/init.ts:171:1</code></p>
     <p>Retain only string-valued command inputs at text-only boundaries.</p>
 </article><article class="item" data-search="resolveOptionalReleaseProfile src/cli/commands/init.ts Require a release profile for fresh packages while preserving existing release choices by default.">
     <h3>resolveOptionalReleaseProfile</h3>
-    <p class="muted"><code>src/cli/commands/init.ts:150:1</code></p>
+    <p class="muted"><code>src/cli/commands/init.ts:175:1</code></p>
     <p>Require a release profile for fresh packages while preserving existing release choices by default.</p>
 </article><article class="item" data-search="collectBootstrapInputsAsync src/cli/commands/init.ts Prompt only for missing fresh-package identity values when the command has an interactive terminal.">
     <h3>collectBootstrapInputsAsync</h3>
-    <p class="muted"><code>src/cli/commands/init.ts:159:1</code></p>
+    <p class="muted"><code>src/cli/commands/init.ts:184:1</code></p>
     <p>Prompt only for missing fresh-package identity values when the command has an interactive terminal.</p>
 </article><article class="item" data-search="metadataArguments src/cli/commands/init.ts Forward explicit authored metadata to the canonical metadata initializer.">
     <h3>metadataArguments</h3>
-    <p class="muted"><code>src/cli/commands/init.ts:190:1</code></p>
+    <p class="muted"><code>src/cli/commands/init.ts:215:1</code></p>
     <p>Forward explicit authored metadata to the canonical metadata initializer.</p>
-</article><article class="item" data-search="reconcileRepositoryAsync src/cli/commands/init.ts Reconcile an explicitly requested GitHub remote through Repository&#39;s released public API.">
-    <h3>reconcileRepositoryAsync</h3>
-    <p class="muted"><code>src/cli/commands/init.ts:201:1</code></p>
-    <p>Reconcile an explicitly requested GitHub remote through Repository&#39;s released public API.</p>
-</article><article class="item" data-search="repositoryName src/cli/commands/init.ts Derive a GitHub owner/name only from the standard authored repository URL.">
-    <h3>repositoryName</h3>
-    <p class="muted"><code>src/cli/commands/init.ts:224:1</code></p>
-    <p>Derive a GitHub owner/name only from the standard authored repository URL.</p>
 </article><article class="item" data-search="createInitialManifest src/cli/commands/init.ts Construct required initial package identity only from confirmed CLI inputs.">
     <h3>createInitialManifest</h3>
-    <p class="muted"><code>src/cli/commands/init.ts:231:1</code></p>
+    <p class="muted"><code>src/cli/commands/init.ts:226:1</code></p>
     <p>Construct required initial package identity only from confirmed CLI inputs.</p>
 </article><article class="item" data-search="requiredString src/cli/commands/init.ts Require a non-empty explicit CLI value for fresh project identity.">
     <h3>requiredString</h3>
-    <p class="muted"><code>src/cli/commands/init.ts:257:1</code></p>
+    <p class="muted"><code>src/cli/commands/init.ts:252:1</code></p>
     <p>Require a non-empty explicit CLI value for fresh project identity.</p>
 </article><article class="item" data-search="initializeFilesAsync src/cli/commands/init.ts Create deterministic standalone files and Changesets configuration without overwriting authored files.">
     <h3>initializeFilesAsync</h3>
-    <p class="muted"><code>src/cli/commands/init.ts:264:1</code></p>
+    <p class="muted"><code>src/cli/commands/init.ts:259:1</code></p>
     <p>Create deterministic standalone files and Changesets configuration without overwriting authored files.</p>
 </article><article class="item" data-search="parseGitHubVisibility src/cli/commands/init.ts Validate an optional GitHub visibility request independently from the package release profile.">
     <h3>parseGitHubVisibility</h3>
-    <p class="muted"><code>src/cli/commands/init.ts:289:1</code></p>
+    <p class="muted"><code>src/cli/commands/init.ts:284:1</code></p>
     <p>Validate an optional GitHub visibility request independently from the package release profile.</p>
 </article><article class="item" data-search="readBootstrapToolchainAsync src/cli/commands/init.ts Read released Devtools toolchain ranges that a standalone package may declare.">
     <h3>readBootstrapToolchainAsync</h3>
-    <p class="muted"><code>src/cli/commands/init.ts:296:1</code></p>
+    <p class="muted"><code>src/cli/commands/init.ts:291:1</code></p>
     <p>Read released Devtools toolchain ranges that a standalone package may declare.</p>
 </article><article class="item" data-search="readLicenseInputsAsync src/cli/commands/init.ts Read an explicit license file only when a project does not already own LICENSE.">
     <h3>readLicenseInputsAsync</h3>
-    <p class="muted"><code>src/cli/commands/init.ts:306:1</code></p>
+    <p class="muted"><code>src/cli/commands/init.ts:301:1</code></p>
     <p>Read an explicit license file only when a project does not already own LICENSE.</p>
 </article>
     </section>
@@ -4239,7 +4305,7 @@ lifecycle scripts. expectedIntegrity rejects a stale candidate before any owner 
       <h2>src/features/repository-bootstrap/bootstrapFiles.ts</h2>
       <article class="item" data-search="shouldInitializeParadoxConfigAsync src/features/repository-bootstrap/bootstrapFiles.ts Create JSON configuration only when the package has no other supported Paradox configuration.">
     <h3>shouldInitializeParadoxConfigAsync</h3>
-    <p class="muted"><code>src/features/repository-bootstrap/bootstrapFiles.ts:69:1</code></p>
+    <p class="muted"><code>src/features/repository-bootstrap/bootstrapFiles.ts:81:1</code></p>
     <p>Create JSON configuration only when the package has no other supported Paradox configuration.</p>
 </article>
     </section>
@@ -4257,20 +4323,49 @@ lifecycle scripts. expectedIntegrity rejects a stale candidate before any owner 
       <h2>src/features/repository-bootstrap/planBootstrapManifest.ts</h2>
       <article class="item" data-search="planBootstrapManifest src/features/repository-bootstrap/planBootstrapManifest.ts Plan manifest additions for a standalone package using explicit bootstrap identity inputs.">
     <h3>planBootstrapManifest</h3>
-    <p class="muted"><code>src/features/repository-bootstrap/planBootstrapManifest.ts:12:1</code></p>
+    <p class="muted"><code>src/features/repository-bootstrap/planBootstrapManifest.ts:14:1</code></p>
     <p>Plan manifest additions for a standalone package using explicit bootstrap identity inputs.</p>
 </article><article class="item" data-search="missingToolchain src/features/repository-bootstrap/planBootstrapManifest.ts Select absent standalone compiler and documentation dependencies from the released toolchain.">
     <h3>missingToolchain</h3>
-    <p class="muted"><code>src/features/repository-bootstrap/planBootstrapManifest.ts:63:1</code></p>
+    <p class="muted"><code>src/features/repository-bootstrap/planBootstrapManifest.ts:65:1</code></p>
     <p>Select absent standalone compiler and documentation dependencies from the released toolchain.</p>
 </article><article class="item" data-search="planPrivateManifest src/features/repository-bootstrap/planBootstrapManifest.ts Preserve private package publication intent while applying deterministic standalone defaults.">
     <h3>planPrivateManifest</h3>
-    <p class="muted"><code>src/features/repository-bootstrap/planBootstrapManifest.ts:79:1</code></p>
+    <p class="muted"><code>src/features/repository-bootstrap/planBootstrapManifest.ts:81:1</code></p>
     <p>Preserve private package publication intent while applying deterministic standalone defaults.</p>
 </article><article class="item" data-search="assertAuthoredFields src/features/repository-bootstrap/planBootstrapManifest.ts Report absent owner inputs using the Rules-owned field list.">
     <h3>assertAuthoredFields</h3>
-    <p class="muted"><code>src/features/repository-bootstrap/planBootstrapManifest.ts:101:1</code></p>
+    <p class="muted"><code>src/features/repository-bootstrap/planBootstrapManifest.ts:103:1</code></p>
     <p>Report absent owner inputs using the Rules-owned field list.</p>
+</article>
+    </section>
+  </section><section id="view-src-features-repository-bootstrap-publishbootstraprepositoryasync-ts" class="view" data-view="src/features/repository-bootstrap/publishBootstrapRepositoryAsync.ts" hidden>
+    <section class="panel">
+      <h2>src/features/repository-bootstrap/publishBootstrapRepositoryAsync.ts</h2>
+      <article class="item" data-search="publishBootstrapRepositoryAsync src/features/repository-bootstrap/publishBootstrapRepositoryAsync.ts Natively publish exact validated bootstrap artifacts after an opt-in GitHub reconciliation.">
+    <h3>publishBootstrapRepositoryAsync</h3>
+    <p class="muted"><code>src/features/repository-bootstrap/publishBootstrapRepositoryAsync.ts:49:1</code></p>
+    <p>Natively publish exact validated bootstrap artifacts after an opt-in GitHub reconciliation.</p>
+</article><article class="item" data-search="assertPublicationAuthorization src/features/repository-bootstrap/publishBootstrapRepositoryAsync.ts Validate all requested GitHub mutations before invoking either GitHub operation.">
+    <h3>assertPublicationAuthorization</h3>
+    <p class="muted"><code>src/features/repository-bootstrap/publishBootstrapRepositoryAsync.ts:83:1</code></p>
+    <p>Validate all requested GitHub mutations before invoking either GitHub operation.</p>
+</article><article class="item" data-search="resolveRepository src/features/repository-bootstrap/publishBootstrapRepositoryAsync.ts Resolve one optional explicit GitHub target without inventing repository identity.">
+    <h3>resolveRepository</h3>
+    <p class="muted"><code>src/features/repository-bootstrap/publishBootstrapRepositoryAsync.ts:103:1</code></p>
+    <p>Resolve one optional explicit GitHub target without inventing repository identity.</p>
+</article><article class="item" data-search="repositoryName src/features/repository-bootstrap/publishBootstrapRepositoryAsync.ts Resolve the GitHub repository identity only from the standard authored manifest URL.">
+    <h3>repositoryName</h3>
+    <p class="muted"><code>src/features/repository-bootstrap/publishBootstrapRepositoryAsync.ts:116:1</code></p>
+    <p>Resolve the GitHub repository identity only from the standard authored manifest URL.</p>
+</article><article class="item" data-search="listInitialPublicationPathsAsync src/features/repository-bootstrap/publishBootstrapRepositoryAsync.ts List exact managed files and known artifacts written by completed bootstrap validation.">
+    <h3>listInitialPublicationPathsAsync</h3>
+    <p class="muted"><code>src/features/repository-bootstrap/publishBootstrapRepositoryAsync.ts:123:1</code></p>
+    <p>List exact managed files and known artifacts written by completed bootstrap validation.</p>
+</article><article class="item" data-search="isRegularFileAsync src/features/repository-bootstrap/publishBootstrapRepositoryAsync.ts Accept one exact regular file without recursively authorizing a directory or symbolic link.">
+    <h3>isRegularFileAsync</h3>
+    <p class="muted"><code>src/features/repository-bootstrap/publishBootstrapRepositoryAsync.ts:158:1</code></p>
+    <p>Accept one exact regular file without recursively authorizing a directory or symbolic link.</p>
 </article>
     </section>
   </section><section id="view-src-features-repository-bootstrap-resolvebootstrapreleaseprofile-ts" class="view" data-view="src/features/repository-bootstrap/resolveBootstrapReleaseProfile.ts" hidden>
@@ -4285,14 +4380,22 @@ lifecycle scripts. expectedIntegrity rejects a stale candidate before any owner 
   </section><section id="view-src-features-repository-bootstrap-runbootstrapscriptsasync-ts" class="view" data-view="src/features/repository-bootstrap/runBootstrapScriptsAsync.ts" hidden>
     <section class="panel">
       <h2>src/features/repository-bootstrap/runBootstrapScriptsAsync.ts</h2>
-      <article class="item" data-search="runBootstrapScriptsAsync src/features/repository-bootstrap/runBootstrapScriptsAsync.ts Generate documentation and format a materialized standalone package in canonical order.">
+      <article class="item" data-search="runBootstrapScriptsAsync src/features/repository-bootstrap/runBootstrapScriptsAsync.ts Materialize and validate a standalone package before an optional initial Git publication.">
     <h3>runBootstrapScriptsAsync</h3>
-    <p class="muted"><code>src/features/repository-bootstrap/runBootstrapScriptsAsync.ts:4:1</code></p>
-    <p>Generate documentation and format a materialized standalone package in canonical order.</p>
+    <p class="muted"><code>src/features/repository-bootstrap/runBootstrapScriptsAsync.ts:6:1</code></p>
+    <p>Materialize and validate a standalone package before an optional initial Git publication.</p>
 </article><article class="item" data-search="runBunScriptAsync src/features/repository-bootstrap/runBootstrapScriptsAsync.ts Run one package script and preserve its direct output and failure status.">
     <h3>runBunScriptAsync</h3>
-    <p class="muted"><code>src/features/repository-bootstrap/runBootstrapScriptsAsync.ts:11:1</code></p>
+    <p class="muted"><code>src/features/repository-bootstrap/runBootstrapScriptsAsync.ts:35:1</code></p>
     <p>Run one package script and preserve its direct output and failure status.</p>
+</article><article class="item" data-search="runCanonicalValidationAsync src/features/repository-bootstrap/runBootstrapScriptsAsync.ts Run a canonical package-provided validation command without trusting an authored script alias.">
+    <h3>runCanonicalValidationAsync</h3>
+    <p class="muted"><code>src/features/repository-bootstrap/runBootstrapScriptsAsync.ts:40:1</code></p>
+    <p>Run a canonical package-provided validation command without trusting an authored script alias.</p>
+</article><article class="item" data-search="runBunCommandAsync src/features/repository-bootstrap/runBootstrapScriptsAsync.ts Run one Bun command and preserve its direct output and failure status.">
+    <h3>runBunCommandAsync</h3>
+    <p class="muted"><code>src/features/repository-bootstrap/runBootstrapScriptsAsync.ts:48:1</code></p>
+    <p>Run one Bun command and preserve its direct output and failure status.</p>
 </article>
     </section>
   </section><section id="view-src-features-repository-metadata-application-readrepositorymetadatafactasync-ts" class="view" data-view="src/features/repository-metadata/application/readRepositoryMetadataFactAsync.ts" hidden>
@@ -4401,47 +4504,51 @@ lifecycle scripts. expectedIntegrity rejects a stale candidate before any owner 
     <p>Initialize or inspect authored repository metadata without turning it into an enforcement gate.</p>
 </article><article class="item" data-search="parseMetadataArguments src/features/repository-metadata/application/runRepositoryMetadataCommandAsync.ts Parse deterministic metadata command arguments without consulting network or ambient configuration.">
     <h3>parseMetadataArguments</h3>
-    <p class="muted"><code>src/features/repository-metadata/application/runRepositoryMetadataCommandAsync.ts:56:1</code></p>
+    <p class="muted"><code>src/features/repository-metadata/application/runRepositoryMetadataCommandAsync.ts:61:1</code></p>
     <p>Parse deterministic metadata command arguments without consulting network or ambient configuration.</p>
 </article><article class="item" data-search="isMetadataValueOption src/features/repository-metadata/application/runRepositoryMetadataCommandAsync.ts Identify metadata initialization options that require a following authored value.">
     <h3>isMetadataValueOption</h3>
-    <p class="muted"><code>src/features/repository-metadata/application/runRepositoryMetadataCommandAsync.ts:92:1</code></p>
+    <p class="muted"><code>src/features/repository-metadata/application/runRepositoryMetadataCommandAsync.ts:97:1</code></p>
     <p>Identify metadata initialization options that require a following authored value.</p>
 </article><article class="item" data-search="assignMetadataValue src/features/repository-metadata/application/runRepositoryMetadataCommandAsync.ts Apply one explicit metadata input without accepting arbitrary option names.">
     <h3>assignMetadataValue</h3>
-    <p class="muted"><code>src/features/repository-metadata/application/runRepositoryMetadataCommandAsync.ts:99:1</code></p>
+    <p class="muted"><code>src/features/repository-metadata/application/runRepositoryMetadataCommandAsync.ts:104:1</code></p>
     <p>Apply one explicit metadata input without accepting arbitrary option names.</p>
 </article><article class="item" data-search="assertDirectoryAsync src/features/repository-metadata/application/runRepositoryMetadataCommandAsync.ts Require a local directory before any metadata inspection or initialization.">
     <h3>assertDirectoryAsync</h3>
-    <p class="muted"><code>src/features/repository-metadata/application/runRepositoryMetadataCommandAsync.ts:111:1</code></p>
+    <p class="muted"><code>src/features/repository-metadata/application/runRepositoryMetadataCommandAsync.ts:116:1</code></p>
     <p>Require a local directory before any metadata inspection or initialization.</p>
 </article><article class="item" data-search="initializeMetadataAsync src/features/repository-metadata/application/runRepositoryMetadataCommandAsync.ts Create an intentionally incomplete authored template only when metadata is absent.">
     <h3>initializeMetadataAsync</h3>
-    <p class="muted"><code>src/features/repository-metadata/application/runRepositoryMetadataCommandAsync.ts:116:1</code></p>
+    <p class="muted"><code>src/features/repository-metadata/application/runRepositoryMetadataCommandAsync.ts:121:1</code></p>
     <p>Create an intentionally incomplete authored template only when metadata is absent.</p>
 </article><article class="item" data-search="metadataTemplateAsync src/features/repository-metadata/application/runRepositoryMetadataCommandAsync.ts Build a template from only independently verifiable local repository facts.">
     <h3>metadataTemplateAsync</h3>
-    <p class="muted"><code>src/features/repository-metadata/application/runRepositoryMetadataCommandAsync.ts:132:1</code></p>
+    <p class="muted"><code>src/features/repository-metadata/application/runRepositoryMetadataCommandAsync.ts:135:1</code></p>
     <p>Build a template from only independently verifiable local repository facts.</p>
+</article><article class="item" data-search="isRepositoryMetadataKind src/features/repository-metadata/application/runRepositoryMetadataCommandAsync.ts Recognize the complete authored repository profile vocabulary before simulating a dry run.">
+    <h3>isRepositoryMetadataKind</h3>
+    <p class="muted"><code>src/features/repository-metadata/application/runRepositoryMetadataCommandAsync.ts:158:1</code></p>
+    <p>Recognize the complete authored repository profile vocabulary before simulating a dry run.</p>
 </article><article class="item" data-search="readManifestAsync src/features/repository-metadata/application/runRepositoryMetadataCommandAsync.ts Read package metadata defensively; absence never fabricates author-owned content.">
     <h3>readManifestAsync</h3>
-    <p class="muted"><code>src/features/repository-metadata/application/runRepositoryMetadataCommandAsync.ts:147:1</code></p>
+    <p class="muted"><code>src/features/repository-metadata/application/runRepositoryMetadataCommandAsync.ts:172:1</code></p>
     <p>Read package metadata defensively; absence never fabricates author-owned content.</p>
 </article><article class="item" data-search="authoredTasks src/features/repository-metadata/application/runRepositoryMetadataCommandAsync.ts Identify human-authored fields that deliberately remain absent from the bootstrap template.">
     <h3>authoredTasks</h3>
-    <p class="muted"><code>src/features/repository-metadata/application/runRepositoryMetadataCommandAsync.ts:155:1</code></p>
+    <p class="muted"><code>src/features/repository-metadata/application/runRepositoryMetadataCommandAsync.ts:180:1</code></p>
     <p>Identify human-authored fields that deliberately remain absent from the bootstrap template.</p>
 </article><article class="item" data-search="writeMetadataStatus src/features/repository-metadata/application/runRepositoryMetadataCommandAsync.ts Render preflight findings and ownership tasks as deterministic actionable CLI output.">
     <h3>writeMetadataStatus</h3>
-    <p class="muted"><code>src/features/repository-metadata/application/runRepositoryMetadataCommandAsync.ts:164:1</code></p>
+    <p class="muted"><code>src/features/repository-metadata/application/runRepositoryMetadataCommandAsync.ts:189:1</code></p>
     <p>Render preflight findings and ownership tasks as deterministic actionable CLI output.</p>
 </article><article class="item" data-search="pathExistsAsync src/features/repository-metadata/application/runRepositoryMetadataCommandAsync.ts Test one local path without shelling out or consulting external state.">
     <h3>pathExistsAsync</h3>
-    <p class="muted"><code>src/features/repository-metadata/application/runRepositoryMetadataCommandAsync.ts:180:1</code></p>
+    <p class="muted"><code>src/features/repository-metadata/application/runRepositoryMetadataCommandAsync.ts:205:1</code></p>
     <p>Test one local path without shelling out or consulting external state.</p>
 </article><article class="item" data-search="getErrorMessage src/features/repository-metadata/application/runRepositoryMetadataCommandAsync.ts Normalize any boundary error for the CLI adapter.">
     <h3>getErrorMessage</h3>
-    <p class="muted"><code>src/features/repository-metadata/application/runRepositoryMetadataCommandAsync.ts:188:1</code></p>
+    <p class="muted"><code>src/features/repository-metadata/application/runRepositoryMetadataCommandAsync.ts:213:1</code></p>
     <p>Normalize any boundary error for the CLI adapter.</p>
 </article>
     </section>

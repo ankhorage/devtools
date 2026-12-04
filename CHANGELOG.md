@@ -1,5 +1,29 @@
 # Changelog
 
+## 2.13.4
+
+### Patch Changes
+
+- a911695: Support opt-in native initial Git publication after standalone bootstrap validation.
+
+## 2.13.3
+
+### Patch Changes
+
+- 0ea5287: Update Devtools-owned dependencies: `@ankhorage/doctor`, `@ankhorage/repository`.
+
+## 2.13.2
+
+### Patch Changes
+
+- 933aa27: Update Devtools-owned dependencies: `@ankhorage/contracts`.
+
+## 2.13.1
+
+### Patch Changes
+
+- b074257: Update Devtools-owned dependencies: `@ankhorage/repository`.
+
 ## 2.13.0
 
 ### Minor Changes

@@ -3,7 +3,6 @@ import { join, resolve } from 'node:path';
 import { createInterface } from 'node:readline/promises';
 import { parseArgs } from 'node:util';
 
-import { reconcileGitHubRepositoryAsync } from '@ankhorage/repository/github';
 import { isRecord } from '@ankhorage/utility/object';
 
 import {
@@ -13,6 +12,7 @@ import {
 import { bootstrapFiles } from '../../features/repository-bootstrap/bootstrapFiles.js';
 import { initializeBootstrapChangesetsAsync } from '../../features/repository-bootstrap/initializeBootstrapChangesetsAsync.js';
 import { planBootstrapManifest } from '../../features/repository-bootstrap/planBootstrapManifest.js';
+import { publishBootstrapRepositoryAsync } from '../../features/repository-bootstrap/publishBootstrapRepositoryAsync.js';
 import {
   type BootstrapReleaseProfile,
   resolveBootstrapReleaseProfile,
@@ -33,11 +33,17 @@ interface BootstrapArguments {
   readonly metadata: readonly string[];
   readonly releaseProfile: BootstrapReleaseProfile | undefined;
   readonly reconcileGitHub: boolean;
+  readonly publishInitialGit: boolean;
   readonly repository: string | undefined;
   readonly target: string;
   readonly visibility: 'private' | 'public' | undefined;
 }
-
+interface InitDependencies {
+  readonly publishBootstrapRepositoryAsync?: typeof publishBootstrapRepositoryAsync;
+  readonly runBootstrapScriptsAsync?: typeof runBootstrapScriptsAsync;
+  readonly runRepositoryCommand?: typeof runRepositoryCommand;
+  readonly runRepositoryMetadataCommandAsync?: typeof runRepositoryMetadataCommandAsync;
+}
 const bootstrapOptions = {
   'base-branch': { type: 'string' },
   'copyright-owner': { type: 'string' },
@@ -52,19 +58,21 @@ const bootstrapOptions = {
   name: { type: 'string' },
   purpose: { type: 'string' },
   'reconcile-github': { type: 'boolean' },
+  'publish-initial-git': { type: 'boolean' },
   'release-profile': { type: 'string' },
   repository: { type: 'string' },
   summary: { type: 'string' },
   title: { type: 'string' },
   version: { type: 'string' },
 } as const;
-
 /*** Initialize an empty or sparse directory through the canonical Sync reconciliation path. */
 export async function init(
   argv: readonly string[],
   context: DevtoolsRepositoryCommandContext,
+  dependencies: InitDependencies = {},
 ): Promise<{ readonly exitCode: number }> {
   try {
+    const operations = resolveInitOperations(dependencies);
     const input = await parseBootstrapArgumentsAsync(argv, context.cwd);
     const existing = await readPackageManifestAsync(input.target);
     const planned = planBootstrapManifest(
@@ -78,28 +86,46 @@ export async function init(
       await writeFile(join(input.target, 'package.json'), `${JSON.stringify(planned, null, 2)}\n`);
     }
     const options = input.dryRun ? ['--dry-run'] : [];
-    const metadata = await runRepositoryMetadataCommandAsync(
+    const metadata = await operations.runRepositoryMetadataCommandAsync(
       'init',
       [input.target, ...input.metadata, ...options],
       context,
     );
     const sync = findDevtoolsCommandByPath(['sync']);
     if (sync?.kind !== 'repository') throw new Error('The managed sync command is unavailable.');
-    const result = await runRepositoryCommand(sync, [input.target, ...options], {
+    const result = await operations.runRepositoryCommand(sync, [input.target, ...options], {
       ...context,
       bootstrap: true,
     });
-    if (!input.dryRun && result.exitCode === 0 && metadata.exitCode === 0) {
-      await runBootstrapScriptsAsync(input.target);
-    }
-    await reconcileRepositoryAsync(input, planned);
-    return { exitCode: result.exitCode === 0 && (input.dryRun || metadata.exitCode === 0) ? 0 : 1 };
+    if (result.exitCode !== 0 || metadata.exitCode !== 0) return { exitCode: 1 };
+    if (!input.dryRun) await operations.runBootstrapScriptsAsync(input.target);
+    await operations.publishBootstrapRepositoryAsync({
+      baseBranch: input.baseBranch,
+      dryRun: input.dryRun,
+      manifest: planned,
+      publishInitialGit: input.publishInitialGit,
+      reconcileGitHub: input.reconcileGitHub,
+      repository: input.repository,
+      target: input.target,
+      visibility: input.visibility,
+    });
+    return { exitCode: 0 };
   } catch (error) {
     context.writeStderr(`${error instanceof Error ? error.message : String(error)}\n`);
     return { exitCode: 1 };
   }
 }
-
+/*** Resolve bootstrap operations outside the command's validation flow. */
+function resolveInitOperations(dependencies: InitDependencies) {
+  return {
+    publishBootstrapRepositoryAsync:
+      dependencies.publishBootstrapRepositoryAsync ?? publishBootstrapRepositoryAsync,
+    runBootstrapScriptsAsync: dependencies.runBootstrapScriptsAsync ?? runBootstrapScriptsAsync,
+    runRepositoryCommand: dependencies.runRepositoryCommand ?? runRepositoryCommand,
+    runRepositoryMetadataCommandAsync:
+      dependencies.runRepositoryMetadataCommandAsync ?? runRepositoryMetadataCommandAsync,
+  };
+}
 /*** Parse explicit non-interactive identity inputs before creating project files. */
 async function parseBootstrapArgumentsAsync(
   argv: readonly string[],
@@ -135,17 +161,16 @@ async function parseBootstrapArgumentsAsync(
       existing === undefined,
     ),
     reconcileGitHub: collected['reconcile-github'] === true,
+    publishInitialGit: collected['publish-initial-git'] === true,
     repository: stringValue(collected.repository),
     target,
     visibility: parseGitHubVisibility(stringValue(collected['github-visibility'])),
   };
 }
-
 /*** Retain only string-valued command inputs at text-only boundaries. */
 function stringValue(value: string | boolean | undefined): string | undefined {
   return typeof value === 'string' ? value : undefined;
 }
-
 /*** Require a release profile for fresh packages while preserving existing release choices by default. */
 function resolveOptionalReleaseProfile(
   value: string | undefined,
@@ -195,36 +220,6 @@ function metadataArguments(
       ? [['--kind', '--title', '--summary', '--purpose'][index], value]
       : [],
   );
-}
-
-/*** Reconcile an explicitly requested GitHub remote through Repository's released public API. */
-async function reconcileRepositoryAsync(
-  input: BootstrapArguments,
-  manifest: Record<string, unknown>,
-): Promise<void> {
-  if (!input.reconcileGitHub || input.dryRun) return;
-  const repository = input.repository ?? repositoryName(manifest.repository);
-  if (repository === undefined) return;
-  const match = /^([^/]+)\/([^/]+)$/u.exec(repository);
-  if (match === null) {
-    throw new Error('Expected --repository in the form owner/name for GitHub reconciliation.');
-  }
-  const [, owner, name] = match;
-  await reconcileGitHubRepositoryAsync({
-    description: typeof manifest.description === 'string' ? manifest.description : undefined,
-    homepage: typeof manifest.homepage === 'string' ? manifest.homepage : undefined,
-    name,
-    owner,
-    projectPath: input.target,
-    ...(input.visibility === undefined ? {} : { visibility: input.visibility }),
-  });
-}
-
-/*** Derive a GitHub owner/name only from the standard authored repository URL. */
-function repositoryName(repository: unknown): string | undefined {
-  if (!isRecord(repository) || typeof repository.url !== 'string') return undefined;
-  const match = /^git\+https:\/\/github\.com\/([^/]+\/[^/]+)\.git$/u.exec(repository.url);
-  return match?.[1];
 }
 
 /*** Construct required initial package identity only from confirmed CLI inputs. */
