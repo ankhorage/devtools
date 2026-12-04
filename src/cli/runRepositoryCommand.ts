@@ -211,7 +211,11 @@ async function getManagedFilesAsync(
       ...Object.values(definitionsByScope).flat(),
       ...gitignoreManagedFiles,
       ...((await Bun.file(join(targetDirectory, 'src/index.ts')).exists())
-        ? bootstrapFiles.filter((file) => file.relativePath.startsWith('tsconfig'))
+        ? bootstrapFiles.filter(
+            (file) =>
+              file.relativePath === 'paradox.config.json' ||
+              file.relativePath.startsWith('tsconfig'),
+          )
         : []),
       ...(await resolveBuildTargetManagedFilesAsync(targetDirectory)),
     ];

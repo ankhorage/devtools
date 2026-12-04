@@ -3,7 +3,7 @@ import { join, resolve } from 'node:path';
 import { createInterface } from 'node:readline/promises';
 import { parseArgs } from 'node:util';
 
-import { connectGitHubRepositoryAsync } from '@ankhorage/repository/github';
+import { reconcileGitHubRepositoryAsync } from '@ankhorage/repository/github';
 import { isRecord } from '@ankhorage/utility/object';
 
 import {
@@ -91,8 +91,8 @@ export async function init(
     });
     if (!input.dryRun && result.exitCode === 0 && metadata.exitCode === 0) {
       await runBootstrapScriptsAsync(input.target);
-      await connectRepositoryAsync(input, planned);
     }
+    await reconcileRepositoryAsync(input, planned);
     return { exitCode: result.exitCode === 0 && (input.dryRun || metadata.exitCode === 0) ? 0 : 1 };
   } catch (error) {
     context.writeStderr(`${error instanceof Error ? error.message : String(error)}\n`);
@@ -197,12 +197,12 @@ function metadataArguments(
   );
 }
 
-/*** Publish an explicitly requested GitHub remote through Repository's released public API. */
-async function connectRepositoryAsync(
+/*** Reconcile an explicitly requested GitHub remote through Repository's released public API. */
+async function reconcileRepositoryAsync(
   input: BootstrapArguments,
   manifest: Record<string, unknown>,
 ): Promise<void> {
-  if (!input.reconcileGitHub) return;
+  if (!input.reconcileGitHub || input.dryRun) return;
   const repository = input.repository ?? repositoryName(manifest.repository);
   if (repository === undefined) return;
   const match = /^([^/]+)\/([^/]+)$/u.exec(repository);
@@ -210,17 +210,14 @@ async function connectRepositoryAsync(
     throw new Error('Expected --repository in the form owner/name for GitHub reconciliation.');
   }
   const [, owner, name] = match;
-  const result = await connectGitHubRepositoryAsync({
+  await reconcileGitHubRepositoryAsync({
+    description: typeof manifest.description === 'string' ? manifest.description : undefined,
+    homepage: typeof manifest.homepage === 'string' ? manifest.homepage : undefined,
     name,
     owner,
     projectPath: input.target,
     ...(input.visibility === undefined ? {} : { visibility: input.visibility }),
   });
-  if ('message' in result) {
-    throw new Error(
-      `GitHub repository connection failed during ${result.stage}: ${result.message}`,
-    );
-  }
 }
 
 /*** Derive a GitHub owner/name only from the standard authored repository URL. */

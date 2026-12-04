@@ -1,9 +1,17 @@
 import type { ManagedFileDefinition } from '../managed-files/managedFiles.js';
 
+const supportedParadoxConfigFiles = [
+  'paradox.config.ts',
+  'paradox.config.js',
+  'paradox.config.mjs',
+  'paradox.config.cjs',
+] as const;
+
 export const bootstrapFiles = [
   {
     relativePath: 'paradox.config.json',
     mode: 'create-only',
+    isApplicable: shouldInitializeParadoxConfigAsync,
     contents: `{
   "$schema": "https://unpkg.com/@ankhorage/paradox@0.7.0/schema/paradox.config.schema.json",
   "mode": "write",
@@ -56,3 +64,13 @@ export const bootstrapFiles = [
     contents: '# Changelog\n',
   },
 ] as const satisfies readonly ManagedFileDefinition[];
+
+/*** Create JSON configuration only when the package has no other supported Paradox configuration. */
+async function shouldInitializeParadoxConfigAsync(targetDirectory: string): Promise<boolean> {
+  const existingConfigurations = await Promise.all(
+    supportedParadoxConfigFiles.map(
+      async (filename) => await Bun.file(`${targetDirectory}/${filename}`).exists(),
+    ),
+  );
+  return !existingConfigurations.some(Boolean);
+}
