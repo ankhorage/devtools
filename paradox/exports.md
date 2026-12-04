@@ -72,7 +72,7 @@ Source: `src/tools/eslint/index.ts:82:1`
 
 Kind: `function`
 Module: `src/tools/knip/index.ts`
-Source: `src/tools/knip/index.ts:46:1`
+Source: `src/tools/knip/index.ts:52:1`
 
 Build shared Knip configuration while preserving repository-specific discovery.
 
@@ -86,7 +86,7 @@ Build shared Knip configuration while preserving repository-specific discovery.
 
 Kind: `function`
 Module: `src/tools/knip/index.ts`
-Source: `src/tools/knip/index.ts:102:1`
+Source: `src/tools/knip/index.ts:132:1`
 
 Build shared monorepo Knip configuration.
 

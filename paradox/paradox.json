@@ -18,7 +18,7 @@
     {
       "id": "npm",
       "label": "npm",
-      "value": "v2.13.4",
+      "value": "v2.13.5",
       "color": "cb3837"
     },
     {
@@ -1523,7 +1523,7 @@
       "modulePath": "src/tools/knip/index.ts",
       "sourceLocation": {
         "filePath": "src/tools/knip/index.ts",
-        "line": 46,
+        "line": 52,
         "column": 1
       },
       "exportPaths": [
@@ -1561,7 +1561,7 @@
       "modulePath": "src/tools/knip/index.ts",
       "sourceLocation": {
         "filePath": "src/tools/knip/index.ts",
-        "line": 102,
+        "line": 132,
         "column": 1
       },
       "exportPaths": [
@@ -5677,18 +5677,40 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/tools/knip/index.ts",
-        "line": 46,
+        "line": 52,
+        "column": 1
+      }
+    },
+    {
+      "name": "getManagedToolEntrypoints",
+      "description": "Return externally executed managed-tool and canonical Worker entrypoints.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/tools/knip/index.ts",
+        "line": 80,
+        "column": 1
+      }
+    },
+    {
+      "name": "hasCanonicalWorkerEntrypoint",
+      "description": "Report whether the package Worker build executes the canonical Worker entrypoint.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/tools/knip/index.ts",
+        "line": 88,
         "column": 1
       }
     },
     {
       "name": "filterOptionalPath",
-      "description": "Retain an optional starter path only when the target repository contains it.",
+      "description": "Retain an optional ignored path only when the target repository contains it.",
       "see": [],
       "security": [],
       "sourceLocation": {
         "filePath": "src/tools/knip/index.ts",
-        "line": 71,
+        "line": 101,
         "column": 1
       }
     },
@@ -5699,7 +5721,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/tools/knip/index.ts",
-        "line": 80,
+        "line": 110,
         "column": 1
       }
     },
@@ -5710,7 +5732,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/tools/knip/index.ts",
-        "line": 88,
+        "line": 118,
         "column": 1
       }
     },
@@ -5721,7 +5743,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/tools/knip/index.ts",
-        "line": 102,
+        "line": 132,
         "column": 1
       }
     },
@@ -5732,7 +5754,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/tools/knip/index.ts",
-        "line": 126,
+        "line": 156,
         "column": 1
       }
     },
@@ -10336,6 +10358,12 @@
       },
       {
         "fromSymbol": "createKnipConfig",
+        "toSymbol": "getManagedToolEntrypoints",
+        "callExpression": "getManagedToolEntrypoints",
+        "sourcePath": "src/tools/knip/index.ts"
+      },
+      {
+        "fromSymbol": "createKnipConfig",
         "toSymbol": "hasManagedSkillScripts",
         "callExpression": "hasManagedSkillScripts",
         "sourcePath": "src/tools/knip/index.ts"
@@ -10353,6 +10381,30 @@
         "sourcePath": "src/tools/knip/index.ts"
       },
       {
+        "fromSymbol": "src/tools/knip/index.ts",
+        "toSymbol": "existsSync",
+        "callExpression": "existsSync",
+        "sourcePath": "src/tools/knip/index.ts"
+      },
+      {
+        "fromSymbol": "getManagedToolEntrypoints",
+        "toSymbol": "hasCanonicalWorkerEntrypoint",
+        "callExpression": "hasCanonicalWorkerEntrypoint",
+        "sourcePath": "src/tools/knip/index.ts"
+      },
+      {
+        "fromSymbol": "hasCanonicalWorkerEntrypoint",
+        "toSymbol": "existsSync",
+        "callExpression": "existsSync",
+        "sourcePath": "src/tools/knip/index.ts"
+      },
+      {
+        "fromSymbol": "hasCanonicalWorkerEntrypoint",
+        "toSymbol": "readFileSync",
+        "callExpression": "readFileSync",
+        "sourcePath": "src/tools/knip/index.ts"
+      },
+      {
         "fromSymbol": "hasExamplesIndexEntry",
         "toSymbol": "existsSync",
         "callExpression": "existsSync",
@@ -10362,12 +10414,6 @@
         "fromSymbol": "hasExamplesIndexEntry",
         "toSymbol": "readdirSync",
         "callExpression": "readdirSync",
-        "sourcePath": "src/tools/knip/index.ts"
-      },
-      {
-        "fromSymbol": "src/tools/knip/index.ts",
-        "toSymbol": "existsSync",
-        "callExpression": "existsSync",
         "sourcePath": "src/tools/knip/index.ts"
       },
       {

@@ -1,5 +1,11 @@
 # Changelog
 
+## 2.13.5
+
+### Patch Changes
+
+- 564ccb3: Register managed tool configuration and script-built canonical Worker files as Knip entrypoints.
+
 ## 2.13.4
 
 ### Patch Changes

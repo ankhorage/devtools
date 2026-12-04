@@ -420,7 +420,7 @@
   </li><li>
     <button class="nav-button" type="button" data-target="src/tools/knip/index.ts">
       src/tools/knip/index.ts
-      <small>6 functions</small>
+      <small>8 functions</small>
     </button>
   </li><li>
     <button class="nav-button" type="button" data-target="src/tools/knip/managed.ts">
@@ -1466,7 +1466,7 @@ lifecycle scripts. expectedIntegrity rejects a stale candidate before any owner 
               <article class="item" id="symbol-createknipconfig" data-search="createKnipConfig  function src/tools/knip/index.ts Build shared Knip configuration while preserving repository-specific discovery. DevtoolsKnipConfigOptions (options?: DevtoolsKnipConfigOptions) =&gt; KnipConfig">
     <h4>createKnipConfig</h4>
     
-    <p class="muted">function • <code>src/tools/knip/index.ts:46:1</code></p>
+    <p class="muted">function • <code>src/tools/knip/index.ts:52:1</code></p>
     <p>Build shared Knip configuration while preserving repository-specific discovery.</p>
     
     <p><strong>Export paths:</strong> <code>src/tools/knip/index.ts</code></p>
@@ -1491,7 +1491,7 @@ lifecycle scripts. expectedIntegrity rejects a stale candidate before any owner 
   </article><article class="item" id="symbol-createknipmonorepoconfig" data-search="createKnipMonorepoConfig  function src/tools/knip/index.ts Build shared monorepo Knip configuration. DevtoolsKnipMonorepoConfigOptions (options?: DevtoolsKnipMonorepoConfigOptions) =&gt; KnipConfig">
     <h4>createKnipMonorepoConfig</h4>
     
-    <p class="muted">function • <code>src/tools/knip/index.ts:102:1</code></p>
+    <p class="muted">function • <code>src/tools/knip/index.ts:132:1</code></p>
     <p>Build shared monorepo Knip configuration.</p>
     
     <p><strong>Export paths:</strong> <code>src/tools/knip/index.ts</code></p>
@@ -3536,76 +3536,6 @@ lifecycle scripts. expectedIntegrity rejects a stale candidate before any owner 
   export_validatePackedApmReleaseAsync -.-&gt; export_ApmReleaseValidationResult
 </pre>
     </details>
-  </article><article class="item" data-search="createKnipConfig sequence diagrams/sequences/create-knip-config.mmd">
-    <h3>createKnipConfig sequence</h3>
-    <p class="muted"><code>diagrams/sequences/create-knip-config.mmd</code></p>
-    <div class="mermaid">sequenceDiagram
-  participant participant_createKnipConfig as createKnipConfig
-  participant participant_existsSync as existsSync
-  participant participant_filterOptionalPath as filterOptionalPath
-  participant participant_hasExamplesIndexEntry as hasExamplesIndexEntry
-  participant participant_hasManagedExamplesEslintConfig as hasManagedExamplesEslintConfig
-  participant participant_hasManagedSkillScripts as hasManagedSkillScripts
-  participant participant_readdirSync as readdirSync
-  participant participant_readFileSync as readFileSync
-  participant_createKnipConfig-&gt;&gt;participant_filterOptionalPath: filterOptionalPath()
-  participant_filterOptionalPath--&gt;&gt;participant_createKnipConfig: return
-  participant_createKnipConfig-&gt;&gt;participant_hasExamplesIndexEntry: hasExamplesIndexEntry()
-  participant_hasExamplesIndexEntry-&gt;&gt;participant_existsSync: existsSync()
-  participant_existsSync--&gt;&gt;participant_hasExamplesIndexEntry: return
-  participant_hasExamplesIndexEntry-&gt;&gt;participant_readdirSync: readdirSync()
-  participant_readdirSync--&gt;&gt;participant_hasExamplesIndexEntry: return
-  participant_hasExamplesIndexEntry--&gt;&gt;participant_createKnipConfig: return
-  participant_createKnipConfig-&gt;&gt;participant_hasManagedSkillScripts: hasManagedSkillScripts()
-  participant_hasManagedSkillScripts-&gt;&gt;participant_existsSync: existsSync()
-  participant_existsSync--&gt;&gt;participant_hasManagedSkillScripts: return
-  participant_hasManagedSkillScripts-&gt;&gt;participant_readdirSync: readdirSync()
-  participant_readdirSync--&gt;&gt;participant_hasManagedSkillScripts: return
-  participant_hasManagedSkillScripts--&gt;&gt;participant_createKnipConfig: return
-  participant_createKnipConfig-&gt;&gt;participant_existsSync: existsSync()
-  participant_existsSync--&gt;&gt;participant_createKnipConfig: return
-  participant_createKnipConfig-&gt;&gt;participant_hasManagedExamplesEslintConfig: hasManagedExamplesEslintConfig()
-  participant_hasManagedExamplesEslintConfig-&gt;&gt;participant_existsSync: existsSync()
-  participant_existsSync--&gt;&gt;participant_hasManagedExamplesEslintConfig: return
-  participant_hasManagedExamplesEslintConfig-&gt;&gt;participant_readFileSync: readFileSync()
-  participant_readFileSync--&gt;&gt;participant_hasManagedExamplesEslintConfig: return
-  participant_hasManagedExamplesEslintConfig--&gt;&gt;participant_createKnipConfig: return
-</div>
-    <details>
-      <summary>View Mermaid source</summary>
-      <pre>sequenceDiagram
-  participant participant_createKnipConfig as createKnipConfig
-  participant participant_existsSync as existsSync
-  participant participant_filterOptionalPath as filterOptionalPath
-  participant participant_hasExamplesIndexEntry as hasExamplesIndexEntry
-  participant participant_hasManagedExamplesEslintConfig as hasManagedExamplesEslintConfig
-  participant participant_hasManagedSkillScripts as hasManagedSkillScripts
-  participant participant_readdirSync as readdirSync
-  participant participant_readFileSync as readFileSync
-  participant_createKnipConfig-&gt;&gt;participant_filterOptionalPath: filterOptionalPath()
-  participant_filterOptionalPath--&gt;&gt;participant_createKnipConfig: return
-  participant_createKnipConfig-&gt;&gt;participant_hasExamplesIndexEntry: hasExamplesIndexEntry()
-  participant_hasExamplesIndexEntry-&gt;&gt;participant_existsSync: existsSync()
-  participant_existsSync--&gt;&gt;participant_hasExamplesIndexEntry: return
-  participant_hasExamplesIndexEntry-&gt;&gt;participant_readdirSync: readdirSync()
-  participant_readdirSync--&gt;&gt;participant_hasExamplesIndexEntry: return
-  participant_hasExamplesIndexEntry--&gt;&gt;participant_createKnipConfig: return
-  participant_createKnipConfig-&gt;&gt;participant_hasManagedSkillScripts: hasManagedSkillScripts()
-  participant_hasManagedSkillScripts-&gt;&gt;participant_existsSync: existsSync()
-  participant_existsSync--&gt;&gt;participant_hasManagedSkillScripts: return
-  participant_hasManagedSkillScripts-&gt;&gt;participant_readdirSync: readdirSync()
-  participant_readdirSync--&gt;&gt;participant_hasManagedSkillScripts: return
-  participant_hasManagedSkillScripts--&gt;&gt;participant_createKnipConfig: return
-  participant_createKnipConfig-&gt;&gt;participant_existsSync: existsSync()
-  participant_existsSync--&gt;&gt;participant_createKnipConfig: return
-  participant_createKnipConfig-&gt;&gt;participant_hasManagedExamplesEslintConfig: hasManagedExamplesEslintConfig()
-  participant_hasManagedExamplesEslintConfig-&gt;&gt;participant_existsSync: existsSync()
-  participant_existsSync--&gt;&gt;participant_hasManagedExamplesEslintConfig: return
-  participant_hasManagedExamplesEslintConfig-&gt;&gt;participant_readFileSync: readFileSync()
-  participant_readFileSync--&gt;&gt;participant_hasManagedExamplesEslintConfig: return
-  participant_hasManagedExamplesEslintConfig--&gt;&gt;participant_createKnipConfig: return
-</pre>
-    </details>
   </article>
     </section>
           <section class="panel" data-search="donation sponsor support">
@@ -5190,27 +5120,35 @@ lifecycle scripts. expectedIntegrity rejects a stale candidate before any owner 
       <h2>src/tools/knip/index.ts</h2>
       <article class="item" data-search="createKnipConfig src/tools/knip/index.ts Build shared Knip configuration while preserving repository-specific discovery.">
     <h3>createKnipConfig</h3>
-    <p class="muted"><code>src/tools/knip/index.ts:46:1</code></p>
+    <p class="muted"><code>src/tools/knip/index.ts:52:1</code></p>
     <p>Build shared Knip configuration while preserving repository-specific discovery.</p>
-</article><article class="item" data-search="filterOptionalPath src/tools/knip/index.ts Retain an optional starter path only when the target repository contains it.">
+</article><article class="item" data-search="getManagedToolEntrypoints src/tools/knip/index.ts Return externally executed managed-tool and canonical Worker entrypoints.">
+    <h3>getManagedToolEntrypoints</h3>
+    <p class="muted"><code>src/tools/knip/index.ts:80:1</code></p>
+    <p>Return externally executed managed-tool and canonical Worker entrypoints.</p>
+</article><article class="item" data-search="hasCanonicalWorkerEntrypoint src/tools/knip/index.ts Report whether the package Worker build executes the canonical Worker entrypoint.">
+    <h3>hasCanonicalWorkerEntrypoint</h3>
+    <p class="muted"><code>src/tools/knip/index.ts:88:1</code></p>
+    <p>Report whether the package Worker build executes the canonical Worker entrypoint.</p>
+</article><article class="item" data-search="filterOptionalPath src/tools/knip/index.ts Retain an optional ignored path only when the target repository contains it.">
     <h3>filterOptionalPath</h3>
-    <p class="muted"><code>src/tools/knip/index.ts:71:1</code></p>
-    <p>Retain an optional starter path only when the target repository contains it.</p>
+    <p class="muted"><code>src/tools/knip/index.ts:101:1</code></p>
+    <p>Retain an optional ignored path only when the target repository contains it.</p>
 </article><article class="item" data-search="hasExamplesIndexEntry src/tools/knip/index.ts Report whether a conventional starter example entry exists.">
     <h3>hasExamplesIndexEntry</h3>
-    <p class="muted"><code>src/tools/knip/index.ts:80:1</code></p>
+    <p class="muted"><code>src/tools/knip/index.ts:110:1</code></p>
     <p>Report whether a conventional starter example entry exists.</p>
 </article><article class="item" data-search="hasManagedSkillScripts src/tools/knip/index.ts Report whether a managed skill contains a TypeScript script.">
     <h3>hasManagedSkillScripts</h3>
-    <p class="muted"><code>src/tools/knip/index.ts:88:1</code></p>
+    <p class="muted"><code>src/tools/knip/index.ts:118:1</code></p>
     <p>Report whether a managed skill contains a TypeScript script.</p>
 </article><article class="item" data-search="createKnipMonorepoConfig src/tools/knip/index.ts Build shared monorepo Knip configuration.">
     <h3>createKnipMonorepoConfig</h3>
-    <p class="muted"><code>src/tools/knip/index.ts:102:1</code></p>
+    <p class="muted"><code>src/tools/knip/index.ts:132:1</code></p>
     <p>Build shared monorepo Knip configuration.</p>
 </article><article class="item" data-search="hasManagedExamplesEslintConfig src/tools/knip/index.ts Report whether the examples ESLint config is owned by Devtools.">
     <h3>hasManagedExamplesEslintConfig</h3>
-    <p class="muted"><code>src/tools/knip/index.ts:126:1</code></p>
+    <p class="muted"><code>src/tools/knip/index.ts:156:1</code></p>
     <p>Report whether the examples ESLint config is owned by Devtools.</p>
 </article>
     </section>
