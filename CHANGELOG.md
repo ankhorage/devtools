@@ -1,5 +1,11 @@
 # Changelog
 
+## 2.13.1
+
+### Patch Changes
+
+- b074257: Update Devtools-owned dependencies: `@ankhorage/repository`.
+
 ## 2.13.0
 
 ### Minor Changes
