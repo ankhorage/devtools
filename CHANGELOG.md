@@ -1,5 +1,11 @@
 # Changelog
 
+## 2.12.22
+
+### Patch Changes
+
+- cbaa185: Update Devtools-owned dependencies: `knip`, `prettier`.
+
 ## 2.12.21
 
 ### Patch Changes
