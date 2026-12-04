@@ -1,6 +1,6 @@
 {
   "name": "@ankhorage/devtools",
-  "version": "2.13.1",
+  "version": "2.13.2",
   "description": "Shared tooling, repository automation, and agent standards for Ankhorage TypeScript projects",
   "license": "MIT",
   "homepage": "https://github.com/ankhorage/devtools#readme",
@@ -542,7 +542,7 @@
   "dependencies": {
     "@ankhorage/apm": "^0.8.15",
     "@ankhorage/capability": "^0.2.3",
-    "@ankhorage/contracts": "^28.0.0",
+    "@ankhorage/contracts": "^28.1.0",
     "@ankhorage/project-detector": "^0.3.6",
     "@ankhorage/repository": "^0.14.0",
     "@ankhorage/rules-repository": "^0.6.2",
