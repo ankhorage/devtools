@@ -21,7 +21,7 @@ export async function runRepositoryMetadataCommandAsync(
     const fact = await readRepositoryMetadataFactAsync(targetDirectory);
 
     if (operation === 'init' && !fact.exists) {
-      const result = await initializeMetadataAsync(targetDirectory, fact.path, input.dryRun);
+      const result = await initializeMetadataAsync(targetDirectory, fact.path, input);
       context.writeStdout(`${result} ${fact.path}\n`);
     }
 
@@ -45,17 +45,38 @@ export async function runRepositoryMetadataCommandAsync(
 
 interface MetadataArguments {
   readonly dryRun: boolean;
+  readonly kind: string | undefined;
+  readonly purpose: string | undefined;
+  readonly summary: string | undefined;
   readonly targetPath: string | undefined;
+  readonly title: string | undefined;
 }
 
 /*** Parse deterministic metadata command arguments without consulting network or ambient configuration. */
 function parseMetadataArguments(argv: readonly string[], allowDryRun: boolean): MetadataArguments {
   let dryRun = false;
+  let kind: string | undefined;
+  let purpose: string | undefined;
+  let summary: string | undefined;
   let targetPath: string | undefined;
-  for (const argument of argv) {
+  let title: string | undefined;
+  for (let index = 0; index < argv.length; index += 1) {
+    const argument = argv[index];
     if (argument === '--dry-run') {
       if (!allowDryRun) throw new Error('--dry-run is only valid for metadata init.');
       dryRun = true;
+    } else if (isMetadataValueOption(argument)) {
+      const value = argv.at(index + 1);
+      if (!allowDryRun || value === undefined || value.startsWith('-')) {
+        throw new Error(`Supply a value for ${argument}.`);
+      }
+      ({ kind, purpose, summary, title } = assignMetadataValue(argument, value, {
+        kind,
+        purpose,
+        summary,
+        title,
+      }));
+      index += 1;
     } else if (argument.startsWith('-')) {
       throw new Error(`Unknown option: ${argument}`);
     } else if (targetPath === undefined) {
@@ -64,7 +85,26 @@ function parseMetadataArguments(argv: readonly string[], allowDryRun: boolean): 
       throw new Error('Only one target path may be provided.');
     }
   }
-  return { dryRun, targetPath };
+  return { dryRun, kind, purpose, summary, targetPath, title };
+}
+
+/*** Identify metadata initialization options that require a following authored value. */
+function isMetadataValueOption(
+  value: string,
+): value is '--kind' | '--purpose' | '--summary' | '--title' {
+  return ['--kind', '--purpose', '--summary', '--title'].includes(value);
+}
+
+/*** Apply one explicit metadata input without accepting arbitrary option names. */
+function assignMetadataValue(
+  option: '--kind' | '--purpose' | '--summary' | '--title',
+  value: string,
+  input: Pick<MetadataArguments, 'kind' | 'purpose' | 'summary' | 'title'>,
+): Pick<MetadataArguments, 'kind' | 'purpose' | 'summary' | 'title'> {
+  if (option === '--kind') return { ...input, kind: value };
+  if (option === '--purpose') return { ...input, purpose: value };
+  if (option === '--summary') return { ...input, summary: value };
+  return { ...input, title: value };
 }
 
 /*** Require a local directory before any metadata inspection or initialization. */
@@ -76,26 +116,30 @@ async function assertDirectoryAsync(targetDirectory: string): Promise<void> {
 async function initializeMetadataAsync(
   targetDirectory: string,
   relativePath: string,
-  dryRun: boolean,
+  input: MetadataArguments,
 ): Promise<string> {
   const destination = join(targetDirectory, relativePath);
-  if (dryRun) return '+';
+  if (input.dryRun) return '+';
   await mkdir(dirname(destination), { recursive: true });
   await writeFile(
     destination,
-    `${JSON.stringify(await metadataTemplateAsync(targetDirectory), null, 2)}\n`,
+    `${JSON.stringify(await metadataTemplateAsync(targetDirectory, input), null, 2)}\n`,
   );
   return '+';
 }
 
 /*** Build a template from only independently verifiable local repository facts. */
-async function metadataTemplateAsync(targetDirectory: string): Promise<unknown> {
+async function metadataTemplateAsync(
+  targetDirectory: string,
+  input: MetadataArguments,
+): Promise<unknown> {
   const manifest = await readManifestAsync(targetDirectory);
   return {
     schemaVersion: 1,
-    title: typeof manifest.name === 'string' ? manifest.name : '',
-    summary: '',
-    purpose: '',
+    kind: input.kind ?? 'tooling',
+    title: input.title ?? (typeof manifest.name === 'string' ? manifest.name : ''),
+    summary: input.summary ?? '',
+    purpose: input.purpose ?? '',
   };
 }
 

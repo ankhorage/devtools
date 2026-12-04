@@ -7,10 +7,6 @@
  * `lint:fix`, `format`, `format:check`, and `knip:check` scripts are written.
  * Unrelated manifest fields, scripts, dependencies, and metadata are preserved.
  *
- * The Bun runtime synchronization contract is Devtools-owned for every repository, including
- * Devtools itself. Devtools skips only its consumer dependency/script normalization so it never
- * attempts to install itself.
- *
  * Status compares only the fields owned by this contract, so unrelated repository customization
  * does not count as drift. `--dry-run` reports whether `package.json` would be created or updated
  * without writing it, and repeated synchronization is idempotent.
@@ -28,15 +24,17 @@ import type {
   ManagedFileSyncResult,
 } from '../../features/managed-files/managedFiles.js';
 import { applyBunRuntimePolicy } from '../../policy/applyBunRuntimePolicy.js';
+import { assertToolchainVersions } from './assertToolchainVersions.js';
 import { isCompatibleDevtoolsRange } from './isCompatibleDevtoolsRange.js';
 import { isPublicPublishingPackage } from './isPublicPublishingPackage.js';
 import { readPackageManifestAsync } from './readPackageManifestAsync.js';
 import { resolvePackageCapabilitiesAsync } from './resolvePackageCapabilitiesAsync.js';
+import {
+  applyStandaloneTypeScriptScripts,
+  hasStandaloneTypeScriptScripts,
+} from './standaloneTypeScriptScripts.js';
 
 const PACKAGE_PATH = 'package.json';
-const DEVTOOLS_PACKAGE_NAME = '@ankhorage/devtools';
-const BUN_TYPES_PACKAGE_NAME = '@types/bun';
-const CHANGESETS_CONFIG_PATH = '.changeset/config.json';
 
 const STANDARD_SCRIPTS = {
   lint: 'ankhorage-eslint . --max-warnings=0',
@@ -99,6 +97,7 @@ export async function syncPackageManifest(
   options: { readonly dryRun: boolean },
 ): Promise<ManagedFileSyncResult> {
   const snapshot = await readPackageManifest(targetDirectory);
+  assertToolchainVersions(snapshot.manifest, devtoolsVersion);
   if (
     snapshot.exists &&
     (await isManagedPackageContractCurrentAsync(
@@ -123,6 +122,9 @@ export async function syncPackageManifest(
     devtoolsVersion,
     snapshot.changesetsConfigExists,
   );
+  if (await Bun.file(resolve(targetDirectory, 'src/index.ts')).exists()) {
+    updatedManifest = applyStandaloneTypeScriptScripts(updatedManifest);
+  }
   const capabilities = await resolvePackageCapabilitiesAsync(targetDirectory, snapshot.manifest);
   if (capabilities !== undefined) {
     updatedManifest = applyManagedPackageCapabilities(updatedManifest, capabilities);
@@ -144,7 +146,7 @@ export function applyManagedPackageContract(
   devtoolsVersion: string,
   changesetsConfigExists = false,
 ): Record<string, unknown> {
-  if (manifest.name === DEVTOOLS_PACKAGE_NAME) {
+  if (manifest.name === '@ankhorage/devtools') {
     return applyBunRuntimePolicy(manifest);
   }
 
@@ -191,7 +193,7 @@ export function isManagedPackageContractCurrent(
   if (!hasCurrentBunRuntimePolicy(manifest)) {
     return false;
   }
-  if (manifest.name === DEVTOOLS_PACKAGE_NAME) {
+  if (manifest.name === '@ankhorage/devtools') {
     return true;
   }
 
@@ -222,6 +224,9 @@ async function isManagedPackageContractCurrentAsync(
   if (!isManagedPackageContractCurrent(manifest, devtoolsVersion, changesetsConfigExists)) {
     return false;
   }
+  if (await Bun.file(resolve(targetDirectory, 'src/index.ts')).exists()) {
+    if (!hasStandaloneTypeScriptScripts(manifest)) return false;
+  }
   return (
     capabilities === undefined ||
     JSON.stringify(toRecord(manifest.ankh).capabilities) === JSON.stringify(capabilities)
@@ -243,7 +248,7 @@ export function readCurrentDevtoolsVersion(): string {
 async function readPackageManifest(targetDirectory: string): Promise<PackageManifestSnapshot> {
   const manifest = await readPackageManifestAsync(targetDirectory);
   return {
-    changesetsConfigExists: existsSync(resolve(targetDirectory, CHANGESETS_CONFIG_PATH)),
+    changesetsConfigExists: existsSync(resolve(targetDirectory, '.changeset/config.json')),
     exists: manifest !== undefined,
     manifest: manifest ?? {},
   };
@@ -254,7 +259,7 @@ function hasCurrentBunRuntimePolicy(manifest: Record<string, unknown>): boolean 
   const devDependencies = toRecord(manifest.devDependencies);
   return (
     manifest.packageManager === REPOSITORY_RULE_METADATA.runtime.bun.packageManager &&
-    devDependencies[BUN_TYPES_PACKAGE_NAME] === REPOSITORY_RULE_METADATA.runtime.bun.typesRange
+    devDependencies['@types/bun'] === REPOSITORY_RULE_METADATA.runtime.bun.typesRange
   );
 }
 
@@ -264,8 +269,8 @@ function applyDevtoolsDependencyPlacement(
   devDependencies: Record<string, unknown>,
   devtoolsVersion: string,
 ): void {
-  devDependencies[DEVTOOLS_PACKAGE_NAME] = `^${devtoolsVersion}`;
-  delete dependencies[DEVTOOLS_PACKAGE_NAME];
+  devDependencies['@ankhorage/devtools'] = `^${devtoolsVersion}`;
+  delete dependencies['@ankhorage/devtools'];
 }
 
 /*** Check that Devtools is development-only at the current synchronized version. */
@@ -275,8 +280,8 @@ function hasCurrentDevtoolsDependencyPlacement(
   devtoolsVersion: string,
 ): boolean {
   return (
-    isCompatibleDevtoolsRange(devDependencies[DEVTOOLS_PACKAGE_NAME], devtoolsVersion) &&
-    dependencies[DEVTOOLS_PACKAGE_NAME] === undefined
+    isCompatibleDevtoolsRange(devDependencies['@ankhorage/devtools'], devtoolsVersion) &&
+    dependencies['@ankhorage/devtools'] === undefined
   );
 }
 
@@ -343,21 +348,16 @@ export async function inspectChangesetsConfigAsync(
   const { manifest, changesetsConfigExists } = await readPackageManifest(targetDirectory);
   if (!isChangesetsEnabled(manifest, changesetsConfigExists)) return undefined;
   return {
-    relativePath: CHANGESETS_CONFIG_PATH,
+    relativePath: '.changeset/config.json',
     state: changesetsConfigExists ? 'current' : 'missing',
   };
 }
-
-/*** Serialize a package manifest using the repository formatting contract. */
 function serializePackageManifest(manifest: Record<string, unknown>): string {
   return `${JSON.stringify(manifest, null, 2)}\n`;
 }
-
-/*** Copy a JSON-like value to a mutable record or return an empty record. */
 function toRecord(value: unknown): Record<string, unknown> {
   return isRecord(value) ? { ...value } : {};
 }
-
 /*** Narrow an unknown JSON-like value to a non-array record. */
 function isRecord(value: unknown): value is Record<string, unknown> {
   return typeof value === 'object' && value !== null && !Array.isArray(value);

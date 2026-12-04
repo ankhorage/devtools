@@ -36,7 +36,7 @@ test('aggregate repository sync applies the documentation gitignore policy', asy
       })
     ).exitCode,
   ).toBe(0);
-  expect(await readFile(join(target, '.gitignore'), 'utf8')).toBe('dist/\ncustom/\n');
+  expect(await readFile(join(target, '.gitignore'), 'utf8')).toBe('dist/\nparadox/\ncustom/\n');
   expect(stdout.join('')).toContain('.gitignore updated');
   expect(stderr).toEqual([]);
 });

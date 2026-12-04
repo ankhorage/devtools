@@ -23,7 +23,8 @@ test('bootstraps only missing source-profile metadata and reports author-owned t
   expect(await readFile(join(target, 'src/metadata/repository.json'), 'utf8')).toContain(
     '"title": "fixture"',
   );
-  expect(output.join('')).toContain('create structurally valid repository metadata');
+  expect(output.join('')).toContain('author summary');
+  expect(output.join('')).toContain('author purpose');
 });
 
 test('preserves existing metadata, supports deterministic dry-run, and handles non-source repositories', async () => {

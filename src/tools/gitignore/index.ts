@@ -3,16 +3,7 @@ import { resolve } from 'node:path';
 
 import type { ManagedFileDefinition } from '../../features/managed-files/managedFiles.js';
 
-const TRACKED_DOCUMENTATION_PATTERNS = new Set([
-  'docs',
-  'docs/',
-  '/docs',
-  '/docs/',
-  'paradox',
-  'paradox/',
-  '/paradox',
-  '/paradox/',
-]);
+const TRACKED_DOCUMENTATION_PATTERNS = new Set(['docs', 'docs/', '/docs', '/docs/']);
 
 export const gitignoreManagedFiles = [
   {

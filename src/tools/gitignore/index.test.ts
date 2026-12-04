@@ -35,7 +35,7 @@ test('removes documentation directory ignore rules while preserving repository-o
     { relativePath: '.gitignore', action: 'updated' },
   ]);
   expect(await readFile(gitignorePath, 'utf8')).toBe(
-    ['node_modules/', '!docs/keep.md', 'custom/', ''].join('\n'),
+    ['node_modules/', '/paradox', '!docs/keep.md', 'custom/', ''].join('\n'),
   );
   expect(await syncManagedFiles(target, gitignoreManagedFiles, { dryRun: false })).toEqual([
     { relativePath: '.gitignore', action: 'unchanged' },
