@@ -3,9 +3,11 @@ import { isRecord, readOwnProperty } from '@ankhorage/utility/object';
 
 const defaults = {
   build: 'tsc -p tsconfig.build.json',
+  doctor: 'bunx @ankhorage/doctor@0.15.29 validate . --enforce-repository-metadata',
   typecheck: 'tsc --noEmit -p tsconfig.json',
   test: 'bun test',
   docs: 'paradox',
+  status: 'ankhorage-repository status',
 } as const;
 
 /*** Plan manifest additions for a standalone package using explicit bootstrap identity inputs. */

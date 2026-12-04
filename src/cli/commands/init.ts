@@ -38,6 +38,12 @@ interface BootstrapArguments {
   readonly target: string;
   readonly visibility: 'private' | 'public' | undefined;
 }
+interface InitDependencies {
+  readonly publishBootstrapRepositoryAsync?: typeof publishBootstrapRepositoryAsync;
+  readonly runBootstrapScriptsAsync?: typeof runBootstrapScriptsAsync;
+  readonly runRepositoryCommand?: typeof runRepositoryCommand;
+  readonly runRepositoryMetadataCommandAsync?: typeof runRepositoryMetadataCommandAsync;
+}
 const bootstrapOptions = {
   'base-branch': { type: 'string' },
   'copyright-owner': { type: 'string' },
@@ -63,8 +69,10 @@ const bootstrapOptions = {
 export async function init(
   argv: readonly string[],
   context: DevtoolsRepositoryCommandContext,
+  dependencies: InitDependencies = {},
 ): Promise<{ readonly exitCode: number }> {
   try {
+    const operations = resolveInitOperations(dependencies);
     const input = await parseBootstrapArgumentsAsync(argv, context.cwd);
     const existing = await readPackageManifestAsync(input.target);
     const planned = planBootstrapManifest(
@@ -78,21 +86,20 @@ export async function init(
       await writeFile(join(input.target, 'package.json'), `${JSON.stringify(planned, null, 2)}\n`);
     }
     const options = input.dryRun ? ['--dry-run'] : [];
-    const metadata = await runRepositoryMetadataCommandAsync(
+    const metadata = await operations.runRepositoryMetadataCommandAsync(
       'init',
       [input.target, ...input.metadata, ...options],
       context,
     );
     const sync = findDevtoolsCommandByPath(['sync']);
     if (sync?.kind !== 'repository') throw new Error('The managed sync command is unavailable.');
-    const result = await runRepositoryCommand(sync, [input.target, ...options], {
+    const result = await operations.runRepositoryCommand(sync, [input.target, ...options], {
       ...context,
       bootstrap: true,
     });
-    if (!input.dryRun && result.exitCode === 0 && metadata.exitCode === 0) {
-      await runBootstrapScriptsAsync(input.target);
-    }
-    await publishBootstrapRepositoryAsync({
+    if (result.exitCode !== 0 || metadata.exitCode !== 0) return { exitCode: 1 };
+    if (!input.dryRun) await operations.runBootstrapScriptsAsync(input.target);
+    await operations.publishBootstrapRepositoryAsync({
       baseBranch: input.baseBranch,
       dryRun: input.dryRun,
       manifest: planned,
@@ -102,11 +109,22 @@ export async function init(
       target: input.target,
       visibility: input.visibility,
     });
-    return { exitCode: result.exitCode === 0 && (input.dryRun || metadata.exitCode === 0) ? 0 : 1 };
+    return { exitCode: 0 };
   } catch (error) {
     context.writeStderr(`${error instanceof Error ? error.message : String(error)}\n`);
     return { exitCode: 1 };
   }
+}
+/*** Resolve bootstrap operations outside the command's validation flow. */
+function resolveInitOperations(dependencies: InitDependencies) {
+  return {
+    publishBootstrapRepositoryAsync:
+      dependencies.publishBootstrapRepositoryAsync ?? publishBootstrapRepositoryAsync,
+    runBootstrapScriptsAsync: dependencies.runBootstrapScriptsAsync ?? runBootstrapScriptsAsync,
+    runRepositoryCommand: dependencies.runRepositoryCommand ?? runRepositoryCommand,
+    runRepositoryMetadataCommandAsync:
+      dependencies.runRepositoryMetadataCommandAsync ?? runRepositoryMetadataCommandAsync,
+  };
 }
 /*** Parse explicit non-interactive identity inputs before creating project files. */
 async function parseBootstrapArgumentsAsync(

@@ -70,13 +70,43 @@ test('keeps dry runs and ordinary bootstrap initialization free of GitHub public
   expect(publications).toBe(0);
 });
 
+test('validates publication authorization before GitHub reconciliation', async () => {
+  const target = await createTargetAsync();
+  let reconciliations = 0;
+
+  const error = await publishBootstrapRepositoryAsync(
+    {
+      baseBranch: 'main',
+      dryRun: false,
+      manifest: manifest(),
+      publishInitialGit: true,
+      reconcileGitHub: true,
+      repository: undefined,
+      target,
+      visibility: undefined,
+    },
+    {
+      reconcileGitHubRepositoryAsync: () => {
+        reconciliations += 1;
+        return Promise.resolve(reconcileInitialRepositoryAsync());
+      },
+    },
+  ).catch((error: unknown) => error);
+
+  expect(error).toHaveProperty('message', '--publish-initial-git requires --github-visibility.');
+  expect(reconciliations).toBe(0);
+});
+
 test('publishes only the explicit validated bootstrap allowlist', async () => {
   const target = await createTargetAsync();
   await mkdir(join(target, '.changeset'), { recursive: true });
   await mkdir(join(target, 'docs'), { recursive: true });
   await writeFile(join(target, '.changeset', 'config.json'), '{}\n');
-  await writeFile(join(target, 'docs', 'index.md'), '# Docs\n');
+  await writeFile(join(target, '.prettierignore'), 'dist\n');
+  await writeFile(join(target, 'renovate.json5'), '{}\n');
+  await writeFile(join(target, 'docs', 'index.html'), '<!doctype html>\n');
   await writeFile(join(target, '.env'), 'secret\n');
+  await writeFile(join(target, 'src', 'unrelated.ts'), 'export const secret = true;\n');
   let request: unknown;
 
   await publishBootstrapRepositoryAsync(
@@ -92,19 +122,7 @@ test('publishes only the explicit validated bootstrap allowlist', async () => {
     },
     {
       reconcileGitHubRepositoryAsync: reconcileInitialRepositoryAsync,
-      publishInitialGitRepositoryAsync: (input) => {
-        request = input;
-        return Promise.resolve({
-          branch: input.branch,
-          commitSha: 'a'.repeat(40),
-          repository: {
-            name: input.name,
-            owner: input.owner,
-            url: 'https://github.com/ankhorage/example',
-          },
-          status: 'published',
-        });
-      },
+      publishInitialGitRepositoryAsync: createPublisher((input) => (request = input)),
     },
   );
 
@@ -113,10 +131,32 @@ test('publishes only the explicit validated bootstrap allowlist', async () => {
     commitMessage: 'chore: initialize repository',
     name: 'example',
     owner: 'ankhorage',
-    paths: ['.changeset/config.json', 'docs/index.md', 'src/index.ts'],
+    paths: [
+      '.changeset/config.json',
+      '.prettierignore',
+      'docs/index.html',
+      'renovate.json5',
+      'src/index.ts',
+    ],
     projectPath: target,
   });
 });
+
+function createPublisher(store: (input: unknown) => void) {
+  return (input: { readonly branch: string; readonly name: string; readonly owner: string }) => {
+    store(input);
+    return Promise.resolve({
+      branch: input.branch,
+      commitSha: 'a'.repeat(40),
+      repository: {
+        name: input.name,
+        owner: input.owner,
+        url: 'https://github.com/ankhorage/example',
+      },
+      status: 'published' as const,
+    });
+  };
+}
 
 async function createTargetAsync(): Promise<string> {
   const target = await mkdtemp('/tmp/devtools-initial-publication-');

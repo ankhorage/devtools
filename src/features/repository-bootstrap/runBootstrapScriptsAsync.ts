@@ -11,6 +11,8 @@ export async function runBootstrapScriptsAsync(targetDirectory: string): Promise
     'lint',
     'knip:check',
     'format:check',
+    'status',
+    'doctor',
   ]) {
     await runBunScriptAsync(targetDirectory, script);
   }
