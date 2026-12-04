@@ -11,8 +11,8 @@ const releaseProfiles = [
   { label: 'No npm release', value: 'none' },
 ] as const;
 const githubVisibilities = [
-  { label: 'Public', value: 'public' },
   { label: 'Private', value: 'private' },
+  { label: 'Public', value: 'public' },
 ] as const;
 const repositoryModes = [
   { label: 'Local-only initialization', value: 'local' },
@@ -26,6 +26,7 @@ export async function collectBootstrapInputsAsync(
   target: string,
 ): Promise<BootstrapValues> {
   if (!process.stdin.isTTY) return values;
+  if (isCompleteBootstrapInvocation(values)) return values;
   const terminal = createInterface({ input: process.stdin, output: process.stdout });
   try {
     const identified = await collectProjectIdentityAsync(terminal, values, target);
@@ -63,7 +64,7 @@ async function collectProjectIdentityAsync(
     owner,
     'repository',
     'GitHub repository',
-    `${requiredValue(owner, 'github-owner')}/${requiredValue(named, 'name')}`,
+    `${requiredValue(owner, 'github-owner')}/${repositoryNameFromPackageName(requiredValue(named, 'name'))}`,
   );
   return await selectMissingOptionAsync(
     terminal,
@@ -92,10 +93,13 @@ async function collectProjectMetadataAsync(
     { label: 'Apache-2.0', value: 'Apache-2.0' },
     { label: 'ISC', value: 'ISC' },
   ]);
-  return await askMissingFieldsAsync(terminal, licensed, [
-    ['copyright-owner', 'Copyright owner', requiredValue(licensed, 'github-owner')],
-    ['license-file', 'License text file', 'LICENSE'],
-  ]);
+  return await askMissingTextAsync(
+    terminal,
+    licensed,
+    'copyright-owner',
+    'Copyright owner',
+    requiredValue(licensed, 'github-owner'),
+  );
 }
 
 /*** Gather independent npm, GitHub visibility, and repository lifecycle choices. */
@@ -140,7 +144,7 @@ async function askMissingTextAsync(
   defaultValue: string,
 ): Promise<BootstrapValues> {
   if (typeof values[field] === 'string') return values;
-  const answer = await terminal.question(`${label} (${defaultValue}): `);
+  const answer = await askTerminalQuestionAsync(terminal, `${label} (${defaultValue}): `);
   return { ...values, [field]: answer.trim() === '' ? defaultValue : answer.trim() };
 }
 
@@ -165,7 +169,11 @@ async function selectTerminalOptionAsync<T extends string>(
 ): Promise<T> {
   process.stdout.write(`\n${label}\n`);
   let selected = 0;
-  const render = () => renderOptions(options, selected);
+  let hasRendered = false;
+  const render = () => {
+    renderOptions(options, selected, hasRendered);
+    hasRendered = true;
+  };
   render();
   process.stdin.setRawMode(true);
   try {
@@ -187,11 +195,34 @@ async function selectTerminalOptionAsync<T extends string>(
 function renderOptions<T extends string>(
   options: readonly { readonly label: string; readonly value: T }[],
   selected: number,
+  redraw: boolean,
 ): void {
-  process.stdout.write(`\x1b[${options.length}A`);
+  if (redraw) process.stdout.write(`\x1b[${options.length}A`);
   process.stdout.write(
     options.map((option, index) => `${index === selected ? '❯' : ' '} ${option.label}\n`).join(''),
   );
+}
+
+/*** Avoid prompting when an invocation already declares every fresh-package input. */
+function isCompleteBootstrapInvocation(values: BootstrapValues): boolean {
+  return [
+    'name',
+    'repository',
+    'description',
+    'keywords',
+    'license',
+    'copyright-owner',
+    'release-profile',
+    'kind',
+    'title',
+    'summary',
+    'purpose',
+  ].every((field) => typeof values[field] === 'string');
+}
+
+/*** Derive a plain repository default from a scoped or unscoped npm package name. */
+function repositoryNameFromPackageName(name: string): string {
+  return name.startsWith('@') ? name.slice(name.indexOf('/') + 1) : name;
 }
 
 /*** Resolve a single arrow-key menu choice without retaining input listeners. */
@@ -236,8 +267,25 @@ async function confirmBootstrapPlanAsync(
   terminal.write(
     `\nPlan\n  package: ${values.name}\n  repository: ${values.repository}\n  type: ${values['project-type']}\n  license: ${values.license}\n  npm: ${values['release-profile']}\n  GitHub: ${values['github-visibility']}\n  initialize: ${values['publish-initial-git'] === true ? 'publish' : values['reconcile-github'] === true ? 'adopt/create' : 'local only'}\n`,
   );
-  const confirmation = await terminal.question('Create this project? [y/N] ');
+  const confirmation = await askTerminalQuestionAsync(terminal, 'Create this project? [y/N] ');
   if (!/^y(?:es)?$/iu.test(confirmation.trim())) throw new Error('Bootstrap cancelled.');
+}
+
+/*** Reject a line prompt when the terminal receives an interactive cancellation signal. */
+async function askTerminalQuestionAsync(terminal: Terminal, prompt: string): Promise<string> {
+  return await new Promise((resolveAnswer, rejectAnswer) => {
+    const finish = (complete: () => void) => {
+      terminal.off('SIGINT', cancel);
+      complete();
+    };
+    const cancel = () => finish(() => rejectAnswer(new Error('Bootstrap cancelled.')));
+    terminal.once('SIGINT', cancel);
+    terminal.question(prompt).then(
+      (answer) => finish(() => resolveAnswer(answer)),
+      (error: unknown) =>
+        finish(() => rejectAnswer(error instanceof Error ? error : new Error(String(error)))),
+    );
+  });
 }
 
 /*** Read a previously collected string without accepting missing interactive identity. */

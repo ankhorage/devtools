@@ -12,6 +12,7 @@ import { bootstrapFiles } from '../../features/repository-bootstrap/bootstrapFil
 import { initializeBootstrapChangesetsAsync } from '../../features/repository-bootstrap/initializeBootstrapChangesetsAsync.js';
 import { planBootstrapManifest } from '../../features/repository-bootstrap/planBootstrapManifest.js';
 import { publishBootstrapRepositoryAsync } from '../../features/repository-bootstrap/publishBootstrapRepositoryAsync.js';
+import { renderBootstrapLicense } from '../../features/repository-bootstrap/renderBootstrapLicense.js';
 import {
   type BootstrapReleaseProfile,
   resolveBootstrapReleaseProfile,
@@ -152,6 +153,7 @@ async function parseBootstrapArgumentsAsync(
     dryRun: collected['dry-run'] === true,
     licenseText: await readLicenseInputsAsync(
       target,
+      stringValue(collected.license),
       stringValue(collected['license-file']),
       stringValue(collected['copyright-owner']),
     ),
@@ -270,17 +272,27 @@ async function readBootstrapToolchainAsync(): Promise<Record<string, unknown>> {
 /*** Read an explicit license file only when a project does not already own LICENSE. */
 async function readLicenseInputsAsync(
   target: string,
+  license: string | undefined,
   licenseFile: string | undefined,
   copyrightOwner: string | undefined,
 ): Promise<string | undefined> {
   if (await Bun.file(join(target, 'LICENSE')).exists()) return undefined;
-  if (
-    licenseFile === undefined ||
-    copyrightOwner?.trim() === undefined ||
-    copyrightOwner.trim() === ''
-  ) {
-    throw new Error('Supply --license-file and --copyright-owner to create LICENSE.');
-  }
+  if (copyrightOwner?.trim() === undefined || copyrightOwner.trim() === '')
+    throw new Error('Supply --copyright-owner to create LICENSE.');
+  if (licenseFile !== undefined)
+    return await readExplicitLicenseAsync(target, licenseFile, copyrightOwner);
+  const template = renderBootstrapLicense(license, copyrightOwner);
+  if (template === undefined)
+    throw new Error('Supply --license-file for a license without a built-in SPDX template.');
+  return template;
+}
+
+/*** Read an explicitly supplied license file while preserving its declared copyright owner. */
+async function readExplicitLicenseAsync(
+  target: string,
+  licenseFile: string,
+  copyrightOwner: string,
+): Promise<string> {
   const contents = await readFile(resolve(target, licenseFile), 'utf8');
   if (!contents.includes(copyrightOwner))
     throw new Error('The license text must include the explicit copyright owner.');
