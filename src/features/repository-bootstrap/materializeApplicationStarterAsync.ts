@@ -1,0 +1,90 @@
+import { mkdtemp, rm } from 'node:fs/promises';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+
+import { planStarterInfrastructure, type StarterInfrastructureInput } from '@ankhorage/infra';
+import {
+  createExpoProjectMaterializer,
+  createProjectRepositoryFileSystemAsync,
+  projects,
+} from '@ankhorage/projects';
+import { resolveTemplate } from '@ankhorage/templates';
+import { isRecord } from '@ankhorage/utility/object';
+
+const MINIMAL_APPLICATION_TEMPLATE = {
+  category: 'utilities_tools',
+  slug: 'minimal-application',
+} as const;
+const UNIVERSAL_EXPO_NAVIGATOR = {
+  bindings: { guards: {}, screens: {} },
+  expoRouterVersion: '57.0.32',
+  platform: 'web',
+} as const;
+
+interface MaterializeApplicationStarterInput {
+  readonly name: string;
+  readonly projectSlug: string;
+  readonly targetDirectory: string;
+}
+
+/*** Parse and validate explicit infrastructure input through the released catalog planner. */
+export function planApplicationInfrastructure(infrastructureConfiguration: string | undefined) {
+  const environment = parseInfrastructureEnvironment(infrastructureConfiguration);
+  const plan = planStarterInfrastructure(environment === undefined ? {} : { environment });
+  if (plan.diagnostics.length > 0) {
+    throw new Error(plan.diagnostics.map(({ message }) => message).join(' '));
+  }
+  return plan;
+}
+
+/*** Materialize the released minimal ZORA Expo application through the Projects owner API. */
+export async function materializeApplicationStarterAsync(
+  input: MaterializeApplicationStarterInput,
+): Promise<readonly string[]> {
+  const template = resolveTemplate(
+    MINIMAL_APPLICATION_TEMPLATE.category,
+    MINIMAL_APPLICATION_TEMPLATE.slug,
+  );
+  const sourceManifest = template.createAppManifest();
+  const manifest = {
+    ...sourceManifest,
+    metadata: { ...sourceManifest.metadata, name: input.name, slug: input.projectSlug },
+  };
+  const projectStore = await mkdtemp(join(tmpdir(), 'ankhorage-devtools-projects-'));
+  try {
+    const repository = await createProjectRepositoryFileSystemAsync({ directory: projectStore });
+    const created = await projects.create(repository, { name: input.name });
+    const saved = await projects.save(repository, {
+      expectedRevisionId: null,
+      id: created.id,
+      manifest,
+    });
+    const revision = saved?.manifest.revisions[0];
+    if (saved === undefined || revision === undefined) {
+      throw new Error('Projects could not save the starter application revision.');
+    }
+    const materializer = createExpoProjectMaterializer({
+      navigator: UNIVERSAL_EXPO_NAVIGATOR,
+      targetDirectory: input.targetDirectory,
+      template: MINIMAL_APPLICATION_TEMPLATE,
+    });
+    return (await materializer.materializeAsync({ project: saved, revision })).files;
+  } finally {
+    await rm(projectStore, { force: true, recursive: true });
+  }
+}
+
+/*** Accept an explicit JSON object only; the Infra planner owns canonical schema validation. */
+function parseInfrastructureEnvironment(
+  infrastructureConfiguration: string | undefined,
+): StarterInfrastructureInput['environment'] | undefined {
+  if (infrastructureConfiguration === undefined) return undefined;
+  let value: unknown;
+  try {
+    value = JSON.parse(infrastructureConfiguration);
+  } catch {
+    throw new Error('--infrastructure-config must be valid JSON.');
+  }
+  if (!isRecord(value)) throw new Error('--infrastructure-config must be a JSON object.');
+  return value;
+}

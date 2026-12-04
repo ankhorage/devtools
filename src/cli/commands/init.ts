@@ -10,6 +10,10 @@ import {
 } from '../../features/managed-files/managedFiles.js';
 import { bootstrapFiles } from '../../features/repository-bootstrap/bootstrapFiles.js';
 import { initializeBootstrapChangesetsAsync } from '../../features/repository-bootstrap/initializeBootstrapChangesetsAsync.js';
+import {
+  materializeApplicationStarterAsync,
+  planApplicationInfrastructure,
+} from '../../features/repository-bootstrap/materializeApplicationStarterAsync.js';
 import { planBootstrapManifest } from '../../features/repository-bootstrap/planBootstrapManifest.js';
 import { publishBootstrapRepositoryAsync } from '../../features/repository-bootstrap/publishBootstrapRepositoryAsync.js';
 import { renderBootstrapLicense } from '../../features/repository-bootstrap/renderBootstrapLicense.js';
@@ -27,6 +31,7 @@ import { runRepositoryCommand } from '../runRepositoryCommand.js';
 import { collectBootstrapInputsAsync } from './init/collectBootstrapInputsAsync.js';
 
 interface BootstrapArguments {
+  readonly application: ApplicationBootstrapInput | undefined;
   readonly baseBranch: string;
   readonly dryRun: boolean;
   readonly licenseText: string | undefined;
@@ -39,6 +44,10 @@ interface BootstrapArguments {
   readonly target: string;
   readonly visibility: 'private' | 'public' | undefined;
 }
+interface ApplicationBootstrapInput {
+  readonly name: string;
+  readonly projectSlug: string;
+}
 interface InitDependencies {
   readonly publishBootstrapRepositoryAsync?: typeof publishBootstrapRepositoryAsync;
   readonly runBootstrapScriptsAsync?: typeof runBootstrapScriptsAsync;
@@ -47,10 +56,12 @@ interface InitDependencies {
 }
 const bootstrapOptions = {
   'base-branch': { type: 'string' },
+  'application-target': { type: 'string' },
   'copyright-owner': { type: 'string' },
   'dry-run': { type: 'boolean' },
   'license-file': { type: 'string' },
   'github-visibility': { type: 'string' },
+  'infrastructure-config': { type: 'string' },
   description: { type: 'string' },
   homepage: { type: 'string' },
   kind: { type: 'string' },
@@ -60,10 +71,12 @@ const bootstrapOptions = {
   purpose: { type: 'string' },
   'reconcile-github': { type: 'boolean' },
   'publish-initial-git': { type: 'boolean' },
+  'project-type': { type: 'string' },
   'release-profile': { type: 'string' },
   repository: { type: 'string' },
   summary: { type: 'string' },
   title: { type: 'string' },
+  'ui-framework': { type: 'string' },
   version: { type: 'string' },
 } as const;
 /*** Initialize an empty or sparse directory through the canonical Sync reconciliation path. */
@@ -75,11 +88,20 @@ export async function init(
   try {
     const operations = resolveInitOperations(dependencies);
     const input = await parseBootstrapArgumentsAsync(argv, context.cwd);
-    const existing = await readPackageManifestAsync(input.target);
+    let existing = await readPackageManifestAsync(input.target);
+    let ownerGeneratedFiles: readonly string[] = [];
+    if (existing === undefined && input.application !== undefined && !input.dryRun) {
+      ownerGeneratedFiles = await materializeApplicationStarterAsync({
+        ...input.application,
+        targetDirectory: input.target,
+      });
+      for (const file of ownerGeneratedFiles) context.writeStdout(`${file} created by Projects\n`);
+      existing = await readPackageManifestAsync(input.target);
+    }
     const planned = planBootstrapManifest(
-      existing ?? {},
+      applicationManifest(existing, input),
       await readBootstrapToolchainAsync(),
-      input.manifest,
+      input.application === undefined ? input.manifest : {},
     );
     await initializeFilesAsync(input.target, input, context);
     if (!input.dryRun && JSON.stringify(existing) !== JSON.stringify(planned)) {
@@ -104,6 +126,7 @@ export async function init(
       baseBranch: input.baseBranch,
       dryRun: input.dryRun,
       manifest: planned,
+      ownerGeneratedFiles,
       publishInitialGit: input.publishInitialGit,
       reconcileGitHub: input.reconcileGitHub,
       repository: input.repository,
@@ -142,6 +165,7 @@ async function parseBootstrapArgumentsAsync(
   const existing = await readPackageManifestAsync(target);
   const collected =
     existing === undefined ? await collectBootstrapInputsAsync(values, target) : values;
+  const application = resolveApplicationBootstrap(collected, existing === undefined);
   if (existing === undefined) {
     requiredString(collected.title, '--title');
     requiredString(collected.kind, '--kind');
@@ -157,7 +181,11 @@ async function parseBootstrapArgumentsAsync(
       stringValue(collected['license-file']),
       stringValue(collected['copyright-owner']),
     ),
-    manifest: existing === undefined ? createInitialManifest(collected) : {},
+    application,
+    manifest:
+      existing === undefined
+        ? createInitialManifest(collected, application === undefined ? 'package' : 'application')
+        : {},
     metadata: metadataArguments(collected),
     releaseProfile: resolveOptionalReleaseProfile(
       stringValue(collected['release-profile']),
@@ -169,6 +197,45 @@ async function parseBootstrapArgumentsAsync(
     target,
     visibility: parseGitHubVisibility(stringValue(collected['github-visibility'])),
   };
+}
+
+/*** Keep owner-generated application manifest fields while applying explicit bootstrap identity. */
+function applicationManifest(
+  existing: Record<string, unknown> | undefined,
+  input: BootstrapArguments,
+): Record<string, unknown> {
+  if (input.application === undefined || existing === undefined) return existing ?? {};
+  return {
+    ...existing,
+    ...input.manifest,
+    dependencies: existing.dependencies,
+    devDependencies: existing.devDependencies,
+    scripts: existing.scripts,
+  };
+}
+
+/*** Resolve the only released application route and reject unavailable plain-Expo selection. */
+function resolveApplicationBootstrap(
+  values: Record<string, string | boolean | undefined>,
+  fresh: boolean,
+): ApplicationBootstrapInput | undefined {
+  const projectType = stringValue(values['project-type']) ?? (fresh ? 'application' : 'package');
+  if (projectType === 'package') return undefined;
+  if (projectType !== 'application')
+    throw new Error('Expected --project-type to be application or package.');
+  const target = stringValue(values['application-target']) ?? 'universal-expo';
+  if (target !== 'universal-expo')
+    throw new Error('Application bootstrap supports --application-target universal-expo only.');
+  const framework = stringValue(values['ui-framework']) ?? 'zora';
+  if (framework === 'none') {
+    throw new Error('Plain Expo is unavailable until Projects publishes its plain materializer.');
+  }
+  if (framework !== 'zora')
+    throw new Error('Application bootstrap supports --ui-framework zora only.');
+  planApplicationInfrastructure(stringValue(values['infrastructure-config']));
+  const name = requiredString(values.name, '--name');
+  const repository = requiredString(values.repository, '--repository');
+  return { name, projectSlug: repository.slice(repository.indexOf('/') + 1) };
 }
 /*** Retain only string-valued command inputs at text-only boundaries. */
 function stringValue(value: string | boolean | undefined): string | undefined {
@@ -197,15 +264,20 @@ function metadataArguments(
 /*** Construct required initial package identity only from confirmed CLI inputs. */
 function createInitialManifest(
   values: Record<string, string | boolean | undefined>,
+  projectType: 'application' | 'package',
 ): Record<string, unknown> {
   const repository = requiredString(values.repository, '--repository');
   const releaseProfile = resolveBootstrapReleaseProfile(stringValue(values['release-profile']));
-  const publishesToNpm = releaseProfile === 'npm';
+  const publishesToNpm = releaseProfile === 'npm' && projectType === 'package';
   return {
     bugs: { url: `https://github.com/${repository}/issues` },
     description: requiredString(values.description, '--description'),
-    exports: { '.': { default: './dist/index.js', types: './dist/index.d.ts' } },
-    files: ['dist'],
+    ...(projectType === 'package'
+      ? {
+          exports: { '.': { default: './dist/index.js', types: './dist/index.d.ts' } },
+          files: ['dist'],
+        }
+      : {}),
     homepage: values.homepage ?? `https://github.com/${repository}#readme`,
     keywords: requiredString(values.keywords, '--keywords')
       .split(',')
@@ -235,9 +307,11 @@ async function initializeFilesAsync(
 ): Promise<void> {
   const files =
     input.licenseText === undefined
-      ? bootstrapFiles
+      ? input.application === undefined
+        ? bootstrapFiles
+        : []
       : [
-          ...bootstrapFiles,
+          ...(input.application === undefined ? bootstrapFiles : []),
           { relativePath: 'LICENSE', mode: 'create-only' as const, contents: input.licenseText },
         ];
   const results = await syncManagedFiles(target, files, { dryRun: input.dryRun });
