@@ -1,5 +1,6 @@
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { join, resolve } from 'node:path';
+import { createInterface } from 'node:readline/promises';
 import { parseArgs } from 'node:util';
 
 import { reconcileGitHubRepositoryAsync } from '@ankhorage/repository/github';
@@ -101,26 +102,62 @@ async function parseBootstrapArgumentsAsync(
   if (positionals.length > 1) throw new Error('Only one target path may be provided.');
   const target = await resolveManagedTargetDirectory(cwd, positionals[0]);
   const existing = await readPackageManifestAsync(target);
+  const collected = existing === undefined ? await collectBootstrapInputsAsync(values) : values;
   if (existing === undefined) {
-    requiredString(values.title, '--title');
-    requiredString(values.kind, '--kind');
-    requiredString(values.summary, '--summary');
-    requiredString(values.purpose, '--purpose');
+    requiredString(collected.title, '--title');
+    requiredString(collected.kind, '--kind');
+    requiredString(collected.summary, '--summary');
+    requiredString(collected.purpose, '--purpose');
   }
   return {
-    baseBranch: values['base-branch'] ?? 'main',
-    dryRun: values['dry-run'] === true,
+    baseBranch: stringValue(collected['base-branch']) ?? 'main',
+    dryRun: collected['dry-run'] === true,
     licenseText: await readLicenseInputsAsync(
       target,
-      values['license-file'],
-      values['copyright-owner'],
+      stringValue(collected['license-file']),
+      stringValue(collected['copyright-owner']),
     ),
-    manifest: existing === undefined ? createInitialManifest(values) : {},
-    metadata: metadataArguments(values),
-    reconcileGitHub: values['reconcile-github'] === true,
-    repository: values.repository,
+    manifest: existing === undefined ? createInitialManifest(collected) : {},
+    metadata: metadataArguments(collected),
+    reconcileGitHub: collected['reconcile-github'] === true,
+    repository: stringValue(collected.repository),
     target,
   };
+}
+
+/*** Retain only string-valued command inputs at text-only boundaries. */
+function stringValue(value: string | boolean | undefined): string | undefined {
+  return typeof value === 'string' ? value : undefined;
+}
+
+/*** Prompt only for missing fresh-package identity values when the command has an interactive terminal. */
+async function collectBootstrapInputsAsync(
+  values: Record<string, string | boolean | undefined>,
+): Promise<Record<string, string | boolean | undefined>> {
+  if (!process.stdin.isTTY) return values;
+  const terminal = createInterface({ input: process.stdin, output: process.stdout });
+  try {
+    return await [
+      'name',
+      'description',
+      'repository',
+      'keywords',
+      'license',
+      'license-file',
+      'copyright-owner',
+      'kind',
+      'title',
+      'summary',
+      'purpose',
+    ].reduce(async (pending, field) => {
+      const collected = await pending;
+      if (typeof collected[field] === 'string') return collected;
+      const value = await terminal.question(`${field}: `);
+      return { ...collected, [field]: value };
+    }, Promise.resolve(values));
+  } finally {
+    terminal.close();
+  }
 }
 
 /*** Forward explicit authored metadata to the canonical metadata initializer. */

@@ -1,3 +1,5 @@
+import { join } from 'node:path';
+
 import { resolveBuildTargetManagedFilesAsync } from '../features/build-targets/application/resolveBuildTargetManagedFilesAsync.js';
 import {
   inspectManagedFiles,
@@ -7,6 +9,7 @@ import {
   resolveManagedTargetDirectory,
   syncManagedFiles,
 } from '../features/managed-files/managedFiles.js';
+import { bootstrapFiles } from '../features/repository-bootstrap/bootstrapFiles.js';
 import { agentsManagedFiles } from '../tools/agents/index.js';
 import { eslintManagedFiles } from '../tools/eslint/managed.js';
 import { gitignoreManagedFiles } from '../tools/gitignore/index.js';
@@ -207,6 +210,9 @@ async function getManagedFilesAsync(
     return [
       ...Object.values(definitionsByScope).flat(),
       ...gitignoreManagedFiles,
+      ...((await Bun.file(join(targetDirectory, 'src/index.ts')).exists())
+        ? bootstrapFiles.filter((file) => file.relativePath.startsWith('tsconfig'))
+        : []),
       ...(await resolveBuildTargetManagedFilesAsync(targetDirectory)),
     ];
   }
