@@ -127,10 +127,7 @@ async function initializeMetadataAsync(
   const template = await metadataTemplateAsync(targetDirectory, input);
   if (input.dryRun) return { document: template.document, marker: '+' };
   await mkdir(dirname(destination), { recursive: true });
-  await writeFile(
-    destination,
-    `${JSON.stringify(template.contents, null, 2)}\n`,
-  );
+  await writeFile(destination, `${JSON.stringify(template.contents, null, 2)}\n`);
   return { document: template.document, marker: '+' };
 }
 
@@ -138,7 +135,10 @@ async function initializeMetadataAsync(
 async function metadataTemplateAsync(
   targetDirectory: string,
   input: MetadataArguments,
-): Promise<{ readonly contents: Record<string, unknown>; readonly document: RepositoryMetadata | undefined }> {
+): Promise<{
+  readonly contents: Record<string, unknown>;
+  readonly document: RepositoryMetadata | undefined;
+}> {
   const manifest = await readManifestAsync(targetDirectory);
   const kind = input.kind ?? 'tooling';
   const contents = {
