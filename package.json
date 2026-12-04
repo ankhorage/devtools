@@ -1,6 +1,6 @@
 {
   "name": "@ankhorage/devtools",
-  "version": "2.12.22",
+  "version": "2.12.23",
   "description": "Shared tooling, repository automation, and agent standards for Ankhorage TypeScript projects",
   "license": "MIT",
   "homepage": "https://github.com/ankhorage/devtools#readme",
@@ -561,7 +561,7 @@
     "eslint-plugin-security": "^4.2.1",
     "eslint-plugin-simple-import-sort": "^14.0.0",
     "eslint-plugin-unused-imports": "^4.4.1",
-    "knip": "^6.51.0",
+    "knip": "^6.51.1",
     "prettier": "^3.10.2",
     "typescript": "~6.0.3",
     "typescript-eslint": "^8.74.0",
@@ -569,7 +569,7 @@
   },
   "devDependencies": {
     "@ankhorage/ankh": "^0.13.7",
-    "@ankhorage/doctor": "0.15.28",
+    "@ankhorage/doctor": "0.15.29",
     "@ankhorage/paradox": "^0.7.0",
     "@techstark/opencv-js": "^5.0.0-release.1",
     "@types/bun": "^1.4.5",
