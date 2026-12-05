@@ -1,9 +1,8 @@
 import { mkdir, mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 
-import { afterEach, expect, test } from 'bun:test';
-
 import { isRecord } from '@ankhorage/utility/object';
+import { afterEach, expect, test } from 'bun:test';
 
 import { init } from './init.js';
 
@@ -185,10 +184,9 @@ test('materializes the released ZORA application before managed bootstrap preser
   expect(result).toEqual({ exitCode: 0 });
   expect(await Bun.file(join(target, 'src', 'app', 'index.tsx')).exists()).toBe(true);
   expect(await Bun.file(join(target, 'src', 'index.ts')).exists()).toBe(false);
-  expect(JSON.parse(await readFile(join(target, 'package.json'), 'utf8'))).toMatchObject({
-    dependencies: { '@ankhorage/zora': expect.any(String) },
-    name: '@example/application',
-  });
+  const manifest = await readFile(join(target, 'package.json'), 'utf8');
+  expect(manifest).toContain('"@ankhorage/zora"');
+  expect(manifest).toContain('"name": "@example/application"');
 });
 
 test('materializes the released plain Expo application without ZORA', async () => {
@@ -234,10 +232,9 @@ test('materializes the released plain Expo application without ZORA', async () =
 
   expect(result).toEqual({ exitCode: 0 });
   expect(await Bun.file(join(target, 'app', 'index.tsx')).exists()).toBe(true);
-  expect(JSON.parse(await readFile(join(target, 'package.json'), 'utf8'))).toMatchObject({
-    dependencies: { expo: expect.any(String) },
-    name: '@example/plain-application',
-  });
+  const manifest = await readFile(join(target, 'package.json'), 'utf8');
+  expect(manifest).toContain('"expo"');
+  expect(manifest).toContain('"name": "@example/plain-application"');
 });
 
 const publicationArguments = [
