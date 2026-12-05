@@ -47,6 +47,8 @@ interface BootstrapArguments {
 interface ApplicationBootstrapInput {
   readonly name: string;
   readonly projectSlug: string;
+  readonly uiFramework: 'none' | 'zora';
+  readonly version: string;
 }
 interface InitDependencies {
   readonly publishBootstrapRepositoryAsync?: typeof publishBootstrapRepositoryAsync;
@@ -214,7 +216,7 @@ function applicationManifest(
   };
 }
 
-/*** Resolve the only released application route and reject unavailable plain-Expo selection. */
+/*** Resolve the released Universal Expo routes through their owner materializers. */
 function resolveApplicationBootstrap(
   values: Record<string, string | boolean | undefined>,
   fresh: boolean,
@@ -227,15 +229,17 @@ function resolveApplicationBootstrap(
   if (target !== 'universal-expo')
     throw new Error('Application bootstrap supports --application-target universal-expo only.');
   const framework = stringValue(values['ui-framework']) ?? 'zora';
-  if (framework === 'none') {
-    throw new Error('Plain Expo is unavailable until Projects publishes its plain materializer.');
-  }
-  if (framework !== 'zora')
-    throw new Error('Application bootstrap supports --ui-framework zora only.');
+  if (framework !== 'none' && framework !== 'zora')
+    throw new Error('Application bootstrap supports --ui-framework zora or none.');
   planApplicationInfrastructure(stringValue(values['infrastructure-config']));
   const name = requiredString(values.name, '--name');
   const repository = requiredString(values.repository, '--repository');
-  return { name, projectSlug: repository.slice(repository.indexOf('/') + 1) };
+  return {
+    name,
+    projectSlug: repository.slice(repository.indexOf('/') + 1),
+    uiFramework: framework,
+    version: stringValue(values.version) ?? '0.1.0',
+  };
 }
 /*** Retain only string-valued command inputs at text-only boundaries. */
 function stringValue(value: string | boolean | undefined): string | undefined {

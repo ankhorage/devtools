@@ -191,6 +191,55 @@ test('materializes the released ZORA application before managed bootstrap preser
   });
 });
 
+test('materializes the released plain Expo application without ZORA', async () => {
+  const target = await mkdtemp('/tmp/devtools-bootstrap-plain-expo-');
+  temporaryDirectories.push(target);
+  const context = { cwd: target, writeStderr: () => undefined, writeStdout: () => undefined };
+
+  const result = await init(
+    [
+      '--copyright-owner',
+      'Example Owner',
+      '--description',
+      'A generated plain Expo application',
+      '--keywords',
+      'example',
+      '--kind',
+      'application',
+      '--license',
+      'MIT',
+      '--name',
+      '@example/plain-application',
+      '--purpose',
+      'Exercise released plain Expo materialization.',
+      '--release-profile',
+      'none',
+      '--repository',
+      'example/plain-application',
+      '--summary',
+      'Plain Expo application bootstrap coverage.',
+      '--title',
+      'Plain Expo application',
+      '--ui-framework',
+      'none',
+    ],
+    context,
+    {
+      publishBootstrapRepositoryAsync: () => Promise.resolve(),
+      runBootstrapScriptsAsync: () => Promise.resolve(),
+      runRepositoryCommand: () => Promise.resolve({ exitCode: 0 }),
+      runRepositoryMetadataCommandAsync: () => Promise.resolve({ exitCode: 0 }),
+    },
+  );
+
+  expect(result).toEqual({ exitCode: 0 });
+  expect(await Bun.file(join(target, 'app', 'index.tsx')).exists()).toBe(true);
+  expect(JSON.parse(await readFile(join(target, 'package.json'), 'utf8'))).toMatchObject({
+    dependencies: { expo: expect.any(String) },
+    name: '@example/plain-application',
+  });
+});
+
 const publicationArguments = [
   '--github-visibility',
   'public',
