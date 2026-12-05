@@ -38,6 +38,7 @@ interface PublishBootstrapRepositoryInput {
   readonly baseBranch: string;
   readonly dryRun: boolean;
   readonly manifest: Record<string, unknown>;
+  readonly ownerGeneratedFiles?: readonly string[];
   readonly publishInitialGit: boolean;
   readonly reconcileGitHub: boolean;
   readonly repository: string | undefined;
@@ -67,7 +68,7 @@ export async function publishBootstrapRepositoryAsync(
     ...(input.visibility === undefined ? {} : { visibility: input.visibility }),
   });
   if (!input.publishInitialGit) return;
-  const paths = await listInitialPublicationPathsAsync(input.target);
+  const paths = await listInitialPublicationPathsAsync(input.target, input.ownerGeneratedFiles);
   const publish = dependencies.publishInitialGitRepositoryAsync ?? publishInitialGitRepositoryAsync;
   await publish({
     owner: repository.owner,
@@ -120,7 +121,10 @@ function repositoryName(repository: unknown): string | undefined {
 }
 
 /*** List exact managed files and known artifacts written by completed bootstrap validation. */
-async function listInitialPublicationPathsAsync(target: string): Promise<readonly string[]> {
+async function listInitialPublicationPathsAsync(
+  target: string,
+  ownerGeneratedFiles: readonly string[] = [],
+): Promise<readonly string[]> {
   const managedDefinitions = [
     ...bootstrapFiles,
     ...agentsManagedFiles,
@@ -135,6 +139,7 @@ async function listInitialPublicationPathsAsync(target: string): Promise<readonl
   const managedSkills = await inspectManagedSkills(target, readCurrentDevtoolsVersion());
   const candidates = new Set([
     ...GENERATED_BOOTSTRAP_ARTIFACTS,
+    ...ownerGeneratedFiles,
     ...managedDefinitions.map((definition) => definition.relativePath),
     ...managedSkills
       .filter((status) => status.state === 'current')

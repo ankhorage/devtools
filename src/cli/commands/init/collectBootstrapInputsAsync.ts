@@ -1,11 +1,16 @@
 import { basename } from 'node:path';
 import { createInterface } from 'node:readline/promises';
 
+import { renderInfrastructureCatalog } from './renderInfrastructureCatalog.js';
+
 type BootstrapValue = string | boolean | undefined;
 type BootstrapValues = Record<string, BootstrapValue>;
 type Terminal = ReturnType<typeof createInterface>;
 
-const projectTypes = [{ label: 'Standalone TypeScript package', value: 'package' }] as const;
+const projectTypes = [
+  { label: 'Application', value: 'application' },
+  { label: 'Standalone TypeScript package', value: 'package' },
+] as const;
 const releaseProfiles = [
   { label: 'npm public package', value: 'npm' },
   { label: 'No npm release', value: 'none' },
@@ -30,13 +35,48 @@ export async function collectBootstrapInputsAsync(
   const terminal = createInterface({ input: process.stdin, output: process.stdout });
   try {
     const identified = await collectProjectIdentityAsync(terminal, values, target);
-    const described = await collectProjectMetadataAsync(terminal, identified);
+    const started = await collectApplicationStarterAsync(terminal, identified);
+    const described = await collectProjectMetadataAsync(terminal, started);
     const planned = await collectReleasePlanAsync(terminal, described);
     await confirmBootstrapPlanAsync(terminal, planned);
     return planned;
   } finally {
     terminal.close();
   }
+}
+
+/*** Gather only released application choices, leaving all provider values explicit. */
+async function collectApplicationStarterAsync(
+  terminal: Terminal,
+  values: BootstrapValues,
+): Promise<BootstrapValues> {
+  if (values['project-type'] !== 'application') return values;
+  const target = await selectMissingOptionAsync(
+    terminal,
+    values,
+    'application-target',
+    'Application target',
+    [{ label: 'Universal Expo', value: 'universal-expo' }],
+  );
+  const framework = await selectMissingOptionAsync(
+    terminal,
+    target,
+    'ui-framework',
+    'UI framework',
+    [
+      { label: 'ZORA', value: 'zora' },
+      { label: 'None', value: 'none' },
+    ],
+  );
+  if (typeof framework['infrastructure-config'] === 'string') return framework;
+  terminal.write(`\nInfrastructure (default: none)\n${renderInfrastructureCatalog()}\n`);
+  const configuration = await askTerminalQuestionAsync(
+    terminal,
+    'Infrastructure configuration JSON (leave empty for none): ',
+  );
+  return configuration.trim() === ''
+    ? framework
+    : { ...framework, 'infrastructure-config': configuration.trim() };
 }
 
 /*** Gather a package name and GitHub identity with safe defaults from the target directory. */
@@ -265,7 +305,7 @@ async function confirmBootstrapPlanAsync(
   values: BootstrapValues,
 ): Promise<void> {
   terminal.write(
-    `\nPlan\n  package: ${values.name}\n  repository: ${values.repository}\n  type: ${values['project-type']}\n  license: ${values.license}\n  npm: ${values['release-profile']}\n  GitHub: ${values['github-visibility']}\n  initialize: ${values['publish-initial-git'] === true ? 'publish' : values['reconcile-github'] === true ? 'adopt/create' : 'local only'}\n`,
+    `\nPlan\n  package: ${values.name}\n  repository: ${values.repository}\n  type: ${values['project-type']}\n  application target: ${values['application-target'] ?? 'n/a'}\n  UI framework: ${values['ui-framework'] ?? 'n/a'}\n  infrastructure: ${values['infrastructure-config'] === undefined ? 'none' : 'configured'}\n  license: ${values.license}\n  npm: ${values['release-profile']}\n  GitHub: ${values['github-visibility']}\n  initialize: ${values['publish-initial-git'] === true ? 'publish' : values['reconcile-github'] === true ? 'adopt/create' : 'local only'}\n`,
   );
   const confirmation = await askTerminalQuestionAsync(terminal, 'Create this project? [y/N] ');
   if (!/^y(?:es)?$/iu.test(confirmation.trim())) throw new Error('Bootstrap cancelled.');
