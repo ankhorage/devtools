@@ -1,5 +1,11 @@
 # Changelog
 
+## 2.14.3
+
+### Patch Changes
+
+- 437b6cd: Update Devtools-owned dependencies: `@ankhorage/contracts`.
+
 ## 2.14.2
 
 ### Patch Changes
