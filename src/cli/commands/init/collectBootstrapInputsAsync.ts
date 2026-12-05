@@ -1,7 +1,7 @@
 import { basename } from 'node:path';
 import { createInterface } from 'node:readline/promises';
 
-import { planStarterInfrastructure } from '@ankhorage/infra';
+import { renderInfrastructureCatalog } from './renderInfrastructureCatalog.js';
 
 type BootstrapValue = string | boolean | undefined;
 type BootstrapValues = Record<string, BootstrapValue>;
@@ -77,17 +77,6 @@ async function collectApplicationStarterAsync(
   return configuration.trim() === ''
     ? framework
     : { ...framework, 'infrastructure-config': configuration.trim() };
-}
-
-/*** Render only provider identities exposed by the released Infra planner for explicit selection. */
-function renderInfrastructureCatalog(): string {
-  const providers = planStarterInfrastructure().providerGroups.flatMap(
-    ({ providers }) => providers,
-  );
-  const unique = [...new Map(providers.map((provider) => [provider.id, provider])).values()];
-  return unique
-    .map(({ id, kind, packageName }) => `  - ${id} (${kind}, ${packageName})`)
-    .join('\n');
 }
 
 /*** Gather a package name and GitHub identity with safe defaults from the target directory. */
