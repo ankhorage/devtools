@@ -2,8 +2,9 @@
 name: zora-designer
 description: >
   Configure an owner-backed application design, generate or recognize screens, audit supplied
-  evidence, and author portable Ankhorage templates. Use for category-driven design decisions,
-  ZORA screen generation or reconstruction, visual audits, or template creation.
+  evidence, and author portable Ankhorage templates. Use only for explicitly requested design
+  creation, design reconstruction, screen recognition, visual design evaluation, design audits,
+  or template authoring.
 ---
 
 # ZORA Designer
@@ -11,6 +12,10 @@ description: >
 Design, recognize, audit, and author through the target repository's released owner APIs. The
 complete `AppManifest` is runtime authority; `zora-designer.md` and generated screen images are
 design evidence.
+
+Do not use this skill for ordinary component implementation, bug fixes, event or state bindings,
+capabilities, data loading, navigation, or functional changes. A design-related request authorizes
+only the selected design mode, not every design, audit, recognition, or verification mode.
 
 ## Route the request
 
