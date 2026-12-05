@@ -1,5 +1,11 @@
 # Changelog
 
+## 2.14.2
+
+### Patch Changes
+
+- fbaccb9: Update Devtools-owned dependencies: `@ankhorage/repository`.
+
 ## 2.14.1
 
 ### Patch Changes
