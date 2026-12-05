@@ -1,6 +1,9 @@
+import type { StarterInfrastructurePlan } from '@ankhorage/infra';
+
 import { planApplicationInfrastructure } from '../../../features/repository-bootstrap/materializeApplicationStarterAsync.js';
 
 export interface ApplicationBootstrapInput {
+  readonly infrastructure: StarterInfrastructurePlan;
   readonly name: string;
   readonly projectSlug: string;
   readonly uiFramework: 'none' | 'zora';
@@ -22,10 +25,13 @@ export function resolveApplicationBootstrap(
   const uiFramework = stringValue(values['ui-framework']) ?? 'zora';
   if (uiFramework !== 'none' && uiFramework !== 'zora')
     throw new Error('Application bootstrap supports --ui-framework zora or none.');
-  planApplicationInfrastructure(stringValue(values['infrastructure-config']));
+  const infrastructure = planApplicationInfrastructure(
+    stringValue(values['infrastructure-config']),
+  );
   const name = requiredApplicationString(values.name, '--name');
   const repository = requiredApplicationString(values.repository, '--repository');
   return {
+    infrastructure,
     name,
     projectSlug: repository.slice(repository.indexOf('/') + 1),
     uiFramework,

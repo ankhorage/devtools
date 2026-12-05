@@ -1,11 +1,15 @@
 import { basename } from 'node:path';
 import { createInterface } from 'node:readline/promises';
 
-import { renderInfrastructureCatalog } from './renderInfrastructureCatalog.js';
+import { planStarterInfrastructure } from '@ankhorage/infra';
 
-type BootstrapValue = string | boolean | undefined;
-type BootstrapValues = Record<string, BootstrapValue>;
-type Terminal = ReturnType<typeof createInterface>;
+import { planApplicationInfrastructure } from '../../../features/repository-bootstrap/materializeApplicationStarterAsync.js';
+import {
+  selectTerminalOptionAsync,
+  type BootstrapTerminal,
+} from './selectTerminalOptionAsync.js';
+
+type BootstrapValues = Record<string, string | boolean | undefined>;
 
 const projectTypes = [
   { label: 'Application', value: 'application' },
@@ -47,7 +51,7 @@ export async function collectBootstrapInputsAsync(
 
 /*** Gather only released application choices, leaving all provider values explicit. */
 async function collectApplicationStarterAsync(
-  terminal: Terminal,
+  terminal: BootstrapTerminal,
   values: BootstrapValues,
 ): Promise<BootstrapValues> {
   if (values['project-type'] !== 'application') return values;
@@ -69,19 +73,48 @@ async function collectApplicationStarterAsync(
     ],
   );
   if (typeof framework['infrastructure-config'] === 'string') return framework;
-  terminal.write(`\nInfrastructure (default: none)\n${renderInfrastructureCatalog()}\n`);
+  const selection = await selectInfrastructureProviderAsync(terminal);
+  if (selection === undefined) return framework;
   const configuration = await askTerminalQuestionAsync(
     terminal,
-    'Infrastructure configuration JSON (leave empty for none): ',
+    `Configuration JSON for ${selection.id} (required): `,
   );
-  return configuration.trim() === ''
-    ? framework
-    : { ...framework, 'infrastructure-config': configuration.trim() };
+  if (configuration.trim() === '')
+    throw new Error('Infrastructure configuration is required after selecting a provider.');
+  const infrastructure = planApplicationInfrastructure(configuration.trim());
+  if (!infrastructure.packageDependencies.includes(selection.packageName))
+    throw new Error(`Configuration does not select ${selection.id} for ${selection.capability}.`);
+  return { ...framework, 'infrastructure-config': configuration.trim() };
+}
+
+/*** Select an explicit infrastructure capability and provider from the released planner catalog. */
+async function selectInfrastructureProviderAsync(
+  terminal: BootstrapTerminal,
+): Promise<
+  | { readonly capability: string; readonly id: string; readonly packageName: string }
+  | undefined
+> {
+  const plan = planStarterInfrastructure();
+  const capability = await selectTerminalOptionAsync(terminal, 'Infrastructure capability', [
+    { label: 'None', value: 'none' },
+    ...plan.providerGroups.map(({ capability: value }) => ({ label: value, value })),
+  ]);
+  if (capability === 'none') return undefined;
+  const group = plan.providerGroups.find((entry) => entry.capability === capability);
+  if (group === undefined) throw new Error('The selected infrastructure capability is unavailable.');
+  const provider = await selectTerminalOptionAsync(
+    terminal,
+    `${capability} provider`,
+    group.providers.map(({ id, packageName }) => ({ label: `${id} (${packageName})`, value: id })),
+  );
+  const choice = group.providers.find(({ id }) => id === provider);
+  if (choice === undefined) throw new Error('The selected infrastructure provider is unavailable.');
+  return { capability, id: choice.id, packageName: choice.packageName };
 }
 
 /*** Gather a package name and GitHub identity with safe defaults from the target directory. */
 async function collectProjectIdentityAsync(
-  terminal: Terminal,
+  terminal: BootstrapTerminal,
   values: BootstrapValues,
   target: string,
 ): Promise<BootstrapValues> {
@@ -117,7 +150,7 @@ async function collectProjectIdentityAsync(
 
 /*** Gather only the authored package and repository metadata still absent from CLI arguments. */
 async function collectProjectMetadataAsync(
-  terminal: Terminal,
+  terminal: BootstrapTerminal,
   values: BootstrapValues,
 ): Promise<BootstrapValues> {
   const described = await askMissingFieldsAsync(terminal, values, [
@@ -144,7 +177,7 @@ async function collectProjectMetadataAsync(
 
 /*** Gather independent npm, GitHub visibility, and repository lifecycle choices. */
 async function collectReleasePlanAsync(
-  terminal: Terminal,
+  terminal: BootstrapTerminal,
   values: BootstrapValues,
 ): Promise<BootstrapValues> {
   const released = await selectMissingOptionAsync(
@@ -177,7 +210,7 @@ async function collectReleasePlanAsync(
 
 /*** Ask for one missing text field while preserving a caller-provided CLI argument. */
 async function askMissingTextAsync(
-  terminal: Terminal,
+  terminal: BootstrapTerminal,
   values: BootstrapValues,
   field: string,
   label: string,
@@ -198,48 +231,6 @@ async function askMissingFieldsAsync(
     async (pending, [field, label, defaultValue]) =>
       await askMissingTextAsync(terminal, await pending, field, label, defaultValue),
     Promise.resolve(values),
-  );
-}
-
-/*** Select an option using arrow keys and Enter in the native terminal. */
-async function selectTerminalOptionAsync<T extends string>(
-  terminal: Terminal,
-  label: string,
-  options: readonly { readonly label: string; readonly value: T }[],
-): Promise<T> {
-  process.stdout.write(`\n${label}\n`);
-  let selected = 0;
-  let hasRendered = false;
-  const render = () => {
-    renderOptions(options, selected, hasRendered);
-    hasRendered = true;
-  };
-  render();
-  process.stdin.setRawMode(true);
-  try {
-    return await waitForTerminalSelectionAsync(
-      options,
-      () => selected,
-      (next) => {
-        selected = next;
-        render();
-      },
-    );
-  } finally {
-    process.stdin.setRawMode(false);
-    terminal.write('\n');
-  }
-}
-
-/*** Render a menu in place after the initial selection display. */
-function renderOptions<T extends string>(
-  options: readonly { readonly label: string; readonly value: T }[],
-  selected: number,
-  redraw: boolean,
-): void {
-  if (redraw) process.stdout.write(`\x1b[${options.length}A`);
-  process.stdout.write(
-    options.map((option, index) => `${index === selected ? '❯' : ' '} ${option.label}\n`).join(''),
   );
 }
 
@@ -265,31 +256,9 @@ function repositoryNameFromPackageName(name: string): string {
   return name.startsWith('@') ? name.slice(name.indexOf('/') + 1) : name;
 }
 
-/*** Resolve a single arrow-key menu choice without retaining input listeners. */
-async function waitForTerminalSelectionAsync<T extends string>(
-  options: readonly { readonly label: string; readonly value: T }[],
-  selected: () => number,
-  setSelected: (next: number) => void,
-): Promise<T> {
-  return await new Promise<T>((resolveSelection, rejectSelection) => {
-    const onKey = (key: Buffer) => {
-      const value = key.toString();
-      if (value === '\u0003') finish(() => rejectSelection(new Error('Bootstrap cancelled.')));
-      if (value === '\r') finish(() => resolveSelection(options[selected()].value));
-      if (value === '\u001b[A') setSelected((selected() + options.length - 1) % options.length);
-      if (value === '\u001b[B') setSelected((selected() + 1) % options.length);
-    };
-    const finish = (result: () => void) => {
-      process.stdin.off('data', onKey);
-      result();
-    };
-    process.stdin.on('data', onKey);
-  });
-}
-
 /*** Select an option only when the corresponding explicit CLI argument is absent. */
 async function selectMissingOptionAsync<T extends string>(
-  terminal: Terminal,
+  terminal: BootstrapTerminal,
   values: BootstrapValues,
   field: string,
   label: string,
@@ -301,7 +270,7 @@ async function selectMissingOptionAsync<T extends string>(
 
 /*** Render the complete plan and reject every response except an explicit affirmative. */
 async function confirmBootstrapPlanAsync(
-  terminal: Terminal,
+  terminal: BootstrapTerminal,
   values: BootstrapValues,
 ): Promise<void> {
   terminal.write(
@@ -312,7 +281,10 @@ async function confirmBootstrapPlanAsync(
 }
 
 /*** Reject a line prompt when the terminal receives an interactive cancellation signal. */
-async function askTerminalQuestionAsync(terminal: Terminal, prompt: string): Promise<string> {
+async function askTerminalQuestionAsync(
+  terminal: BootstrapTerminal,
+  prompt: string,
+): Promise<string> {
   return await new Promise((resolveAnswer, rejectAnswer) => {
     const finish = (complete: () => void) => {
       terminal.off('SIGINT', cancel);
