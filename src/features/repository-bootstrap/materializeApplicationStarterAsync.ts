@@ -59,10 +59,12 @@ export async function materializeApplicationStarterAsync(
       id: created.id,
       manifest,
     });
-    const revision = saved?.manifest.revisions[0];
-    if (saved === undefined || revision === undefined) {
+    if (saved === null) {
       throw new Error('Projects could not save the starter application revision.');
     }
+    const revision = saved.manifest.revisions.at(0);
+    if (revision === undefined)
+      throw new Error('Projects did not create the starter application revision.');
     const materializer = createExpoProjectMaterializer({
       navigator: UNIVERSAL_EXPO_NAVIGATOR,
       targetDirectory: input.targetDirectory,
