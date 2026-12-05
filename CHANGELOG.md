@@ -1,5 +1,11 @@
 # Changelog
 
+## 2.14.5
+
+### Patch Changes
+
+- c5bcfc2: Update Devtools-owned dependencies: `knip`.
+
 ## 2.14.4
 
 ### Patch Changes
