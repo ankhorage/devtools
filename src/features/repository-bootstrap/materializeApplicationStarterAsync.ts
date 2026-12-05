@@ -6,6 +6,7 @@ import { planStarterInfrastructure, type StarterInfrastructureInput } from '@ank
 import {
   createExpoProjectMaterializer,
   createProjectRepositoryFileSystemAsync,
+  materializePlainExpoAppAsync,
   projects,
 } from '@ankhorage/projects';
 import { resolveTemplate } from '@ankhorage/templates';
@@ -25,6 +26,8 @@ interface MaterializeApplicationStarterInput {
   readonly name: string;
   readonly projectSlug: string;
   readonly targetDirectory: string;
+  readonly uiFramework: 'none' | 'zora';
+  readonly version: string;
 }
 
 /*** Parse and validate explicit infrastructure input through the released catalog planner. */
@@ -37,10 +40,18 @@ export function planApplicationInfrastructure(infrastructureConfiguration: strin
   return plan;
 }
 
-/*** Materialize the released minimal ZORA Expo application through the Projects owner API. */
+/*** Materialize the selected released Universal Expo application through the Projects owner API. */
 export async function materializeApplicationStarterAsync(
   input: MaterializeApplicationStarterInput,
 ): Promise<readonly string[]> {
+  if (input.uiFramework === 'none') {
+    return (
+      await materializePlainExpoAppAsync({
+        project: { name: input.name, slug: input.projectSlug, version: input.version },
+        targetDirectory: input.targetDirectory,
+      })
+    ).files;
+  }
   const template = resolveTemplate(
     MINIMAL_APPLICATION_TEMPLATE.category,
     MINIMAL_APPLICATION_TEMPLATE.slug,

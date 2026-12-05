@@ -63,7 +63,10 @@ async function collectApplicationStarterAsync(
     target,
     'ui-framework',
     'UI framework',
-    [{ label: 'ZORA', value: 'zora' }],
+    [
+      { label: 'ZORA', value: 'zora' },
+      { label: 'None', value: 'none' },
+    ],
   );
   if (typeof framework['infrastructure-config'] === 'string') return framework;
   terminal.write(`\nInfrastructure (default: none)\n${renderInfrastructureCatalog()}\n`);
