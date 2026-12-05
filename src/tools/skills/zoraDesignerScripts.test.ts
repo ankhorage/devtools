@@ -134,6 +134,7 @@ describe('zora-designer owner repository discovery', () => {
       harmonyIds: string[];
       harmonies: { description: string; id: string; label: string }[];
       navigatorTypes: string[];
+      tonePairs: { id: string; mode: string }[];
     };
     expect(output.appCategories).toEqual(['business_productivity']);
     expect(output.categoryPresets.business_productivity).toMatchObject({
@@ -144,6 +145,10 @@ describe('zora-designer owner repository discovery', () => {
     expect(output.harmonies).toEqual([
       { id: 'monochromatic', label: 'Monochromatic', description: 'One hue.' },
       { id: 'complementary', label: 'Complementary', description: 'Opposing hues.' },
+    ]);
+    expect(output.tonePairs).toEqual([
+      { id: 'jewel-on-neutral-light', mode: 'light' },
+      { id: 'pastel-on-neutral-dark', mode: 'dark' },
     ]);
     expect(output.navigatorTypes).toEqual(['stack', 'tabs', 'drawer']);
     expect(output.events).toContainEqual({
