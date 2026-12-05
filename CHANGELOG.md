@@ -1,5 +1,11 @@
 # Changelog
 
+## 2.14.1
+
+### Patch Changes
+
+- f8a5e31: Resolve ZORA designer tone pairs from the canonical Color Theory owner.
+
 ## 2.14.0
 
 ### Minor Changes
