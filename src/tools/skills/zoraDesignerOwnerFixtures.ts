@@ -18,8 +18,6 @@ export const CATEGORY_PRESETS = {
     density: 'compact',
   },
 };
-export const TONE_PAIR_CATALOG = [];
-export const resolveTonePair = () => null;
 export const resolveCategoryDesignPreset = (category, theme = {}) => ({ category, theme });
 const themeConfig = ${JSON.stringify(createThemeConfig())};
 export const compileCategoryDesign = (category) => ({
@@ -68,6 +66,11 @@ export const COLOR_HARMONY_CATALOG = [
   { id: 'monochromatic', label: 'Monochromatic', description: 'One hue.' },
   { id: 'complementary', label: 'Complementary', description: 'Opposing hues.' },
 ];
+export const TONE_PAIR_CATALOG = [
+  { id: 'jewel-on-neutral-light', mode: 'light' },
+  { id: 'pastel-on-neutral-dark', mode: 'dark' },
+];
+export const resolveTonePair = (id) => TONE_PAIR_CATALOG.find((tonePair) => tonePair.id === id);
 `;
 
 export const CONTRACTS_FIXTURE_SOURCE = `

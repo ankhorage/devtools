@@ -41,8 +41,8 @@ From the target repository, run:
 bun .agents/skills/zora-designer/scripts/owner-api.ts inspect
 ```
 
-Use its installed owner output for categories, recommendations, harmonies, tone pairs, navigation
-types, ZORA elements, events, recipes, and version provenance. Never copy owner catalogs, component
+Use its installed owner output for categories, recommendations, Color Theory harmonies and tone
+pairs, navigation types, ZORA elements, events, recipes, and version provenance. Never copy owner catalogs, component
 schemas, token inventories, color algorithms, action types, or manifest implementations into this
 skill.
 
