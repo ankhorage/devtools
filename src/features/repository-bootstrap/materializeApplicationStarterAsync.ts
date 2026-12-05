@@ -2,7 +2,11 @@ import { mkdtemp, rm } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 
-import { planStarterInfrastructure, type StarterInfrastructureInput } from '@ankhorage/infra';
+import {
+  planStarterInfrastructure,
+  type StarterInfrastructureInput,
+  type StarterInfrastructurePlan,
+} from '@ankhorage/infra';
 import {
   createExpoProjectMaterializer,
   createProjectRepositoryFileSystemAsync,
@@ -23,6 +27,7 @@ const UNIVERSAL_EXPO_NAVIGATOR = {
 } as const;
 
 interface MaterializeApplicationStarterInput {
+  readonly infrastructure: StarterInfrastructurePlan;
   readonly name: string;
   readonly projectSlug: string;
   readonly targetDirectory: string;
@@ -44,6 +49,7 @@ export function planApplicationInfrastructure(infrastructureConfiguration: strin
 export async function materializeApplicationStarterAsync(
   input: MaterializeApplicationStarterInput,
 ): Promise<readonly string[]> {
+  assertSupportedApplicationInfrastructure(input.infrastructure);
   if (input.uiFramework === 'none') {
     return (
       await materializePlainExpoAppAsync({
@@ -85,6 +91,14 @@ export async function materializeApplicationStarterAsync(
   } finally {
     await rm(projectStore, { force: true, recursive: true });
   }
+}
+
+/*** Reject configured infrastructure until its owner publishes a materialization API. */
+function assertSupportedApplicationInfrastructure(plan: StarterInfrastructurePlan): void {
+  if (plan.mode === 'none') return;
+  throw new Error(
+    'Configured infrastructure requires the published infrastructure configuration materializer.',
+  );
 }
 
 /*** Accept an explicit JSON object only; the Infra planner owns canonical schema validation. */

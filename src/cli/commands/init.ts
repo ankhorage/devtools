@@ -31,8 +31,8 @@ import {
 } from './init/createBootstrapManifest.js';
 import { materializeBootstrapApplicationAsync } from './init/materializeBootstrapApplicationAsync.js';
 import {
-  resolveApplicationBootstrap,
   type ApplicationBootstrapInput,
+  resolveApplicationBootstrap,
 } from './init/resolveApplicationBootstrap.js';
 
 interface BootstrapArguments {
@@ -87,53 +87,69 @@ export async function init(
   dependencies: InitDependencies = {},
 ): Promise<{ readonly exitCode: number }> {
   try {
-    const operations = resolveInitOperations(dependencies);
     const input = await parseBootstrapArgumentsAsync(argv, context.cwd);
-    const materialized = await materializeBootstrapApplicationAsync(
-      input,
-      await readPackageManifestAsync(input.target),
-      context.writeStdout,
-    );
-    const planned = planBootstrapManifest(
-      applicationManifest(materialized.existing, input),
-      await readBootstrapToolchainAsync(),
-      input.application === undefined ? input.manifest : {},
-    );
-    await initializeFilesAsync(input.target, input, context);
-    if (!input.dryRun && JSON.stringify(materialized.existing) !== JSON.stringify(planned)) {
-      await mkdir(input.target, { recursive: true });
-      await writeFile(join(input.target, 'package.json'), `${JSON.stringify(planned, null, 2)}\n`);
-    }
-    const options = input.dryRun ? ['--dry-run'] : [];
-    const metadata = await operations.runRepositoryMetadataCommandAsync(
-      'init',
-      [input.target, ...input.metadata, ...options],
-      context,
-    );
-    const sync = findDevtoolsCommandByPath(['sync']);
-    if (sync?.kind !== 'repository') throw new Error('The managed sync command is unavailable.');
-    const result = await operations.runRepositoryCommand(sync, [input.target, ...options], {
-      ...context,
-      bootstrap: true,
-    });
-    if (result.exitCode !== 0 || metadata.exitCode !== 0) return { exitCode: 1 };
-    if (!input.dryRun) await operations.runBootstrapScriptsAsync(input.target);
-    await operations.publishBootstrapRepositoryAsync({
-      baseBranch: input.baseBranch,
-      dryRun: input.dryRun,
-      manifest: planned,
-      ownerGeneratedFiles: materialized.files,
-      publishInitialGit: input.publishInitialGit,
-      reconcileGitHub: input.reconcileGitHub,
-      repository: input.repository,
-      target: input.target,
-      visibility: input.visibility,
-    });
-    return { exitCode: 0 };
+    return await runBootstrapAsync(input, context, resolveInitOperations(dependencies));
   } catch (error) {
     context.writeStderr(`${error instanceof Error ? error.message : String(error)}\n`);
     return { exitCode: 1 };
   }
+}
+
+/*** Run the validated bootstrap mutation sequence only after input planning succeeds. */
+async function runBootstrapAsync(
+  input: BootstrapArguments,
+  context: DevtoolsRepositoryCommandContext,
+  operations: ReturnType<typeof resolveInitOperations>,
+): Promise<{ readonly exitCode: number }> {
+  const materialized = await materializeBootstrapApplicationAsync(
+    input,
+    await readPackageManifestAsync(input.target),
+    (text) => context.writeStdout(text),
+  );
+  const planned = planBootstrapManifest(
+    applicationManifest(materialized.existing, input),
+    await readBootstrapToolchainAsync(),
+    input.application === undefined ? input.manifest : {},
+  );
+  await initializeFilesAsync(input.target, input, context);
+  await writeBootstrapManifestAsync(input, materialized.existing, planned);
+  const options = input.dryRun ? ['--dry-run'] : [];
+  const metadata = await operations.runRepositoryMetadataCommandAsync(
+    'init',
+    [input.target, ...input.metadata, ...options],
+    context,
+  );
+  const sync = findDevtoolsCommandByPath(['sync']);
+  if (sync?.kind !== 'repository') throw new Error('The managed sync command is unavailable.');
+  const result = await operations.runRepositoryCommand(sync, [input.target, ...options], {
+    ...context,
+    bootstrap: true,
+  });
+  if (result.exitCode !== 0 || metadata.exitCode !== 0) return { exitCode: 1 };
+  if (!input.dryRun) await operations.runBootstrapScriptsAsync(input.target);
+  await operations.publishBootstrapRepositoryAsync({
+    baseBranch: input.baseBranch,
+    dryRun: input.dryRun,
+    manifest: planned,
+    ownerGeneratedFiles: materialized.files,
+    publishInitialGit: input.publishInitialGit,
+    reconcileGitHub: input.reconcileGitHub,
+    repository: input.repository,
+    target: input.target,
+    visibility: input.visibility,
+  });
+  return { exitCode: 0 };
+}
+
+/*** Write the planned manifest only when bootstrap owns a changed non-dry-run manifest. */
+async function writeBootstrapManifestAsync(
+  input: BootstrapArguments,
+  existing: Record<string, unknown> | undefined,
+  planned: Record<string, unknown>,
+): Promise<void> {
+  if (input.dryRun || JSON.stringify(existing) === JSON.stringify(planned)) return;
+  await mkdir(input.target, { recursive: true });
+  await writeFile(join(input.target, 'package.json'), `${JSON.stringify(planned, null, 2)}\n`);
 }
 /*** Resolve bootstrap operations outside the command's validation flow. */
 function resolveInitOperations(dependencies: InitDependencies) {
@@ -146,21 +162,13 @@ function resolveInitOperations(dependencies: InitDependencies) {
       dependencies.runRepositoryMetadataCommandAsync ?? runRepositoryMetadataCommandAsync,
   };
 }
-/*** Parse explicit non-interactive identity inputs before creating project files. */
-async function parseBootstrapArgumentsAsync(
-  argv: readonly string[],
-  cwd: string,
+
+/*** Construct the immutable bootstrap plan after every fresh-project invariant is validated. */
+async function createBootstrapArgumentsAsync(
+  collected: Record<string, string | boolean | undefined>,
+  target: string,
+  existing: Record<string, unknown> | undefined,
 ): Promise<BootstrapArguments> {
-  const { values, positionals } = parseArgs({
-    args: [...argv],
-    allowPositionals: true,
-    options: bootstrapOptions,
-  });
-  if (positionals.length > 1) throw new Error('Only one target path may be provided.');
-  const target = await resolveManagedTargetDirectory(cwd, positionals[0]);
-  const existing = await readPackageManifestAsync(target);
-  const collected =
-    existing === undefined ? await collectBootstrapInputsAsync(values, target) : values;
   const application = resolveApplicationBootstrap(collected, existing === undefined);
   if (existing === undefined) {
     requiredBootstrapString(collected.title, '--title');
@@ -197,6 +205,23 @@ async function parseBootstrapArgumentsAsync(
     target,
     visibility: parseGitHubVisibility(stringValue(collected['github-visibility'])),
   };
+}
+/*** Parse explicit non-interactive identity inputs before creating project files. */
+async function parseBootstrapArgumentsAsync(
+  argv: readonly string[],
+  cwd: string,
+): Promise<BootstrapArguments> {
+  const { values, positionals } = parseArgs({
+    args: [...argv],
+    allowPositionals: true,
+    options: bootstrapOptions,
+  });
+  if (positionals.length > 1) throw new Error('Only one target path may be provided.');
+  const target = await resolveManagedTargetDirectory(cwd, positionals[0]);
+  const existing = await readPackageManifestAsync(target);
+  const collected =
+    existing === undefined ? await collectBootstrapInputsAsync(values, target) : values;
+  return await createBootstrapArgumentsAsync(collected, target, existing);
 }
 
 /*** Keep owner-generated application manifest fields while applying explicit bootstrap identity. */
