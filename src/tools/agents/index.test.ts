@@ -31,9 +31,9 @@ test('managed AGENTS.md renders scope-frozen policy with repository identity', a
   const contents = await readFile(join(target, 'AGENTS.md'), 'utf8');
   expect(contents).toContain('Package: `@ankhorage/example`');
   expect(contents).toContain('Example package.');
-  expect(contents).toContain("The user's explicit requirements and acceptance criteria");
+  expect(contents).toContain("The user's current explicit");
   expect(contents).toContain('Only the current Ankhorage architecture is valid.');
-  expect(contents).toContain('Never independently expand scope or improvise workarounds.');
+  expect(contents).toContain('Previous tasks, conversations, reviews, acceptance criteria');
   expect(contents).toContain('Architecture and dependencies');
   expect(contents).toContain('No unpublished sibling sources');
   expect(contents).toContain('hidden organization-local state, or implicit deployment assumptions');
@@ -90,7 +90,7 @@ test('managed AGENTS.md includes scope, safety, testing, delivery and release ru
   const contents = await readFile(join(target, 'AGENTS.md'), 'utf8');
 
   const requiredInstructions = [
-    'Scope is frozen unless the user explicitly changes it.',
+    'Feature implementation is the default task mode.',
     'STOP always means graceful stop:',
     'If implementation requires changes in another repository, STOP.',
     'Never add new dependencies without explicit user approval.',
@@ -98,11 +98,11 @@ test('managed AGENTS.md includes scope, safety, testing, delivery and release ru
     'Use `--frozen-lockfile` for reproducible CI and release builds.',
     'Never directly edit generated or centrally managed files',
     'Database schema changes, data migrations, destructive operations,',
-    'All security findings (P0–P3) are hard blockers.',
-    'Report all findings as a prioritized P0–P3 list with evidence.',
+    'Do not initiate a security audit or security-hardening campaign',
     'Create new unit tests only.',
-    'Existing tests of all types may be executed, corrected, and extended',
-    'Never weaken assertions to conceal regressions.',
+    'This list is exhaustive.',
+    'Do not modify or extend non-unit tests without',
+    'Never weaken assertions to conceal regressions or bypass existing required CI.',
     'Assign all issues and PRs to `artiphishle`.',
     'Never assign or request PR reviews from any user or team.',
     'Leave the requested reviewers list empty; report review readiness in the handoff.',
@@ -121,6 +121,9 @@ test('managed AGENTS.md includes scope, safety, testing, delivery and release ru
   expect(contents).not.toContain('If the task scope expands');
   expect(contents).not.toContain('resolve every failure');
   expect(contents).not.toContain('bun run knip:test');
+  expect(contents).not.toContain('and other quality checks');
+  expect(contents).not.toContain('All security findings (P0–P3) are hard blockers.');
+  expect(contents).not.toContain('Existing tests of all types may be executed');
   expect(contents.match(/## GitHub task lifecycle and delivery/gu)).toHaveLength(1);
 
   expect(await syncManagedFiles(target, agentsManagedFiles, { dryRun: false })).toEqual([

@@ -197,6 +197,9 @@ describe('managed profile-specific skill ownership', () => {
     const artifactReference = join(skillRoot, 'references/artifact.md');
     expect(await Bun.file(join(skillRoot, 'SKILL.md')).exists()).toBe(true);
     expect(await Bun.file(artifactReference).exists()).toBe(true);
+    expect(await readFile(join(skillRoot, 'agents/openai.yaml'), 'utf8')).toContain(
+      'allow_implicit_invocation: false',
+    );
     const manifest = JSON.parse(
       await readFile(join(target, '.agents/.devtools-manifest.json'), 'utf8'),
     ) as { skills: Record<string, { files: Record<string, string> }> };
