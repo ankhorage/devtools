@@ -38,7 +38,14 @@ test('managed AGENTS.md renders scope-frozen policy with repository identity', a
   expect(contents).toContain('No unpublished sibling sources');
   expect(contents).toContain('hidden organization-local state, or implicit deployment assumptions');
   expect(contents).not.toContain('architecture debt to remove, not');
-  expect(contents).not.toContain('AGENTS.override.md');
+  expect(contents).toContain('Agents are consumers of governance policy, not its owners.');
+  expect(contents).toContain('`AGENTS.md` and `AGENTS.override.md`');
+  expect(contents).toContain('Managed instruction generators');
+  expect(contents).toContain('Managed-file ownership manifests and integrity hashes');
+  expect(contents).toContain('Plugin activation settings');
+  expect(contents).toContain('CI requirements and repository protection rules');
+  expect(contents).toContain('Changes require explicit authorization for the specific governance');
+  expect(contents).toContain('Never introduce alternative instruction files or overrides');
   expect((await lstat(join(target, 'CLAUDE.md'))).isSymbolicLink()).toBe(true);
   expect((await lstat(join(target, 'GEMINI.md'))).isSymbolicLink()).toBe(true);
   expect(await readlink(join(target, 'CLAUDE.md'))).toBe('AGENTS.md');
@@ -91,6 +98,9 @@ test('managed AGENTS.md includes scope, safety, testing, delivery and release ru
 
   const requiredInstructions = [
     'Feature implementation is the default task mode.',
+    'Agents are consumers of governance policy, not its owners.',
+    'Ordinary implementation, bug fixing, review, validation, CI',
+    'Canonical synchronization of unchanged, published governance',
     'STOP always means graceful stop:',
     'If implementation requires changes in another repository, STOP.',
     'Never add new dependencies without explicit user approval.',
