@@ -38,3 +38,12 @@ test('coding rules prohibit embedded code and fake config surfaces', async () =>
   expect(contents).toContain('canonical schema');
   expect(contents).toContain('`src/types/config.ts`');
 });
+
+test('coding rules defer governance ownership to managed AGENTS instructions', async () => {
+  const contents = await readFile(canonicalSkillUrl, 'utf8');
+
+  expect(contents).toContain('Agent governance is owned by the managed `AGENTS.md` policy');
+  expect(contents).toContain('authorization for that specific change in the current task');
+  expect(contents).toContain('alternative instruction files or overrides');
+  expect(contents).toContain('unchanged published governance remains permitted');
+});

@@ -2,6 +2,7 @@ import { readFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
 
 import type { ManagedFileDefinition } from '../../features/managed-files/managedFiles.js';
+import { renderAgentGovernanceProtection } from './renderAgentGovernanceProtection.js';
 import { renderRepositorySectionsAsync } from './renderRepositorySectionsAsync.js';
 
 export const agentsManagedFiles = [
@@ -66,6 +67,7 @@ function hasNextDependency(manifest: Record<string, unknown>): boolean {
 function renderSharedAgentPolicy(manifest: Record<string, unknown>): string {
   return [
     renderTaskAuthorityAndScope(),
+    renderAgentGovernanceProtection(),
     renderArchitectureAndDependencies(),
     renderDependencyInstructions(),
     renderManagedFileInstructions(),
