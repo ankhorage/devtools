@@ -18,7 +18,7 @@
     {
       "id": "npm",
       "label": "npm",
-      "value": "v2.14.5",
+      "value": "v2.14.6",
       "color": "cb3837"
     },
     {
@@ -5294,7 +5294,7 @@
     },
     {
       "name": "renderSharedAgentPolicy",
-      "description": "Render scope-frozen shared agent policy for managed repositories.",
+      "description": "Render shared agent policy for user-authorized feature work.",
       "see": [],
       "security": [],
       "sourceLocation": {
@@ -5321,7 +5321,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/tools/agents/index.ts",
-        "line": 114,
+        "line": 113,
         "column": 1
       }
     },
@@ -5332,7 +5332,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/tools/agents/index.ts",
-        "line": 143,
+        "line": 142,
         "column": 1
       }
     },
@@ -5343,7 +5343,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/tools/agents/index.ts",
-        "line": 160,
+        "line": 159,
         "column": 1
       }
     },
@@ -5354,18 +5354,18 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/tools/agents/index.ts",
-        "line": 179,
+        "line": 178,
         "column": 1
       }
     },
     {
       "name": "renderSecurityInstructions",
-      "description": "Render the shared security policy.",
+      "description": "Render the shared security policy without authorizing unsolicited audits.",
       "see": [],
       "security": [],
       "sourceLocation": {
         "filePath": "src/tools/agents/index.ts",
-        "line": 194,
+        "line": 193,
         "column": 1
       }
     },
@@ -5376,7 +5376,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/tools/agents/index.ts",
-        "line": 212,
+        "line": 213,
         "column": 1
       }
     },
@@ -5387,18 +5387,18 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/tools/agents/index.ts",
-        "line": 236,
+        "line": 237,
         "column": 1
       }
     },
     {
       "name": "renderTestingAndReviewInstructions",
-      "description": "Render the shared testing, validation and review policy.",
+      "description": "Render the exhaustive ordinary-work validation and review policy.",
       "see": [],
       "security": [],
       "sourceLocation": {
         "filePath": "src/tools/agents/index.ts",
-        "line": 252,
+        "line": 253,
         "column": 1
       }
     },
@@ -5409,7 +5409,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/tools/agents/index.ts",
-        "line": 290,
+        "line": 274,
         "column": 1
       }
     },
@@ -5420,7 +5420,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/tools/agents/index.ts",
-        "line": 336,
+        "line": 320,
         "column": 1
       }
     },
@@ -5431,7 +5431,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/tools/agents/index.ts",
-        "line": 377,
+        "line": 362,
         "column": 1
       }
     },
@@ -5442,7 +5442,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/tools/agents/index.ts",
-        "line": 394,
+        "line": 379,
         "column": 1
       }
     },
@@ -5453,7 +5453,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/tools/agents/index.ts",
-        "line": 399,
+        "line": 384,
         "column": 1
       }
     },
@@ -5464,7 +5464,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/tools/agents/index.ts",
-        "line": 404,
+        "line": 389,
         "column": 1
       }
     },

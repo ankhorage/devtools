@@ -1,5 +1,11 @@
 # Changelog
 
+## 2.14.6
+
+### Patch Changes
+
+- 7dcf9be: Constrain managed agent scope and validation policy, and require explicit ZORA Designer invocation.
+
 ## 2.14.5
 
 ### Patch Changes
