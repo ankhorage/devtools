@@ -18,7 +18,7 @@
     {
       "id": "npm",
       "label": "npm",
-      "value": "v2.14.6",
+      "value": "v2.14.7",
       "color": "cb3837"
     },
     {
@@ -825,10 +825,19 @@
       "isEntrypoint": false,
       "dependencies": [
         "src/features/managed-files/managedFiles.ts",
+        "src/tools/agents/renderAgentGovernanceProtection.ts",
         "src/tools/agents/renderRepositorySectionsAsync.ts"
       ],
       "exports": [
         "agentsManagedFiles"
+      ]
+    },
+    {
+      "path": "src/tools/agents/renderAgentGovernanceProtection.ts",
+      "isEntrypoint": false,
+      "dependencies": [],
+      "exports": [
+        "renderAgentGovernanceProtection"
       ]
     },
     {
@@ -5266,7 +5275,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/tools/agents/index.ts",
-        "line": 23,
+        "line": 24,
         "column": 1
       }
     },
@@ -5277,7 +5286,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/tools/agents/index.ts",
-        "line": 43,
+        "line": 44,
         "column": 1
       }
     },
@@ -5288,7 +5297,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/tools/agents/index.ts",
-        "line": 59,
+        "line": 60,
         "column": 1
       }
     },
@@ -5299,7 +5308,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/tools/agents/index.ts",
-        "line": 66,
+        "line": 67,
         "column": 1
       }
     },
@@ -5310,7 +5319,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/tools/agents/index.ts",
-        "line": 83,
+        "line": 85,
         "column": 1
       }
     },
@@ -5321,7 +5330,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/tools/agents/index.ts",
-        "line": 113,
+        "line": 115,
         "column": 1
       }
     },
@@ -5332,7 +5341,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/tools/agents/index.ts",
-        "line": 142,
+        "line": 144,
         "column": 1
       }
     },
@@ -5343,7 +5352,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/tools/agents/index.ts",
-        "line": 159,
+        "line": 161,
         "column": 1
       }
     },
@@ -5354,7 +5363,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/tools/agents/index.ts",
-        "line": 178,
+        "line": 180,
         "column": 1
       }
     },
@@ -5365,7 +5374,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/tools/agents/index.ts",
-        "line": 193,
+        "line": 195,
         "column": 1
       }
     },
@@ -5376,7 +5385,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/tools/agents/index.ts",
-        "line": 213,
+        "line": 215,
         "column": 1
       }
     },
@@ -5387,7 +5396,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/tools/agents/index.ts",
-        "line": 237,
+        "line": 239,
         "column": 1
       }
     },
@@ -5398,7 +5407,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/tools/agents/index.ts",
-        "line": 253,
+        "line": 255,
         "column": 1
       }
     },
@@ -5409,7 +5418,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/tools/agents/index.ts",
-        "line": 274,
+        "line": 276,
         "column": 1
       }
     },
@@ -5420,7 +5429,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/tools/agents/index.ts",
-        "line": 320,
+        "line": 322,
         "column": 1
       }
     },
@@ -5431,7 +5440,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/tools/agents/index.ts",
-        "line": 362,
+        "line": 364,
         "column": 1
       }
     },
@@ -5442,7 +5451,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/tools/agents/index.ts",
-        "line": 379,
+        "line": 381,
         "column": 1
       }
     },
@@ -5453,7 +5462,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/tools/agents/index.ts",
-        "line": 384,
+        "line": 386,
         "column": 1
       }
     },
@@ -5464,7 +5473,18 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/tools/agents/index.ts",
-        "line": 389,
+        "line": 391,
+        "column": 1
+      }
+    },
+    {
+      "name": "renderAgentGovernanceProtection",
+      "description": "Render the canonical policy that keeps agents from changing their own governance.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/tools/agents/renderAgentGovernanceProtection.ts",
+        "line": 2,
         "column": 1
       }
     },
@@ -7887,6 +7907,11 @@
       },
       {
         "fromPath": "src/tools/agents/index.ts",
+        "toPath": "src/tools/agents/renderAgentGovernanceProtection.ts",
+        "sourcePath": "src/tools/agents/index.ts"
+      },
+      {
+        "fromPath": "src/tools/agents/index.ts",
         "toPath": "src/tools/agents/renderRepositorySectionsAsync.ts",
         "sourcePath": "src/tools/agents/index.ts"
       },
@@ -10103,6 +10128,12 @@
         "fromSymbol": "renderSharedAgentPolicy",
         "toSymbol": "renderTaskAuthorityAndScope",
         "callExpression": "renderTaskAuthorityAndScope",
+        "sourcePath": "src/tools/agents/index.ts"
+      },
+      {
+        "fromSymbol": "renderSharedAgentPolicy",
+        "toSymbol": "renderAgentGovernanceProtection",
+        "callExpression": "renderAgentGovernanceProtection",
         "sourcePath": "src/tools/agents/index.ts"
       },
       {

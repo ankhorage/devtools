@@ -272,7 +272,10 @@ graph TD
   module_src_tools_agents_index_ts["src/tools/agents/index.ts"]
   package__ankhorage_devtools -.-> module_src_tools_agents_index_ts
   module_src_tools_agents_index_ts --> module_src_features_managed_files_managedFiles_ts
+  module_src_tools_agents_index_ts --> module_src_tools_agents_renderAgentGovernanceProtection_ts
   module_src_tools_agents_index_ts --> module_src_tools_agents_renderRepositorySectionsAsync_ts
+  module_src_tools_agents_renderAgentGovernanceProtection_ts["src/tools/agents/renderAgentGovernanceProtection.ts"]
+  package__ankhorage_devtools -.-> module_src_tools_agents_renderAgentGovernanceProtection_ts
   module_src_tools_agents_renderRepositorySectionsAsync_ts["src/tools/agents/renderRepositorySectionsAsync.ts"]
   package__ankhorage_devtools -.-> module_src_tools_agents_renderRepositorySectionsAsync_ts
   module_src_tools_agents_renderRepositorySectionsAsync_ts --> module_src_features_repository_metadata_application_readRepositoryMetadataFactAsync_ts

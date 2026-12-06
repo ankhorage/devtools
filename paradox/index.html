@@ -393,6 +393,11 @@
       <small>19 functions</small>
     </button>
   </li><li>
+    <button class="nav-button" type="button" data-target="src/tools/agents/renderAgentGovernanceProtection.ts">
+      src/tools/agents/renderAgentGovernanceProtection.ts
+      <small>1 function</small>
+    </button>
+  </li><li>
     <button class="nav-button" type="button" data-target="src/tools/agents/renderRepositorySectionsAsync.ts">
       src/tools/agents/renderRepositorySectionsAsync.ts
       <small>7 functions</small>
@@ -584,7 +589,7 @@
       <div class="summary">
         <div><strong>20</strong><span class="muted">public exports</span></div>
         <div><strong>0</strong><span class="muted">components</span></div>
-        <div><strong>108</strong><span class="muted">modules</span></div>
+        <div><strong>109</strong><span class="muted">modules</span></div>
         <div><strong>5</strong><span class="muted">entrypoints</span></div>
       </div>
       <h3>Entrypoints</h3>
@@ -941,11 +946,16 @@
     <p class="muted">Referenced module</p>
     <p><strong>Dependencies:</strong> <span class="empty">None</span></p>
     <p><strong>Exports:</strong> <code>resolveAtlasAuditPolicyAsync</code></p>
-  </article><article class="item" data-search="src/tools/agents/index.ts src/features/managed-files/managedFiles.ts src/tools/agents/renderRepositorySectionsAsync.ts agentsManagedFiles">
+  </article><article class="item" data-search="src/tools/agents/index.ts src/features/managed-files/managedFiles.ts src/tools/agents/renderAgentGovernanceProtection.ts src/tools/agents/renderRepositorySectionsAsync.ts agentsManagedFiles">
     <h3>src/tools/agents/index.ts</h3>
     <p class="muted">Referenced module</p>
-    <p><strong>Dependencies:</strong> <code>src/features/managed-files/managedFiles.ts</code>, <code>src/tools/agents/renderRepositorySectionsAsync.ts</code></p>
+    <p><strong>Dependencies:</strong> <code>src/features/managed-files/managedFiles.ts</code>, <code>src/tools/agents/renderAgentGovernanceProtection.ts</code>, <code>src/tools/agents/renderRepositorySectionsAsync.ts</code></p>
     <p><strong>Exports:</strong> <code>agentsManagedFiles</code></p>
+  </article><article class="item" data-search="src/tools/agents/renderAgentGovernanceProtection.ts renderAgentGovernanceProtection">
+    <h3>src/tools/agents/renderAgentGovernanceProtection.ts</h3>
+    <p class="muted">Referenced module</p>
+    <p><strong>Dependencies:</strong> <span class="empty">None</span></p>
+    <p><strong>Exports:</strong> <code>renderAgentGovernanceProtection</code></p>
   </article><article class="item" data-search="src/tools/agents/renderRepositorySectionsAsync.ts src/features/repository-metadata/application/readRepositoryMetadataFactAsync.ts renderRepositorySectionsAsync">
     <h3>src/tools/agents/renderRepositorySectionsAsync.ts</h3>
     <p class="muted">Referenced module</p>
@@ -2117,7 +2127,10 @@ lifecycle scripts. expectedIntegrity rejects a stale candidate before any owner 
   module_src_tools_agents_index_ts[&quot;src/tools/agents/index.ts&quot;]
   package__ankhorage_devtools -.-&gt; module_src_tools_agents_index_ts
   module_src_tools_agents_index_ts --&gt; module_src_features_managed_files_managedFiles_ts
+  module_src_tools_agents_index_ts --&gt; module_src_tools_agents_renderAgentGovernanceProtection_ts
   module_src_tools_agents_index_ts --&gt; module_src_tools_agents_renderRepositorySectionsAsync_ts
+  module_src_tools_agents_renderAgentGovernanceProtection_ts[&quot;src/tools/agents/renderAgentGovernanceProtection.ts&quot;]
+  package__ankhorage_devtools -.-&gt; module_src_tools_agents_renderAgentGovernanceProtection_ts
   module_src_tools_agents_renderRepositorySectionsAsync_ts[&quot;src/tools/agents/renderRepositorySectionsAsync.ts&quot;]
   package__ankhorage_devtools -.-&gt; module_src_tools_agents_renderRepositorySectionsAsync_ts
   module_src_tools_agents_renderRepositorySectionsAsync_ts --&gt; module_src_features_repository_metadata_application_readRepositoryMetadataFactAsync_ts
@@ -2525,7 +2538,10 @@ lifecycle scripts. expectedIntegrity rejects a stale candidate before any owner 
   module_src_tools_agents_index_ts[&quot;src/tools/agents/index.ts&quot;]
   package__ankhorage_devtools -.-&gt; module_src_tools_agents_index_ts
   module_src_tools_agents_index_ts --&gt; module_src_features_managed_files_managedFiles_ts
+  module_src_tools_agents_index_ts --&gt; module_src_tools_agents_renderAgentGovernanceProtection_ts
   module_src_tools_agents_index_ts --&gt; module_src_tools_agents_renderRepositorySectionsAsync_ts
+  module_src_tools_agents_renderAgentGovernanceProtection_ts[&quot;src/tools/agents/renderAgentGovernanceProtection.ts&quot;]
+  package__ankhorage_devtools -.-&gt; module_src_tools_agents_renderAgentGovernanceProtection_ts
   module_src_tools_agents_renderRepositorySectionsAsync_ts[&quot;src/tools/agents/renderRepositorySectionsAsync.ts&quot;]
   package__ankhorage_devtools -.-&gt; module_src_tools_agents_renderRepositorySectionsAsync_ts
   module_src_tools_agents_renderRepositorySectionsAsync_ts --&gt; module_src_features_repository_metadata_application_readRepositoryMetadataFactAsync_ts
@@ -2727,6 +2743,7 @@ lifecycle scripts. expectedIntegrity rejects a stale candidate before any owner 
   module_src_policy_renderBunPolicyDocumentation_ts[&quot;src/policy/renderBunPolicyDocumentation.ts&quot;]
   module_src_policy_resolveAtlasAuditPolicyAsync_ts[&quot;src/policy/resolveAtlasAuditPolicyAsync.ts&quot;]
   module_src_tools_agents_index_ts[&quot;src/tools/agents/index.ts&quot;]
+  module_src_tools_agents_renderAgentGovernanceProtection_ts[&quot;src/tools/agents/renderAgentGovernanceProtection.ts&quot;]
   module_src_tools_agents_renderRepositorySectionsAsync_ts[&quot;src/tools/agents/renderRepositorySectionsAsync.ts&quot;]
   module_src_tools_eslint_index_ts[&quot;src/tools/eslint/index.ts&quot;]
   module_src_tools_eslint_managed_ts[&quot;src/tools/eslint/managed.ts&quot;]
@@ -2904,6 +2921,7 @@ lifecycle scripts. expectedIntegrity rejects a stale candidate before any owner 
   module_src_owner_synchronizeRenovateOwnerAsync_ts --&gt; module_src_tools_workflows_renderRenovateWorkflowAsync_ts
   module_src_owner_synchronizeRenovateOwnerAsync_ts --&gt; module_src_tools_workflows_renderWorkflowAsync_ts
   module_src_tools_agents_index_ts --&gt; module_src_features_managed_files_managedFiles_ts
+  module_src_tools_agents_index_ts --&gt; module_src_tools_agents_renderAgentGovernanceProtection_ts
   module_src_tools_agents_index_ts --&gt; module_src_tools_agents_renderRepositorySectionsAsync_ts
   module_src_tools_agents_renderRepositorySectionsAsync_ts --&gt; module_src_features_repository_metadata_application_readRepositoryMetadataFactAsync_ts
   module_src_tools_eslint_index_ts --&gt; module_src_tools_eslint_resolveEslintProfile_ts
@@ -3021,6 +3039,7 @@ lifecycle scripts. expectedIntegrity rejects a stale candidate before any owner 
   module_src_policy_renderBunPolicyDocumentation_ts[&quot;src/policy/renderBunPolicyDocumentation.ts&quot;]
   module_src_policy_resolveAtlasAuditPolicyAsync_ts[&quot;src/policy/resolveAtlasAuditPolicyAsync.ts&quot;]
   module_src_tools_agents_index_ts[&quot;src/tools/agents/index.ts&quot;]
+  module_src_tools_agents_renderAgentGovernanceProtection_ts[&quot;src/tools/agents/renderAgentGovernanceProtection.ts&quot;]
   module_src_tools_agents_renderRepositorySectionsAsync_ts[&quot;src/tools/agents/renderRepositorySectionsAsync.ts&quot;]
   module_src_tools_eslint_index_ts[&quot;src/tools/eslint/index.ts&quot;]
   module_src_tools_eslint_managed_ts[&quot;src/tools/eslint/managed.ts&quot;]
@@ -3198,6 +3217,7 @@ lifecycle scripts. expectedIntegrity rejects a stale candidate before any owner 
   module_src_owner_synchronizeRenovateOwnerAsync_ts --&gt; module_src_tools_workflows_renderRenovateWorkflowAsync_ts
   module_src_owner_synchronizeRenovateOwnerAsync_ts --&gt; module_src_tools_workflows_renderWorkflowAsync_ts
   module_src_tools_agents_index_ts --&gt; module_src_features_managed_files_managedFiles_ts
+  module_src_tools_agents_index_ts --&gt; module_src_tools_agents_renderAgentGovernanceProtection_ts
   module_src_tools_agents_index_ts --&gt; module_src_tools_agents_renderRepositorySectionsAsync_ts
   module_src_tools_agents_renderRepositorySectionsAsync_ts --&gt; module_src_features_repository_metadata_application_readRepositoryMetadataFactAsync_ts
   module_src_tools_eslint_index_ts --&gt; module_src_tools_eslint_resolveEslintProfile_ts
@@ -3317,6 +3337,7 @@ lifecycle scripts. expectedIntegrity rejects a stale candidate before any owner 
   module_src_policy_renderBunPolicyDocumentation_ts[&quot;src/policy/renderBunPolicyDocumentation.ts&quot;]
   module_src_policy_resolveAtlasAuditPolicyAsync_ts[&quot;src/policy/resolveAtlasAuditPolicyAsync.ts&quot;]
   module_src_tools_agents_index_ts[&quot;src/tools/agents/index.ts&quot;]
+  module_src_tools_agents_renderAgentGovernanceProtection_ts[&quot;src/tools/agents/renderAgentGovernanceProtection.ts&quot;]
   module_src_tools_agents_renderRepositorySectionsAsync_ts[&quot;src/tools/agents/renderRepositorySectionsAsync.ts&quot;]
   module_src_tools_eslint_index_ts[&quot;src/tools/eslint/index.ts&quot;]
   module_src_tools_eslint_managed_ts[&quot;src/tools/eslint/managed.ts&quot;]
@@ -3482,6 +3503,7 @@ lifecycle scripts. expectedIntegrity rejects a stale candidate before any owner 
   module_src_policy_renderBunPolicyDocumentation_ts[&quot;src/policy/renderBunPolicyDocumentation.ts&quot;]
   module_src_policy_resolveAtlasAuditPolicyAsync_ts[&quot;src/policy/resolveAtlasAuditPolicyAsync.ts&quot;]
   module_src_tools_agents_index_ts[&quot;src/tools/agents/index.ts&quot;]
+  module_src_tools_agents_renderAgentGovernanceProtection_ts[&quot;src/tools/agents/renderAgentGovernanceProtection.ts&quot;]
   module_src_tools_agents_renderRepositorySectionsAsync_ts[&quot;src/tools/agents/renderRepositorySectionsAsync.ts&quot;]
   module_src_tools_eslint_index_ts[&quot;src/tools/eslint/index.ts&quot;]
   module_src_tools_eslint_managed_ts[&quot;src/tools/eslint/managed.ts&quot;]
@@ -4978,80 +5000,89 @@ lifecycle scripts. expectedIntegrity rejects a stale candidate before any owner 
       <h2>src/tools/agents/index.ts</h2>
       <article class="item" data-search="renderAgentsFile src/tools/agents/index.ts Render mandatory repository instructions from the target package identity.">
     <h3>renderAgentsFile</h3>
-    <p class="muted"><code>src/tools/agents/index.ts:23:1</code></p>
+    <p class="muted"><code>src/tools/agents/index.ts:24:1</code></p>
     <p>Render mandatory repository instructions from the target package identity.</p>
 </article><article class="item" data-search="readNextAgentsBlockAsync src/tools/agents/index.ts Preserve Next.js&#39;s complete managed instruction block when Next owns the target.">
     <h3>readNextAgentsBlockAsync</h3>
-    <p class="muted"><code>src/tools/agents/index.ts:43:1</code></p>
+    <p class="muted"><code>src/tools/agents/index.ts:44:1</code></p>
     <p>Preserve Next.js&#39;s complete managed instruction block when Next owns the target.</p>
 </article><article class="item" data-search="hasNextDependency src/tools/agents/index.ts Report whether the manifest directly declares Next.js.">
     <h3>hasNextDependency</h3>
-    <p class="muted"><code>src/tools/agents/index.ts:59:1</code></p>
+    <p class="muted"><code>src/tools/agents/index.ts:60:1</code></p>
     <p>Report whether the manifest directly declares Next.js.</p>
 </article><article class="item" data-search="renderSharedAgentPolicy src/tools/agents/index.ts Render shared agent policy for user-authorized feature work.">
     <h3>renderSharedAgentPolicy</h3>
-    <p class="muted"><code>src/tools/agents/index.ts:66:1</code></p>
+    <p class="muted"><code>src/tools/agents/index.ts:67:1</code></p>
     <p>Render shared agent policy for user-authorized feature work.</p>
 </article><article class="item" data-search="renderTaskAuthorityAndScope src/tools/agents/index.ts Render the shared task authority and scope policy.">
     <h3>renderTaskAuthorityAndScope</h3>
-    <p class="muted"><code>src/tools/agents/index.ts:83:1</code></p>
+    <p class="muted"><code>src/tools/agents/index.ts:85:1</code></p>
     <p>Render the shared task authority and scope policy.</p>
 </article><article class="item" data-search="renderArchitectureAndDependencies src/tools/agents/index.ts Render the shared architecture and dependencies policy.">
     <h3>renderArchitectureAndDependencies</h3>
-    <p class="muted"><code>src/tools/agents/index.ts:113:1</code></p>
+    <p class="muted"><code>src/tools/agents/index.ts:115:1</code></p>
     <p>Render the shared architecture and dependencies policy.</p>
 </article><article class="item" data-search="renderDependencyInstructions src/tools/agents/index.ts Render the shared dependencies policy.">
     <h3>renderDependencyInstructions</h3>
-    <p class="muted"><code>src/tools/agents/index.ts:142:1</code></p>
+    <p class="muted"><code>src/tools/agents/index.ts:144:1</code></p>
     <p>Render the shared dependencies policy.</p>
 </article><article class="item" data-search="renderManagedFileInstructions src/tools/agents/index.ts Render the shared managed and generated files policy.">
     <h3>renderManagedFileInstructions</h3>
-    <p class="muted"><code>src/tools/agents/index.ts:159:1</code></p>
+    <p class="muted"><code>src/tools/agents/index.ts:161:1</code></p>
     <p>Render the shared managed and generated files policy.</p>
 </article><article class="item" data-search="renderDatabaseAndInfrastructureInstructions src/tools/agents/index.ts Render the shared database and infrastructure policy.">
     <h3>renderDatabaseAndInfrastructureInstructions</h3>
-    <p class="muted"><code>src/tools/agents/index.ts:178:1</code></p>
+    <p class="muted"><code>src/tools/agents/index.ts:180:1</code></p>
     <p>Render the shared database and infrastructure policy.</p>
 </article><article class="item" data-search="renderSecurityInstructions src/tools/agents/index.ts Render the shared security policy without authorizing unsolicited audits.">
     <h3>renderSecurityInstructions</h3>
-    <p class="muted"><code>src/tools/agents/index.ts:193:1</code></p>
+    <p class="muted"><code>src/tools/agents/index.ts:195:1</code></p>
     <p>Render the shared security policy without authorizing unsolicited audits.</p>
 </article><article class="item" data-search="renderRepositorySkillInstructions src/tools/agents/index.ts Render the shared repository instructions and skills policy.">
     <h3>renderRepositorySkillInstructions</h3>
-    <p class="muted"><code>src/tools/agents/index.ts:213:1</code></p>
+    <p class="muted"><code>src/tools/agents/index.ts:215:1</code></p>
     <p>Render the shared repository instructions and skills policy.</p>
 </article><article class="item" data-search="renderDocumentationInstructions src/tools/agents/index.ts Render the shared documentation policy.">
     <h3>renderDocumentationInstructions</h3>
-    <p class="muted"><code>src/tools/agents/index.ts:237:1</code></p>
+    <p class="muted"><code>src/tools/agents/index.ts:239:1</code></p>
     <p>Render the shared documentation policy.</p>
 </article><article class="item" data-search="renderTestingAndReviewInstructions src/tools/agents/index.ts Render the exhaustive ordinary-work validation and review policy.">
     <h3>renderTestingAndReviewInstructions</h3>
-    <p class="muted"><code>src/tools/agents/index.ts:253:1</code></p>
+    <p class="muted"><code>src/tools/agents/index.ts:255:1</code></p>
     <p>Render the exhaustive ordinary-work validation and review policy.</p>
 </article><article class="item" data-search="renderGitHubTaskLifecycleAndDelivery src/tools/agents/index.ts Render the shared github task lifecycle and delivery policy.">
     <h3>renderGitHubTaskLifecycleAndDelivery</h3>
-    <p class="muted"><code>src/tools/agents/index.ts:274:1</code></p>
+    <p class="muted"><code>src/tools/agents/index.ts:276:1</code></p>
     <p>Render the shared github task lifecycle and delivery policy.</p>
 </article><article class="item" data-search="renderPullRequestInstructions src/tools/agents/index.ts Render the shared pull requests and release preparation policy.">
     <h3>renderPullRequestInstructions</h3>
-    <p class="muted"><code>src/tools/agents/index.ts:320:1</code></p>
+    <p class="muted"><code>src/tools/agents/index.ts:322:1</code></p>
     <p>Render the shared pull requests and release preparation policy.</p>
 </article><article class="item" data-search="readPackageManifest src/tools/agents/index.ts Read the target package manifest used to personalize managed repository instructions.">
     <h3>readPackageManifest</h3>
-    <p class="muted"><code>src/tools/agents/index.ts:362:1</code></p>
+    <p class="muted"><code>src/tools/agents/index.ts:364:1</code></p>
     <p>Read the target package manifest used to personalize managed repository instructions.</p>
 </article><article class="item" data-search="isNodeError src/tools/agents/index.ts Check whether an unknown failure carries a Node.js error code.">
     <h3>isNodeError</h3>
-    <p class="muted"><code>src/tools/agents/index.ts:379:1</code></p>
+    <p class="muted"><code>src/tools/agents/index.ts:381:1</code></p>
     <p>Check whether an unknown failure carries a Node.js error code.</p>
 </article><article class="item" data-search="isRecord src/tools/agents/index.ts Check whether an unknown value is a plain record-shaped object.">
     <h3>isRecord</h3>
-    <p class="muted"><code>src/tools/agents/index.ts:384:1</code></p>
+    <p class="muted"><code>src/tools/agents/index.ts:386:1</code></p>
     <p>Check whether an unknown value is a plain record-shaped object.</p>
 </article><article class="item" data-search="readNonEmptyString src/tools/agents/index.ts Read and trim a non-empty string value from package metadata.">
     <h3>readNonEmptyString</h3>
-    <p class="muted"><code>src/tools/agents/index.ts:389:1</code></p>
+    <p class="muted"><code>src/tools/agents/index.ts:391:1</code></p>
     <p>Read and trim a non-empty string value from package metadata.</p>
+</article>
+    </section>
+  </section><section id="view-src-tools-agents-renderagentgovernanceprotection-ts" class="view" data-view="src/tools/agents/renderAgentGovernanceProtection.ts" hidden>
+    <section class="panel">
+      <h2>src/tools/agents/renderAgentGovernanceProtection.ts</h2>
+      <article class="item" data-search="renderAgentGovernanceProtection src/tools/agents/renderAgentGovernanceProtection.ts Render the canonical policy that keeps agents from changing their own governance.">
+    <h3>renderAgentGovernanceProtection</h3>
+    <p class="muted"><code>src/tools/agents/renderAgentGovernanceProtection.ts:2:1</code></p>
+    <p>Render the canonical policy that keeps agents from changing their own governance.</p>
 </article>
     </section>
   </section><section id="view-src-tools-agents-renderrepositorysectionsasync-ts" class="view" data-view="src/tools/agents/renderRepositorySectionsAsync.ts" hidden>

@@ -1,5 +1,11 @@
 # Changelog
 
+## 2.14.7
+
+### Patch Changes
+
+- aa8eade: Protect managed agent governance from unauthorized self-modification.
+
 ## 2.14.6
 
 ### Patch Changes
