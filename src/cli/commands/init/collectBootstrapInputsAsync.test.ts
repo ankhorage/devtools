@@ -3,6 +3,7 @@ import prompts from 'prompts';
 
 import { repositoryMetadataKinds } from '../../../constants/repositoryMetadataKinds.js';
 import { collectBootstrapInputsAsync } from './collectBootstrapInputsAsync.js';
+import { resolveBootstrapProjectType } from './resolveApplicationBootstrap.js';
 
 test('preserves explicit non-TTY bootstrap inputs without prompting', async () => {
   const inputs = {
@@ -39,6 +40,7 @@ test('collects a single description, a selected kind and skips application quest
     'ankhorage',
     'ankhorage/notification',
     'Unified notification infrastructure.',
+    'package',
     'library',
     'notification, typescript',
     'MIT',
@@ -71,6 +73,7 @@ test('asks application questions, skips the single target menu, and preserves ex
     'ankhorage',
     'ankhorage/shop',
     'A shop.',
+    'application',
     'application',
     'none',
     'shop',
@@ -124,6 +127,7 @@ test('rejects declining the final confirmation', async () => {
     'ankhorage',
     'ankhorage/declined',
     'Declined.',
+    'package',
     'tooling',
     'declined',
     'MIT',
@@ -140,4 +144,69 @@ test('rejects declining the final confirmation', async () => {
   );
 
   expect(error).toEqual(new Error('Bootstrap cancelled.'));
+});
+
+test('selects a website application independently of the package project type', async () => {
+  prompts.inject([
+    '@ankhorage/site',
+    'Site',
+    'ankhorage',
+    'ankhorage/site',
+    'A site.',
+    'application',
+    'website',
+    'zora',
+    'none',
+    'site',
+    'MIT',
+    'ankhorage',
+    'none',
+    'private',
+    'local',
+    true,
+  ]);
+
+  const collected = await collectBootstrapInputsAsync({}, '/tmp/site', true);
+
+  expect(collected).toMatchObject({ kind: 'website', 'project-type': 'application' });
+  expect(collected['application-target']).toBe('universal-expo');
+  expect(collected['ui-framework']).toBe('zora');
+});
+
+test('keeps an explicit project type and defaults the kind from it', async () => {
+  prompts.inject([
+    '@ankhorage/tool',
+    'Tool',
+    'ankhorage',
+    'ankhorage/tool',
+    'A tool.',
+    'tool',
+    'MIT',
+    'ankhorage',
+    'none',
+    'private',
+    'local',
+    true,
+  ]);
+
+  const collected = await collectBootstrapInputsAsync(
+    { 'project-type': 'package', kind: 'website' },
+    '/tmp/tool',
+    true,
+  );
+
+  expect(collected).toMatchObject({ kind: 'website', 'project-type': 'package' });
+  expect(collected['application-target']).toBeUndefined();
+});
+
+test('resolves the project type from its own argument, not from the repository kind', () => {
+  expect(resolveBootstrapProjectType({ 'project-type': 'package', kind: 'application' })).toBe(
+    'package',
+  );
+  expect(resolveBootstrapProjectType({ 'project-type': 'application', kind: 'library' })).toBe(
+    'application',
+  );
+  expect(resolveBootstrapProjectType({ kind: 'application' })).toBe('application');
+  expect(resolveBootstrapProjectType({ kind: 'library' })).toBe('package');
+  expect(() => resolveBootstrapProjectType({ 'project-type': 'site' })).toThrow('--project-type');
 });

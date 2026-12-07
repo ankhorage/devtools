@@ -35,6 +35,7 @@ import { renderInitHelp } from './init/renderInitHelp.js';
 import {
   type ApplicationBootstrapInput,
   resolveApplicationBootstrap,
+  resolveBootstrapProjectType,
 } from './init/resolveApplicationBootstrap.js';
 
 interface BootstrapArguments {
@@ -70,6 +71,7 @@ const bootstrapOptions = {
   homepage: { type: 'string' },
   kind: { type: 'string' },
   keywords: { type: 'string' },
+  'project-type': { type: 'string' },
   license: { type: 'string' },
   name: { type: 'string' },
   purpose: { type: 'string' },
@@ -198,7 +200,7 @@ async function createBootstrapArgumentsAsync(
       existing === undefined
         ? createBootstrapManifest(
             collected,
-            application === undefined ? 'package' : 'application',
+            resolveBootstrapProjectType(collected),
             resolveBootstrapReleaseProfile(stringValue(collected['release-profile'])),
           )
         : {},

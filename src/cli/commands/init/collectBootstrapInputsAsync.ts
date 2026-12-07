@@ -1,18 +1,26 @@
 import { basename } from 'node:path';
 
 import { planStarterInfrastructure } from '@ankhorage/infra';
-import prompts, { type PromptObject } from 'prompts';
+import prompts from 'prompts';
 
 import { repositoryMetadataKinds } from '../../../constants/repositoryMetadataKinds.js';
 import { planApplicationInfrastructure } from '../../../features/repository-bootstrap/materializeApplicationStarterAsync.js';
+import {
+  askAsync,
+  askMissingTextAsync,
+  type BootstrapValues,
+  cancelBootstrap,
+  type Choice,
+  selectMissingOptionAsync,
+  selectOptionAsync,
+} from './bootstrapPrompts.js';
+import { resolveBootstrapProjectType } from './resolveApplicationBootstrap.js';
 import { validateBootstrapPackageName } from './validateBootstrapPackageName.js';
 
-type BootstrapValues = Record<string, string | boolean | undefined>;
-interface Choice<Value extends string> {
-  readonly title: string;
-  readonly value: Value;
-}
-
+const projectTypes: readonly Choice<string>[] = [
+  { title: 'Application', value: 'application' },
+  { title: 'Standalone TypeScript Package', value: 'package' },
+];
 const releaseProfiles: readonly Choice<string>[] = [
   { title: 'npm public package', value: 'npm' },
   { title: 'No npm release', value: 'none' },
@@ -40,7 +48,8 @@ export async function collectBootstrapInputsAsync(
 ): Promise<BootstrapValues> {
   if (!interactive || isCompleteBootstrapInvocation(values)) return values;
   const identified = await collectProjectIdentityAsync(values, target);
-  const typed = await collectRepositoryKindAsync(identified);
+  const projectTyped = await collectProjectTypeAsync(identified);
+  const typed = await collectRepositoryKindAsync(projectTyped);
   const started = await collectApplicationStarterAsync(typed);
   const described = await collectProjectMetadataAsync(started);
   const planned = await collectReleasePlanAsync(described);
@@ -89,20 +98,31 @@ async function collectProjectIdentityAsync(
   });
 }
 
-/*** Select the canonical repository kind, which decides the applicable initialization path. */
+/*** Select the technical project type, which alone decides the initialization path. */
+async function collectProjectTypeAsync(values: BootstrapValues): Promise<BootstrapValues> {
+  return await selectMissingOptionAsync(
+    values,
+    'project-type',
+    'Project type',
+    projectTypes,
+    'application',
+  );
+}
+
+/*** Select the canonical repository kind, defaulting from but never decided by the project type. */
 async function collectRepositoryKindAsync(values: BootstrapValues): Promise<BootstrapValues> {
   return await selectMissingOptionAsync(
     values,
     'kind',
     'Repository kind',
     repositoryMetadataKinds.map((kind) => ({ title: kind, value: kind })),
-    'application',
+    values['project-type'] === 'package' ? 'library' : 'application',
   );
 }
 
 /*** Gather only released application choices, leaving all provider values explicit. */
 async function collectApplicationStarterAsync(values: BootstrapValues): Promise<BootstrapValues> {
-  if (values.kind !== 'application') return values;
+  if (resolveBootstrapProjectType(values) !== 'application') return values;
   const target = await selectMissingOptionAsync(
     values,
     'application-target',
@@ -244,85 +264,16 @@ function titleFromRepositoryName(owner: string, repositoryName: string): string 
     .join(' ');
 }
 
-/*** Ask for one missing text field while preserving a caller-provided CLI argument. */
-async function askMissingTextAsync(
-  values: BootstrapValues,
-  field: string,
-  message: string,
-  initial: string,
-  options: { readonly validate?: (answer: string) => boolean | string } = {},
-): Promise<BootstrapValues> {
-  if (typeof values[field] === 'string') return values;
-  const answer = await askAsync(
-    { type: 'text', message, initial, ...(options.validate ? { validate: options.validate } : {}) },
-    initial,
-  );
-  return { ...values, [field]: answer.trim() };
-}
-
-/*** Select an option only when the corresponding explicit CLI argument is absent. */
-async function selectMissingOptionAsync(
-  values: BootstrapValues,
-  field: string,
-  message: string,
-  choices: readonly Choice<string>[],
-  defaultValue: string,
-): Promise<BootstrapValues> {
-  if (typeof values[field] === 'string') return values;
-  return { ...values, [field]: await selectOptionAsync(message, choices, defaultValue) };
-}
-
-/*** Select one option with the native menu, skipping menus that offer no choice. */
-async function selectOptionAsync(
-  message: string,
-  choices: readonly Choice<string>[],
-  defaultValue: string,
-): Promise<string> {
-  if (choices.length === 1) return choices[0].value;
-  const answer = await askAsync(
-    {
-      type: 'select',
-      message,
-      choices: [...choices],
-      initial: Math.max(
-        0,
-        choices.findIndex(({ value }) => value === defaultValue),
-      ),
-    },
-    defaultValue,
-  );
-  return answer;
-}
-
 /*** Render the complete plan and reject every response except an explicit affirmative. */
 async function confirmBootstrapPlanAsync(values: BootstrapValues): Promise<void> {
   process.stdout.write(
-    `\nPlan\n  package: ${values.name}\n  repository: ${values.repository}\n  kind: ${values.kind}\n  application target: ${values['application-target'] ?? 'n/a'}\n  UI framework: ${values['ui-framework'] ?? 'n/a'}\n  infrastructure: ${values['infrastructure-config'] === undefined ? 'none' : 'configured'}\n  license: ${values.license}\n  npm: ${values['release-profile']}\n  GitHub: ${values['github-visibility']}\n  initialize: ${values['publish-initial-git'] === true ? 'publish' : values['reconcile-github'] === true ? 'adopt/create' : 'local only'}\n\n`,
+    `\nPlan\n  package: ${values.name}\n  repository: ${values.repository}\n  project type: ${resolveBootstrapProjectType(values)}\n  repository kind: ${values.kind}\n  application target: ${values['application-target'] ?? 'n/a'}\n  UI framework: ${values['ui-framework'] ?? 'n/a'}\n  infrastructure: ${values['infrastructure-config'] === undefined ? 'none' : 'configured'}\n  license: ${values.license}\n  npm: ${values['release-profile']}\n  GitHub: ${values['github-visibility']}\n  initialize: ${values['publish-initial-git'] === true ? 'publish' : values['reconcile-github'] === true ? 'adopt/create' : 'local only'}\n\n`,
   );
   const confirmed = await prompts(
     { type: 'confirm', name: 'value', message: 'Create this project?', initial: false },
     { onCancel: cancelBootstrap },
   );
   if (confirmed.value !== true) throw new Error('Bootstrap cancelled.');
-}
-
-/*** Ask one native prompt and return its string answer, cancelling the whole bootstrap on Ctrl+C. */
-async function askAsync(
-  question: Omit<PromptObject<'value'>, 'name'>,
-  fallback: string,
-): Promise<string> {
-  const answers = await prompts(
-    { ...question, name: 'value' },
-    {
-      onCancel: cancelBootstrap,
-    },
-  );
-  return typeof answers.value === 'string' ? answers.value : fallback;
-}
-
-/*** Abort bootstrap before any file is created when the user cancels a prompt. */
-function cancelBootstrap(): never {
-  throw new Error('Bootstrap cancelled.');
 }
 
 /*** Read a previously collected string without accepting missing interactive identity. */

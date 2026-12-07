@@ -11,7 +11,9 @@ Options:
   --description <text>          Package, repository summary, purpose and GitHub description
   --summary <text>              Override the repository metadata summary
   --purpose <text>              Override the repository metadata purpose
-  --kind <kind>                 adapter, application, configuration, contract, infrastructure,
+  --project-type <type>         application or package; selects the initialization path
+                                (default: application for --kind application, else package)
+  --kind <kind>                 Repository kind, independent of project type: adapter, application, configuration, contract, infrastructure,
                                 library, tooling or website
   --repository <owner/name>     GitHub repository
   --keywords <a,b,c>            Comma-separated keywords

@@ -10,12 +10,25 @@ export interface ApplicationBootstrapInput {
   readonly version: string;
 }
 
+export type BootstrapProjectType = 'application' | 'package';
+
+/*** Resolve the technical project type from `--project-type`; when omitted, an invocation that predates it keeps its `application` kind as the application route. */
+export function resolveBootstrapProjectType(
+  values: Record<string, string | boolean | undefined>,
+): BootstrapProjectType {
+  const explicit = stringValue(values['project-type']);
+  if (explicit === undefined) return values.kind === 'application' ? 'application' : 'package';
+  if (explicit !== 'application' && explicit !== 'package')
+    throw new Error('Supply --project-type application or package.');
+  return explicit;
+}
+
 /*** Resolve the released Universal Expo routes through their owner materializers. */
 export function resolveApplicationBootstrap(
   values: Record<string, string | boolean | undefined>,
   fresh: boolean,
 ): ApplicationBootstrapInput | undefined {
-  if (!fresh || values.kind !== 'application') return undefined;
+  if (!fresh || resolveBootstrapProjectType(values) !== 'application') return undefined;
   const target = stringValue(values['application-target']) ?? 'universal-expo';
   if (target !== 'universal-expo')
     throw new Error('Application bootstrap supports --application-target universal-expo only.');
