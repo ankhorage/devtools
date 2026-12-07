@@ -1,5 +1,11 @@
 # Changelog
 
+## 2.15.0
+
+### Minor Changes
+
+- 1b023d0: Add released Universal Expo ZORA and plain-Expo bootstrap selection, including Infra-owned validated configuration materialization, exact provider package identities, and initial-publication inventory.
+
 ## 2.14.11
 
 ### Patch Changes

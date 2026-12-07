@@ -18,7 +18,7 @@
     {
       "id": "npm",
       "label": "npm",
-      "value": "v2.14.11",
+      "value": "v2.15.0",
       "color": "cb3837"
     },
     {
@@ -258,13 +258,15 @@
       "dependencies": [
         "src/cli/commands.ts",
         "src/cli/commands/init/collectBootstrapInputsAsync.ts",
+        "src/cli/commands/init/createBootstrapManifest.ts",
+        "src/cli/commands/init/materializeBootstrapApplicationAsync.ts",
+        "src/cli/commands/init/resolveApplicationBootstrap.ts",
         "src/cli/runRepositoryCommand.ts",
         "src/features/managed-files/managedFiles.ts",
         "src/features/repository-bootstrap/bootstrapFiles.ts",
         "src/features/repository-bootstrap/initializeBootstrapChangesetsAsync.ts",
         "src/features/repository-bootstrap/planBootstrapManifest.ts",
         "src/features/repository-bootstrap/publishBootstrapRepositoryAsync.ts",
-        "src/features/repository-bootstrap/renderBootstrapLicense.ts",
         "src/features/repository-bootstrap/resolveBootstrapReleaseProfile.ts",
         "src/features/repository-bootstrap/runBootstrapScriptsAsync.ts",
         "src/features/repository-metadata/application/runRepositoryMetadataCommandAsync.ts",
@@ -279,9 +281,56 @@
     {
       "path": "src/cli/commands/init/collectBootstrapInputsAsync.ts",
       "isEntrypoint": false,
-      "dependencies": [],
+      "dependencies": [
+        "src/cli/commands/init/selectTerminalOptionAsync.ts",
+        "src/features/repository-bootstrap/materializeApplicationStarterAsync.ts"
+      ],
       "exports": [
         "collectBootstrapInputsAsync"
+      ]
+    },
+    {
+      "path": "src/cli/commands/init/createBootstrapManifest.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/features/repository-bootstrap/renderBootstrapLicense.ts"
+      ],
+      "exports": [
+        "createBootstrapManifest",
+        "readBootstrapLicenseInputsAsync",
+        "requiredBootstrapString"
+      ]
+    },
+    {
+      "path": "src/cli/commands/init/materializeBootstrapApplicationAsync.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/cli/commands/init/resolveApplicationBootstrap.ts",
+        "src/features/repository-bootstrap/materializeApplicationStarterAsync.ts",
+        "src/tools/package/readPackageManifestAsync.ts"
+      ],
+      "exports": [
+        "materializeBootstrapApplicationAsync"
+      ]
+    },
+    {
+      "path": "src/cli/commands/init/resolveApplicationBootstrap.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/features/repository-bootstrap/materializeApplicationStarterAsync.ts"
+      ],
+      "exports": [
+        "ApplicationBootstrapInput",
+        "resolveApplicationBootstrap"
+      ]
+    },
+    {
+      "path": "src/cli/commands/init/selectTerminalOptionAsync.ts",
+      "isEntrypoint": false,
+      "dependencies": [],
+      "exports": [
+        "BootstrapTerminal",
+        "selectTerminalOptionAsync"
       ]
     },
     {
@@ -608,6 +657,15 @@
       ],
       "exports": [
         "initializeBootstrapChangesetsAsync"
+      ]
+    },
+    {
+      "path": "src/features/repository-bootstrap/materializeApplicationStarterAsync.ts",
+      "isEntrypoint": false,
+      "dependencies": [],
+      "exports": [
+        "materializeApplicationStarterAsync",
+        "planApplicationInfrastructure"
       ]
     },
     {
@@ -2327,7 +2385,29 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/cli/commands/init.ts",
-        "line": 70,
+        "line": 84,
+        "column": 1
+      }
+    },
+    {
+      "name": "runBootstrapAsync",
+      "description": "Run the validated bootstrap mutation sequence only after input planning succeeds.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/cli/commands/init.ts",
+        "line": 99,
+        "column": 1
+      }
+    },
+    {
+      "name": "writeBootstrapManifestAsync",
+      "description": "Write the planned manifest only when bootstrap owns a changed non-dry-run manifest.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/cli/commands/init.ts",
+        "line": 146,
         "column": 1
       }
     },
@@ -2338,7 +2418,18 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/cli/commands/init.ts",
-        "line": 120,
+        "line": 156,
+        "column": 1
+      }
+    },
+    {
+      "name": "createBootstrapArgumentsAsync",
+      "description": "Construct the immutable bootstrap plan after every fresh-project invariant is validated.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/cli/commands/init.ts",
+        "line": 168,
         "column": 1
       }
     },
@@ -2349,7 +2440,18 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/cli/commands/init.ts",
-        "line": 131,
+        "line": 211,
+        "column": 1
+      }
+    },
+    {
+      "name": "applicationManifest",
+      "description": "Keep owner-generated application manifest fields while applying explicit bootstrap identity.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/cli/commands/init.ts",
+        "line": 229,
         "column": 1
       }
     },
@@ -2360,7 +2462,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/cli/commands/init.ts",
-        "line": 174,
+        "line": 245,
         "column": 1
       }
     },
@@ -2371,7 +2473,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/cli/commands/init.ts",
-        "line": 178,
+        "line": 249,
         "column": 1
       }
     },
@@ -2382,29 +2484,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/cli/commands/init.ts",
-        "line": 187,
-        "column": 1
-      }
-    },
-    {
-      "name": "createInitialManifest",
-      "description": "Construct required initial package identity only from confirmed CLI inputs.",
-      "see": [],
-      "security": [],
-      "sourceLocation": {
-        "filePath": "src/cli/commands/init.ts",
-        "line": 198,
-        "column": 1
-      }
-    },
-    {
-      "name": "requiredString",
-      "description": "Require a non-empty explicit CLI value for fresh project identity.",
-      "see": [],
-      "security": [],
-      "sourceLocation": {
-        "filePath": "src/cli/commands/init.ts",
-        "line": 224,
+        "line": 258,
         "column": 1
       }
     },
@@ -2415,7 +2495,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/cli/commands/init.ts",
-        "line": 231,
+        "line": 269,
         "column": 1
       }
     },
@@ -2426,7 +2506,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/cli/commands/init.ts",
-        "line": 256,
+        "line": 296,
         "column": 1
       }
     },
@@ -2437,29 +2517,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/cli/commands/init.ts",
-        "line": 263,
-        "column": 1
-      }
-    },
-    {
-      "name": "readLicenseInputsAsync",
-      "description": "Read an explicit license file only when a project does not already own LICENSE.",
-      "see": [],
-      "security": [],
-      "sourceLocation": {
-        "filePath": "src/cli/commands/init.ts",
-        "line": 273,
-        "column": 1
-      }
-    },
-    {
-      "name": "readExplicitLicenseAsync",
-      "description": "Read an explicitly supplied license file while preserving its declared copyright owner.",
-      "see": [],
-      "security": [],
-      "sourceLocation": {
-        "filePath": "src/cli/commands/init.ts",
-        "line": 291,
+        "line": 303,
         "column": 1
       }
     },
@@ -2470,7 +2528,29 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/cli/commands/init/collectBootstrapInputsAsync.ts",
-        "line": 24,
+        "line": 30,
+        "column": 1
+      }
+    },
+    {
+      "name": "collectApplicationStarterAsync",
+      "description": "Gather only released application choices, leaving all provider values explicit.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/cli/commands/init/collectBootstrapInputsAsync.ts",
+        "line": 50,
+        "column": 1
+      }
+    },
+    {
+      "name": "selectInfrastructureProviderAsync",
+      "description": "Select an explicit infrastructure capability and provider from the released planner catalog.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/cli/commands/init/collectBootstrapInputsAsync.ts",
+        "line": 88,
         "column": 1
       }
     },
@@ -2481,7 +2561,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/cli/commands/init/collectBootstrapInputsAsync.ts",
-        "line": 43,
+        "line": 113,
         "column": 1
       }
     },
@@ -2492,7 +2572,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/cli/commands/init/collectBootstrapInputsAsync.ts",
-        "line": 79,
+        "line": 149,
         "column": 1
       }
     },
@@ -2503,7 +2583,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/cli/commands/init/collectBootstrapInputsAsync.ts",
-        "line": 106,
+        "line": 176,
         "column": 1
       }
     },
@@ -2514,7 +2594,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/cli/commands/init/collectBootstrapInputsAsync.ts",
-        "line": 139,
+        "line": 209,
         "column": 1
       }
     },
@@ -2525,40 +2605,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/cli/commands/init/collectBootstrapInputsAsync.ts",
-        "line": 152,
-        "column": 1
-      }
-    },
-    {
-      "name": "selectTerminalOptionAsync",
-      "description": "Select an option using arrow keys and Enter in the native terminal.",
-      "see": [],
-      "security": [],
-      "sourceLocation": {
-        "filePath": "src/cli/commands/init/collectBootstrapInputsAsync.ts",
-        "line": 165,
-        "column": 1
-      }
-    },
-    {
-      "name": "render",
-      "description": null,
-      "see": [],
-      "security": [],
-      "sourceLocation": {
-        "filePath": "src/cli/commands/init/collectBootstrapInputsAsync.ts",
-        "line": 173,
-        "column": 9
-      }
-    },
-    {
-      "name": "renderOptions",
-      "description": "Render a menu in place after the initial selection display.",
-      "see": [],
-      "security": [],
-      "sourceLocation": {
-        "filePath": "src/cli/commands/init/collectBootstrapInputsAsync.ts",
-        "line": 195,
+        "line": 222,
         "column": 1
       }
     },
@@ -2569,7 +2616,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/cli/commands/init/collectBootstrapInputsAsync.ts",
-        "line": 207,
+        "line": 235,
         "column": 1
       }
     },
@@ -2580,41 +2627,8 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/cli/commands/init/collectBootstrapInputsAsync.ts",
-        "line": 224,
+        "line": 252,
         "column": 1
-      }
-    },
-    {
-      "name": "waitForTerminalSelectionAsync",
-      "description": "Resolve a single arrow-key menu choice without retaining input listeners.",
-      "see": [],
-      "security": [],
-      "sourceLocation": {
-        "filePath": "src/cli/commands/init/collectBootstrapInputsAsync.ts",
-        "line": 229,
-        "column": 1
-      }
-    },
-    {
-      "name": "onKey",
-      "description": null,
-      "see": [],
-      "security": [],
-      "sourceLocation": {
-        "filePath": "src/cli/commands/init/collectBootstrapInputsAsync.ts",
-        "line": 235,
-        "column": 11
-      }
-    },
-    {
-      "name": "finish",
-      "description": null,
-      "see": [],
-      "security": [],
-      "sourceLocation": {
-        "filePath": "src/cli/commands/init/collectBootstrapInputsAsync.ts",
-        "line": 242,
-        "column": 11
       }
     },
     {
@@ -2624,7 +2638,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/cli/commands/init/collectBootstrapInputsAsync.ts",
-        "line": 251,
+        "line": 257,
         "column": 1
       }
     },
@@ -2635,7 +2649,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/cli/commands/init/collectBootstrapInputsAsync.ts",
-        "line": 263,
+        "line": 269,
         "column": 1
       }
     },
@@ -2646,7 +2660,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/cli/commands/init/collectBootstrapInputsAsync.ts",
-        "line": 275,
+        "line": 281,
         "column": 1
       }
     },
@@ -2657,7 +2671,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/cli/commands/init/collectBootstrapInputsAsync.ts",
-        "line": 277,
+        "line": 286,
         "column": 11
       }
     },
@@ -2668,7 +2682,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/cli/commands/init/collectBootstrapInputsAsync.ts",
-        "line": 281,
+        "line": 290,
         "column": 11
       }
     },
@@ -2679,8 +2693,173 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/cli/commands/init/collectBootstrapInputsAsync.ts",
-        "line": 292,
+        "line": 301,
         "column": 1
+      }
+    },
+    {
+      "name": "createBootstrapManifest",
+      "description": "Construct the authored package manifest for a selected fresh-project starter.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/cli/commands/init/createBootstrapManifest.ts",
+        "line": 7,
+        "column": 1
+      }
+    },
+    {
+      "name": "readBootstrapLicenseInputsAsync",
+      "description": "Read an explicit license or render a supported SPDX template for a fresh project.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/cli/commands/init/createBootstrapManifest.ts",
+        "line": 38,
+        "column": 1
+      }
+    },
+    {
+      "name": "readExplicitBootstrapLicenseAsync",
+      "description": "Read an explicit license only when it identifies the supplied copyright owner.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/cli/commands/init/createBootstrapManifest.ts",
+        "line": 56,
+        "column": 1
+      }
+    },
+    {
+      "name": "requiredBootstrapString",
+      "description": "Require a non-empty explicit CLI value for fresh project identity.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/cli/commands/init/createBootstrapManifest.ts",
+        "line": 68,
+        "column": 1
+      }
+    },
+    {
+      "name": "materializeBootstrapApplicationAsync",
+      "description": "Materialize a selected application only for non-dry-run fresh-project invocations.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/cli/commands/init/materializeBootstrapApplicationAsync.ts",
+        "line": 6,
+        "column": 1
+      }
+    },
+    {
+      "name": "mergeStarterDependencies",
+      "description": "Apply exact Infra-owned provider identities through the generated package manifest boundary.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/cli/commands/init/materializeBootstrapApplicationAsync.ts",
+        "line": 32,
+        "column": 1
+      }
+    },
+    {
+      "name": "resolveApplicationBootstrap",
+      "description": "Resolve the released Universal Expo routes through their owner materializers.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/cli/commands/init/resolveApplicationBootstrap.ts",
+        "line": 14,
+        "column": 1
+      }
+    },
+    {
+      "name": "stringValue",
+      "description": "Retain only string-valued command inputs at text-only boundaries.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/cli/commands/init/resolveApplicationBootstrap.ts",
+        "line": 43,
+        "column": 1
+      }
+    },
+    {
+      "name": "requiredApplicationString",
+      "description": "Require a non-empty application identity before owner materialization.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/cli/commands/init/resolveApplicationBootstrap.ts",
+        "line": 48,
+        "column": 1
+      }
+    },
+    {
+      "name": "selectTerminalOptionAsync",
+      "description": "Select one explicit option with arrow keys and Enter in the native terminal.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/cli/commands/init/selectTerminalOptionAsync.ts",
+        "line": 11,
+        "column": 1
+      }
+    },
+    {
+      "name": "render",
+      "description": null,
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/cli/commands/init/selectTerminalOptionAsync.ts",
+        "line": 19,
+        "column": 9
+      }
+    },
+    {
+      "name": "renderOptions",
+      "description": "Render a terminal menu in place after its initial selection display.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/cli/commands/init/selectTerminalOptionAsync.ts",
+        "line": 41,
+        "column": 1
+      }
+    },
+    {
+      "name": "waitForTerminalSelectionAsync",
+      "description": "Resolve one arrow-key menu choice without retaining input listeners.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/cli/commands/init/selectTerminalOptionAsync.ts",
+        "line": 53,
+        "column": 1
+      }
+    },
+    {
+      "name": "finish",
+      "description": null,
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/cli/commands/init/selectTerminalOptionAsync.ts",
+        "line": 59,
+        "column": 11
+      }
+    },
+    {
+      "name": "onKey",
+      "description": null,
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/cli/commands/init/selectTerminalOptionAsync.ts",
+        "line": 63,
+        "column": 11
       }
     },
     {
@@ -3905,13 +4084,68 @@
       }
     },
     {
+      "name": "planApplicationInfrastructure",
+      "description": "Parse and validate explicit infrastructure input through the released catalog planner.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/repository-bootstrap/materializeApplicationStarterAsync.ts",
+        "line": 48,
+        "column": 1
+      }
+    },
+    {
+      "name": "materializeApplicationStarterAsync",
+      "description": "Materialize the selected released Universal Expo application through the Projects owner API.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/repository-bootstrap/materializeApplicationStarterAsync.ts",
+        "line": 58,
+        "column": 1
+      }
+    },
+    {
+      "name": "materializeZoraApplicationAsync",
+      "description": "Materialize the released ZORA route through the Projects owner API.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/repository-bootstrap/materializeApplicationStarterAsync.ts",
+        "line": 84,
+        "column": 1
+      }
+    },
+    {
+      "name": "resolveStarterAppManifestInfrastructure",
+      "description": "Keep the generated ZORA manifest aligned with the exact configured Infra artifact.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/repository-bootstrap/materializeApplicationStarterAsync.ts",
+        "line": 127,
+        "column": 1
+      }
+    },
+    {
+      "name": "parseInfrastructureEnvironment",
+      "description": "Accept an explicit JSON object only; the Infra planner owns canonical schema validation.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/repository-bootstrap/materializeApplicationStarterAsync.ts",
+        "line": 138,
+        "column": 1
+      }
+    },
+    {
       "name": "planBootstrapManifest",
       "description": "Plan manifest additions for a standalone package using explicit bootstrap identity inputs.",
       "see": [],
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/repository-bootstrap/planBootstrapManifest.ts",
-        "line": 14,
+        "line": 20,
         "column": 1
       }
     },
@@ -3922,7 +4156,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/repository-bootstrap/planBootstrapManifest.ts",
-        "line": 65,
+        "line": 71,
         "column": 1
       }
     },
@@ -3933,7 +4167,29 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/repository-bootstrap/planBootstrapManifest.ts",
-        "line": 81,
+        "line": 87,
+        "column": 1
+      }
+    },
+    {
+      "name": "defaultBootstrapScripts",
+      "description": "Select native Expo application commands without applying package-only documentation defaults.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/repository-bootstrap/planBootstrapManifest.ts",
+        "line": 111,
+        "column": 1
+      }
+    },
+    {
+      "name": "applicationManifest",
+      "description": "Identify the generated Expo manifest shape that owns native application commands.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/repository-bootstrap/planBootstrapManifest.ts",
+        "line": 116,
         "column": 1
       }
     },
@@ -3944,7 +4200,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/repository-bootstrap/planBootstrapManifest.ts",
-        "line": 103,
+        "line": 121,
         "column": 1
       }
     },
@@ -3955,7 +4211,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/repository-bootstrap/publishBootstrapRepositoryAsync.ts",
-        "line": 49,
+        "line": 50,
         "column": 1
       }
     },
@@ -3966,7 +4222,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/repository-bootstrap/publishBootstrapRepositoryAsync.ts",
-        "line": 83,
+        "line": 84,
         "column": 1
       }
     },
@@ -3977,7 +4233,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/repository-bootstrap/publishBootstrapRepositoryAsync.ts",
-        "line": 103,
+        "line": 104,
         "column": 1
       }
     },
@@ -3988,7 +4244,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/repository-bootstrap/publishBootstrapRepositoryAsync.ts",
-        "line": 116,
+        "line": 117,
         "column": 1
       }
     },
@@ -3999,7 +4255,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/repository-bootstrap/publishBootstrapRepositoryAsync.ts",
-        "line": 123,
+        "line": 124,
         "column": 1
       }
     },
@@ -4010,7 +4266,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/repository-bootstrap/publishBootstrapRepositoryAsync.ts",
-        "line": 158,
+        "line": 163,
         "column": 1
       }
     },
@@ -4054,7 +4310,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/repository-bootstrap/runBootstrapScriptsAsync.ts",
-        "line": 35,
+        "line": 38,
         "column": 1
       }
     },
@@ -4065,7 +4321,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/repository-bootstrap/runBootstrapScriptsAsync.ts",
-        "line": 40,
+        "line": 43,
         "column": 1
       }
     },
@@ -4076,7 +4332,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/repository-bootstrap/runBootstrapScriptsAsync.ts",
-        "line": 48,
+        "line": 51,
         "column": 1
       }
     },
@@ -5715,7 +5971,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/tools/eslint/managed.ts",
-        "line": 27,
+        "line": 29,
         "column": 1
       }
     },
@@ -5726,7 +5982,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/tools/eslint/managed.ts",
-        "line": 49,
+        "line": 53,
         "column": 1
       }
     },
@@ -5737,7 +5993,18 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/tools/eslint/managed.ts",
-        "line": 113,
+        "line": 121,
+        "column": 1
+      }
+    },
+    {
+      "name": "isExpoApplication",
+      "description": "Report whether a manifest uses the canonical Expo Router application entrypoint.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/tools/eslint/managed.ts",
+        "line": 128,
         "column": 1
       }
     },
@@ -5748,7 +6015,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/tools/eslint/managed.ts",
-        "line": 119,
+        "line": 133,
         "column": 1
       }
     },
@@ -5759,7 +6026,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/tools/eslint/managed.ts",
-        "line": 129,
+        "line": 143,
         "column": 1
       }
     },
@@ -5770,7 +6037,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/tools/eslint/managed.ts",
-        "line": 136,
+        "line": 150,
         "column": 1
       }
     },
@@ -5781,7 +6048,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/tools/eslint/managed.ts",
-        "line": 140,
+        "line": 154,
         "column": 1
       }
     },
@@ -5792,7 +6059,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/tools/eslint/managed.ts",
-        "line": 145,
+        "line": 159,
         "column": 1
       }
     },
@@ -5803,7 +6070,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/tools/eslint/managed.ts",
-        "line": 151,
+        "line": 165,
         "column": 1
       }
     },
@@ -5814,7 +6081,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/tools/eslint/managed.ts",
-        "line": 172,
+        "line": 186,
         "column": 1
       }
     },
@@ -5825,7 +6092,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/tools/eslint/managed.ts",
-        "line": 177,
+        "line": 191,
         "column": 1
       }
     },
@@ -6034,7 +6301,51 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/tools/knip/managed.ts",
-        "line": 4,
+        "line": 7,
+        "column": 1
+      }
+    },
+    {
+      "name": "renderKnipConfig",
+      "description": "Render the managed Knip starter for package or Expo application ownership.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/tools/knip/managed.ts",
+        "line": 28,
+        "column": 1
+      }
+    },
+    {
+      "name": "hasStarterInfrastructureAsync",
+      "description": "Report whether the generated manifest declares Infra-owned provider packages.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/tools/knip/managed.ts",
+        "line": 54,
+        "column": 1
+      }
+    },
+    {
+      "name": "hasGeneratedRuntimeAsync",
+      "description": "Report whether the application contains Runtime-owned generated source files.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/tools/knip/managed.ts",
+        "line": 73,
+        "column": 1
+      }
+    },
+    {
+      "name": "isExpoApplicationAsync",
+      "description": "Identify generated Expo applications from the canonical package entrypoint.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/tools/knip/managed.ts",
+        "line": 84,
         "column": 1
       }
     },
@@ -7772,11 +8083,6 @@
       },
       {
         "fromPath": "src/cli/commands/init.ts",
-        "toPath": "src/features/repository-bootstrap/renderBootstrapLicense.ts",
-        "sourcePath": "src/cli/commands/init.ts"
-      },
-      {
-        "fromPath": "src/cli/commands/init.ts",
         "toPath": "src/features/repository-bootstrap/resolveBootstrapReleaseProfile.ts",
         "sourcePath": "src/cli/commands/init.ts"
       },
@@ -7818,6 +8124,21 @@
       {
         "fromPath": "src/cli/commands/init.ts",
         "toPath": "src/cli/commands/init/collectBootstrapInputsAsync.ts",
+        "sourcePath": "src/cli/commands/init.ts"
+      },
+      {
+        "fromPath": "src/cli/commands/init.ts",
+        "toPath": "src/cli/commands/init/createBootstrapManifest.ts",
+        "sourcePath": "src/cli/commands/init.ts"
+      },
+      {
+        "fromPath": "src/cli/commands/init.ts",
+        "toPath": "src/cli/commands/init/materializeBootstrapApplicationAsync.ts",
+        "sourcePath": "src/cli/commands/init.ts"
+      },
+      {
+        "fromPath": "src/cli/commands/init.ts",
+        "toPath": "src/cli/commands/init/resolveApplicationBootstrap.ts",
         "sourcePath": "src/cli/commands/init.ts"
       },
       {
@@ -8174,6 +8495,41 @@
         "fromPath": "src/cli/commands/apm/validate.ts",
         "toPath": "src/cli/commands/apm/runApmReleaseCommandAsync.ts",
         "sourcePath": "src/cli/commands/apm/validate.ts"
+      },
+      {
+        "fromPath": "src/cli/commands/init/collectBootstrapInputsAsync.ts",
+        "toPath": "src/features/repository-bootstrap/materializeApplicationStarterAsync.ts",
+        "sourcePath": "src/cli/commands/init/collectBootstrapInputsAsync.ts"
+      },
+      {
+        "fromPath": "src/cli/commands/init/collectBootstrapInputsAsync.ts",
+        "toPath": "src/cli/commands/init/selectTerminalOptionAsync.ts",
+        "sourcePath": "src/cli/commands/init/collectBootstrapInputsAsync.ts"
+      },
+      {
+        "fromPath": "src/cli/commands/init/createBootstrapManifest.ts",
+        "toPath": "src/features/repository-bootstrap/renderBootstrapLicense.ts",
+        "sourcePath": "src/cli/commands/init/createBootstrapManifest.ts"
+      },
+      {
+        "fromPath": "src/cli/commands/init/materializeBootstrapApplicationAsync.ts",
+        "toPath": "src/features/repository-bootstrap/materializeApplicationStarterAsync.ts",
+        "sourcePath": "src/cli/commands/init/materializeBootstrapApplicationAsync.ts"
+      },
+      {
+        "fromPath": "src/cli/commands/init/materializeBootstrapApplicationAsync.ts",
+        "toPath": "src/tools/package/readPackageManifestAsync.ts",
+        "sourcePath": "src/cli/commands/init/materializeBootstrapApplicationAsync.ts"
+      },
+      {
+        "fromPath": "src/cli/commands/init/materializeBootstrapApplicationAsync.ts",
+        "toPath": "src/cli/commands/init/resolveApplicationBootstrap.ts",
+        "sourcePath": "src/cli/commands/init/materializeBootstrapApplicationAsync.ts"
+      },
+      {
+        "fromPath": "src/cli/commands/init/resolveApplicationBootstrap.ts",
+        "toPath": "src/features/repository-bootstrap/materializeApplicationStarterAsync.ts",
+        "sourcePath": "src/cli/commands/init/resolveApplicationBootstrap.ts"
       },
       {
         "fromPath": "src/cli/commands/metadata/runMetadataCommandAsync.ts",
@@ -9292,92 +9648,176 @@
       },
       {
         "fromSymbol": "init",
-        "toSymbol": "resolveInitOperations",
-        "callExpression": "resolveInitOperations",
-        "sourcePath": "src/cli/commands/init.ts"
-      },
-      {
-        "fromSymbol": "init",
         "toSymbol": "parseBootstrapArgumentsAsync",
         "callExpression": "parseBootstrapArgumentsAsync",
         "sourcePath": "src/cli/commands/init.ts"
       },
       {
         "fromSymbol": "init",
-        "toSymbol": "readPackageManifestAsync",
-        "callExpression": "readPackageManifestAsync",
+        "toSymbol": "runBootstrapAsync",
+        "callExpression": "runBootstrapAsync",
         "sourcePath": "src/cli/commands/init.ts"
       },
       {
         "fromSymbol": "init",
-        "toSymbol": "planBootstrapManifest",
-        "callExpression": "planBootstrapManifest",
-        "sourcePath": "src/cli/commands/init.ts"
-      },
-      {
-        "fromSymbol": "init",
-        "toSymbol": "readBootstrapToolchainAsync",
-        "callExpression": "readBootstrapToolchainAsync",
-        "sourcePath": "src/cli/commands/init.ts"
-      },
-      {
-        "fromSymbol": "init",
-        "toSymbol": "initializeFilesAsync",
-        "callExpression": "initializeFilesAsync",
-        "sourcePath": "src/cli/commands/init.ts"
-      },
-      {
-        "fromSymbol": "init",
-        "toSymbol": "mkdir",
-        "callExpression": "mkdir",
-        "sourcePath": "src/cli/commands/init.ts"
-      },
-      {
-        "fromSymbol": "init",
-        "toSymbol": "writeFile",
-        "callExpression": "writeFile",
-        "sourcePath": "src/cli/commands/init.ts"
-      },
-      {
-        "fromSymbol": "init",
-        "toSymbol": "join",
-        "callExpression": "join",
-        "sourcePath": "src/cli/commands/init.ts"
-      },
-      {
-        "fromSymbol": "init",
-        "toSymbol": "runRepositoryMetadataCommandAsync",
-        "callExpression": "operations.runRepositoryMetadataCommandAsync",
-        "sourcePath": "src/cli/commands/init.ts"
-      },
-      {
-        "fromSymbol": "init",
-        "toSymbol": "findDevtoolsCommandByPath",
-        "callExpression": "findDevtoolsCommandByPath",
-        "sourcePath": "src/cli/commands/init.ts"
-      },
-      {
-        "fromSymbol": "init",
-        "toSymbol": "runRepositoryCommand",
-        "callExpression": "operations.runRepositoryCommand",
-        "sourcePath": "src/cli/commands/init.ts"
-      },
-      {
-        "fromSymbol": "init",
-        "toSymbol": "runBootstrapScriptsAsync",
-        "callExpression": "operations.runBootstrapScriptsAsync",
-        "sourcePath": "src/cli/commands/init.ts"
-      },
-      {
-        "fromSymbol": "init",
-        "toSymbol": "publishBootstrapRepositoryAsync",
-        "callExpression": "operations.publishBootstrapRepositoryAsync",
+        "toSymbol": "resolveInitOperations",
+        "callExpression": "resolveInitOperations",
         "sourcePath": "src/cli/commands/init.ts"
       },
       {
         "fromSymbol": "init",
         "toSymbol": "writeStderr",
         "callExpression": "context.writeStderr",
+        "sourcePath": "src/cli/commands/init.ts"
+      },
+      {
+        "fromSymbol": "runBootstrapAsync",
+        "toSymbol": "materializeBootstrapApplicationAsync",
+        "callExpression": "materializeBootstrapApplicationAsync",
+        "sourcePath": "src/cli/commands/init.ts"
+      },
+      {
+        "fromSymbol": "runBootstrapAsync",
+        "toSymbol": "readPackageManifestAsync",
+        "callExpression": "readPackageManifestAsync",
+        "sourcePath": "src/cli/commands/init.ts"
+      },
+      {
+        "fromSymbol": "src/cli/commands/init.ts",
+        "toSymbol": "writeStdout",
+        "callExpression": "context.writeStdout",
+        "sourcePath": "src/cli/commands/init.ts"
+      },
+      {
+        "fromSymbol": "runBootstrapAsync",
+        "toSymbol": "planBootstrapManifest",
+        "callExpression": "planBootstrapManifest",
+        "sourcePath": "src/cli/commands/init.ts"
+      },
+      {
+        "fromSymbol": "runBootstrapAsync",
+        "toSymbol": "applicationManifest",
+        "callExpression": "applicationManifest",
+        "sourcePath": "src/cli/commands/init.ts"
+      },
+      {
+        "fromSymbol": "runBootstrapAsync",
+        "toSymbol": "readBootstrapToolchainAsync",
+        "callExpression": "readBootstrapToolchainAsync",
+        "sourcePath": "src/cli/commands/init.ts"
+      },
+      {
+        "fromSymbol": "runBootstrapAsync",
+        "toSymbol": "initializeFilesAsync",
+        "callExpression": "initializeFilesAsync",
+        "sourcePath": "src/cli/commands/init.ts"
+      },
+      {
+        "fromSymbol": "runBootstrapAsync",
+        "toSymbol": "writeBootstrapManifestAsync",
+        "callExpression": "writeBootstrapManifestAsync",
+        "sourcePath": "src/cli/commands/init.ts"
+      },
+      {
+        "fromSymbol": "runBootstrapAsync",
+        "toSymbol": "runRepositoryMetadataCommandAsync",
+        "callExpression": "operations.runRepositoryMetadataCommandAsync",
+        "sourcePath": "src/cli/commands/init.ts"
+      },
+      {
+        "fromSymbol": "runBootstrapAsync",
+        "toSymbol": "findDevtoolsCommandByPath",
+        "callExpression": "findDevtoolsCommandByPath",
+        "sourcePath": "src/cli/commands/init.ts"
+      },
+      {
+        "fromSymbol": "runBootstrapAsync",
+        "toSymbol": "runRepositoryCommand",
+        "callExpression": "operations.runRepositoryCommand",
+        "sourcePath": "src/cli/commands/init.ts"
+      },
+      {
+        "fromSymbol": "runBootstrapAsync",
+        "toSymbol": "runBootstrapScriptsAsync",
+        "callExpression": "operations.runBootstrapScriptsAsync",
+        "sourcePath": "src/cli/commands/init.ts"
+      },
+      {
+        "fromSymbol": "runBootstrapAsync",
+        "toSymbol": "publishBootstrapRepositoryAsync",
+        "callExpression": "operations.publishBootstrapRepositoryAsync",
+        "sourcePath": "src/cli/commands/init.ts"
+      },
+      {
+        "fromSymbol": "writeBootstrapManifestAsync",
+        "toSymbol": "mkdir",
+        "callExpression": "mkdir",
+        "sourcePath": "src/cli/commands/init.ts"
+      },
+      {
+        "fromSymbol": "writeBootstrapManifestAsync",
+        "toSymbol": "writeFile",
+        "callExpression": "writeFile",
+        "sourcePath": "src/cli/commands/init.ts"
+      },
+      {
+        "fromSymbol": "writeBootstrapManifestAsync",
+        "toSymbol": "join",
+        "callExpression": "join",
+        "sourcePath": "src/cli/commands/init.ts"
+      },
+      {
+        "fromSymbol": "createBootstrapArgumentsAsync",
+        "toSymbol": "resolveApplicationBootstrap",
+        "callExpression": "resolveApplicationBootstrap",
+        "sourcePath": "src/cli/commands/init.ts"
+      },
+      {
+        "fromSymbol": "createBootstrapArgumentsAsync",
+        "toSymbol": "requiredBootstrapString",
+        "callExpression": "requiredBootstrapString",
+        "sourcePath": "src/cli/commands/init.ts"
+      },
+      {
+        "fromSymbol": "createBootstrapArgumentsAsync",
+        "toSymbol": "stringValue",
+        "callExpression": "stringValue",
+        "sourcePath": "src/cli/commands/init.ts"
+      },
+      {
+        "fromSymbol": "createBootstrapArgumentsAsync",
+        "toSymbol": "readBootstrapLicenseInputsAsync",
+        "callExpression": "readBootstrapLicenseInputsAsync",
+        "sourcePath": "src/cli/commands/init.ts"
+      },
+      {
+        "fromSymbol": "createBootstrapArgumentsAsync",
+        "toSymbol": "createBootstrapManifest",
+        "callExpression": "createBootstrapManifest",
+        "sourcePath": "src/cli/commands/init.ts"
+      },
+      {
+        "fromSymbol": "createBootstrapArgumentsAsync",
+        "toSymbol": "resolveBootstrapReleaseProfile",
+        "callExpression": "resolveBootstrapReleaseProfile",
+        "sourcePath": "src/cli/commands/init.ts"
+      },
+      {
+        "fromSymbol": "createBootstrapArgumentsAsync",
+        "toSymbol": "metadataArguments",
+        "callExpression": "metadataArguments",
+        "sourcePath": "src/cli/commands/init.ts"
+      },
+      {
+        "fromSymbol": "createBootstrapArgumentsAsync",
+        "toSymbol": "resolveOptionalReleaseProfile",
+        "callExpression": "resolveOptionalReleaseProfile",
+        "sourcePath": "src/cli/commands/init.ts"
+      },
+      {
+        "fromSymbol": "createBootstrapArgumentsAsync",
+        "toSymbol": "parseGitHubVisibility",
+        "callExpression": "parseGitHubVisibility",
         "sourcePath": "src/cli/commands/init.ts"
       },
       {
@@ -9406,68 +9846,14 @@
       },
       {
         "fromSymbol": "parseBootstrapArgumentsAsync",
-        "toSymbol": "requiredString",
-        "callExpression": "requiredString",
-        "sourcePath": "src/cli/commands/init.ts"
-      },
-      {
-        "fromSymbol": "parseBootstrapArgumentsAsync",
-        "toSymbol": "stringValue",
-        "callExpression": "stringValue",
-        "sourcePath": "src/cli/commands/init.ts"
-      },
-      {
-        "fromSymbol": "parseBootstrapArgumentsAsync",
-        "toSymbol": "readLicenseInputsAsync",
-        "callExpression": "readLicenseInputsAsync",
-        "sourcePath": "src/cli/commands/init.ts"
-      },
-      {
-        "fromSymbol": "parseBootstrapArgumentsAsync",
-        "toSymbol": "createInitialManifest",
-        "callExpression": "createInitialManifest",
-        "sourcePath": "src/cli/commands/init.ts"
-      },
-      {
-        "fromSymbol": "parseBootstrapArgumentsAsync",
-        "toSymbol": "metadataArguments",
-        "callExpression": "metadataArguments",
-        "sourcePath": "src/cli/commands/init.ts"
-      },
-      {
-        "fromSymbol": "parseBootstrapArgumentsAsync",
-        "toSymbol": "resolveOptionalReleaseProfile",
-        "callExpression": "resolveOptionalReleaseProfile",
-        "sourcePath": "src/cli/commands/init.ts"
-      },
-      {
-        "fromSymbol": "parseBootstrapArgumentsAsync",
-        "toSymbol": "parseGitHubVisibility",
-        "callExpression": "parseGitHubVisibility",
+        "toSymbol": "createBootstrapArgumentsAsync",
+        "callExpression": "createBootstrapArgumentsAsync",
         "sourcePath": "src/cli/commands/init.ts"
       },
       {
         "fromSymbol": "resolveOptionalReleaseProfile",
         "toSymbol": "resolveBootstrapReleaseProfile",
         "callExpression": "resolveBootstrapReleaseProfile",
-        "sourcePath": "src/cli/commands/init.ts"
-      },
-      {
-        "fromSymbol": "createInitialManifest",
-        "toSymbol": "requiredString",
-        "callExpression": "requiredString",
-        "sourcePath": "src/cli/commands/init.ts"
-      },
-      {
-        "fromSymbol": "createInitialManifest",
-        "toSymbol": "resolveBootstrapReleaseProfile",
-        "callExpression": "resolveBootstrapReleaseProfile",
-        "sourcePath": "src/cli/commands/init.ts"
-      },
-      {
-        "fromSymbol": "createInitialManifest",
-        "toSymbol": "stringValue",
-        "callExpression": "stringValue",
         "sourcePath": "src/cli/commands/init.ts"
       },
       {
@@ -9510,36 +9896,6 @@
         "fromSymbol": "readBootstrapToolchainAsync",
         "toSymbol": "readCurrentDevtoolsVersion",
         "callExpression": "readCurrentDevtoolsVersion",
-        "sourcePath": "src/cli/commands/init.ts"
-      },
-      {
-        "fromSymbol": "readLicenseInputsAsync",
-        "toSymbol": "join",
-        "callExpression": "join",
-        "sourcePath": "src/cli/commands/init.ts"
-      },
-      {
-        "fromSymbol": "readLicenseInputsAsync",
-        "toSymbol": "readExplicitLicenseAsync",
-        "callExpression": "readExplicitLicenseAsync",
-        "sourcePath": "src/cli/commands/init.ts"
-      },
-      {
-        "fromSymbol": "readLicenseInputsAsync",
-        "toSymbol": "renderBootstrapLicense",
-        "callExpression": "renderBootstrapLicense",
-        "sourcePath": "src/cli/commands/init.ts"
-      },
-      {
-        "fromSymbol": "readExplicitLicenseAsync",
-        "toSymbol": "readFile",
-        "callExpression": "readFile",
-        "sourcePath": "src/cli/commands/init.ts"
-      },
-      {
-        "fromSymbol": "readExplicitLicenseAsync",
-        "toSymbol": "resolve",
-        "callExpression": "resolve",
         "sourcePath": "src/cli/commands/init.ts"
       },
       {
@@ -9897,6 +10253,96 @@
         "sourcePath": "src/features/repository-bootstrap/initializeBootstrapChangesetsAsync.ts"
       },
       {
+        "fromSymbol": "planApplicationInfrastructure",
+        "toSymbol": "parseInfrastructureEnvironment",
+        "callExpression": "parseInfrastructureEnvironment",
+        "sourcePath": "src/features/repository-bootstrap/materializeApplicationStarterAsync.ts"
+      },
+      {
+        "fromSymbol": "planApplicationInfrastructure",
+        "toSymbol": "planStarterInfrastructure",
+        "callExpression": "planStarterInfrastructure",
+        "sourcePath": "src/features/repository-bootstrap/materializeApplicationStarterAsync.ts"
+      },
+      {
+        "fromSymbol": "materializeApplicationStarterAsync",
+        "toSymbol": "materializePlainExpoAppAsync",
+        "callExpression": "materializePlainExpoAppAsync",
+        "sourcePath": "src/features/repository-bootstrap/materializeApplicationStarterAsync.ts"
+      },
+      {
+        "fromSymbol": "materializeApplicationStarterAsync",
+        "toSymbol": "materializeZoraApplicationAsync",
+        "callExpression": "materializeZoraApplicationAsync",
+        "sourcePath": "src/features/repository-bootstrap/materializeApplicationStarterAsync.ts"
+      },
+      {
+        "fromSymbol": "materializeApplicationStarterAsync",
+        "toSymbol": "materializeStarterInfrastructureAsync",
+        "callExpression": "materializeStarterInfrastructureAsync",
+        "sourcePath": "src/features/repository-bootstrap/materializeApplicationStarterAsync.ts"
+      },
+      {
+        "fromSymbol": "materializeZoraApplicationAsync",
+        "toSymbol": "resolveTemplate",
+        "callExpression": "resolveTemplate",
+        "sourcePath": "src/features/repository-bootstrap/materializeApplicationStarterAsync.ts"
+      },
+      {
+        "fromSymbol": "materializeZoraApplicationAsync",
+        "toSymbol": "resolveStarterAppManifestInfrastructure",
+        "callExpression": "resolveStarterAppManifestInfrastructure",
+        "sourcePath": "src/features/repository-bootstrap/materializeApplicationStarterAsync.ts"
+      },
+      {
+        "fromSymbol": "materializeZoraApplicationAsync",
+        "toSymbol": "mkdtemp",
+        "callExpression": "mkdtemp",
+        "sourcePath": "src/features/repository-bootstrap/materializeApplicationStarterAsync.ts"
+      },
+      {
+        "fromSymbol": "materializeZoraApplicationAsync",
+        "toSymbol": "join",
+        "callExpression": "join",
+        "sourcePath": "src/features/repository-bootstrap/materializeApplicationStarterAsync.ts"
+      },
+      {
+        "fromSymbol": "materializeZoraApplicationAsync",
+        "toSymbol": "tmpdir",
+        "callExpression": "tmpdir",
+        "sourcePath": "src/features/repository-bootstrap/materializeApplicationStarterAsync.ts"
+      },
+      {
+        "fromSymbol": "materializeZoraApplicationAsync",
+        "toSymbol": "createProjectRepositoryFileSystemAsync",
+        "callExpression": "createProjectRepositoryFileSystemAsync",
+        "sourcePath": "src/features/repository-bootstrap/materializeApplicationStarterAsync.ts"
+      },
+      {
+        "fromSymbol": "materializeZoraApplicationAsync",
+        "toSymbol": "createExpoProjectMaterializer",
+        "callExpression": "createExpoProjectMaterializer",
+        "sourcePath": "src/features/repository-bootstrap/materializeApplicationStarterAsync.ts"
+      },
+      {
+        "fromSymbol": "materializeZoraApplicationAsync",
+        "toSymbol": "rm",
+        "callExpression": "rm",
+        "sourcePath": "src/features/repository-bootstrap/materializeApplicationStarterAsync.ts"
+      },
+      {
+        "fromSymbol": "resolveStarterAppManifestInfrastructure",
+        "toSymbol": "parseInfraManifest",
+        "callExpression": "parseInfraManifest",
+        "sourcePath": "src/features/repository-bootstrap/materializeApplicationStarterAsync.ts"
+      },
+      {
+        "fromSymbol": "parseInfrastructureEnvironment",
+        "toSymbol": "isRecord",
+        "callExpression": "isRecord",
+        "sourcePath": "src/features/repository-bootstrap/materializeApplicationStarterAsync.ts"
+      },
+      {
         "fromSymbol": "planBootstrapManifest",
         "toSymbol": "planPrivateManifest",
         "callExpression": "planPrivateManifest",
@@ -9916,6 +10362,12 @@
       },
       {
         "fromSymbol": "planBootstrapManifest",
+        "toSymbol": "defaultBootstrapScripts",
+        "callExpression": "defaultBootstrapScripts",
+        "sourcePath": "src/features/repository-bootstrap/planBootstrapManifest.ts"
+      },
+      {
+        "fromSymbol": "planBootstrapManifest",
         "toSymbol": "missingToolchain",
         "callExpression": "missingToolchain",
         "sourcePath": "src/features/repository-bootstrap/planBootstrapManifest.ts"
@@ -9930,6 +10382,24 @@
         "fromSymbol": "planPrivateManifest",
         "toSymbol": "isRecord",
         "callExpression": "isRecord",
+        "sourcePath": "src/features/repository-bootstrap/planBootstrapManifest.ts"
+      },
+      {
+        "fromSymbol": "planPrivateManifest",
+        "toSymbol": "defaultBootstrapScripts",
+        "callExpression": "defaultBootstrapScripts",
+        "sourcePath": "src/features/repository-bootstrap/planBootstrapManifest.ts"
+      },
+      {
+        "fromSymbol": "src/features/repository-bootstrap/planBootstrapManifest.ts",
+        "toSymbol": "applicationManifest",
+        "callExpression": "applicationManifest",
+        "sourcePath": "src/features/repository-bootstrap/planBootstrapManifest.ts"
+      },
+      {
+        "fromSymbol": "defaultBootstrapScripts",
+        "toSymbol": "applicationManifest",
+        "callExpression": "applicationManifest",
         "sourcePath": "src/features/repository-bootstrap/planBootstrapManifest.ts"
       },
       {
@@ -10432,8 +10902,20 @@
       },
       {
         "fromSymbol": "renderManagedEslintConfigAsync",
+        "toSymbol": "isExpoApplication",
+        "callExpression": "isExpoApplication",
+        "sourcePath": "src/tools/eslint/managed.ts"
+      },
+      {
+        "fromSymbol": "renderManagedEslintConfigAsync",
         "toSymbol": "isNextApplication",
         "callExpression": "isNextApplication",
+        "sourcePath": "src/tools/eslint/managed.ts"
+      },
+      {
+        "fromSymbol": "isExpoApplication",
+        "toSymbol": "isRecord",
+        "callExpression": "isRecord",
         "sourcePath": "src/tools/eslint/managed.ts"
       },
       {
@@ -10753,6 +11235,66 @@
         "toSymbol": "readFileSync",
         "callExpression": "readFileSync",
         "sourcePath": "src/tools/knip/index.ts"
+      },
+      {
+        "fromSymbol": "render",
+        "toSymbol": "renderKnipConfig",
+        "callExpression": "renderKnipConfig",
+        "sourcePath": "src/tools/knip/managed.ts"
+      },
+      {
+        "fromSymbol": "render",
+        "toSymbol": "isExpoApplicationAsync",
+        "callExpression": "isExpoApplicationAsync",
+        "sourcePath": "src/tools/knip/managed.ts"
+      },
+      {
+        "fromSymbol": "render",
+        "toSymbol": "hasGeneratedRuntimeAsync",
+        "callExpression": "hasGeneratedRuntimeAsync",
+        "sourcePath": "src/tools/knip/managed.ts"
+      },
+      {
+        "fromSymbol": "render",
+        "toSymbol": "hasStarterInfrastructureAsync",
+        "callExpression": "hasStarterInfrastructureAsync",
+        "sourcePath": "src/tools/knip/managed.ts"
+      },
+      {
+        "fromSymbol": "hasStarterInfrastructureAsync",
+        "toSymbol": "readFile",
+        "callExpression": "readFile",
+        "sourcePath": "src/tools/knip/managed.ts"
+      },
+      {
+        "fromSymbol": "hasStarterInfrastructureAsync",
+        "toSymbol": "resolve",
+        "callExpression": "resolve",
+        "sourcePath": "src/tools/knip/managed.ts"
+      },
+      {
+        "fromSymbol": "hasGeneratedRuntimeAsync",
+        "toSymbol": "access",
+        "callExpression": "access",
+        "sourcePath": "src/tools/knip/managed.ts"
+      },
+      {
+        "fromSymbol": "hasGeneratedRuntimeAsync",
+        "toSymbol": "resolve",
+        "callExpression": "resolve",
+        "sourcePath": "src/tools/knip/managed.ts"
+      },
+      {
+        "fromSymbol": "isExpoApplicationAsync",
+        "toSymbol": "readFile",
+        "callExpression": "readFile",
+        "sourcePath": "src/tools/knip/managed.ts"
+      },
+      {
+        "fromSymbol": "isExpoApplicationAsync",
+        "toSymbol": "resolve",
+        "callExpression": "resolve",
+        "sourcePath": "src/tools/knip/managed.ts"
       },
       {
         "fromSymbol": "assertToolchainVersions",
@@ -12304,6 +12846,12 @@
       },
       {
         "fromSymbol": "collectBootstrapInputsAsync",
+        "toSymbol": "collectApplicationStarterAsync",
+        "callExpression": "collectApplicationStarterAsync",
+        "sourcePath": "src/cli/commands/init/collectBootstrapInputsAsync.ts"
+      },
+      {
+        "fromSymbol": "collectBootstrapInputsAsync",
         "toSymbol": "collectProjectMetadataAsync",
         "callExpression": "collectProjectMetadataAsync",
         "sourcePath": "src/cli/commands/init/collectBootstrapInputsAsync.ts"
@@ -12318,6 +12866,42 @@
         "fromSymbol": "collectBootstrapInputsAsync",
         "toSymbol": "confirmBootstrapPlanAsync",
         "callExpression": "confirmBootstrapPlanAsync",
+        "sourcePath": "src/cli/commands/init/collectBootstrapInputsAsync.ts"
+      },
+      {
+        "fromSymbol": "collectApplicationStarterAsync",
+        "toSymbol": "selectMissingOptionAsync",
+        "callExpression": "selectMissingOptionAsync",
+        "sourcePath": "src/cli/commands/init/collectBootstrapInputsAsync.ts"
+      },
+      {
+        "fromSymbol": "collectApplicationStarterAsync",
+        "toSymbol": "selectInfrastructureProviderAsync",
+        "callExpression": "selectInfrastructureProviderAsync",
+        "sourcePath": "src/cli/commands/init/collectBootstrapInputsAsync.ts"
+      },
+      {
+        "fromSymbol": "collectApplicationStarterAsync",
+        "toSymbol": "askTerminalQuestionAsync",
+        "callExpression": "askTerminalQuestionAsync",
+        "sourcePath": "src/cli/commands/init/collectBootstrapInputsAsync.ts"
+      },
+      {
+        "fromSymbol": "collectApplicationStarterAsync",
+        "toSymbol": "planApplicationInfrastructure",
+        "callExpression": "planApplicationInfrastructure",
+        "sourcePath": "src/cli/commands/init/collectBootstrapInputsAsync.ts"
+      },
+      {
+        "fromSymbol": "selectInfrastructureProviderAsync",
+        "toSymbol": "planStarterInfrastructure",
+        "callExpression": "planStarterInfrastructure",
+        "sourcePath": "src/cli/commands/init/collectBootstrapInputsAsync.ts"
+      },
+      {
+        "fromSymbol": "selectInfrastructureProviderAsync",
+        "toSymbol": "selectTerminalOptionAsync",
+        "callExpression": "selectTerminalOptionAsync",
         "sourcePath": "src/cli/commands/init/collectBootstrapInputsAsync.ts"
       },
       {
@@ -12399,72 +12983,6 @@
         "sourcePath": "src/cli/commands/init/collectBootstrapInputsAsync.ts"
       },
       {
-        "fromSymbol": "render",
-        "toSymbol": "renderOptions",
-        "callExpression": "renderOptions",
-        "sourcePath": "src/cli/commands/init/collectBootstrapInputsAsync.ts"
-      },
-      {
-        "fromSymbol": "selectTerminalOptionAsync",
-        "toSymbol": "render",
-        "callExpression": "render",
-        "sourcePath": "src/cli/commands/init/collectBootstrapInputsAsync.ts"
-      },
-      {
-        "fromSymbol": "selectTerminalOptionAsync",
-        "toSymbol": "waitForTerminalSelectionAsync",
-        "callExpression": "waitForTerminalSelectionAsync",
-        "sourcePath": "src/cli/commands/init/collectBootstrapInputsAsync.ts"
-      },
-      {
-        "fromSymbol": "src/cli/commands/init/collectBootstrapInputsAsync.ts",
-        "toSymbol": "render",
-        "callExpression": "render",
-        "sourcePath": "src/cli/commands/init/collectBootstrapInputsAsync.ts"
-      },
-      {
-        "fromSymbol": "onKey",
-        "toSymbol": "finish",
-        "callExpression": "finish",
-        "sourcePath": "src/cli/commands/init/collectBootstrapInputsAsync.ts"
-      },
-      {
-        "fromSymbol": "src/cli/commands/init/collectBootstrapInputsAsync.ts",
-        "toSymbol": "rejectSelection",
-        "callExpression": "rejectSelection",
-        "sourcePath": "src/cli/commands/init/collectBootstrapInputsAsync.ts"
-      },
-      {
-        "fromSymbol": "src/cli/commands/init/collectBootstrapInputsAsync.ts",
-        "toSymbol": "resolveSelection",
-        "callExpression": "resolveSelection",
-        "sourcePath": "src/cli/commands/init/collectBootstrapInputsAsync.ts"
-      },
-      {
-        "fromSymbol": "src/cli/commands/init/collectBootstrapInputsAsync.ts",
-        "toSymbol": "selected",
-        "callExpression": "selected",
-        "sourcePath": "src/cli/commands/init/collectBootstrapInputsAsync.ts"
-      },
-      {
-        "fromSymbol": "onKey",
-        "toSymbol": "setSelected",
-        "callExpression": "setSelected",
-        "sourcePath": "src/cli/commands/init/collectBootstrapInputsAsync.ts"
-      },
-      {
-        "fromSymbol": "onKey",
-        "toSymbol": "selected",
-        "callExpression": "selected",
-        "sourcePath": "src/cli/commands/init/collectBootstrapInputsAsync.ts"
-      },
-      {
-        "fromSymbol": "finish",
-        "toSymbol": "result",
-        "callExpression": "result",
-        "sourcePath": "src/cli/commands/init/collectBootstrapInputsAsync.ts"
-      },
-      {
         "fromSymbol": "selectMissingOptionAsync",
         "toSymbol": "selectTerminalOptionAsync",
         "callExpression": "selectTerminalOptionAsync",
@@ -12505,6 +13023,150 @@
         "toSymbol": "resolveAnswer",
         "callExpression": "resolveAnswer",
         "sourcePath": "src/cli/commands/init/collectBootstrapInputsAsync.ts"
+      },
+      {
+        "fromSymbol": "createBootstrapManifest",
+        "toSymbol": "requiredBootstrapString",
+        "callExpression": "requiredBootstrapString",
+        "sourcePath": "src/cli/commands/init/createBootstrapManifest.ts"
+      },
+      {
+        "fromSymbol": "readBootstrapLicenseInputsAsync",
+        "toSymbol": "resolve",
+        "callExpression": "resolve",
+        "sourcePath": "src/cli/commands/init/createBootstrapManifest.ts"
+      },
+      {
+        "fromSymbol": "readBootstrapLicenseInputsAsync",
+        "toSymbol": "readExplicitBootstrapLicenseAsync",
+        "callExpression": "readExplicitBootstrapLicenseAsync",
+        "sourcePath": "src/cli/commands/init/createBootstrapManifest.ts"
+      },
+      {
+        "fromSymbol": "readBootstrapLicenseInputsAsync",
+        "toSymbol": "renderBootstrapLicense",
+        "callExpression": "renderBootstrapLicense",
+        "sourcePath": "src/cli/commands/init/createBootstrapManifest.ts"
+      },
+      {
+        "fromSymbol": "readExplicitBootstrapLicenseAsync",
+        "toSymbol": "readFile",
+        "callExpression": "readFile",
+        "sourcePath": "src/cli/commands/init/createBootstrapManifest.ts"
+      },
+      {
+        "fromSymbol": "readExplicitBootstrapLicenseAsync",
+        "toSymbol": "resolve",
+        "callExpression": "resolve",
+        "sourcePath": "src/cli/commands/init/createBootstrapManifest.ts"
+      },
+      {
+        "fromSymbol": "materializeBootstrapApplicationAsync",
+        "toSymbol": "materializeApplicationStarterAsync",
+        "callExpression": "materializeApplicationStarterAsync",
+        "sourcePath": "src/cli/commands/init/materializeBootstrapApplicationAsync.ts"
+      },
+      {
+        "fromSymbol": "materializeBootstrapApplicationAsync",
+        "toSymbol": "writeStdout",
+        "callExpression": "writeStdout",
+        "sourcePath": "src/cli/commands/init/materializeBootstrapApplicationAsync.ts"
+      },
+      {
+        "fromSymbol": "materializeBootstrapApplicationAsync",
+        "toSymbol": "mergeStarterDependencies",
+        "callExpression": "mergeStarterDependencies",
+        "sourcePath": "src/cli/commands/init/materializeBootstrapApplicationAsync.ts"
+      },
+      {
+        "fromSymbol": "materializeBootstrapApplicationAsync",
+        "toSymbol": "readPackageManifestAsync",
+        "callExpression": "readPackageManifestAsync",
+        "sourcePath": "src/cli/commands/init/materializeBootstrapApplicationAsync.ts"
+      },
+      {
+        "fromSymbol": "resolveApplicationBootstrap",
+        "toSymbol": "stringValue",
+        "callExpression": "stringValue",
+        "sourcePath": "src/cli/commands/init/resolveApplicationBootstrap.ts"
+      },
+      {
+        "fromSymbol": "resolveApplicationBootstrap",
+        "toSymbol": "planApplicationInfrastructure",
+        "callExpression": "planApplicationInfrastructure",
+        "sourcePath": "src/cli/commands/init/resolveApplicationBootstrap.ts"
+      },
+      {
+        "fromSymbol": "resolveApplicationBootstrap",
+        "toSymbol": "requiredApplicationString",
+        "callExpression": "requiredApplicationString",
+        "sourcePath": "src/cli/commands/init/resolveApplicationBootstrap.ts"
+      },
+      {
+        "fromSymbol": "render",
+        "toSymbol": "renderOptions",
+        "callExpression": "renderOptions",
+        "sourcePath": "src/cli/commands/init/selectTerminalOptionAsync.ts"
+      },
+      {
+        "fromSymbol": "selectTerminalOptionAsync",
+        "toSymbol": "render",
+        "callExpression": "render",
+        "sourcePath": "src/cli/commands/init/selectTerminalOptionAsync.ts"
+      },
+      {
+        "fromSymbol": "selectTerminalOptionAsync",
+        "toSymbol": "waitForTerminalSelectionAsync",
+        "callExpression": "waitForTerminalSelectionAsync",
+        "sourcePath": "src/cli/commands/init/selectTerminalOptionAsync.ts"
+      },
+      {
+        "fromSymbol": "src/cli/commands/init/selectTerminalOptionAsync.ts",
+        "toSymbol": "render",
+        "callExpression": "render",
+        "sourcePath": "src/cli/commands/init/selectTerminalOptionAsync.ts"
+      },
+      {
+        "fromSymbol": "finish",
+        "toSymbol": "result",
+        "callExpression": "result",
+        "sourcePath": "src/cli/commands/init/selectTerminalOptionAsync.ts"
+      },
+      {
+        "fromSymbol": "onKey",
+        "toSymbol": "finish",
+        "callExpression": "finish",
+        "sourcePath": "src/cli/commands/init/selectTerminalOptionAsync.ts"
+      },
+      {
+        "fromSymbol": "src/cli/commands/init/selectTerminalOptionAsync.ts",
+        "toSymbol": "rejectSelection",
+        "callExpression": "rejectSelection",
+        "sourcePath": "src/cli/commands/init/selectTerminalOptionAsync.ts"
+      },
+      {
+        "fromSymbol": "src/cli/commands/init/selectTerminalOptionAsync.ts",
+        "toSymbol": "resolveSelection",
+        "callExpression": "resolveSelection",
+        "sourcePath": "src/cli/commands/init/selectTerminalOptionAsync.ts"
+      },
+      {
+        "fromSymbol": "src/cli/commands/init/selectTerminalOptionAsync.ts",
+        "toSymbol": "selected",
+        "callExpression": "selected",
+        "sourcePath": "src/cli/commands/init/selectTerminalOptionAsync.ts"
+      },
+      {
+        "fromSymbol": "onKey",
+        "toSymbol": "setSelected",
+        "callExpression": "setSelected",
+        "sourcePath": "src/cli/commands/init/selectTerminalOptionAsync.ts"
+      },
+      {
+        "fromSymbol": "onKey",
+        "toSymbol": "selected",
+        "callExpression": "selected",
+        "sourcePath": "src/cli/commands/init/selectTerminalOptionAsync.ts"
       },
       {
         "fromSymbol": "runMetadataCommandAsync",
