@@ -97,7 +97,9 @@ function planPrivateManifest(
     devDependencies: {
       ...Object.fromEntries(
         Object.entries(toolchain).filter(([name]) =>
-          ['typescript', '@types/node', '@ankhorage/paradox'].includes(name),
+          applicationManifest(manifest)
+            ? ['typescript', '@types/node'].includes(name)
+            : ['typescript', '@types/node', '@ankhorage/paradox'].includes(name),
         ),
       ),
       ...devDependencies,
@@ -107,7 +109,12 @@ function planPrivateManifest(
 
 /*** Select native Expo application commands without applying package-only documentation defaults. */
 function defaultBootstrapScripts(manifest: Record<string, unknown>): Record<string, string> {
-  return manifest.main === 'expo-router/entry' ? applicationDefaults : defaults;
+  return applicationManifest(manifest) ? applicationDefaults : defaults;
+}
+
+/*** Identify the generated Expo manifest shape that owns native application commands. */
+function applicationManifest(manifest: Record<string, unknown>): boolean {
+  return manifest.main === 'expo-router/entry';
 }
 
 /*** Report absent owner inputs using the Rules-owned field list. */

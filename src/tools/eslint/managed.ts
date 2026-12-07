@@ -23,10 +23,13 @@ const NEXT_SOURCE_GLOBS = [
   'scripts/**/*.{ts,tsx}',
   'tests/**/*.{ts,tsx}',
 ];
+const EXPO_SOURCE_GLOBS = [...DEFAULT_SOURCE_GLOBS, 'app/**/*.{ts,tsx}'];
+const EXPO_ADDITIONAL_IGNORES = ['src/generated/**'];
 
 function renderEslintConfig(
   sourceGlobs: readonly string[],
   javascriptSourceGlobs: readonly string[] = [],
+  additionalIgnores: readonly string[] = [],
 ): string {
   return `import { createConfig } from '@ankhorage/devtools/eslint';
 import localConfig from './eslint.local.config.mjs';
@@ -37,6 +40,7 @@ export default [
   ...createConfig({
     files: ${renderEslintStringArray(sourceGlobs)},
     javascriptFiles: ${renderEslintStringArray(javascriptSourceGlobs)},
+    additionalIgnores: ${renderEslintStringArray(additionalIgnores)},
     project: ['./tsconfig.json'],
     tsconfigRootDir: import.meta.dirname,
   }),
@@ -54,6 +58,7 @@ function renderEslintStringArray(values: readonly string[]): string {
 
 const ESLINT_CONFIG = renderEslintConfig(DEFAULT_SOURCE_GLOBS);
 const NEXT_ESLINT_CONFIG = renderEslintConfig(NEXT_SOURCE_GLOBS, NEXT_JAVASCRIPT_SOURCE_GLOBS);
+const EXPO_ESLINT_CONFIG = renderEslintConfig(EXPO_SOURCE_GLOBS, [], EXPO_ADDITIONAL_IGNORES);
 
 const EMPTY_LOCAL_CONFIG = `export default [];
 `;
@@ -100,7 +105,10 @@ export const eslintManagedFiles = [
   {
     relativePath: 'eslint.config.mjs',
     render: renderManagedEslintConfigAsync,
-    canReplace: (existing) => existing === ESLINT_CONFIG || existing === NEXT_ESLINT_CONFIG,
+    canReplace: (existing) =>
+      existing === ESLINT_CONFIG ||
+      existing === NEXT_ESLINT_CONFIG ||
+      existing === EXPO_ESLINT_CONFIG,
   },
   {
     relativePath: 'eslint.examples.config.mjs',
@@ -112,7 +120,13 @@ export const eslintManagedFiles = [
 /*** Render canonical TypeScript and JavaScript scopes for the target's application profile. */
 async function renderManagedEslintConfigAsync(targetDirectory: string): Promise<string> {
   const manifest = await readPackageManifestAsync(targetDirectory);
+  if (isExpoApplication(manifest)) return EXPO_ESLINT_CONFIG;
   return isNextApplication(manifest) ? NEXT_ESLINT_CONFIG : ESLINT_CONFIG;
+}
+
+/*** Report whether a manifest uses the canonical Expo Router application entrypoint. */
+function isExpoApplication(manifest: unknown): boolean {
+  return isRecord(manifest) && manifest.main === 'expo-router/entry';
 }
 
 /*** Read the optional target manifest without changing the default source profile. */

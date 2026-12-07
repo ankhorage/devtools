@@ -68,6 +68,18 @@ test('includes Next.js application TypeScript and JavaScript source roots in the
   });
 });
 
+test('keeps Expo application source in scope while excluding owner-generated runtime files', async () => {
+  const target = await mkdtemp('/tmp/devtools-eslint-managed-');
+  temporaryDirectories.push(target);
+  await writeFile(join(target, 'package.json'), JSON.stringify({ main: 'expo-router/entry' }));
+
+  await syncManagedFiles(target, eslintManagedFiles, { dryRun: false });
+
+  const config = await readFile(join(target, 'eslint.config.mjs'), 'utf8');
+  expect(config).toContain("'app/**/*.{ts,tsx}'");
+  expect(config).toContain("additionalIgnores: ['src/generated/**']");
+});
+
 test('renders a Prettier-stable managed ESLint config', async () => {
   const target = await mkdtemp('/tmp/devtools-eslint-managed-');
   temporaryDirectories.push(target);

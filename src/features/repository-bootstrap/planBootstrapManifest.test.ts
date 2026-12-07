@@ -50,7 +50,10 @@ test('reports missing authored fields and leaves private manifests unchanged', (
 });
 
 test('keeps generated Expo applications runnable without package-only documentation commands', () => {
-  const result = planBootstrapManifest({ main: 'expo-router/entry', private: true }, {});
+  const result = planBootstrapManifest(
+    { main: 'expo-router/entry', private: true },
+    { '@ankhorage/paradox': '^0.7.0', '@types/node': '^26.6.11', typescript: '~6.0.3' },
+  );
 
   expect(result.scripts).toEqual({
     build: 'expo export --platform web',
@@ -58,4 +61,5 @@ test('keeps generated Expo applications runnable without package-only documentat
     test: 'bun test --pass-with-no-tests',
     typecheck: 'tsc --noEmit -p tsconfig.json',
   });
+  expect(result.devDependencies).toEqual({ '@types/node': '^26.6.11', typescript: '~6.0.3' });
 });

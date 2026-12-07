@@ -6,6 +6,7 @@ import { describe, expect, it } from 'bun:test';
 
 import { EXAMPLES_ESLINT_OWNERSHIP_MARKER } from './constants/eslint.js';
 import { createKnipConfig, createKnipMonorepoConfig } from './tools/knip/index.js';
+import { getKnipManagedFiles } from './tools/knip/managed.js';
 
 it('ignores managed skill scripts only when matching files exist', () => {
   const target = mkdtempSync(join(tmpdir(), 'devtools-knip-'));
@@ -137,6 +138,68 @@ it('omits missing optional starter paths and retains present paths', () => {
     });
   } finally {
     process.chdir(originalDirectory);
+    rmSync(target, { recursive: true, force: true });
+  }
+});
+
+it('uses the Expo-specific dependency boundary for a generated application bootstrap', async () => {
+  const target = mkdtempSync(join(tmpdir(), 'devtools-knip-'));
+  try {
+    mkdirSync(join(target, 'src/generated'), { recursive: true });
+    writeFileSync(join(target, 'package.json'), JSON.stringify({ main: 'expo-router/entry' }));
+    const [definition] = getKnipManagedFiles(true);
+    if (definition.render === undefined)
+      throw new Error('Expected the managed Knip config renderer.');
+
+    expect(await definition.render(target))
+      .toBe(`import { createKnipConfig } from '@ankhorage/devtools/knip';
+
+export default createKnipConfig({ ignoreFiles: ['src/generated/**'] });
+`);
+  } finally {
+    rmSync(target, { recursive: true, force: true });
+  }
+});
+
+it('uses the Expo updates boundary when the application has no generated Runtime source', async () => {
+  const target = mkdtempSync(join(tmpdir(), 'devtools-knip-'));
+  try {
+    writeFileSync(join(target, 'package.json'), JSON.stringify({ main: 'expo-router/entry' }));
+    const [definition] = getKnipManagedFiles(true);
+    if (definition.render === undefined)
+      throw new Error('Expected the managed Knip config renderer.');
+
+    expect(await definition.render(target))
+      .toBe(`import { createKnipConfig } from '@ankhorage/devtools/knip';
+
+export default createKnipConfig({ ignoreDependencies: ['expo-updates'] });
+`);
+  } finally {
+    rmSync(target, { recursive: true, force: true });
+  }
+});
+
+it('ignores only Infra-owned provider packages selected by a generated Runtime application', async () => {
+  const target = mkdtempSync(join(tmpdir(), 'devtools-knip-'));
+  try {
+    mkdirSync(join(target, 'src/generated'), { recursive: true });
+    writeFileSync(
+      join(target, 'package.json'),
+      JSON.stringify({
+        dependencies: { '@ankhorage/infra-local': '^0.3.40' },
+        main: 'expo-router/entry',
+      }),
+    );
+    const [definition] = getKnipManagedFiles(true);
+    if (definition.render === undefined)
+      throw new Error('Expected the managed Knip config renderer.');
+
+    expect(await definition.render(target))
+      .toBe(`import { createKnipConfig } from '@ankhorage/devtools/knip';
+
+export default createKnipConfig({ ignoreDependencies: [/^@ankhorage\\/infra-/], ignoreFiles: ['src/generated/**'] });
+`);
+  } finally {
     rmSync(target, { recursive: true, force: true });
   }
 });
