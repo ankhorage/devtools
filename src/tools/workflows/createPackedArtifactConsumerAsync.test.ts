@@ -1,5 +1,5 @@
 import { execFileSync } from 'node:child_process';
-import { mkdir, mkdtemp, readdir, writeFile } from 'node:fs/promises';
+import { mkdir, mkdtemp, readdir, rm, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 
 import { artifactReleaseDescriptor } from './createArtifactReleaseLifecycleFixtureAsync.test.js';
@@ -8,6 +8,7 @@ import { artifactReleaseDescriptor } from './createArtifactReleaseLifecycleFixtu
 export async function createPackedArtifactConsumerAsync(): Promise<{
   readonly consumer: string;
   readonly directory: string;
+  readonly disposeAsync: () => Promise<void>;
 }> {
   const directory = await mkdtemp('/tmp/devtools-artifact-packed-consumer-');
   const consumer = join(directory, 'consumer');
@@ -27,7 +28,16 @@ export async function createPackedArtifactConsumerAsync(): Promise<{
   );
   installArchive(consumer, join(directory, archiveName), directory);
   synchronizeWorkflow(consumer);
-  return { consumer, directory };
+  return {
+    consumer,
+    directory,
+    disposeAsync: async () => {
+      await Promise.all([
+        rm(join(consumer, 'node_modules'), { force: true, recursive: true }),
+        rm(join(directory, 'npm-cache'), { force: true, recursive: true }),
+      ]);
+    },
+  };
 }
 
 /*** Install the exact packed archive in an isolated consumer without lifecycle scripts. */

@@ -9,6 +9,12 @@ const defaults = {
   docs: 'paradox',
   status: 'ankhorage-repository package status',
 } as const;
+const applicationDefaults = {
+  build: 'expo export --platform web',
+  start: 'expo start',
+  test: 'bun test --pass-with-no-tests',
+  typecheck: 'tsc --noEmit -p tsconfig.json',
+} as const;
 
 /*** Plan manifest additions for a standalone package using explicit bootstrap identity inputs. */
 export function planBootstrapManifest(
@@ -53,7 +59,7 @@ export function planBootstrapManifest(
 
   return {
     ...planned,
-    scripts: { ...defaults, ...scripts },
+    scripts: { ...defaultBootstrapScripts(authored), ...scripts },
     devDependencies: {
       ...missingToolchain(toolchain, dependencies, devDependencies),
       ...devDependencies,
@@ -87,16 +93,28 @@ function planPrivateManifest(
   return {
     type: REPOSITORY_RULE_METADATA.publicPackage.packageType.value,
     ...manifest,
-    scripts: { ...defaults, ...scripts },
+    scripts: { ...defaultBootstrapScripts(manifest), ...scripts },
     devDependencies: {
       ...Object.fromEntries(
         Object.entries(toolchain).filter(([name]) =>
-          ['typescript', '@types/node', '@ankhorage/paradox'].includes(name),
+          applicationManifest(manifest)
+            ? ['typescript', '@types/node'].includes(name)
+            : ['typescript', '@types/node', '@ankhorage/paradox'].includes(name),
         ),
       ),
       ...devDependencies,
     },
   };
+}
+
+/*** Select native Expo application commands without applying package-only documentation defaults. */
+function defaultBootstrapScripts(manifest: Record<string, unknown>): Record<string, string> {
+  return applicationManifest(manifest) ? applicationDefaults : defaults;
+}
+
+/*** Identify the generated Expo manifest shape that owns native application commands. */
+function applicationManifest(manifest: Record<string, unknown>): boolean {
+  return manifest.main === 'expo-router/entry';
 }
 
 /*** Report absent owner inputs using the Rules-owned field list. */

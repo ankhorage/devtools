@@ -1,6 +1,7 @@
 import { mkdir, mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 
+import { isRecord } from '@ankhorage/utility/object';
 import { afterEach, expect, test } from 'bun:test';
 
 import { init } from './init.js';
@@ -84,7 +85,8 @@ test('initializes a genuinely empty directory from a selected SPDX license templ
 
   expect(result).toEqual({ exitCode: 0 });
   expect(await readFile(join(target, 'LICENSE'), 'utf8')).toContain('Example Owner');
-  expect(JSON.parse(await readFile(join(target, 'package.json'), 'utf8'))).toMatchObject({
+  const manifest: unknown = JSON.parse(await readFile(join(target, 'package.json'), 'utf8'));
+  expect(isRecord(manifest) ? manifest : {}).toMatchObject({
     name: '@example/scoped-package',
     repository: { url: 'git+https://github.com/example/scoped-package.git' },
   });
@@ -114,6 +116,8 @@ test('preserves an explicitly supplied license file', async () => {
       'explicit-license-package',
       '--purpose',
       'Exercise explicit license file handling.',
+      '--project-type',
+      'package',
       '--release-profile',
       'none',
       '--repository',
@@ -138,6 +142,36 @@ test('preserves an explicitly supplied license file', async () => {
   );
 });
 
+test('rejects incomplete infrastructure before bootstrap mutates the target or GitHub', async () => {
+  const target = await mkdtemp('/tmp/devtools-bootstrap-infrastructure-');
+  temporaryDirectories.push(target);
+  let operations = 0;
+  const context = { cwd: target, writeStderr: () => undefined, writeStdout: () => undefined };
+
+  const result = await init(incompleteApplicationArguments, context, {
+    publishBootstrapRepositoryAsync: () => {
+      operations += 1;
+      return Promise.resolve();
+    },
+    runBootstrapScriptsAsync: () => {
+      operations += 1;
+      return Promise.resolve();
+    },
+    runRepositoryCommand: () => {
+      operations += 1;
+      return Promise.resolve({ exitCode: 0 });
+    },
+    runRepositoryMetadataCommandAsync: () => {
+      operations += 1;
+      return Promise.resolve({ exitCode: 0 });
+    },
+  });
+
+  expect(result).toEqual({ exitCode: 1 });
+  expect(operations).toBe(0);
+  expect(await Bun.file(join(target, 'package.json')).exists()).toBe(false);
+});
+
 const publicationArguments = [
   '--github-visibility',
   'public',
@@ -145,6 +179,33 @@ const publicationArguments = [
   '--reconcile-github',
   '--repository',
   'ankhorage/example',
+] as const;
+
+const incompleteApplicationArguments = [
+  '--copyright-owner',
+  'Example Owner',
+  '--description',
+  'A configured application',
+  '--infrastructure-config',
+  JSON.stringify({ deployment: {} }),
+  '--keywords',
+  'example',
+  '--kind',
+  'application',
+  '--license',
+  'MIT',
+  '--name',
+  '@example/configured-application',
+  '--purpose',
+  'Exercise incomplete infrastructure rejection.',
+  '--release-profile',
+  'none',
+  '--repository',
+  'example/configured-application',
+  '--summary',
+  'Incomplete infrastructure stays fail-closed.',
+  '--title',
+  'Incomplete application',
 ] as const;
 
 async function createTargetAsync(): Promise<string> {

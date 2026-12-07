@@ -137,27 +137,32 @@ test.each([
 test('generates and executes the artifact lifecycle from an installed packed Devtools consumer', async () => {
   const packed = await createPackedArtifactConsumerAsync();
   directories.push(packed.directory);
-  const workflow = await readFile(join(packed.consumer, '.github/workflows/release.yml'), 'utf8');
-  const fixture = await createFixtureAsync({ initialRelease: false, tagged: false });
-  const scripts = extractScripts(workflow);
+  try {
+    const workflow = await readFile(join(packed.consumer, '.github/workflows/release.yml'), 'utf8');
+    const fixture = await createFixtureAsync({ initialRelease: false, tagged: false });
+    const scripts = extractScripts(workflow);
 
-  expect(workflow).toBe(await renderArtifactWorkflowAsync());
-  expect(workflow).toContain("kind !== 'github-artifact'");
-  expect(workflow).not.toContain('npm publish');
-  expect(
-    await Bun.file(
-      join(packed.consumer, 'node_modules/@ankhorage/devtools/dist/cli/bin/repository.js'),
-    ).exists(),
-  ).toBe(true);
-  run(fixture.directory, scripts.select, { GITHUB_OUTPUT: fixture.output });
-  run(fixture.directory, scripts.build, buildEnvironment(fixture));
-  await stageFinalizationAssetsAsync(fixture);
-  run(fixture.directory, scripts.gates, fixture.gateEnvironment());
-  run(fixture.directory, scripts.finalize, fixture.finalizeEnvironment());
-  expect(await releaseStateAsync(fixture)).toMatchObject({ draft: false, exists: true });
-  expect(await Bun.file(join(fixture.remoteAssets, 'plugin.zip.provenance.json')).exists()).toBe(
-    true,
-  );
+    expect(workflow).toBe(await renderArtifactWorkflowAsync());
+    expect(workflow).toContain("kind !== 'github-artifact'");
+    expect(workflow).not.toContain('npm publish');
+    expect(
+      await Bun.file(
+        join(packed.consumer, 'node_modules/@ankhorage/devtools/dist/cli/bin/repository.js'),
+      ).exists(),
+    ).toBe(true);
+    await packed.disposeAsync();
+    run(fixture.directory, scripts.select, { GITHUB_OUTPUT: fixture.output });
+    run(fixture.directory, scripts.build, buildEnvironment(fixture));
+    await stageFinalizationAssetsAsync(fixture);
+    run(fixture.directory, scripts.gates, fixture.gateEnvironment());
+    run(fixture.directory, scripts.finalize, fixture.finalizeEnvironment());
+    expect(await releaseStateAsync(fixture)).toMatchObject({ draft: false, exists: true });
+    expect(await Bun.file(join(fixture.remoteAssets, 'plugin.zip.provenance.json')).exists()).toBe(
+      true,
+    );
+  } finally {
+    await packed.disposeAsync();
+  }
 }, 120_000);
 
 test.each(['404', '403', '500', 'duplicate'] as const)(

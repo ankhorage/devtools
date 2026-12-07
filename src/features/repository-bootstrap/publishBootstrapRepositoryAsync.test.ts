@@ -108,6 +108,8 @@ test('publishes only the explicit validated bootstrap allowlist', async () => {
   await writeFile(join(target, 'docs', 'index.html'), '<!doctype html>\n');
   await writeFile(join(target, '.env'), 'secret\n');
   await writeFile(join(target, 'src', 'unrelated.ts'), 'export const secret = true;\n');
+  await mkdir(join(target, 'src', 'app'), { recursive: true });
+  await writeFile(join(target, 'src', 'app', 'index.tsx'), 'export default null;\n');
   let request: unknown;
 
   await publishBootstrapRepositoryAsync(
@@ -115,6 +117,7 @@ test('publishes only the explicit validated bootstrap allowlist', async () => {
       baseBranch: 'main',
       dryRun: false,
       manifest: manifest(),
+      ownerGeneratedFiles: ['src/app/index.tsx'],
       publishInitialGit: true,
       reconcileGitHub: true,
       repository: undefined,
@@ -138,6 +141,7 @@ test('publishes only the explicit validated bootstrap allowlist', async () => {
       'docs/index.html',
       'LICENSE',
       'renovate.json5',
+      'src/app/index.tsx',
       'src/index.ts',
     ],
     projectPath: target,
