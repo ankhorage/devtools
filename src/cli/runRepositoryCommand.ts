@@ -207,6 +207,9 @@ async function getManagedFilesAsync(
   } as const;
 
   if (scope === 'all') {
+    const shouldInitializeTypeScriptConfigs =
+      (await Bun.file(join(targetDirectory, 'src/index.ts')).exists()) &&
+      !(await Bun.file(join(targetDirectory, 'tsconfig.json')).exists());
     return [
       ...Object.values(definitionsByScope).flat(),
       ...gitignoreManagedFiles,
@@ -214,7 +217,7 @@ async function getManagedFilesAsync(
         ? bootstrapFiles.filter(
             (file) =>
               file.relativePath === 'paradox.config.json' ||
-              file.relativePath.startsWith('tsconfig'),
+              (shouldInitializeTypeScriptConfigs && file.relativePath.startsWith('tsconfig')),
           )
         : []),
       ...(await resolveBuildTargetManagedFilesAsync(targetDirectory)),

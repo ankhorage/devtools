@@ -43,6 +43,30 @@ test('direct sync completes sparse TypeScript packages without replacing authore
   expect((await runRepositoryCommand(findCommand(['status']), [], context)).exitCode).toBe(0);
 });
 
+test('does not add bootstrap TypeScript configs to a repository with an authored root config', async () => {
+  const target = await mkdtemp('/tmp/devtools-sparse-');
+  paths.push(target);
+  await mkdir(join(target, 'src'));
+  await writeFile(join(target, 'src/index.ts'), 'export {}\n');
+  await writeFile(join(target, 'tsconfig.json'), '{"compilerOptions":{"strict":true}}\n');
+  await writeFile(
+    join(target, 'package.json'),
+    '{"name":"fixture","type":"module","scripts":{"build":"tsc -p tsconfig.json"}}\n',
+  );
+  const output: string[] = [];
+  const context = {
+    cwd: target,
+    syncDependencies: () =>
+      Promise.resolve({ relativePath: 'bun.lock', action: 'created' as const }),
+    writeStderr: (text: string) => output.push(text),
+    writeStdout: (text: string) => output.push(text),
+  };
+
+  expect((await runRepositoryCommand(findCommand(['sync']), [], context)).exitCode).toBe(0);
+  expect(await Bun.file(join(target, 'tsconfig.build.json')).exists()).toBe(false);
+  expect((await runRepositoryCommand(findCommand(['status']), [], context)).exitCode).toBe(0);
+});
+
 test('preserves supported Paradox configuration and authored documentation during direct sync', async () => {
   const target = await mkdtemp('/tmp/devtools-sparse-');
   paths.push(target);
