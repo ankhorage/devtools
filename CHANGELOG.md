@@ -1,5 +1,11 @@
 # Changelog
 
+## 2.14.11
+
+### Patch Changes
+
+- cf863c3: Update Devtools-owned dependencies: `@ankhorage/repository`.
+
 ## 2.14.10
 
 ### Patch Changes
