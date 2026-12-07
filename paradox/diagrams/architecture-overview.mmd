@@ -58,9 +58,11 @@ graph TD
   module_src_cli_commands_init_ts["src/cli/commands/init.ts"]
   package__ankhorage_devtools -.-> module_src_cli_commands_init_ts
   module_src_cli_commands_init_ts --> module_src_cli_commands_ts
+  module_src_cli_commands_init_ts --> module_src_cli_commands_init_applyFreshBootstrapDefaults_ts
   module_src_cli_commands_init_ts --> module_src_cli_commands_init_collectBootstrapInputsAsync_ts
   module_src_cli_commands_init_ts --> module_src_cli_commands_init_createBootstrapManifest_ts
   module_src_cli_commands_init_ts --> module_src_cli_commands_init_materializeBootstrapApplicationAsync_ts
+  module_src_cli_commands_init_ts --> module_src_cli_commands_init_renderInitHelp_ts
   module_src_cli_commands_init_ts --> module_src_cli_commands_init_resolveApplicationBootstrap_ts
   module_src_cli_commands_init_ts --> module_src_cli_runRepositoryCommand_ts
   module_src_cli_commands_init_ts --> module_src_features_managed_files_managedFiles_ts
@@ -74,9 +76,18 @@ graph TD
   module_src_cli_commands_init_ts --> module_src_tools_package_index_ts
   module_src_cli_commands_init_ts --> module_src_tools_package_readPackageManifestAsync_ts
   module_src_cli_commands_init_ts --> module_src_types_provider_command_ts
+  module_src_cli_commands_init_applyFreshBootstrapDefaults_ts["src/cli/commands/init/applyFreshBootstrapDefaults.ts"]
+  package__ankhorage_devtools -.-> module_src_cli_commands_init_applyFreshBootstrapDefaults_ts
+  module_src_cli_commands_init_applyFreshBootstrapDefaults_ts --> module_src_cli_commands_init_createBootstrapManifest_ts
+  module_src_cli_commands_init_applyFreshBootstrapDefaults_ts --> module_src_cli_commands_init_validateBootstrapPackageName_ts
+  module_src_cli_commands_init_bootstrapPrompts_ts["src/cli/commands/init/bootstrapPrompts.ts"]
+  package__ankhorage_devtools -.-> module_src_cli_commands_init_bootstrapPrompts_ts
   module_src_cli_commands_init_collectBootstrapInputsAsync_ts["src/cli/commands/init/collectBootstrapInputsAsync.ts"]
   package__ankhorage_devtools -.-> module_src_cli_commands_init_collectBootstrapInputsAsync_ts
-  module_src_cli_commands_init_collectBootstrapInputsAsync_ts --> module_src_cli_commands_init_selectTerminalOptionAsync_ts
+  module_src_cli_commands_init_collectBootstrapInputsAsync_ts --> module_src_cli_commands_init_bootstrapPrompts_ts
+  module_src_cli_commands_init_collectBootstrapInputsAsync_ts --> module_src_cli_commands_init_resolveApplicationBootstrap_ts
+  module_src_cli_commands_init_collectBootstrapInputsAsync_ts --> module_src_cli_commands_init_validateBootstrapPackageName_ts
+  module_src_cli_commands_init_collectBootstrapInputsAsync_ts --> module_src_constants_repositoryMetadataKinds_ts
   module_src_cli_commands_init_collectBootstrapInputsAsync_ts --> module_src_features_repository_bootstrap_materializeApplicationStarterAsync_ts
   module_src_cli_commands_init_createBootstrapManifest_ts["src/cli/commands/init/createBootstrapManifest.ts"]
   package__ankhorage_devtools -.-> module_src_cli_commands_init_createBootstrapManifest_ts
@@ -86,11 +97,13 @@ graph TD
   module_src_cli_commands_init_materializeBootstrapApplicationAsync_ts --> module_src_cli_commands_init_resolveApplicationBootstrap_ts
   module_src_cli_commands_init_materializeBootstrapApplicationAsync_ts --> module_src_features_repository_bootstrap_materializeApplicationStarterAsync_ts
   module_src_cli_commands_init_materializeBootstrapApplicationAsync_ts --> module_src_tools_package_readPackageManifestAsync_ts
+  module_src_cli_commands_init_renderInitHelp_ts["src/cli/commands/init/renderInitHelp.ts"]
+  package__ankhorage_devtools -.-> module_src_cli_commands_init_renderInitHelp_ts
   module_src_cli_commands_init_resolveApplicationBootstrap_ts["src/cli/commands/init/resolveApplicationBootstrap.ts"]
   package__ankhorage_devtools -.-> module_src_cli_commands_init_resolveApplicationBootstrap_ts
   module_src_cli_commands_init_resolveApplicationBootstrap_ts --> module_src_features_repository_bootstrap_materializeApplicationStarterAsync_ts
-  module_src_cli_commands_init_selectTerminalOptionAsync_ts["src/cli/commands/init/selectTerminalOptionAsync.ts"]
-  package__ankhorage_devtools -.-> module_src_cli_commands_init_selectTerminalOptionAsync_ts
+  module_src_cli_commands_init_validateBootstrapPackageName_ts["src/cli/commands/init/validateBootstrapPackageName.ts"]
+  package__ankhorage_devtools -.-> module_src_cli_commands_init_validateBootstrapPackageName_ts
   module_src_cli_commands_metadata_runMetadataCommandAsync_ts["src/cli/commands/metadata/runMetadataCommandAsync.ts"]
   package__ankhorage_devtools -.-> module_src_cli_commands_metadata_runMetadataCommandAsync_ts
   module_src_cli_commands_metadata_runMetadataCommandAsync_ts --> module_src_features_repository_metadata_application_runRepositoryMetadataCommandAsync_ts
@@ -154,6 +167,8 @@ graph TD
   module_src_cli_runStandaloneTool_ts --> module_src_cli_runExternalTool_ts
   module_src_constants_eslint_ts["src/constants/eslint.ts"]
   package__ankhorage_devtools -.-> module_src_constants_eslint_ts
+  module_src_constants_repositoryMetadataKinds_ts["src/constants/repositoryMetadataKinds.ts"]
+  package__ankhorage_devtools -.-> module_src_constants_repositoryMetadataKinds_ts
   module_src_features_apm_release_validation_adapters_outbound_createApmReleaseDescriptorPort_ts["src/features/apm-release-validation/adapters/outbound/createApmReleaseDescriptorPort.ts"]
   package__ankhorage_devtools -.-> module_src_features_apm_release_validation_adapters_outbound_createApmReleaseDescriptorPort_ts
   module_src_features_apm_release_validation_adapters_outbound_createApmReleaseDescriptorPort_ts --> module_src_features_apm_release_validation_adapters_outbound_readApmReleaseManifestAsync_ts

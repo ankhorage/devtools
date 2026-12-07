@@ -150,12 +150,22 @@
   </li><li>
     <button class="nav-button" type="button" data-target="src/cli/commands/init.ts">
       src/cli/commands/init.ts
-      <small>13 functions</small>
+      <small>14 functions</small>
+    </button>
+  </li><li>
+    <button class="nav-button" type="button" data-target="src/cli/commands/init/applyFreshBootstrapDefaults.ts">
+      src/cli/commands/init/applyFreshBootstrapDefaults.ts
+      <small>1 function</small>
+    </button>
+  </li><li>
+    <button class="nav-button" type="button" data-target="src/cli/commands/init/bootstrapPrompts.ts">
+      src/cli/commands/init/bootstrapPrompts.ts
+      <small>5 functions</small>
     </button>
   </li><li>
     <button class="nav-button" type="button" data-target="src/cli/commands/init/collectBootstrapInputsAsync.ts">
       src/cli/commands/init/collectBootstrapInputsAsync.ts
-      <small>16 functions</small>
+      <small>14 functions</small>
     </button>
   </li><li>
     <button class="nav-button" type="button" data-target="src/cli/commands/init/createBootstrapManifest.ts">
@@ -168,14 +178,19 @@
       <small>2 functions</small>
     </button>
   </li><li>
-    <button class="nav-button" type="button" data-target="src/cli/commands/init/resolveApplicationBootstrap.ts">
-      src/cli/commands/init/resolveApplicationBootstrap.ts
-      <small>3 functions</small>
+    <button class="nav-button" type="button" data-target="src/cli/commands/init/renderInitHelp.ts">
+      src/cli/commands/init/renderInitHelp.ts
+      <small>1 function</small>
     </button>
   </li><li>
-    <button class="nav-button" type="button" data-target="src/cli/commands/init/selectTerminalOptionAsync.ts">
-      src/cli/commands/init/selectTerminalOptionAsync.ts
-      <small>6 functions</small>
+    <button class="nav-button" type="button" data-target="src/cli/commands/init/resolveApplicationBootstrap.ts">
+      src/cli/commands/init/resolveApplicationBootstrap.ts
+      <small>4 functions</small>
+    </button>
+  </li><li>
+    <button class="nav-button" type="button" data-target="src/cli/commands/init/validateBootstrapPackageName.ts">
+      src/cli/commands/init/validateBootstrapPackageName.ts
+      <small>1 function</small>
     </button>
   </li><li>
     <button class="nav-button" type="button" data-target="src/cli/commands/metadata/runMetadataCommandAsync.ts">
@@ -614,7 +629,7 @@
       <div class="summary">
         <div><strong>20</strong><span class="muted">public exports</span></div>
         <div><strong>0</strong><span class="muted">components</span></div>
-        <div><strong>114</strong><span class="muted">modules</span></div>
+        <div><strong>118</strong><span class="muted">modules</span></div>
         <div><strong>5</strong><span class="muted">entrypoints</span></div>
       </div>
       <h3>Entrypoints</h3>
@@ -726,15 +741,25 @@
     <p class="muted">Referenced module</p>
     <p><strong>Dependencies:</strong> <code>src/cli/commands/apm/runApmReleaseCommandAsync.ts</code>, <code>src/types/provider-command.ts</code></p>
     <p><strong>Exports:</strong> <code>validate</code></p>
-  </article><article class="item" data-search="src/cli/commands/init.ts src/cli/commands.ts src/cli/commands/init/collectBootstrapInputsAsync.ts src/cli/commands/init/createBootstrapManifest.ts src/cli/commands/init/materializeBootstrapApplicationAsync.ts src/cli/commands/init/resolveApplicationBootstrap.ts src/cli/runRepositoryCommand.ts src/features/managed-files/managedFiles.ts src/features/repository-bootstrap/bootstrapFiles.ts src/features/repository-bootstrap/initializeBootstrapChangesetsAsync.ts src/features/repository-bootstrap/planBootstrapManifest.ts src/features/repository-bootstrap/publishBootstrapRepositoryAsync.ts src/features/repository-bootstrap/resolveBootstrapReleaseProfile.ts src/features/repository-bootstrap/runBootstrapScriptsAsync.ts src/features/repository-metadata/application/runRepositoryMetadataCommandAsync.ts src/tools/package/index.ts src/tools/package/readPackageManifestAsync.ts src/types/provider-command.ts init">
+  </article><article class="item" data-search="src/cli/commands/init.ts src/cli/commands.ts src/cli/commands/init/applyFreshBootstrapDefaults.ts src/cli/commands/init/collectBootstrapInputsAsync.ts src/cli/commands/init/createBootstrapManifest.ts src/cli/commands/init/materializeBootstrapApplicationAsync.ts src/cli/commands/init/renderInitHelp.ts src/cli/commands/init/resolveApplicationBootstrap.ts src/cli/runRepositoryCommand.ts src/features/managed-files/managedFiles.ts src/features/repository-bootstrap/bootstrapFiles.ts src/features/repository-bootstrap/initializeBootstrapChangesetsAsync.ts src/features/repository-bootstrap/planBootstrapManifest.ts src/features/repository-bootstrap/publishBootstrapRepositoryAsync.ts src/features/repository-bootstrap/resolveBootstrapReleaseProfile.ts src/features/repository-bootstrap/runBootstrapScriptsAsync.ts src/features/repository-metadata/application/runRepositoryMetadataCommandAsync.ts src/tools/package/index.ts src/tools/package/readPackageManifestAsync.ts src/types/provider-command.ts init">
     <h3>src/cli/commands/init.ts</h3>
     <p class="muted">Referenced module</p>
-    <p><strong>Dependencies:</strong> <code>src/cli/commands.ts</code>, <code>src/cli/commands/init/collectBootstrapInputsAsync.ts</code>, <code>src/cli/commands/init/createBootstrapManifest.ts</code>, <code>src/cli/commands/init/materializeBootstrapApplicationAsync.ts</code>, <code>src/cli/commands/init/resolveApplicationBootstrap.ts</code>, <code>src/cli/runRepositoryCommand.ts</code>, <code>src/features/managed-files/managedFiles.ts</code>, <code>src/features/repository-bootstrap/bootstrapFiles.ts</code>, <code>src/features/repository-bootstrap/initializeBootstrapChangesetsAsync.ts</code>, <code>src/features/repository-bootstrap/planBootstrapManifest.ts</code>, <code>src/features/repository-bootstrap/publishBootstrapRepositoryAsync.ts</code>, <code>src/features/repository-bootstrap/resolveBootstrapReleaseProfile.ts</code>, <code>src/features/repository-bootstrap/runBootstrapScriptsAsync.ts</code>, <code>src/features/repository-metadata/application/runRepositoryMetadataCommandAsync.ts</code>, <code>src/tools/package/index.ts</code>, <code>src/tools/package/readPackageManifestAsync.ts</code>, <code>src/types/provider-command.ts</code></p>
+    <p><strong>Dependencies:</strong> <code>src/cli/commands.ts</code>, <code>src/cli/commands/init/applyFreshBootstrapDefaults.ts</code>, <code>src/cli/commands/init/collectBootstrapInputsAsync.ts</code>, <code>src/cli/commands/init/createBootstrapManifest.ts</code>, <code>src/cli/commands/init/materializeBootstrapApplicationAsync.ts</code>, <code>src/cli/commands/init/renderInitHelp.ts</code>, <code>src/cli/commands/init/resolveApplicationBootstrap.ts</code>, <code>src/cli/runRepositoryCommand.ts</code>, <code>src/features/managed-files/managedFiles.ts</code>, <code>src/features/repository-bootstrap/bootstrapFiles.ts</code>, <code>src/features/repository-bootstrap/initializeBootstrapChangesetsAsync.ts</code>, <code>src/features/repository-bootstrap/planBootstrapManifest.ts</code>, <code>src/features/repository-bootstrap/publishBootstrapRepositoryAsync.ts</code>, <code>src/features/repository-bootstrap/resolveBootstrapReleaseProfile.ts</code>, <code>src/features/repository-bootstrap/runBootstrapScriptsAsync.ts</code>, <code>src/features/repository-metadata/application/runRepositoryMetadataCommandAsync.ts</code>, <code>src/tools/package/index.ts</code>, <code>src/tools/package/readPackageManifestAsync.ts</code>, <code>src/types/provider-command.ts</code></p>
     <p><strong>Exports:</strong> <code>init</code></p>
-  </article><article class="item" data-search="src/cli/commands/init/collectBootstrapInputsAsync.ts src/cli/commands/init/selectTerminalOptionAsync.ts src/features/repository-bootstrap/materializeApplicationStarterAsync.ts collectBootstrapInputsAsync">
+  </article><article class="item" data-search="src/cli/commands/init/applyFreshBootstrapDefaults.ts src/cli/commands/init/createBootstrapManifest.ts src/cli/commands/init/validateBootstrapPackageName.ts applyFreshBootstrapDefaults">
+    <h3>src/cli/commands/init/applyFreshBootstrapDefaults.ts</h3>
+    <p class="muted">Referenced module</p>
+    <p><strong>Dependencies:</strong> <code>src/cli/commands/init/createBootstrapManifest.ts</code>, <code>src/cli/commands/init/validateBootstrapPackageName.ts</code></p>
+    <p><strong>Exports:</strong> <code>applyFreshBootstrapDefaults</code></p>
+  </article><article class="item" data-search="src/cli/commands/init/bootstrapPrompts.ts askAsync askMissingTextAsync BootstrapValues cancelBootstrap Choice selectMissingOptionAsync selectOptionAsync">
+    <h3>src/cli/commands/init/bootstrapPrompts.ts</h3>
+    <p class="muted">Referenced module</p>
+    <p><strong>Dependencies:</strong> <span class="empty">None</span></p>
+    <p><strong>Exports:</strong> <code>askAsync</code>, <code>askMissingTextAsync</code>, <code>BootstrapValues</code>, <code>cancelBootstrap</code>, <code>Choice</code>, <code>selectMissingOptionAsync</code>, <code>selectOptionAsync</code></p>
+  </article><article class="item" data-search="src/cli/commands/init/collectBootstrapInputsAsync.ts src/cli/commands/init/bootstrapPrompts.ts src/cli/commands/init/resolveApplicationBootstrap.ts src/cli/commands/init/validateBootstrapPackageName.ts src/constants/repositoryMetadataKinds.ts src/features/repository-bootstrap/materializeApplicationStarterAsync.ts collectBootstrapInputsAsync">
     <h3>src/cli/commands/init/collectBootstrapInputsAsync.ts</h3>
     <p class="muted">Referenced module</p>
-    <p><strong>Dependencies:</strong> <code>src/cli/commands/init/selectTerminalOptionAsync.ts</code>, <code>src/features/repository-bootstrap/materializeApplicationStarterAsync.ts</code></p>
+    <p><strong>Dependencies:</strong> <code>src/cli/commands/init/bootstrapPrompts.ts</code>, <code>src/cli/commands/init/resolveApplicationBootstrap.ts</code>, <code>src/cli/commands/init/validateBootstrapPackageName.ts</code>, <code>src/constants/repositoryMetadataKinds.ts</code>, <code>src/features/repository-bootstrap/materializeApplicationStarterAsync.ts</code></p>
     <p><strong>Exports:</strong> <code>collectBootstrapInputsAsync</code></p>
   </article><article class="item" data-search="src/cli/commands/init/createBootstrapManifest.ts src/features/repository-bootstrap/renderBootstrapLicense.ts createBootstrapManifest readBootstrapLicenseInputsAsync requiredBootstrapString">
     <h3>src/cli/commands/init/createBootstrapManifest.ts</h3>
@@ -746,16 +771,21 @@
     <p class="muted">Referenced module</p>
     <p><strong>Dependencies:</strong> <code>src/cli/commands/init/resolveApplicationBootstrap.ts</code>, <code>src/features/repository-bootstrap/materializeApplicationStarterAsync.ts</code>, <code>src/tools/package/readPackageManifestAsync.ts</code></p>
     <p><strong>Exports:</strong> <code>materializeBootstrapApplicationAsync</code></p>
-  </article><article class="item" data-search="src/cli/commands/init/resolveApplicationBootstrap.ts src/features/repository-bootstrap/materializeApplicationStarterAsync.ts ApplicationBootstrapInput resolveApplicationBootstrap">
+  </article><article class="item" data-search="src/cli/commands/init/renderInitHelp.ts renderInitHelp">
+    <h3>src/cli/commands/init/renderInitHelp.ts</h3>
+    <p class="muted">Referenced module</p>
+    <p><strong>Dependencies:</strong> <span class="empty">None</span></p>
+    <p><strong>Exports:</strong> <code>renderInitHelp</code></p>
+  </article><article class="item" data-search="src/cli/commands/init/resolveApplicationBootstrap.ts src/features/repository-bootstrap/materializeApplicationStarterAsync.ts ApplicationBootstrapInput BootstrapProjectType resolveApplicationBootstrap resolveBootstrapProjectType">
     <h3>src/cli/commands/init/resolveApplicationBootstrap.ts</h3>
     <p class="muted">Referenced module</p>
     <p><strong>Dependencies:</strong> <code>src/features/repository-bootstrap/materializeApplicationStarterAsync.ts</code></p>
-    <p><strong>Exports:</strong> <code>ApplicationBootstrapInput</code>, <code>resolveApplicationBootstrap</code></p>
-  </article><article class="item" data-search="src/cli/commands/init/selectTerminalOptionAsync.ts BootstrapTerminal selectTerminalOptionAsync">
-    <h3>src/cli/commands/init/selectTerminalOptionAsync.ts</h3>
+    <p><strong>Exports:</strong> <code>ApplicationBootstrapInput</code>, <code>BootstrapProjectType</code>, <code>resolveApplicationBootstrap</code>, <code>resolveBootstrapProjectType</code></p>
+  </article><article class="item" data-search="src/cli/commands/init/validateBootstrapPackageName.ts validateBootstrapPackageName">
+    <h3>src/cli/commands/init/validateBootstrapPackageName.ts</h3>
     <p class="muted">Referenced module</p>
     <p><strong>Dependencies:</strong> <span class="empty">None</span></p>
-    <p><strong>Exports:</strong> <code>BootstrapTerminal</code>, <code>selectTerminalOptionAsync</code></p>
+    <p><strong>Exports:</strong> <code>validateBootstrapPackageName</code></p>
   </article><article class="item" data-search="src/cli/commands/metadata/runMetadataCommandAsync.ts src/features/repository-metadata/application/runRepositoryMetadataCommandAsync.ts src/types/provider-command.ts runMetadataCommandAsync">
     <h3>src/cli/commands/metadata/runMetadataCommandAsync.ts</h3>
     <p class="muted">Referenced module</p>
@@ -811,6 +841,11 @@
     <p class="muted">Referenced module</p>
     <p><strong>Dependencies:</strong> <span class="empty">None</span></p>
     <p><strong>Exports:</strong> <code>EXAMPLES_ESLINT_OWNERSHIP_MARKER</code></p>
+  </article><article class="item" data-search="src/constants/repositoryMetadataKinds.ts repositoryMetadataKinds">
+    <h3>src/constants/repositoryMetadataKinds.ts</h3>
+    <p class="muted">Referenced module</p>
+    <p><strong>Dependencies:</strong> <span class="empty">None</span></p>
+    <p><strong>Exports:</strong> <code>repositoryMetadataKinds</code></p>
   </article><article class="item" data-search="src/features/apm-release-validation/adapters/outbound/createApmReleaseDescriptorPort.ts src/features/apm-release-validation/adapters/outbound/readApmReleaseManifestAsync.ts src/types/apm-release-validation.ts createApmReleaseDescriptorPort">
     <h3>src/features/apm-release-validation/adapters/outbound/createApmReleaseDescriptorPort.ts</h3>
     <p class="muted">Referenced module</p>
@@ -1231,7 +1266,7 @@
               <article class="item" id="symbol-provider" data-search="provider  value src/cli/index.ts ">
     <h4>provider</h4>
     
-    <p class="muted">value • <code>src/cli/index.ts:46:7</code></p>
+    <p class="muted">value • <code>src/cli/index.ts:47:7</code></p>
     
     
     <p><strong>Export paths:</strong> <code>src/cli/index.ts</code></p>
@@ -1963,9 +1998,11 @@ lifecycle scripts. expectedIntegrity rejects a stale candidate before any owner 
   module_src_cli_commands_init_ts[&quot;src/cli/commands/init.ts&quot;]
   package__ankhorage_devtools -.-&gt; module_src_cli_commands_init_ts
   module_src_cli_commands_init_ts --&gt; module_src_cli_commands_ts
+  module_src_cli_commands_init_ts --&gt; module_src_cli_commands_init_applyFreshBootstrapDefaults_ts
   module_src_cli_commands_init_ts --&gt; module_src_cli_commands_init_collectBootstrapInputsAsync_ts
   module_src_cli_commands_init_ts --&gt; module_src_cli_commands_init_createBootstrapManifest_ts
   module_src_cli_commands_init_ts --&gt; module_src_cli_commands_init_materializeBootstrapApplicationAsync_ts
+  module_src_cli_commands_init_ts --&gt; module_src_cli_commands_init_renderInitHelp_ts
   module_src_cli_commands_init_ts --&gt; module_src_cli_commands_init_resolveApplicationBootstrap_ts
   module_src_cli_commands_init_ts --&gt; module_src_cli_runRepositoryCommand_ts
   module_src_cli_commands_init_ts --&gt; module_src_features_managed_files_managedFiles_ts
@@ -1979,9 +2016,18 @@ lifecycle scripts. expectedIntegrity rejects a stale candidate before any owner 
   module_src_cli_commands_init_ts --&gt; module_src_tools_package_index_ts
   module_src_cli_commands_init_ts --&gt; module_src_tools_package_readPackageManifestAsync_ts
   module_src_cli_commands_init_ts --&gt; module_src_types_provider_command_ts
+  module_src_cli_commands_init_applyFreshBootstrapDefaults_ts[&quot;src/cli/commands/init/applyFreshBootstrapDefaults.ts&quot;]
+  package__ankhorage_devtools -.-&gt; module_src_cli_commands_init_applyFreshBootstrapDefaults_ts
+  module_src_cli_commands_init_applyFreshBootstrapDefaults_ts --&gt; module_src_cli_commands_init_createBootstrapManifest_ts
+  module_src_cli_commands_init_applyFreshBootstrapDefaults_ts --&gt; module_src_cli_commands_init_validateBootstrapPackageName_ts
+  module_src_cli_commands_init_bootstrapPrompts_ts[&quot;src/cli/commands/init/bootstrapPrompts.ts&quot;]
+  package__ankhorage_devtools -.-&gt; module_src_cli_commands_init_bootstrapPrompts_ts
   module_src_cli_commands_init_collectBootstrapInputsAsync_ts[&quot;src/cli/commands/init/collectBootstrapInputsAsync.ts&quot;]
   package__ankhorage_devtools -.-&gt; module_src_cli_commands_init_collectBootstrapInputsAsync_ts
-  module_src_cli_commands_init_collectBootstrapInputsAsync_ts --&gt; module_src_cli_commands_init_selectTerminalOptionAsync_ts
+  module_src_cli_commands_init_collectBootstrapInputsAsync_ts --&gt; module_src_cli_commands_init_bootstrapPrompts_ts
+  module_src_cli_commands_init_collectBootstrapInputsAsync_ts --&gt; module_src_cli_commands_init_resolveApplicationBootstrap_ts
+  module_src_cli_commands_init_collectBootstrapInputsAsync_ts --&gt; module_src_cli_commands_init_validateBootstrapPackageName_ts
+  module_src_cli_commands_init_collectBootstrapInputsAsync_ts --&gt; module_src_constants_repositoryMetadataKinds_ts
   module_src_cli_commands_init_collectBootstrapInputsAsync_ts --&gt; module_src_features_repository_bootstrap_materializeApplicationStarterAsync_ts
   module_src_cli_commands_init_createBootstrapManifest_ts[&quot;src/cli/commands/init/createBootstrapManifest.ts&quot;]
   package__ankhorage_devtools -.-&gt; module_src_cli_commands_init_createBootstrapManifest_ts
@@ -1991,11 +2037,13 @@ lifecycle scripts. expectedIntegrity rejects a stale candidate before any owner 
   module_src_cli_commands_init_materializeBootstrapApplicationAsync_ts --&gt; module_src_cli_commands_init_resolveApplicationBootstrap_ts
   module_src_cli_commands_init_materializeBootstrapApplicationAsync_ts --&gt; module_src_features_repository_bootstrap_materializeApplicationStarterAsync_ts
   module_src_cli_commands_init_materializeBootstrapApplicationAsync_ts --&gt; module_src_tools_package_readPackageManifestAsync_ts
+  module_src_cli_commands_init_renderInitHelp_ts[&quot;src/cli/commands/init/renderInitHelp.ts&quot;]
+  package__ankhorage_devtools -.-&gt; module_src_cli_commands_init_renderInitHelp_ts
   module_src_cli_commands_init_resolveApplicationBootstrap_ts[&quot;src/cli/commands/init/resolveApplicationBootstrap.ts&quot;]
   package__ankhorage_devtools -.-&gt; module_src_cli_commands_init_resolveApplicationBootstrap_ts
   module_src_cli_commands_init_resolveApplicationBootstrap_ts --&gt; module_src_features_repository_bootstrap_materializeApplicationStarterAsync_ts
-  module_src_cli_commands_init_selectTerminalOptionAsync_ts[&quot;src/cli/commands/init/selectTerminalOptionAsync.ts&quot;]
-  package__ankhorage_devtools -.-&gt; module_src_cli_commands_init_selectTerminalOptionAsync_ts
+  module_src_cli_commands_init_validateBootstrapPackageName_ts[&quot;src/cli/commands/init/validateBootstrapPackageName.ts&quot;]
+  package__ankhorage_devtools -.-&gt; module_src_cli_commands_init_validateBootstrapPackageName_ts
   module_src_cli_commands_metadata_runMetadataCommandAsync_ts[&quot;src/cli/commands/metadata/runMetadataCommandAsync.ts&quot;]
   package__ankhorage_devtools -.-&gt; module_src_cli_commands_metadata_runMetadataCommandAsync_ts
   module_src_cli_commands_metadata_runMetadataCommandAsync_ts --&gt; module_src_features_repository_metadata_application_runRepositoryMetadataCommandAsync_ts
@@ -2059,6 +2107,8 @@ lifecycle scripts. expectedIntegrity rejects a stale candidate before any owner 
   module_src_cli_runStandaloneTool_ts --&gt; module_src_cli_runExternalTool_ts
   module_src_constants_eslint_ts[&quot;src/constants/eslint.ts&quot;]
   package__ankhorage_devtools -.-&gt; module_src_constants_eslint_ts
+  module_src_constants_repositoryMetadataKinds_ts[&quot;src/constants/repositoryMetadataKinds.ts&quot;]
+  package__ankhorage_devtools -.-&gt; module_src_constants_repositoryMetadataKinds_ts
   module_src_features_apm_release_validation_adapters_outbound_createApmReleaseDescriptorPort_ts[&quot;src/features/apm-release-validation/adapters/outbound/createApmReleaseDescriptorPort.ts&quot;]
   package__ankhorage_devtools -.-&gt; module_src_features_apm_release_validation_adapters_outbound_createApmReleaseDescriptorPort_ts
   module_src_features_apm_release_validation_adapters_outbound_createApmReleaseDescriptorPort_ts --&gt; module_src_features_apm_release_validation_adapters_outbound_readApmReleaseManifestAsync_ts
@@ -2393,9 +2443,11 @@ lifecycle scripts. expectedIntegrity rejects a stale candidate before any owner 
   module_src_cli_commands_init_ts[&quot;src/cli/commands/init.ts&quot;]
   package__ankhorage_devtools -.-&gt; module_src_cli_commands_init_ts
   module_src_cli_commands_init_ts --&gt; module_src_cli_commands_ts
+  module_src_cli_commands_init_ts --&gt; module_src_cli_commands_init_applyFreshBootstrapDefaults_ts
   module_src_cli_commands_init_ts --&gt; module_src_cli_commands_init_collectBootstrapInputsAsync_ts
   module_src_cli_commands_init_ts --&gt; module_src_cli_commands_init_createBootstrapManifest_ts
   module_src_cli_commands_init_ts --&gt; module_src_cli_commands_init_materializeBootstrapApplicationAsync_ts
+  module_src_cli_commands_init_ts --&gt; module_src_cli_commands_init_renderInitHelp_ts
   module_src_cli_commands_init_ts --&gt; module_src_cli_commands_init_resolveApplicationBootstrap_ts
   module_src_cli_commands_init_ts --&gt; module_src_cli_runRepositoryCommand_ts
   module_src_cli_commands_init_ts --&gt; module_src_features_managed_files_managedFiles_ts
@@ -2409,9 +2461,18 @@ lifecycle scripts. expectedIntegrity rejects a stale candidate before any owner 
   module_src_cli_commands_init_ts --&gt; module_src_tools_package_index_ts
   module_src_cli_commands_init_ts --&gt; module_src_tools_package_readPackageManifestAsync_ts
   module_src_cli_commands_init_ts --&gt; module_src_types_provider_command_ts
+  module_src_cli_commands_init_applyFreshBootstrapDefaults_ts[&quot;src/cli/commands/init/applyFreshBootstrapDefaults.ts&quot;]
+  package__ankhorage_devtools -.-&gt; module_src_cli_commands_init_applyFreshBootstrapDefaults_ts
+  module_src_cli_commands_init_applyFreshBootstrapDefaults_ts --&gt; module_src_cli_commands_init_createBootstrapManifest_ts
+  module_src_cli_commands_init_applyFreshBootstrapDefaults_ts --&gt; module_src_cli_commands_init_validateBootstrapPackageName_ts
+  module_src_cli_commands_init_bootstrapPrompts_ts[&quot;src/cli/commands/init/bootstrapPrompts.ts&quot;]
+  package__ankhorage_devtools -.-&gt; module_src_cli_commands_init_bootstrapPrompts_ts
   module_src_cli_commands_init_collectBootstrapInputsAsync_ts[&quot;src/cli/commands/init/collectBootstrapInputsAsync.ts&quot;]
   package__ankhorage_devtools -.-&gt; module_src_cli_commands_init_collectBootstrapInputsAsync_ts
-  module_src_cli_commands_init_collectBootstrapInputsAsync_ts --&gt; module_src_cli_commands_init_selectTerminalOptionAsync_ts
+  module_src_cli_commands_init_collectBootstrapInputsAsync_ts --&gt; module_src_cli_commands_init_bootstrapPrompts_ts
+  module_src_cli_commands_init_collectBootstrapInputsAsync_ts --&gt; module_src_cli_commands_init_resolveApplicationBootstrap_ts
+  module_src_cli_commands_init_collectBootstrapInputsAsync_ts --&gt; module_src_cli_commands_init_validateBootstrapPackageName_ts
+  module_src_cli_commands_init_collectBootstrapInputsAsync_ts --&gt; module_src_constants_repositoryMetadataKinds_ts
   module_src_cli_commands_init_collectBootstrapInputsAsync_ts --&gt; module_src_features_repository_bootstrap_materializeApplicationStarterAsync_ts
   module_src_cli_commands_init_createBootstrapManifest_ts[&quot;src/cli/commands/init/createBootstrapManifest.ts&quot;]
   package__ankhorage_devtools -.-&gt; module_src_cli_commands_init_createBootstrapManifest_ts
@@ -2421,11 +2482,13 @@ lifecycle scripts. expectedIntegrity rejects a stale candidate before any owner 
   module_src_cli_commands_init_materializeBootstrapApplicationAsync_ts --&gt; module_src_cli_commands_init_resolveApplicationBootstrap_ts
   module_src_cli_commands_init_materializeBootstrapApplicationAsync_ts --&gt; module_src_features_repository_bootstrap_materializeApplicationStarterAsync_ts
   module_src_cli_commands_init_materializeBootstrapApplicationAsync_ts --&gt; module_src_tools_package_readPackageManifestAsync_ts
+  module_src_cli_commands_init_renderInitHelp_ts[&quot;src/cli/commands/init/renderInitHelp.ts&quot;]
+  package__ankhorage_devtools -.-&gt; module_src_cli_commands_init_renderInitHelp_ts
   module_src_cli_commands_init_resolveApplicationBootstrap_ts[&quot;src/cli/commands/init/resolveApplicationBootstrap.ts&quot;]
   package__ankhorage_devtools -.-&gt; module_src_cli_commands_init_resolveApplicationBootstrap_ts
   module_src_cli_commands_init_resolveApplicationBootstrap_ts --&gt; module_src_features_repository_bootstrap_materializeApplicationStarterAsync_ts
-  module_src_cli_commands_init_selectTerminalOptionAsync_ts[&quot;src/cli/commands/init/selectTerminalOptionAsync.ts&quot;]
-  package__ankhorage_devtools -.-&gt; module_src_cli_commands_init_selectTerminalOptionAsync_ts
+  module_src_cli_commands_init_validateBootstrapPackageName_ts[&quot;src/cli/commands/init/validateBootstrapPackageName.ts&quot;]
+  package__ankhorage_devtools -.-&gt; module_src_cli_commands_init_validateBootstrapPackageName_ts
   module_src_cli_commands_metadata_runMetadataCommandAsync_ts[&quot;src/cli/commands/metadata/runMetadataCommandAsync.ts&quot;]
   package__ankhorage_devtools -.-&gt; module_src_cli_commands_metadata_runMetadataCommandAsync_ts
   module_src_cli_commands_metadata_runMetadataCommandAsync_ts --&gt; module_src_features_repository_metadata_application_runRepositoryMetadataCommandAsync_ts
@@ -2489,6 +2552,8 @@ lifecycle scripts. expectedIntegrity rejects a stale candidate before any owner 
   module_src_cli_runStandaloneTool_ts --&gt; module_src_cli_runExternalTool_ts
   module_src_constants_eslint_ts[&quot;src/constants/eslint.ts&quot;]
   package__ankhorage_devtools -.-&gt; module_src_constants_eslint_ts
+  module_src_constants_repositoryMetadataKinds_ts[&quot;src/constants/repositoryMetadataKinds.ts&quot;]
+  package__ankhorage_devtools -.-&gt; module_src_constants_repositoryMetadataKinds_ts
   module_src_features_apm_release_validation_adapters_outbound_createApmReleaseDescriptorPort_ts[&quot;src/features/apm-release-validation/adapters/outbound/createApmReleaseDescriptorPort.ts&quot;]
   package__ankhorage_devtools -.-&gt; module_src_features_apm_release_validation_adapters_outbound_createApmReleaseDescriptorPort_ts
   module_src_features_apm_release_validation_adapters_outbound_createApmReleaseDescriptorPort_ts --&gt; module_src_features_apm_release_validation_adapters_outbound_readApmReleaseManifestAsync_ts
@@ -2782,11 +2847,14 @@ lifecycle scripts. expectedIntegrity rejects a stale candidate before any owner 
   module_src_cli_commands_apm_sync_ts[&quot;src/cli/commands/apm/sync.ts&quot;]
   module_src_cli_commands_apm_validate_ts[&quot;src/cli/commands/apm/validate.ts&quot;]
   module_src_cli_commands_init_ts[&quot;src/cli/commands/init.ts&quot;]
+  module_src_cli_commands_init_applyFreshBootstrapDefaults_ts[&quot;src/cli/commands/init/applyFreshBootstrapDefaults.ts&quot;]
+  module_src_cli_commands_init_bootstrapPrompts_ts[&quot;src/cli/commands/init/bootstrapPrompts.ts&quot;]
   module_src_cli_commands_init_collectBootstrapInputsAsync_ts[&quot;src/cli/commands/init/collectBootstrapInputsAsync.ts&quot;]
   module_src_cli_commands_init_createBootstrapManifest_ts[&quot;src/cli/commands/init/createBootstrapManifest.ts&quot;]
   module_src_cli_commands_init_materializeBootstrapApplicationAsync_ts[&quot;src/cli/commands/init/materializeBootstrapApplicationAsync.ts&quot;]
+  module_src_cli_commands_init_renderInitHelp_ts[&quot;src/cli/commands/init/renderInitHelp.ts&quot;]
   module_src_cli_commands_init_resolveApplicationBootstrap_ts[&quot;src/cli/commands/init/resolveApplicationBootstrap.ts&quot;]
-  module_src_cli_commands_init_selectTerminalOptionAsync_ts[&quot;src/cli/commands/init/selectTerminalOptionAsync.ts&quot;]
+  module_src_cli_commands_init_validateBootstrapPackageName_ts[&quot;src/cli/commands/init/validateBootstrapPackageName.ts&quot;]
   module_src_cli_commands_metadata_runMetadataCommandAsync_ts[&quot;src/cli/commands/metadata/runMetadataCommandAsync.ts&quot;]
   module_src_cli_commands_structure_build_ts[&quot;src/cli/commands/structure/build.ts&quot;]
   module_src_cli_commands_structure_check_ts[&quot;src/cli/commands/structure/check.ts&quot;]
@@ -2798,6 +2866,7 @@ lifecycle scripts. expectedIntegrity rejects a stale candidate before any owner 
   module_src_cli_runRepositoryCommand_ts[&quot;src/cli/runRepositoryCommand.ts&quot;]
   module_src_cli_runStandaloneTool_ts[&quot;src/cli/runStandaloneTool.ts&quot;]
   module_src_constants_eslint_ts[&quot;src/constants/eslint.ts&quot;]
+  module_src_constants_repositoryMetadataKinds_ts[&quot;src/constants/repositoryMetadataKinds.ts&quot;]
   module_src_features_apm_release_validation_adapters_outbound_createApmReleaseDescriptorPort_ts[&quot;src/features/apm-release-validation/adapters/outbound/createApmReleaseDescriptorPort.ts&quot;]
   module_src_features_apm_release_validation_adapters_outbound_inspectPackedApmReleaseCandidateAsync_ts[&quot;src/features/apm-release-validation/adapters/outbound/inspectPackedApmReleaseCandidateAsync.ts&quot;]
   module_src_features_apm_release_validation_adapters_outbound_probePackedApmExtensionAsync_ts[&quot;src/features/apm-release-validation/adapters/outbound/probePackedApmExtensionAsync.ts&quot;]
@@ -2897,9 +2966,11 @@ lifecycle scripts. expectedIntegrity rejects a stale candidate before any owner 
   module_src_cli_commands_apm_validate_ts --&gt; module_src_cli_commands_apm_runApmReleaseCommandAsync_ts
   module_src_cli_commands_apm_validate_ts --&gt; module_src_types_provider_command_ts
   module_src_cli_commands_init_ts --&gt; module_src_cli_commands_ts
+  module_src_cli_commands_init_ts --&gt; module_src_cli_commands_init_applyFreshBootstrapDefaults_ts
   module_src_cli_commands_init_ts --&gt; module_src_cli_commands_init_collectBootstrapInputsAsync_ts
   module_src_cli_commands_init_ts --&gt; module_src_cli_commands_init_createBootstrapManifest_ts
   module_src_cli_commands_init_ts --&gt; module_src_cli_commands_init_materializeBootstrapApplicationAsync_ts
+  module_src_cli_commands_init_ts --&gt; module_src_cli_commands_init_renderInitHelp_ts
   module_src_cli_commands_init_ts --&gt; module_src_cli_commands_init_resolveApplicationBootstrap_ts
   module_src_cli_commands_init_ts --&gt; module_src_cli_runRepositoryCommand_ts
   module_src_cli_commands_init_ts --&gt; module_src_features_managed_files_managedFiles_ts
@@ -2913,7 +2984,12 @@ lifecycle scripts. expectedIntegrity rejects a stale candidate before any owner 
   module_src_cli_commands_init_ts --&gt; module_src_tools_package_index_ts
   module_src_cli_commands_init_ts --&gt; module_src_tools_package_readPackageManifestAsync_ts
   module_src_cli_commands_init_ts --&gt; module_src_types_provider_command_ts
-  module_src_cli_commands_init_collectBootstrapInputsAsync_ts --&gt; module_src_cli_commands_init_selectTerminalOptionAsync_ts
+  module_src_cli_commands_init_applyFreshBootstrapDefaults_ts --&gt; module_src_cli_commands_init_createBootstrapManifest_ts
+  module_src_cli_commands_init_applyFreshBootstrapDefaults_ts --&gt; module_src_cli_commands_init_validateBootstrapPackageName_ts
+  module_src_cli_commands_init_collectBootstrapInputsAsync_ts --&gt; module_src_cli_commands_init_bootstrapPrompts_ts
+  module_src_cli_commands_init_collectBootstrapInputsAsync_ts --&gt; module_src_cli_commands_init_resolveApplicationBootstrap_ts
+  module_src_cli_commands_init_collectBootstrapInputsAsync_ts --&gt; module_src_cli_commands_init_validateBootstrapPackageName_ts
+  module_src_cli_commands_init_collectBootstrapInputsAsync_ts --&gt; module_src_constants_repositoryMetadataKinds_ts
   module_src_cli_commands_init_collectBootstrapInputsAsync_ts --&gt; module_src_features_repository_bootstrap_materializeApplicationStarterAsync_ts
   module_src_cli_commands_init_createBootstrapManifest_ts --&gt; module_src_features_repository_bootstrap_renderBootstrapLicense_ts
   module_src_cli_commands_init_materializeBootstrapApplicationAsync_ts --&gt; module_src_cli_commands_init_resolveApplicationBootstrap_ts
@@ -3092,11 +3168,14 @@ lifecycle scripts. expectedIntegrity rejects a stale candidate before any owner 
   module_src_cli_commands_apm_sync_ts[&quot;src/cli/commands/apm/sync.ts&quot;]
   module_src_cli_commands_apm_validate_ts[&quot;src/cli/commands/apm/validate.ts&quot;]
   module_src_cli_commands_init_ts[&quot;src/cli/commands/init.ts&quot;]
+  module_src_cli_commands_init_applyFreshBootstrapDefaults_ts[&quot;src/cli/commands/init/applyFreshBootstrapDefaults.ts&quot;]
+  module_src_cli_commands_init_bootstrapPrompts_ts[&quot;src/cli/commands/init/bootstrapPrompts.ts&quot;]
   module_src_cli_commands_init_collectBootstrapInputsAsync_ts[&quot;src/cli/commands/init/collectBootstrapInputsAsync.ts&quot;]
   module_src_cli_commands_init_createBootstrapManifest_ts[&quot;src/cli/commands/init/createBootstrapManifest.ts&quot;]
   module_src_cli_commands_init_materializeBootstrapApplicationAsync_ts[&quot;src/cli/commands/init/materializeBootstrapApplicationAsync.ts&quot;]
+  module_src_cli_commands_init_renderInitHelp_ts[&quot;src/cli/commands/init/renderInitHelp.ts&quot;]
   module_src_cli_commands_init_resolveApplicationBootstrap_ts[&quot;src/cli/commands/init/resolveApplicationBootstrap.ts&quot;]
-  module_src_cli_commands_init_selectTerminalOptionAsync_ts[&quot;src/cli/commands/init/selectTerminalOptionAsync.ts&quot;]
+  module_src_cli_commands_init_validateBootstrapPackageName_ts[&quot;src/cli/commands/init/validateBootstrapPackageName.ts&quot;]
   module_src_cli_commands_metadata_runMetadataCommandAsync_ts[&quot;src/cli/commands/metadata/runMetadataCommandAsync.ts&quot;]
   module_src_cli_commands_structure_build_ts[&quot;src/cli/commands/structure/build.ts&quot;]
   module_src_cli_commands_structure_check_ts[&quot;src/cli/commands/structure/check.ts&quot;]
@@ -3108,6 +3187,7 @@ lifecycle scripts. expectedIntegrity rejects a stale candidate before any owner 
   module_src_cli_runRepositoryCommand_ts[&quot;src/cli/runRepositoryCommand.ts&quot;]
   module_src_cli_runStandaloneTool_ts[&quot;src/cli/runStandaloneTool.ts&quot;]
   module_src_constants_eslint_ts[&quot;src/constants/eslint.ts&quot;]
+  module_src_constants_repositoryMetadataKinds_ts[&quot;src/constants/repositoryMetadataKinds.ts&quot;]
   module_src_features_apm_release_validation_adapters_outbound_createApmReleaseDescriptorPort_ts[&quot;src/features/apm-release-validation/adapters/outbound/createApmReleaseDescriptorPort.ts&quot;]
   module_src_features_apm_release_validation_adapters_outbound_inspectPackedApmReleaseCandidateAsync_ts[&quot;src/features/apm-release-validation/adapters/outbound/inspectPackedApmReleaseCandidateAsync.ts&quot;]
   module_src_features_apm_release_validation_adapters_outbound_probePackedApmExtensionAsync_ts[&quot;src/features/apm-release-validation/adapters/outbound/probePackedApmExtensionAsync.ts&quot;]
@@ -3207,9 +3287,11 @@ lifecycle scripts. expectedIntegrity rejects a stale candidate before any owner 
   module_src_cli_commands_apm_validate_ts --&gt; module_src_cli_commands_apm_runApmReleaseCommandAsync_ts
   module_src_cli_commands_apm_validate_ts --&gt; module_src_types_provider_command_ts
   module_src_cli_commands_init_ts --&gt; module_src_cli_commands_ts
+  module_src_cli_commands_init_ts --&gt; module_src_cli_commands_init_applyFreshBootstrapDefaults_ts
   module_src_cli_commands_init_ts --&gt; module_src_cli_commands_init_collectBootstrapInputsAsync_ts
   module_src_cli_commands_init_ts --&gt; module_src_cli_commands_init_createBootstrapManifest_ts
   module_src_cli_commands_init_ts --&gt; module_src_cli_commands_init_materializeBootstrapApplicationAsync_ts
+  module_src_cli_commands_init_ts --&gt; module_src_cli_commands_init_renderInitHelp_ts
   module_src_cli_commands_init_ts --&gt; module_src_cli_commands_init_resolveApplicationBootstrap_ts
   module_src_cli_commands_init_ts --&gt; module_src_cli_runRepositoryCommand_ts
   module_src_cli_commands_init_ts --&gt; module_src_features_managed_files_managedFiles_ts
@@ -3223,7 +3305,12 @@ lifecycle scripts. expectedIntegrity rejects a stale candidate before any owner 
   module_src_cli_commands_init_ts --&gt; module_src_tools_package_index_ts
   module_src_cli_commands_init_ts --&gt; module_src_tools_package_readPackageManifestAsync_ts
   module_src_cli_commands_init_ts --&gt; module_src_types_provider_command_ts
-  module_src_cli_commands_init_collectBootstrapInputsAsync_ts --&gt; module_src_cli_commands_init_selectTerminalOptionAsync_ts
+  module_src_cli_commands_init_applyFreshBootstrapDefaults_ts --&gt; module_src_cli_commands_init_createBootstrapManifest_ts
+  module_src_cli_commands_init_applyFreshBootstrapDefaults_ts --&gt; module_src_cli_commands_init_validateBootstrapPackageName_ts
+  module_src_cli_commands_init_collectBootstrapInputsAsync_ts --&gt; module_src_cli_commands_init_bootstrapPrompts_ts
+  module_src_cli_commands_init_collectBootstrapInputsAsync_ts --&gt; module_src_cli_commands_init_resolveApplicationBootstrap_ts
+  module_src_cli_commands_init_collectBootstrapInputsAsync_ts --&gt; module_src_cli_commands_init_validateBootstrapPackageName_ts
+  module_src_cli_commands_init_collectBootstrapInputsAsync_ts --&gt; module_src_constants_repositoryMetadataKinds_ts
   module_src_cli_commands_init_collectBootstrapInputsAsync_ts --&gt; module_src_features_repository_bootstrap_materializeApplicationStarterAsync_ts
   module_src_cli_commands_init_createBootstrapManifest_ts --&gt; module_src_features_repository_bootstrap_renderBootstrapLicense_ts
   module_src_cli_commands_init_materializeBootstrapApplicationAsync_ts --&gt; module_src_cli_commands_init_resolveApplicationBootstrap_ts
@@ -3404,11 +3491,14 @@ lifecycle scripts. expectedIntegrity rejects a stale candidate before any owner 
   module_src_cli_commands_apm_sync_ts[&quot;src/cli/commands/apm/sync.ts&quot;]
   module_src_cli_commands_apm_validate_ts[&quot;src/cli/commands/apm/validate.ts&quot;]
   module_src_cli_commands_init_ts[&quot;src/cli/commands/init.ts&quot;]
+  module_src_cli_commands_init_applyFreshBootstrapDefaults_ts[&quot;src/cli/commands/init/applyFreshBootstrapDefaults.ts&quot;]
+  module_src_cli_commands_init_bootstrapPrompts_ts[&quot;src/cli/commands/init/bootstrapPrompts.ts&quot;]
   module_src_cli_commands_init_collectBootstrapInputsAsync_ts[&quot;src/cli/commands/init/collectBootstrapInputsAsync.ts&quot;]
   module_src_cli_commands_init_createBootstrapManifest_ts[&quot;src/cli/commands/init/createBootstrapManifest.ts&quot;]
   module_src_cli_commands_init_materializeBootstrapApplicationAsync_ts[&quot;src/cli/commands/init/materializeBootstrapApplicationAsync.ts&quot;]
+  module_src_cli_commands_init_renderInitHelp_ts[&quot;src/cli/commands/init/renderInitHelp.ts&quot;]
   module_src_cli_commands_init_resolveApplicationBootstrap_ts[&quot;src/cli/commands/init/resolveApplicationBootstrap.ts&quot;]
-  module_src_cli_commands_init_selectTerminalOptionAsync_ts[&quot;src/cli/commands/init/selectTerminalOptionAsync.ts&quot;]
+  module_src_cli_commands_init_validateBootstrapPackageName_ts[&quot;src/cli/commands/init/validateBootstrapPackageName.ts&quot;]
   module_src_cli_commands_metadata_runMetadataCommandAsync_ts[&quot;src/cli/commands/metadata/runMetadataCommandAsync.ts&quot;]
   module_src_cli_commands_structure_build_ts[&quot;src/cli/commands/structure/build.ts&quot;]
   module_src_cli_commands_structure_check_ts[&quot;src/cli/commands/structure/check.ts&quot;]
@@ -3420,6 +3510,7 @@ lifecycle scripts. expectedIntegrity rejects a stale candidate before any owner 
   module_src_cli_runRepositoryCommand_ts[&quot;src/cli/runRepositoryCommand.ts&quot;]
   module_src_cli_runStandaloneTool_ts[&quot;src/cli/runStandaloneTool.ts&quot;]
   module_src_constants_eslint_ts[&quot;src/constants/eslint.ts&quot;]
+  module_src_constants_repositoryMetadataKinds_ts[&quot;src/constants/repositoryMetadataKinds.ts&quot;]
   module_src_features_apm_release_validation_adapters_outbound_createApmReleaseDescriptorPort_ts[&quot;src/features/apm-release-validation/adapters/outbound/createApmReleaseDescriptorPort.ts&quot;]
   module_src_features_apm_release_validation_adapters_outbound_inspectPackedApmReleaseCandidateAsync_ts[&quot;src/features/apm-release-validation/adapters/outbound/inspectPackedApmReleaseCandidateAsync.ts&quot;]
   module_src_features_apm_release_validation_adapters_outbound_probePackedApmExtensionAsync_ts[&quot;src/features/apm-release-validation/adapters/outbound/probePackedApmExtensionAsync.ts&quot;]
@@ -3575,11 +3666,14 @@ lifecycle scripts. expectedIntegrity rejects a stale candidate before any owner 
   module_src_cli_commands_apm_sync_ts[&quot;src/cli/commands/apm/sync.ts&quot;]
   module_src_cli_commands_apm_validate_ts[&quot;src/cli/commands/apm/validate.ts&quot;]
   module_src_cli_commands_init_ts[&quot;src/cli/commands/init.ts&quot;]
+  module_src_cli_commands_init_applyFreshBootstrapDefaults_ts[&quot;src/cli/commands/init/applyFreshBootstrapDefaults.ts&quot;]
+  module_src_cli_commands_init_bootstrapPrompts_ts[&quot;src/cli/commands/init/bootstrapPrompts.ts&quot;]
   module_src_cli_commands_init_collectBootstrapInputsAsync_ts[&quot;src/cli/commands/init/collectBootstrapInputsAsync.ts&quot;]
   module_src_cli_commands_init_createBootstrapManifest_ts[&quot;src/cli/commands/init/createBootstrapManifest.ts&quot;]
   module_src_cli_commands_init_materializeBootstrapApplicationAsync_ts[&quot;src/cli/commands/init/materializeBootstrapApplicationAsync.ts&quot;]
+  module_src_cli_commands_init_renderInitHelp_ts[&quot;src/cli/commands/init/renderInitHelp.ts&quot;]
   module_src_cli_commands_init_resolveApplicationBootstrap_ts[&quot;src/cli/commands/init/resolveApplicationBootstrap.ts&quot;]
-  module_src_cli_commands_init_selectTerminalOptionAsync_ts[&quot;src/cli/commands/init/selectTerminalOptionAsync.ts&quot;]
+  module_src_cli_commands_init_validateBootstrapPackageName_ts[&quot;src/cli/commands/init/validateBootstrapPackageName.ts&quot;]
   module_src_cli_commands_metadata_runMetadataCommandAsync_ts[&quot;src/cli/commands/metadata/runMetadataCommandAsync.ts&quot;]
   module_src_cli_commands_structure_build_ts[&quot;src/cli/commands/structure/build.ts&quot;]
   module_src_cli_commands_structure_check_ts[&quot;src/cli/commands/structure/check.ts&quot;]
@@ -3591,6 +3685,7 @@ lifecycle scripts. expectedIntegrity rejects a stale candidate before any owner 
   module_src_cli_runRepositoryCommand_ts[&quot;src/cli/runRepositoryCommand.ts&quot;]
   module_src_cli_runStandaloneTool_ts[&quot;src/cli/runStandaloneTool.ts&quot;]
   module_src_constants_eslint_ts[&quot;src/constants/eslint.ts&quot;]
+  module_src_constants_repositoryMetadataKinds_ts[&quot;src/constants/repositoryMetadataKinds.ts&quot;]
   module_src_features_apm_release_validation_adapters_outbound_createApmReleaseDescriptorPort_ts[&quot;src/features/apm-release-validation/adapters/outbound/createApmReleaseDescriptorPort.ts&quot;]
   module_src_features_apm_release_validation_adapters_outbound_inspectPackedApmReleaseCandidateAsync_ts[&quot;src/features/apm-release-validation/adapters/outbound/inspectPackedApmReleaseCandidateAsync.ts&quot;]
   module_src_features_apm_release_validation_adapters_outbound_probePackedApmExtensionAsync_ts[&quot;src/features/apm-release-validation/adapters/outbound/probePackedApmExtensionAsync.ts&quot;]
@@ -3801,56 +3896,94 @@ lifecycle scripts. expectedIntegrity rejects a stale candidate before any owner 
       <h2>src/cli/commands/init.ts</h2>
       <article class="item" data-search="init src/cli/commands/init.ts Initialize an empty or sparse directory through the canonical Sync reconciliation path.">
     <h3>init</h3>
-    <p class="muted"><code>src/cli/commands/init.ts:84:1</code></p>
+    <p class="muted"><code>src/cli/commands/init.ts:88:1</code></p>
     <p>Initialize an empty or sparse directory through the canonical Sync reconciliation path.</p>
 </article><article class="item" data-search="runBootstrapAsync src/cli/commands/init.ts Run the validated bootstrap mutation sequence only after input planning succeeds.">
     <h3>runBootstrapAsync</h3>
-    <p class="muted"><code>src/cli/commands/init.ts:99:1</code></p>
+    <p class="muted"><code>src/cli/commands/init.ts:107:1</code></p>
     <p>Run the validated bootstrap mutation sequence only after input planning succeeds.</p>
 </article><article class="item" data-search="writeBootstrapManifestAsync src/cli/commands/init.ts Write the planned manifest only when bootstrap owns a changed non-dry-run manifest.">
     <h3>writeBootstrapManifestAsync</h3>
-    <p class="muted"><code>src/cli/commands/init.ts:146:1</code></p>
+    <p class="muted"><code>src/cli/commands/init.ts:154:1</code></p>
     <p>Write the planned manifest only when bootstrap owns a changed non-dry-run manifest.</p>
 </article><article class="item" data-search="resolveInitOperations src/cli/commands/init.ts Resolve bootstrap operations outside the command&#39;s validation flow.">
     <h3>resolveInitOperations</h3>
-    <p class="muted"><code>src/cli/commands/init.ts:156:1</code></p>
+    <p class="muted"><code>src/cli/commands/init.ts:164:1</code></p>
     <p>Resolve bootstrap operations outside the command&#39;s validation flow.</p>
 </article><article class="item" data-search="createBootstrapArgumentsAsync src/cli/commands/init.ts Construct the immutable bootstrap plan after every fresh-project invariant is validated.">
     <h3>createBootstrapArgumentsAsync</h3>
-    <p class="muted"><code>src/cli/commands/init.ts:168:1</code></p>
+    <p class="muted"><code>src/cli/commands/init.ts:176:1</code></p>
     <p>Construct the immutable bootstrap plan after every fresh-project invariant is validated.</p>
+</article><article class="item" data-search="parseBootstrapOptions src/cli/commands/init.ts Parse the documented init options without applying any bootstrap behavior.">
+    <h3>parseBootstrapOptions</h3>
+    <p class="muted"><code>src/cli/commands/init.ts:220:1</code></p>
+    <p>Parse the documented init options without applying any bootstrap behavior.</p>
 </article><article class="item" data-search="parseBootstrapArgumentsAsync src/cli/commands/init.ts Parse explicit non-interactive identity inputs before creating project files.">
     <h3>parseBootstrapArgumentsAsync</h3>
-    <p class="muted"><code>src/cli/commands/init.ts:211:1</code></p>
+    <p class="muted"><code>src/cli/commands/init.ts:225:1</code></p>
     <p>Parse explicit non-interactive identity inputs before creating project files.</p>
 </article><article class="item" data-search="applicationManifest src/cli/commands/init.ts Keep owner-generated application manifest fields while applying explicit bootstrap identity.">
     <h3>applicationManifest</h3>
-    <p class="muted"><code>src/cli/commands/init.ts:229:1</code></p>
+    <p class="muted"><code>src/cli/commands/init.ts:239:1</code></p>
     <p>Keep owner-generated application manifest fields while applying explicit bootstrap identity.</p>
 </article><article class="item" data-search="stringValue src/cli/commands/init.ts Retain only string-valued command inputs at text-only boundaries.">
     <h3>stringValue</h3>
-    <p class="muted"><code>src/cli/commands/init.ts:245:1</code></p>
+    <p class="muted"><code>src/cli/commands/init.ts:255:1</code></p>
     <p>Retain only string-valued command inputs at text-only boundaries.</p>
 </article><article class="item" data-search="resolveOptionalReleaseProfile src/cli/commands/init.ts Require a release profile for fresh packages while preserving existing release choices by default.">
     <h3>resolveOptionalReleaseProfile</h3>
-    <p class="muted"><code>src/cli/commands/init.ts:249:1</code></p>
+    <p class="muted"><code>src/cli/commands/init.ts:259:1</code></p>
     <p>Require a release profile for fresh packages while preserving existing release choices by default.</p>
 </article><article class="item" data-search="metadataArguments src/cli/commands/init.ts Forward explicit authored metadata to the canonical metadata initializer.">
     <h3>metadataArguments</h3>
-    <p class="muted"><code>src/cli/commands/init.ts:258:1</code></p>
+    <p class="muted"><code>src/cli/commands/init.ts:268:1</code></p>
     <p>Forward explicit authored metadata to the canonical metadata initializer.</p>
 </article><article class="item" data-search="initializeFilesAsync src/cli/commands/init.ts Create deterministic standalone files and Changesets configuration without overwriting authored files.">
     <h3>initializeFilesAsync</h3>
-    <p class="muted"><code>src/cli/commands/init.ts:269:1</code></p>
+    <p class="muted"><code>src/cli/commands/init.ts:279:1</code></p>
     <p>Create deterministic standalone files and Changesets configuration without overwriting authored files.</p>
 </article><article class="item" data-search="parseGitHubVisibility src/cli/commands/init.ts Validate an optional GitHub visibility request independently from the package release profile.">
     <h3>parseGitHubVisibility</h3>
-    <p class="muted"><code>src/cli/commands/init.ts:296:1</code></p>
+    <p class="muted"><code>src/cli/commands/init.ts:306:1</code></p>
     <p>Validate an optional GitHub visibility request independently from the package release profile.</p>
 </article><article class="item" data-search="readBootstrapToolchainAsync src/cli/commands/init.ts Read released Devtools toolchain ranges that a standalone package may declare.">
     <h3>readBootstrapToolchainAsync</h3>
-    <p class="muted"><code>src/cli/commands/init.ts:303:1</code></p>
+    <p class="muted"><code>src/cli/commands/init.ts:313:1</code></p>
     <p>Read released Devtools toolchain ranges that a standalone package may declare.</p>
+</article>
+    </section>
+  </section><section id="view-src-cli-commands-init-applyfreshbootstrapdefaults-ts" class="view" data-view="src/cli/commands/init/applyFreshBootstrapDefaults.ts" hidden>
+    <section class="panel">
+      <h2>src/cli/commands/init/applyFreshBootstrapDefaults.ts</h2>
+      <article class="item" data-search="applyFreshBootstrapDefaults src/cli/commands/init/applyFreshBootstrapDefaults.ts Validate the package name and default summary and purpose from the single description.">
+    <h3>applyFreshBootstrapDefaults</h3>
+    <p class="muted"><code>src/cli/commands/init/applyFreshBootstrapDefaults.ts:5:1</code></p>
+    <p>Validate the package name and default summary and purpose from the single description.</p>
+</article>
+    </section>
+  </section><section id="view-src-cli-commands-init-bootstrapprompts-ts" class="view" data-view="src/cli/commands/init/bootstrapPrompts.ts" hidden>
+    <section class="panel">
+      <h2>src/cli/commands/init/bootstrapPrompts.ts</h2>
+      <article class="item" data-search="askMissingTextAsync src/cli/commands/init/bootstrapPrompts.ts Ask for one missing text field while preserving a caller-provided CLI argument.">
+    <h3>askMissingTextAsync</h3>
+    <p class="muted"><code>src/cli/commands/init/bootstrapPrompts.ts:10:1</code></p>
+    <p>Ask for one missing text field while preserving a caller-provided CLI argument.</p>
+</article><article class="item" data-search="selectMissingOptionAsync src/cli/commands/init/bootstrapPrompts.ts Select an option only when the corresponding explicit CLI argument is absent.">
+    <h3>selectMissingOptionAsync</h3>
+    <p class="muted"><code>src/cli/commands/init/bootstrapPrompts.ts:26:1</code></p>
+    <p>Select an option only when the corresponding explicit CLI argument is absent.</p>
+</article><article class="item" data-search="selectOptionAsync src/cli/commands/init/bootstrapPrompts.ts Select one option with the native menu, skipping menus that offer no choice.">
+    <h3>selectOptionAsync</h3>
+    <p class="muted"><code>src/cli/commands/init/bootstrapPrompts.ts:38:1</code></p>
+    <p>Select one option with the native menu, skipping menus that offer no choice.</p>
+</article><article class="item" data-search="askAsync src/cli/commands/init/bootstrapPrompts.ts Ask one native prompt and return its string answer, cancelling the whole bootstrap on Ctrl+C.">
+    <h3>askAsync</h3>
+    <p class="muted"><code>src/cli/commands/init/bootstrapPrompts.ts:60:1</code></p>
+    <p>Ask one native prompt and return its string answer, cancelling the whole bootstrap on Ctrl+C.</p>
+</article><article class="item" data-search="cancelBootstrap src/cli/commands/init/bootstrapPrompts.ts Abort bootstrap before any file is created when the user cancels a prompt.">
+    <h3>cancelBootstrap</h3>
+    <p class="muted"><code>src/cli/commands/init/bootstrapPrompts.ts:74:1</code></p>
+    <p>Abort bootstrap before any file is created when the user cancels a prompt.</p>
 </article>
     </section>
   </section><section id="view-src-cli-commands-init-collectbootstrapinputsasync-ts" class="view" data-view="src/cli/commands/init/collectBootstrapInputsAsync.ts" hidden>
@@ -3858,67 +3991,59 @@ lifecycle scripts. expectedIntegrity rejects a stale candidate before any owner 
       <h2>src/cli/commands/init/collectBootstrapInputsAsync.ts</h2>
       <article class="item" data-search="collectBootstrapInputsAsync src/cli/commands/init/collectBootstrapInputsAsync.ts Prompt for a complete bootstrap plan only when standard input is an interactive terminal.">
     <h3>collectBootstrapInputsAsync</h3>
-    <p class="muted"><code>src/cli/commands/init/collectBootstrapInputsAsync.ts:30:1</code></p>
+    <p class="muted"><code>src/cli/commands/init/collectBootstrapInputsAsync.ts:44:1</code></p>
     <p>Prompt for a complete bootstrap plan only when standard input is an interactive terminal.</p>
+</article><article class="item" data-search="collectProjectIdentityAsync src/cli/commands/init/collectBootstrapInputsAsync.ts Gather a package name and GitHub identity with safe defaults from the target directory.">
+    <h3>collectProjectIdentityAsync</h3>
+    <p class="muted"><code>src/cli/commands/init/collectBootstrapInputsAsync.ts:61:1</code></p>
+    <p>Gather a package name and GitHub identity with safe defaults from the target directory.</p>
+</article><article class="item" data-search="collectProjectTypeAsync src/cli/commands/init/collectBootstrapInputsAsync.ts Select the technical project type, which alone decides the initialization path.">
+    <h3>collectProjectTypeAsync</h3>
+    <p class="muted"><code>src/cli/commands/init/collectBootstrapInputsAsync.ts:99:1</code></p>
+    <p>Select the technical project type, which alone decides the initialization path.</p>
+</article><article class="item" data-search="collectRepositoryKindAsync src/cli/commands/init/collectBootstrapInputsAsync.ts Select the canonical repository kind, defaulting from but never decided by the project type.">
+    <h3>collectRepositoryKindAsync</h3>
+    <p class="muted"><code>src/cli/commands/init/collectBootstrapInputsAsync.ts:110:1</code></p>
+    <p>Select the canonical repository kind, defaulting from but never decided by the project type.</p>
 </article><article class="item" data-search="collectApplicationStarterAsync src/cli/commands/init/collectBootstrapInputsAsync.ts Gather only released application choices, leaving all provider values explicit.">
     <h3>collectApplicationStarterAsync</h3>
-    <p class="muted"><code>src/cli/commands/init/collectBootstrapInputsAsync.ts:50:1</code></p>
+    <p class="muted"><code>src/cli/commands/init/collectBootstrapInputsAsync.ts:121:1</code></p>
     <p>Gather only released application choices, leaving all provider values explicit.</p>
 </article><article class="item" data-search="selectInfrastructureProviderAsync src/cli/commands/init/collectBootstrapInputsAsync.ts Select an explicit infrastructure capability and provider from the released planner catalog.">
     <h3>selectInfrastructureProviderAsync</h3>
-    <p class="muted"><code>src/cli/commands/init/collectBootstrapInputsAsync.ts:88:1</code></p>
+    <p class="muted"><code>src/cli/commands/init/collectBootstrapInputsAsync.ts:159:1</code></p>
     <p>Select an explicit infrastructure capability and provider from the released planner catalog.</p>
-</article><article class="item" data-search="collectProjectIdentityAsync src/cli/commands/init/collectBootstrapInputsAsync.ts Gather a package name and GitHub identity with safe defaults from the target directory.">
-    <h3>collectProjectIdentityAsync</h3>
-    <p class="muted"><code>src/cli/commands/init/collectBootstrapInputsAsync.ts:113:1</code></p>
-    <p>Gather a package name and GitHub identity with safe defaults from the target directory.</p>
-</article><article class="item" data-search="collectProjectMetadataAsync src/cli/commands/init/collectBootstrapInputsAsync.ts Gather only the authored package and repository metadata still absent from CLI arguments.">
+</article><article class="item" data-search="collectProjectMetadataAsync src/cli/commands/init/collectBootstrapInputsAsync.ts Gather the remaining authored metadata still absent from CLI arguments.">
     <h3>collectProjectMetadataAsync</h3>
-    <p class="muted"><code>src/cli/commands/init/collectBootstrapInputsAsync.ts:149:1</code></p>
-    <p>Gather only the authored package and repository metadata still absent from CLI arguments.</p>
+    <p class="muted"><code>src/cli/commands/init/collectBootstrapInputsAsync.ts:189:1</code></p>
+    <p>Gather the remaining authored metadata still absent from CLI arguments.</p>
 </article><article class="item" data-search="collectReleasePlanAsync src/cli/commands/init/collectBootstrapInputsAsync.ts Gather independent npm, GitHub visibility, and repository lifecycle choices.">
     <h3>collectReleasePlanAsync</h3>
-    <p class="muted"><code>src/cli/commands/init/collectBootstrapInputsAsync.ts:176:1</code></p>
+    <p class="muted"><code>src/cli/commands/init/collectBootstrapInputsAsync.ts:206:1</code></p>
     <p>Gather independent npm, GitHub visibility, and repository lifecycle choices.</p>
-</article><article class="item" data-search="askMissingTextAsync src/cli/commands/init/collectBootstrapInputsAsync.ts Ask for one missing text field while preserving a caller-provided CLI argument.">
-    <h3>askMissingTextAsync</h3>
-    <p class="muted"><code>src/cli/commands/init/collectBootstrapInputsAsync.ts:209:1</code></p>
-    <p>Ask for one missing text field while preserving a caller-provided CLI argument.</p>
-</article><article class="item" data-search="askMissingFieldsAsync src/cli/commands/init/collectBootstrapInputsAsync.ts Collect a cohesive group of text fields without repeating explicit arguments.">
-    <h3>askMissingFieldsAsync</h3>
-    <p class="muted"><code>src/cli/commands/init/collectBootstrapInputsAsync.ts:222:1</code></p>
-    <p>Collect a cohesive group of text fields without repeating explicit arguments.</p>
 </article><article class="item" data-search="isCompleteBootstrapInvocation src/cli/commands/init/collectBootstrapInputsAsync.ts Avoid prompting when an invocation already declares every fresh-package input.">
     <h3>isCompleteBootstrapInvocation</h3>
-    <p class="muted"><code>src/cli/commands/init/collectBootstrapInputsAsync.ts:235:1</code></p>
+    <p class="muted"><code>src/cli/commands/init/collectBootstrapInputsAsync.ts:232:1</code></p>
     <p>Avoid prompting when an invocation already declares every fresh-package input.</p>
-</article><article class="item" data-search="repositoryNameFromPackageName src/cli/commands/init/collectBootstrapInputsAsync.ts Derive a plain repository default from a scoped or unscoped npm package name.">
+</article><article class="item" data-search="repositoryNameFromPackageName src/cli/commands/init/collectBootstrapInputsAsync.ts Derive the unscoped repository default from a scoped or unscoped npm package name.">
     <h3>repositoryNameFromPackageName</h3>
+    <p class="muted"><code>src/cli/commands/init/collectBootstrapInputsAsync.ts:247:1</code></p>
+    <p>Derive the unscoped repository default from a scoped or unscoped npm package name.</p>
+</article><article class="item" data-search="scopeFromPackageName src/cli/commands/init/collectBootstrapInputsAsync.ts Read the npm scope of a package name without its leading at-sign.">
+    <h3>scopeFromPackageName</h3>
     <p class="muted"><code>src/cli/commands/init/collectBootstrapInputsAsync.ts:252:1</code></p>
-    <p>Derive a plain repository default from a scoped or unscoped npm package name.</p>
-</article><article class="item" data-search="selectMissingOptionAsync src/cli/commands/init/collectBootstrapInputsAsync.ts Select an option only when the corresponding explicit CLI argument is absent.">
-    <h3>selectMissingOptionAsync</h3>
+    <p>Read the npm scope of a package name without its leading at-sign.</p>
+</article><article class="item" data-search="titleFromRepositoryName src/cli/commands/init/collectBootstrapInputsAsync.ts Suggest a human-readable title such as `Ankhorage Notification`.">
+    <h3>titleFromRepositoryName</h3>
     <p class="muted"><code>src/cli/commands/init/collectBootstrapInputsAsync.ts:257:1</code></p>
-    <p>Select an option only when the corresponding explicit CLI argument is absent.</p>
+    <p>Suggest a human-readable title such as `Ankhorage Notification`.</p>
 </article><article class="item" data-search="confirmBootstrapPlanAsync src/cli/commands/init/collectBootstrapInputsAsync.ts Render the complete plan and reject every response except an explicit affirmative.">
     <h3>confirmBootstrapPlanAsync</h3>
-    <p class="muted"><code>src/cli/commands/init/collectBootstrapInputsAsync.ts:269:1</code></p>
+    <p class="muted"><code>src/cli/commands/init/collectBootstrapInputsAsync.ts:265:1</code></p>
     <p>Render the complete plan and reject every response except an explicit affirmative.</p>
-</article><article class="item" data-search="askTerminalQuestionAsync src/cli/commands/init/collectBootstrapInputsAsync.ts Reject a line prompt when the terminal receives an interactive cancellation signal.">
-    <h3>askTerminalQuestionAsync</h3>
-    <p class="muted"><code>src/cli/commands/init/collectBootstrapInputsAsync.ts:281:1</code></p>
-    <p>Reject a line prompt when the terminal receives an interactive cancellation signal.</p>
-</article><article class="item" data-search="finish src/cli/commands/init/collectBootstrapInputsAsync.ts ">
-    <h3>finish</h3>
-    <p class="muted"><code>src/cli/commands/init/collectBootstrapInputsAsync.ts:286:11</code></p>
-    <p class="empty">No description available.</p>
-</article><article class="item" data-search="cancel src/cli/commands/init/collectBootstrapInputsAsync.ts ">
-    <h3>cancel</h3>
-    <p class="muted"><code>src/cli/commands/init/collectBootstrapInputsAsync.ts:290:11</code></p>
-    <p class="empty">No description available.</p>
 </article><article class="item" data-search="requiredValue src/cli/commands/init/collectBootstrapInputsAsync.ts Read a previously collected string without accepting missing interactive identity.">
     <h3>requiredValue</h3>
-    <p class="muted"><code>src/cli/commands/init/collectBootstrapInputsAsync.ts:301:1</code></p>
+    <p class="muted"><code>src/cli/commands/init/collectBootstrapInputsAsync.ts:277:1</code></p>
     <p>Read a previously collected string without accepting missing interactive identity.</p>
 </article>
     </section>
@@ -3927,19 +4052,19 @@ lifecycle scripts. expectedIntegrity rejects a stale candidate before any owner 
       <h2>src/cli/commands/init/createBootstrapManifest.ts</h2>
       <article class="item" data-search="createBootstrapManifest src/cli/commands/init/createBootstrapManifest.ts Construct the authored package manifest for a selected fresh-project starter.">
     <h3>createBootstrapManifest</h3>
-    <p class="muted"><code>src/cli/commands/init/createBootstrapManifest.ts:7:1</code></p>
+    <p class="muted"><code>src/cli/commands/init/createBootstrapManifest.ts:9:1</code></p>
     <p>Construct the authored package manifest for a selected fresh-project starter.</p>
 </article><article class="item" data-search="readBootstrapLicenseInputsAsync src/cli/commands/init/createBootstrapManifest.ts Read an explicit license or render a supported SPDX template for a fresh project.">
     <h3>readBootstrapLicenseInputsAsync</h3>
-    <p class="muted"><code>src/cli/commands/init/createBootstrapManifest.ts:38:1</code></p>
+    <p class="muted"><code>src/cli/commands/init/createBootstrapManifest.ts:42:1</code></p>
     <p>Read an explicit license or render a supported SPDX template for a fresh project.</p>
 </article><article class="item" data-search="readExplicitBootstrapLicenseAsync src/cli/commands/init/createBootstrapManifest.ts Read an explicit license only when it identifies the supplied copyright owner.">
     <h3>readExplicitBootstrapLicenseAsync</h3>
-    <p class="muted"><code>src/cli/commands/init/createBootstrapManifest.ts:56:1</code></p>
+    <p class="muted"><code>src/cli/commands/init/createBootstrapManifest.ts:60:1</code></p>
     <p>Read an explicit license only when it identifies the supplied copyright owner.</p>
 </article><article class="item" data-search="requiredBootstrapString src/cli/commands/init/createBootstrapManifest.ts Require a non-empty explicit CLI value for fresh project identity.">
     <h3>requiredBootstrapString</h3>
-    <p class="muted"><code>src/cli/commands/init/createBootstrapManifest.ts:68:1</code></p>
+    <p class="muted"><code>src/cli/commands/init/createBootstrapManifest.ts:72:1</code></p>
     <p>Require a non-empty explicit CLI value for fresh project identity.</p>
 </article>
     </section>
@@ -3956,50 +4081,43 @@ lifecycle scripts. expectedIntegrity rejects a stale candidate before any owner 
     <p>Apply exact Infra-owned provider identities through the generated package manifest boundary.</p>
 </article>
     </section>
+  </section><section id="view-src-cli-commands-init-renderinithelp-ts" class="view" data-view="src/cli/commands/init/renderInitHelp.ts" hidden>
+    <section class="panel">
+      <h2>src/cli/commands/init/renderInitHelp.ts</h2>
+      <article class="item" data-search="renderInitHelp src/cli/commands/init/renderInitHelp.ts Render the usage of `ankh devtools init` for interactive and automated invocations.">
+    <h3>renderInitHelp</h3>
+    <p class="muted"><code>src/cli/commands/init/renderInitHelp.ts:2:1</code></p>
+    <p>Render the usage of `ankh devtools init` for interactive and automated invocations.</p>
+</article>
+    </section>
   </section><section id="view-src-cli-commands-init-resolveapplicationbootstrap-ts" class="view" data-view="src/cli/commands/init/resolveApplicationBootstrap.ts" hidden>
     <section class="panel">
       <h2>src/cli/commands/init/resolveApplicationBootstrap.ts</h2>
-      <article class="item" data-search="resolveApplicationBootstrap src/cli/commands/init/resolveApplicationBootstrap.ts Resolve the released Universal Expo routes through their owner materializers.">
+      <article class="item" data-search="resolveBootstrapProjectType src/cli/commands/init/resolveApplicationBootstrap.ts Resolve the technical project type from `--project-type`; defaults to `application` when omitted, independent of repository kind.">
+    <h3>resolveBootstrapProjectType</h3>
+    <p class="muted"><code>src/cli/commands/init/resolveApplicationBootstrap.ts:16:1</code></p>
+    <p>Resolve the technical project type from `--project-type`; defaults to `application` when omitted, independent of repository kind.</p>
+</article><article class="item" data-search="resolveApplicationBootstrap src/cli/commands/init/resolveApplicationBootstrap.ts Resolve the released Universal Expo routes through their owner materializers.">
     <h3>resolveApplicationBootstrap</h3>
-    <p class="muted"><code>src/cli/commands/init/resolveApplicationBootstrap.ts:14:1</code></p>
+    <p class="muted"><code>src/cli/commands/init/resolveApplicationBootstrap.ts:27:1</code></p>
     <p>Resolve the released Universal Expo routes through their owner materializers.</p>
 </article><article class="item" data-search="stringValue src/cli/commands/init/resolveApplicationBootstrap.ts Retain only string-valued command inputs at text-only boundaries.">
     <h3>stringValue</h3>
-    <p class="muted"><code>src/cli/commands/init/resolveApplicationBootstrap.ts:43:1</code></p>
+    <p class="muted"><code>src/cli/commands/init/resolveApplicationBootstrap.ts:53:1</code></p>
     <p>Retain only string-valued command inputs at text-only boundaries.</p>
 </article><article class="item" data-search="requiredApplicationString src/cli/commands/init/resolveApplicationBootstrap.ts Require a non-empty application identity before owner materialization.">
     <h3>requiredApplicationString</h3>
-    <p class="muted"><code>src/cli/commands/init/resolveApplicationBootstrap.ts:48:1</code></p>
+    <p class="muted"><code>src/cli/commands/init/resolveApplicationBootstrap.ts:58:1</code></p>
     <p>Require a non-empty application identity before owner materialization.</p>
 </article>
     </section>
-  </section><section id="view-src-cli-commands-init-selectterminaloptionasync-ts" class="view" data-view="src/cli/commands/init/selectTerminalOptionAsync.ts" hidden>
+  </section><section id="view-src-cli-commands-init-validatebootstrappackagename-ts" class="view" data-view="src/cli/commands/init/validateBootstrapPackageName.ts" hidden>
     <section class="panel">
-      <h2>src/cli/commands/init/selectTerminalOptionAsync.ts</h2>
-      <article class="item" data-search="selectTerminalOptionAsync src/cli/commands/init/selectTerminalOptionAsync.ts Select one explicit option with arrow keys and Enter in the native terminal.">
-    <h3>selectTerminalOptionAsync</h3>
-    <p class="muted"><code>src/cli/commands/init/selectTerminalOptionAsync.ts:11:1</code></p>
-    <p>Select one explicit option with arrow keys and Enter in the native terminal.</p>
-</article><article class="item" data-search="render src/cli/commands/init/selectTerminalOptionAsync.ts ">
-    <h3>render</h3>
-    <p class="muted"><code>src/cli/commands/init/selectTerminalOptionAsync.ts:19:9</code></p>
-    <p class="empty">No description available.</p>
-</article><article class="item" data-search="renderOptions src/cli/commands/init/selectTerminalOptionAsync.ts Render a terminal menu in place after its initial selection display.">
-    <h3>renderOptions</h3>
-    <p class="muted"><code>src/cli/commands/init/selectTerminalOptionAsync.ts:41:1</code></p>
-    <p>Render a terminal menu in place after its initial selection display.</p>
-</article><article class="item" data-search="waitForTerminalSelectionAsync src/cli/commands/init/selectTerminalOptionAsync.ts Resolve one arrow-key menu choice without retaining input listeners.">
-    <h3>waitForTerminalSelectionAsync</h3>
-    <p class="muted"><code>src/cli/commands/init/selectTerminalOptionAsync.ts:53:1</code></p>
-    <p>Resolve one arrow-key menu choice without retaining input listeners.</p>
-</article><article class="item" data-search="finish src/cli/commands/init/selectTerminalOptionAsync.ts ">
-    <h3>finish</h3>
-    <p class="muted"><code>src/cli/commands/init/selectTerminalOptionAsync.ts:59:11</code></p>
-    <p class="empty">No description available.</p>
-</article><article class="item" data-search="onKey src/cli/commands/init/selectTerminalOptionAsync.ts ">
-    <h3>onKey</h3>
-    <p class="muted"><code>src/cli/commands/init/selectTerminalOptionAsync.ts:63:11</code></p>
-    <p class="empty">No description available.</p>
+      <h2>src/cli/commands/init/validateBootstrapPackageName.ts</h2>
+      <article class="item" data-search="validateBootstrapPackageName src/cli/commands/init/validateBootstrapPackageName.ts Return a message for an invalid npm package name, or undefined when it is publishable.">
+    <h3>validateBootstrapPackageName</h3>
+    <p class="muted"><code>src/cli/commands/init/validateBootstrapPackageName.ts:4:1</code></p>
+    <p>Return a message for an invalid npm package name, or undefined when it is publishable.</p>
 </article>
     </section>
   </section><section id="view-src-cli-commands-metadata-runmetadatacommandasync-ts" class="view" data-view="src/cli/commands/metadata/runMetadataCommandAsync.ts" hidden>
@@ -4047,15 +4165,15 @@ lifecycle scripts. expectedIntegrity rejects a stale candidate before any owner 
       <h2>src/cli/index.ts</h2>
       <article class="item" data-search="readPackageVersion src/cli/index.ts ">
     <h3>readPackageVersion</h3>
-    <p class="muted"><code>src/cli/index.ts:66:1</code></p>
+    <p class="muted"><code>src/cli/index.ts:67:1</code></p>
     <p class="empty">No description available.</p>
 </article><article class="item" data-search="isNonEmptyString src/cli/index.ts ">
     <h3>isNonEmptyString</h3>
-    <p class="muted"><code>src/cli/index.ts:78:1</code></p>
+    <p class="muted"><code>src/cli/index.ts:79:1</code></p>
     <p class="empty">No description available.</p>
 </article><article class="item" data-search="isRecord src/cli/index.ts ">
     <h3>isRecord</h3>
-    <p class="muted"><code>src/cli/index.ts:82:1</code></p>
+    <p class="muted"><code>src/cli/index.ts:83:1</code></p>
     <p class="empty">No description available.</p>
 </article>
     </section>

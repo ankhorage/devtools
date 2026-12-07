@@ -1,5 +1,11 @@
 # Changelog
 
+## 2.16.0
+
+### Minor Changes
+
+- 5b40c75: Complete the `ankh devtools init` wizard: native `prompts` selection, package name validation, a single description, an independent `--project-type` (application or package) and canonical repository kind selection, `--help`, and library bootstrap defaults (`sideEffects: false`, canonical Node engines, `types`-first exports).
+
 ## 2.15.4
 
 ### Patch Changes

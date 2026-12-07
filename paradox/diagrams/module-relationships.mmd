@@ -15,11 +15,14 @@ graph LR
   module_src_cli_commands_apm_sync_ts["src/cli/commands/apm/sync.ts"]
   module_src_cli_commands_apm_validate_ts["src/cli/commands/apm/validate.ts"]
   module_src_cli_commands_init_ts["src/cli/commands/init.ts"]
+  module_src_cli_commands_init_applyFreshBootstrapDefaults_ts["src/cli/commands/init/applyFreshBootstrapDefaults.ts"]
+  module_src_cli_commands_init_bootstrapPrompts_ts["src/cli/commands/init/bootstrapPrompts.ts"]
   module_src_cli_commands_init_collectBootstrapInputsAsync_ts["src/cli/commands/init/collectBootstrapInputsAsync.ts"]
   module_src_cli_commands_init_createBootstrapManifest_ts["src/cli/commands/init/createBootstrapManifest.ts"]
   module_src_cli_commands_init_materializeBootstrapApplicationAsync_ts["src/cli/commands/init/materializeBootstrapApplicationAsync.ts"]
+  module_src_cli_commands_init_renderInitHelp_ts["src/cli/commands/init/renderInitHelp.ts"]
   module_src_cli_commands_init_resolveApplicationBootstrap_ts["src/cli/commands/init/resolveApplicationBootstrap.ts"]
-  module_src_cli_commands_init_selectTerminalOptionAsync_ts["src/cli/commands/init/selectTerminalOptionAsync.ts"]
+  module_src_cli_commands_init_validateBootstrapPackageName_ts["src/cli/commands/init/validateBootstrapPackageName.ts"]
   module_src_cli_commands_metadata_runMetadataCommandAsync_ts["src/cli/commands/metadata/runMetadataCommandAsync.ts"]
   module_src_cli_commands_structure_build_ts["src/cli/commands/structure/build.ts"]
   module_src_cli_commands_structure_check_ts["src/cli/commands/structure/check.ts"]
@@ -31,6 +34,7 @@ graph LR
   module_src_cli_runRepositoryCommand_ts["src/cli/runRepositoryCommand.ts"]
   module_src_cli_runStandaloneTool_ts["src/cli/runStandaloneTool.ts"]
   module_src_constants_eslint_ts["src/constants/eslint.ts"]
+  module_src_constants_repositoryMetadataKinds_ts["src/constants/repositoryMetadataKinds.ts"]
   module_src_features_apm_release_validation_adapters_outbound_createApmReleaseDescriptorPort_ts["src/features/apm-release-validation/adapters/outbound/createApmReleaseDescriptorPort.ts"]
   module_src_features_apm_release_validation_adapters_outbound_inspectPackedApmReleaseCandidateAsync_ts["src/features/apm-release-validation/adapters/outbound/inspectPackedApmReleaseCandidateAsync.ts"]
   module_src_features_apm_release_validation_adapters_outbound_probePackedApmExtensionAsync_ts["src/features/apm-release-validation/adapters/outbound/probePackedApmExtensionAsync.ts"]
@@ -130,9 +134,11 @@ graph LR
   module_src_cli_commands_apm_validate_ts --> module_src_cli_commands_apm_runApmReleaseCommandAsync_ts
   module_src_cli_commands_apm_validate_ts --> module_src_types_provider_command_ts
   module_src_cli_commands_init_ts --> module_src_cli_commands_ts
+  module_src_cli_commands_init_ts --> module_src_cli_commands_init_applyFreshBootstrapDefaults_ts
   module_src_cli_commands_init_ts --> module_src_cli_commands_init_collectBootstrapInputsAsync_ts
   module_src_cli_commands_init_ts --> module_src_cli_commands_init_createBootstrapManifest_ts
   module_src_cli_commands_init_ts --> module_src_cli_commands_init_materializeBootstrapApplicationAsync_ts
+  module_src_cli_commands_init_ts --> module_src_cli_commands_init_renderInitHelp_ts
   module_src_cli_commands_init_ts --> module_src_cli_commands_init_resolveApplicationBootstrap_ts
   module_src_cli_commands_init_ts --> module_src_cli_runRepositoryCommand_ts
   module_src_cli_commands_init_ts --> module_src_features_managed_files_managedFiles_ts
@@ -146,7 +152,12 @@ graph LR
   module_src_cli_commands_init_ts --> module_src_tools_package_index_ts
   module_src_cli_commands_init_ts --> module_src_tools_package_readPackageManifestAsync_ts
   module_src_cli_commands_init_ts --> module_src_types_provider_command_ts
-  module_src_cli_commands_init_collectBootstrapInputsAsync_ts --> module_src_cli_commands_init_selectTerminalOptionAsync_ts
+  module_src_cli_commands_init_applyFreshBootstrapDefaults_ts --> module_src_cli_commands_init_createBootstrapManifest_ts
+  module_src_cli_commands_init_applyFreshBootstrapDefaults_ts --> module_src_cli_commands_init_validateBootstrapPackageName_ts
+  module_src_cli_commands_init_collectBootstrapInputsAsync_ts --> module_src_cli_commands_init_bootstrapPrompts_ts
+  module_src_cli_commands_init_collectBootstrapInputsAsync_ts --> module_src_cli_commands_init_resolveApplicationBootstrap_ts
+  module_src_cli_commands_init_collectBootstrapInputsAsync_ts --> module_src_cli_commands_init_validateBootstrapPackageName_ts
+  module_src_cli_commands_init_collectBootstrapInputsAsync_ts --> module_src_constants_repositoryMetadataKinds_ts
   module_src_cli_commands_init_collectBootstrapInputsAsync_ts --> module_src_features_repository_bootstrap_materializeApplicationStarterAsync_ts
   module_src_cli_commands_init_createBootstrapManifest_ts --> module_src_features_repository_bootstrap_renderBootstrapLicense_ts
   module_src_cli_commands_init_materializeBootstrapApplicationAsync_ts --> module_src_cli_commands_init_resolveApplicationBootstrap_ts

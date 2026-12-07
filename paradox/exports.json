@@ -699,7 +699,7 @@
     "modulePath": "src/cli/index.ts",
     "sourceLocation": {
       "filePath": "src/cli/index.ts",
-      "line": 46,
+      "line": 47,
       "column": 7
     },
     "exportPaths": [
