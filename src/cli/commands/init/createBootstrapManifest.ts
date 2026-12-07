@@ -1,6 +1,8 @@
 import { readFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
 
+import { REPOSITORY_RULE_METADATA } from '@ankhorage/rules-repository';
+
 import { renderBootstrapLicense } from '../../../features/repository-bootstrap/renderBootstrapLicense.js';
 
 /*** Construct the authored package manifest for a selected fresh-project starter. */
@@ -16,7 +18,8 @@ export function createBootstrapManifest(
     description: requiredBootstrapString(values.description, '--description'),
     ...(projectType === 'package'
       ? {
-          exports: { '.': { default: './dist/index.js', types: './dist/index.d.ts' } },
+          engines: { node: REPOSITORY_RULE_METADATA.runtime.node.engineRange },
+          exports: { '.': { types: './dist/index.d.ts', default: './dist/index.js' } },
           files: ['dist'],
         }
       : {}),
@@ -30,6 +33,7 @@ export function createBootstrapManifest(
     private: !publishesToNpm,
     ...(publishesToNpm ? { publishConfig: { access: 'public' } } : {}),
     repository: { type: 'git', url: `git+https://github.com/${repository}.git` },
+    ...(projectType === 'package' && values.kind === 'library' ? { sideEffects: false } : {}),
     version: values.version ?? '0.1.0',
   };
 }

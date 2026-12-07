@@ -566,6 +566,7 @@
     "eslint-plugin-unused-imports": "^4.4.1",
     "knip": "^6.53.0",
     "prettier": "^3.10.2",
+    "prompts": "^2.4.2",
     "typescript": "~6.0.3",
     "typescript-eslint": "^8.74.0",
     "yaml": "^2.9.1"
@@ -577,6 +578,7 @@
     "@techstark/opencv-js": "^5.0.0-release.1",
     "@types/bun": "^1.4.5",
     "@types/node": "^26.6.11",
+    "@types/prompts": "^2.4.9",
     "sharp": "^0.35.6"
   },
   "packageManager": "bun@1.4.5"

@@ -23,6 +23,7 @@ import { readPackageManifestAsync } from '../../tools/package/readPackageManifes
 import type { DevtoolsRepositoryCommandContext } from '../../types/provider-command.js';
 import { findDevtoolsCommandByPath } from '../commands.js';
 import { runRepositoryCommand } from '../runRepositoryCommand.js';
+import { applyFreshBootstrapDefaults } from './init/applyFreshBootstrapDefaults.js';
 import { collectBootstrapInputsAsync } from './init/collectBootstrapInputsAsync.js';
 import {
   createBootstrapManifest,
@@ -30,9 +31,11 @@ import {
   requiredBootstrapString,
 } from './init/createBootstrapManifest.js';
 import { materializeBootstrapApplicationAsync } from './init/materializeBootstrapApplicationAsync.js';
+import { renderInitHelp } from './init/renderInitHelp.js';
 import {
   type ApplicationBootstrapInput,
   resolveApplicationBootstrap,
+  resolveBootstrapProjectType,
 } from './init/resolveApplicationBootstrap.js';
 
 interface BootstrapArguments {
@@ -60,6 +63,7 @@ const bootstrapOptions = {
   'application-target': { type: 'string' },
   'copyright-owner': { type: 'string' },
   'dry-run': { type: 'boolean' },
+  help: { type: 'boolean', short: 'h' },
   'license-file': { type: 'string' },
   'github-visibility': { type: 'string' },
   'infrastructure-config': { type: 'string' },
@@ -67,12 +71,12 @@ const bootstrapOptions = {
   homepage: { type: 'string' },
   kind: { type: 'string' },
   keywords: { type: 'string' },
+  'project-type': { type: 'string' },
   license: { type: 'string' },
   name: { type: 'string' },
   purpose: { type: 'string' },
   'reconcile-github': { type: 'boolean' },
   'publish-initial-git': { type: 'boolean' },
-  'project-type': { type: 'string' },
   'release-profile': { type: 'string' },
   repository: { type: 'string' },
   summary: { type: 'string' },
@@ -87,6 +91,10 @@ export async function init(
   dependencies: InitDependencies = {},
 ): Promise<{ readonly exitCode: number }> {
   try {
+    if (parseBootstrapOptions(argv).values.help === true) {
+      context.writeStdout(renderInitHelp());
+      return { exitCode: 0 };
+    }
     const input = await parseBootstrapArgumentsAsync(argv, context.cwd);
     return await runBootstrapAsync(input, context, resolveInitOperations(dependencies));
   } catch (error) {
@@ -166,10 +174,11 @@ function resolveInitOperations(dependencies: InitDependencies) {
 
 /*** Construct the immutable bootstrap plan after every fresh-project invariant is validated. */
 async function createBootstrapArgumentsAsync(
-  collected: Record<string, string | boolean | undefined>,
+  input: Record<string, string | boolean | undefined>,
   target: string,
   existing: Record<string, unknown> | undefined,
 ): Promise<BootstrapArguments> {
+  const collected = existing === undefined ? applyFreshBootstrapDefaults(input) : input;
   const application = resolveApplicationBootstrap(collected, existing === undefined);
   if (existing === undefined) {
     requiredBootstrapString(collected.title, '--title');
@@ -191,7 +200,7 @@ async function createBootstrapArgumentsAsync(
       existing === undefined
         ? createBootstrapManifest(
             collected,
-            application === undefined ? 'package' : 'application',
+            resolveBootstrapProjectType(collected),
             resolveBootstrapReleaseProfile(stringValue(collected['release-profile'])),
           )
         : {},
@@ -207,16 +216,17 @@ async function createBootstrapArgumentsAsync(
     visibility: parseGitHubVisibility(stringValue(collected['github-visibility'])),
   };
 }
+/*** Parse the documented init options without applying any bootstrap behavior. */
+function parseBootstrapOptions(argv: readonly string[]) {
+  return parseArgs({ args: [...argv], allowPositionals: true, options: bootstrapOptions });
+}
+
 /*** Parse explicit non-interactive identity inputs before creating project files. */
 async function parseBootstrapArgumentsAsync(
   argv: readonly string[],
   cwd: string,
 ): Promise<BootstrapArguments> {
-  const { values, positionals } = parseArgs({
-    args: [...argv],
-    allowPositionals: true,
-    options: bootstrapOptions,
-  });
+  const { values, positionals } = parseBootstrapOptions(argv);
   if (positionals.length > 1) throw new Error('Only one target path may be provided.');
   const target = await resolveManagedTargetDirectory(cwd, positionals[0]);
   const existing = await readPackageManifestAsync(target);
