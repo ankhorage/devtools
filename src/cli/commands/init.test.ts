@@ -237,13 +237,13 @@ test('materializes the released plain Expo application without ZORA', async () =
   expect(manifest).toContain('"name": "@example/plain-application"');
 });
 
-test('rejects configured infrastructure before bootstrap mutates the target or GitHub', async () => {
+test('rejects incomplete infrastructure before bootstrap mutates the target or GitHub', async () => {
   const target = await mkdtemp('/tmp/devtools-bootstrap-infrastructure-');
   temporaryDirectories.push(target);
   let operations = 0;
   const context = { cwd: target, writeStderr: () => undefined, writeStdout: () => undefined };
 
-  const result = await init(configuredApplicationArguments, context, {
+  const result = await init(incompleteApplicationArguments, context, {
     publishBootstrapRepositoryAsync: () => {
       operations += 1;
       return Promise.resolve();
@@ -276,15 +276,13 @@ const publicationArguments = [
   'ankhorage/example',
 ] as const;
 
-const configuredApplicationArguments = [
+const incompleteApplicationArguments = [
   '--copyright-owner',
   'Example Owner',
   '--description',
   'A configured application',
   '--infrastructure-config',
-  JSON.stringify({
-    deployment: { compute: { provider: 'local' }, runtime: { provider: 'minikube' } },
-  }),
+  JSON.stringify({ deployment: {} }),
   '--keywords',
   'example',
   '--kind',
@@ -294,15 +292,15 @@ const configuredApplicationArguments = [
   '--name',
   '@example/configured-application',
   '--purpose',
-  'Exercise configured infrastructure rejection.',
+  'Exercise incomplete infrastructure rejection.',
   '--release-profile',
   'none',
   '--repository',
   'example/configured-application',
   '--summary',
-  'Configured infrastructure stays fail-closed.',
+  'Incomplete infrastructure stays fail-closed.',
   '--title',
-  'Configured application',
+  'Incomplete application',
 ] as const;
 
 async function createTargetAsync(): Promise<string> {

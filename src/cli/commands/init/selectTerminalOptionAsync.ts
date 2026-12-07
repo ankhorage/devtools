@@ -1,4 +1,4 @@
-import { createInterface } from 'node:readline/promises';
+import type { createInterface } from 'node:readline/promises';
 
 export type BootstrapTerminal = ReturnType<typeof createInterface>;
 

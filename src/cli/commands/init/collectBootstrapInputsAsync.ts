@@ -4,10 +4,7 @@ import { createInterface } from 'node:readline/promises';
 import { planStarterInfrastructure } from '@ankhorage/infra';
 
 import { planApplicationInfrastructure } from '../../../features/repository-bootstrap/materializeApplicationStarterAsync.js';
-import {
-  selectTerminalOptionAsync,
-  type BootstrapTerminal,
-} from './selectTerminalOptionAsync.js';
+import { type BootstrapTerminal, selectTerminalOptionAsync } from './selectTerminalOptionAsync.js';
 
 type BootstrapValues = Record<string, string | boolean | undefined>;
 
@@ -91,8 +88,7 @@ async function collectApplicationStarterAsync(
 async function selectInfrastructureProviderAsync(
   terminal: BootstrapTerminal,
 ): Promise<
-  | { readonly capability: string; readonly id: string; readonly packageName: string }
-  | undefined
+  { readonly capability: string; readonly id: string; readonly packageName: string } | undefined
 > {
   const plan = planStarterInfrastructure();
   const capability = await selectTerminalOptionAsync(terminal, 'Infrastructure capability', [
@@ -101,7 +97,8 @@ async function selectInfrastructureProviderAsync(
   ]);
   if (capability === 'none') return undefined;
   const group = plan.providerGroups.find((entry) => entry.capability === capability);
-  if (group === undefined) throw new Error('The selected infrastructure capability is unavailable.');
+  if (group === undefined)
+    throw new Error('The selected infrastructure capability is unavailable.');
   const provider = await selectTerminalOptionAsync(
     terminal,
     `${capability} provider`,
@@ -223,7 +220,7 @@ async function askMissingTextAsync(
 
 /*** Collect a cohesive group of text fields without repeating explicit arguments. */
 async function askMissingFieldsAsync(
-  terminal: Terminal,
+  terminal: BootstrapTerminal,
   values: BootstrapValues,
   fields: readonly (readonly [string, string, string])[],
 ): Promise<BootstrapValues> {

@@ -3,7 +3,9 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 
 import {
+  materializeStarterInfrastructureAsync,
   planStarterInfrastructure,
+  type ResolveStarterPackageVersionAsync,
   type StarterInfrastructureInput,
   type StarterInfrastructurePlan,
 } from '@ankhorage/infra';
@@ -33,6 +35,12 @@ interface MaterializeApplicationStarterInput {
   readonly targetDirectory: string;
   readonly uiFramework: 'none' | 'zora';
   readonly version: string;
+  readonly resolvePackageVersionAsync?: ResolveStarterPackageVersionAsync;
+}
+
+interface MaterializedApplicationStarter {
+  readonly files: readonly string[];
+  readonly packageDependencies: readonly { readonly name: string; readonly version: string }[];
 }
 
 /*** Parse and validate explicit infrastructure input through the released catalog planner. */
@@ -48,16 +56,33 @@ export function planApplicationInfrastructure(infrastructureConfiguration: strin
 /*** Materialize the selected released Universal Expo application through the Projects owner API. */
 export async function materializeApplicationStarterAsync(
   input: MaterializeApplicationStarterInput,
-): Promise<readonly string[]> {
-  assertSupportedApplicationInfrastructure(input.infrastructure);
-  if (input.uiFramework === 'none') {
-    return (
-      await materializePlainExpoAppAsync({
-        project: { name: input.name, slug: input.projectSlug, version: input.version },
-        targetDirectory: input.targetDirectory,
-      })
-    ).files;
-  }
+): Promise<MaterializedApplicationStarter> {
+  const application =
+    input.uiFramework === 'none'
+      ? await materializePlainExpoAppAsync({
+          project: { name: input.name, slug: input.projectSlug, version: input.version },
+          targetDirectory: input.targetDirectory,
+        })
+      : await materializeZoraApplicationAsync(input);
+  const infrastructure = await materializeStarterInfrastructureAsync({
+    ...(input.infrastructure.configuration === undefined
+      ? {}
+      : { environment: input.infrastructure.configuration }),
+    ...(input.resolvePackageVersionAsync === undefined
+      ? {}
+      : { resolvePackageVersionAsync: input.resolvePackageVersionAsync }),
+    targetDirectory: input.targetDirectory,
+  });
+  return {
+    files: [...application.files, ...infrastructure.files],
+    packageDependencies: infrastructure.packageDependencies,
+  };
+}
+
+/*** Materialize the released ZORA route through the Projects owner API. */
+async function materializeZoraApplicationAsync(
+  input: MaterializeApplicationStarterInput,
+): Promise<{ readonly files: readonly string[] }> {
   const template = resolveTemplate(
     MINIMAL_APPLICATION_TEMPLATE.category,
     MINIMAL_APPLICATION_TEMPLATE.slug,
@@ -87,18 +112,10 @@ export async function materializeApplicationStarterAsync(
       targetDirectory: input.targetDirectory,
       template: MINIMAL_APPLICATION_TEMPLATE,
     });
-    return (await materializer.materializeAsync({ project: saved, revision })).files;
+    return await materializer.materializeAsync({ project: saved, revision });
   } finally {
     await rm(projectStore, { force: true, recursive: true });
   }
-}
-
-/*** Reject configured infrastructure until its owner publishes a materialization API. */
-function assertSupportedApplicationInfrastructure(plan: StarterInfrastructurePlan): void {
-  if (plan.mode === 'none') return;
-  throw new Error(
-    'Configured infrastructure requires the published infrastructure configuration materializer.',
-  );
 }
 
 /*** Accept an explicit JSON object only; the Infra planner owns canonical schema validation. */

@@ -14,10 +14,35 @@ export async function materializeBootstrapApplicationAsync(
 ): Promise<Readonly<{ existing: Record<string, unknown> | undefined; files: readonly string[] }>> {
   if (existing !== undefined || input.application === undefined || input.dryRun)
     return { existing, files: [] };
-  const files = await materializeApplicationStarterAsync({
+  const materialized = await materializeApplicationStarterAsync({
     ...input.application,
     targetDirectory: input.target,
   });
-  for (const file of files) writeStdout(`${file} created by Projects\n`);
-  return { existing: await readPackageManifestAsync(input.target), files };
+  for (const file of materialized.files) writeStdout(`${file} created by its owner\n`);
+  return {
+    existing: mergeStarterDependencies(
+      await readPackageManifestAsync(input.target),
+      materialized.packageDependencies,
+    ),
+    files: materialized.files,
+  };
+}
+
+/*** Apply exact Infra-owned provider identities through the generated package manifest boundary. */
+function mergeStarterDependencies(
+  manifest: Record<string, unknown> | undefined,
+  packageDependencies: readonly { readonly name: string; readonly version: string }[],
+): Record<string, unknown> | undefined {
+  if (manifest === undefined || packageDependencies.length === 0) return manifest;
+  const dependencies =
+    typeof manifest.dependencies === 'object' && manifest.dependencies !== null
+      ? manifest.dependencies
+      : {};
+  return {
+    ...manifest,
+    dependencies: {
+      ...dependencies,
+      ...Object.fromEntries(packageDependencies.map(({ name, version }) => [name, version])),
+    },
+  };
 }
