@@ -1,5 +1,11 @@
 # Changelog
 
+## 2.14.10
+
+### Patch Changes
+
+- 62fde9b: Preserve authored TypeScript configuration ownership during repository synchronization.
+
 ## 2.14.9
 
 ### Patch Changes
