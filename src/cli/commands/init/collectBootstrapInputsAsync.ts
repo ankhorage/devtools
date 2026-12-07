@@ -63,15 +63,12 @@ async function collectProjectIdentityAsync(
   target: string,
 ): Promise<BootstrapValues> {
   const directory = basename(target);
-  const named = await askMissingTextAsync(
-    values,
-    'name',
-    'Package name',
-    `@ankhorage/${directory}`,
-    {
-      validate: (answer) => validateBootstrapPackageName(answer) ?? true,
-    },
-  );
+  const repositoryArg = typeof values.repository === 'string' ? values.repository : undefined;
+  const suggestedName =
+    repositoryArg !== undefined ? `@${repositoryArg}` : `@ankhorage/${directory}`;
+  const named = await askMissingTextAsync(values, 'name', 'Package name', suggestedName, {
+    validate: (answer) => validateBootstrapPackageName(answer) ?? true,
+  });
   const name = requiredValue(named, 'name');
   const repositoryName = repositoryNameFromPackageName(name);
   const titled = await askMissingTextAsync(
@@ -219,11 +216,11 @@ async function collectReleasePlanAsync(values: BootstrapValues): Promise<Bootstr
     'github-visibility',
     'GitHub visibility',
     githubVisibilities,
-    'public',
+    'private',
   );
   if (visible['reconcile-github'] === true || visible['publish-initial-git'] === true)
     return visible;
-  const mode = await selectOptionAsync('Repository initialization', repositoryModes, 'publish');
+  const mode = await selectOptionAsync('Repository initialization', repositoryModes, 'local');
   return {
     ...visible,
     'reconcile-github': mode === 'adopt' || mode === 'publish',

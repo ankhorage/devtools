@@ -109,6 +109,33 @@ test('offers the canonical kinds with application as the default selection', () 
   ]);
 });
 
+test('derives the suggested package name from an explicit --repository identity', async () => {
+  prompts.inject([
+    '@myorg/myrepo',
+    'My Repo',
+    'myorg',
+    'A repo.',
+    'package',
+    'library',
+    'myrepo',
+    'MIT',
+    'myorg',
+    'npm',
+    'private',
+    'local',
+    true,
+  ]);
+
+  const collected = await collectBootstrapInputsAsync(
+    { repository: 'myorg/myrepo' },
+    '/tmp/myrepo',
+    true,
+  );
+
+  expect(collected.name).toBe('@myorg/myrepo');
+  expect(collected.repository).toBe('myorg/myrepo');
+});
+
 test('cancels without collecting a plan when a prompt is cancelled', async () => {
   prompts.inject([new Error('cancelled')]);
 
@@ -199,7 +226,7 @@ test('keeps an explicit project type and defaults the kind from it', async () =>
   expect(collected['application-target']).toBeUndefined();
 });
 
-test('resolves the project type from its own argument, not from the repository kind', () => {
+test('resolves the project type from its own argument, defaulting to application regardless of repository kind', () => {
   expect(resolveBootstrapProjectType({ 'project-type': 'package', kind: 'application' })).toBe(
     'package',
   );
@@ -207,6 +234,6 @@ test('resolves the project type from its own argument, not from the repository k
     'application',
   );
   expect(resolveBootstrapProjectType({ kind: 'application' })).toBe('application');
-  expect(resolveBootstrapProjectType({ kind: 'library' })).toBe('package');
+  expect(resolveBootstrapProjectType({ kind: 'library' })).toBe('application');
   expect(() => resolveBootstrapProjectType({ 'project-type': 'site' })).toThrow('--project-type');
 });

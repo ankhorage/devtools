@@ -29,6 +29,8 @@ function packageArguments(kind: string, extra: readonly string[] = []): readonly
     'MIT',
     '--name',
     '@example/one-description',
+    '--project-type',
+    'package',
     '--release-profile',
     'npm',
     '--repository',

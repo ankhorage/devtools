@@ -12,12 +12,12 @@ export interface ApplicationBootstrapInput {
 
 export type BootstrapProjectType = 'application' | 'package';
 
-/*** Resolve the technical project type from `--project-type`; when omitted, an invocation that predates it keeps its `application` kind as the application route. */
+/*** Resolve the technical project type from `--project-type`; defaults to `application` when omitted, independent of repository kind. */
 export function resolveBootstrapProjectType(
   values: Record<string, string | boolean | undefined>,
 ): BootstrapProjectType {
   const explicit = stringValue(values['project-type']);
-  if (explicit === undefined) return values.kind === 'application' ? 'application' : 'package';
+  if (explicit === undefined) return 'application';
   if (explicit !== 'application' && explicit !== 'package')
     throw new Error('Supply --project-type application or package.');
   return explicit;

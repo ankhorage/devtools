@@ -12,7 +12,7 @@ Options:
   --summary <text>              Override the repository metadata summary
   --purpose <text>              Override the repository metadata purpose
   --project-type <type>         application or package; selects the initialization path
-                                (default: application for --kind application, else package)
+                                (default: application; independent of repository kind)
   --kind <kind>                 Repository kind, independent of project type: adapter, application, configuration, contract, infrastructure,
                                 library, tooling or website
   --repository <owner/name>     GitHub repository
