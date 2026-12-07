@@ -111,7 +111,7 @@ test('offers the canonical kinds with application as the default selection', () 
 
 test('derives the suggested package name from an explicit --repository identity', async () => {
   prompts.inject([
-    '@myorg/myrepo',
+    undefined, // name: accepts the default derived from --repository
     'My Repo',
     'myorg',
     'A repo.',
@@ -121,8 +121,8 @@ test('derives the suggested package name from an explicit --repository identity'
     'MIT',
     'myorg',
     'npm',
-    'private',
-    'local',
+    undefined, // github-visibility: accepts the private default
+    undefined, // repository mode: accepts the local-only default
     true,
   ]);
 
@@ -134,6 +134,9 @@ test('derives the suggested package name from an explicit --repository identity'
 
   expect(collected.name).toBe('@myorg/myrepo');
   expect(collected.repository).toBe('myorg/myrepo');
+  expect(collected['github-visibility']).toBe('private');
+  expect(collected['reconcile-github']).toBe(false);
+  expect(collected['publish-initial-git']).toBe(false);
 });
 
 test('cancels without collecting a plan when a prompt is cancelled', async () => {
