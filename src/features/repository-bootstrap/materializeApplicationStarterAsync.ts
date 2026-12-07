@@ -2,6 +2,7 @@ import { mkdtemp, rm } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 
+import { type InfraManifest, parseInfraManifest } from '@ankhorage/contracts/infra';
 import {
   materializeStarterInfrastructureAsync,
   planStarterInfrastructure,
@@ -90,6 +91,10 @@ async function materializeZoraApplicationAsync(
   const sourceManifest = template.createAppManifest();
   const manifest = {
     ...sourceManifest,
+    infra: resolveStarterAppManifestInfrastructure(
+      sourceManifest.infra,
+      input.infrastructure.configuration,
+    ),
     metadata: { ...sourceManifest.metadata, name: input.name, slug: input.projectSlug },
   };
   const projectStore = await mkdtemp(join(tmpdir(), 'ankhorage-devtools-projects-'));
@@ -116,6 +121,17 @@ async function materializeZoraApplicationAsync(
   } finally {
     await rm(projectStore, { force: true, recursive: true });
   }
+}
+
+/*** Keep the generated ZORA manifest aligned with the exact configured Infra artifact. */
+function resolveStarterAppManifestInfrastructure(
+  templateInfrastructure: InfraManifest,
+  environment: StarterInfrastructurePlan['configuration'],
+): InfraManifest {
+  if (environment === undefined) return templateInfrastructure;
+  const parsed = parseInfraManifest({ environments: { local: environment }, modules: {} });
+  if (parsed.ok) return parsed.value;
+  throw new Error(parsed.diagnostics.map(({ message }) => message).join(' '));
 }
 
 /*** Accept an explicit JSON object only; the Infra planner owns canonical schema validation. */

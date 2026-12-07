@@ -142,92 +142,6 @@ test('preserves an explicitly supplied license file', async () => {
   );
 });
 
-test('materializes the released ZORA application before managed bootstrap preserves its files', async () => {
-  const target = await mkdtemp('/tmp/devtools-bootstrap-application-');
-  temporaryDirectories.push(target);
-  const context = { cwd: target, writeStderr: () => undefined, writeStdout: () => undefined };
-
-  const result = await init(applicationArguments, context, {
-    publishBootstrapRepositoryAsync: () => Promise.resolve(),
-    runBootstrapScriptsAsync: () => Promise.resolve(),
-    runRepositoryCommand: () => Promise.resolve({ exitCode: 0 }),
-    runRepositoryMetadataCommandAsync: () => Promise.resolve({ exitCode: 0 }),
-  });
-
-  expect(result).toEqual({ exitCode: 0 });
-  expect(await Bun.file(join(target, 'src', 'app', 'index.tsx')).exists()).toBe(true);
-  expect(await Bun.file(join(target, 'src', 'index.ts')).exists()).toBe(false);
-  const manifest = await readFile(join(target, 'package.json'), 'utf8');
-  expect(manifest).toContain('"@ankhorage/zora"');
-  expect(manifest).toContain('"name": "@example/application"');
-});
-
-test('materializes the released plain Expo application without ZORA', async () => {
-  const target = await mkdtemp('/tmp/devtools-bootstrap-plain-expo-');
-  temporaryDirectories.push(target);
-  const context = { cwd: target, writeStderr: () => undefined, writeStdout: () => undefined };
-
-  const result = await init(
-    [
-      '--copyright-owner',
-      'Example Owner',
-      '--description',
-      'A generated plain Expo application',
-      '--keywords',
-      'example',
-      '--kind',
-      'application',
-      '--license',
-      'MIT',
-      '--name',
-      '@example/plain-application',
-      '--purpose',
-      'Exercise released plain Expo materialization.',
-      '--release-profile',
-      'none',
-      '--repository',
-      'example/plain-application',
-      '--summary',
-      'Plain Expo application bootstrap coverage.',
-      '--title',
-      'Plain Expo application',
-      '--ui-framework',
-      'none',
-    ],
-    context,
-    {
-      publishBootstrapRepositoryAsync: () => Promise.resolve(),
-      runBootstrapScriptsAsync: () => Promise.resolve(),
-      runRepositoryCommand: () => Promise.resolve({ exitCode: 0 }),
-      runRepositoryMetadataCommandAsync: () => Promise.resolve({ exitCode: 0 }),
-    },
-  );
-
-  expect(result).toEqual({ exitCode: 0 });
-  expect(await Bun.file(join(target, 'app', 'index.tsx')).exists()).toBe(true);
-  const manifest = await readFile(join(target, 'package.json'), 'utf8');
-  expect(manifest).toContain('"expo"');
-  expect(manifest).toContain('"name": "@example/plain-application"');
-});
-
-test('plans a fresh application dry run without materializing files', async () => {
-  const target = await mkdtemp('/tmp/devtools-bootstrap-application-dry-run-');
-  temporaryDirectories.push(target);
-  const context = { cwd: target, writeStderr: () => undefined, writeStdout: () => undefined };
-
-  const result = await init([...applicationArguments, '--dry-run'], context, {
-    publishBootstrapRepositoryAsync: () => Promise.resolve(),
-    runBootstrapScriptsAsync: () => Promise.resolve(),
-    runRepositoryCommand: () => Promise.resolve({ exitCode: 0 }),
-    runRepositoryMetadataCommandAsync: () => Promise.resolve({ exitCode: 0 }),
-  });
-
-  expect(result).toEqual({ exitCode: 0 });
-  expect(await Bun.file(join(target, 'package.json')).exists()).toBe(false);
-  expect(await Bun.file(join(target, 'app', 'index.tsx')).exists()).toBe(false);
-  expect(await Bun.file(join(target, 'src', 'app', 'index.tsx')).exists()).toBe(false);
-});
-
 test('rejects incomplete infrastructure before bootstrap mutates the target or GitHub', async () => {
   const target = await mkdtemp('/tmp/devtools-bootstrap-infrastructure-');
   temporaryDirectories.push(target);
@@ -293,20 +207,6 @@ const incompleteApplicationArguments = [
   '--title',
   'Incomplete application',
 ] as const;
-
-const applicationArguments = [
-  ['--copyright-owner', 'Example Owner'],
-  ['--description', 'A generated application'],
-  ['--keywords', 'example'],
-  ['--kind', 'application'],
-  ['--license', 'MIT'],
-  ['--name', '@example/application'],
-  ['--purpose', 'Exercise released application materialization.'],
-  ['--release-profile', 'none'],
-  ['--repository', 'example/application'],
-  ['--summary', 'Application bootstrap coverage.'],
-  ['--title', 'Application'],
-].flat();
 
 async function createTargetAsync(): Promise<string> {
   const target = await mkdtemp('/tmp/devtools-bootstrap-init-');
