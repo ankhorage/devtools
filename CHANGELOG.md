@@ -1,5 +1,11 @@
 # Changelog
 
+## 2.15.4
+
+### Patch Changes
+
+- d1fe823: Update Devtools-owned dependencies: `@next/eslint-plugin-next`.
+
 ## 2.15.3
 
 ### Patch Changes
