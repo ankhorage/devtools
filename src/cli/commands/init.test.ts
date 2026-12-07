@@ -116,8 +116,6 @@ test('preserves an explicitly supplied license file', async () => {
       'explicit-license-package',
       '--purpose',
       'Exercise explicit license file handling.',
-      '--project-type',
-      'package',
       '--release-profile',
       'none',
       '--repository',

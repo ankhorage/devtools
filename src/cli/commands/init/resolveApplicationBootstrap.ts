@@ -15,10 +15,7 @@ export function resolveApplicationBootstrap(
   values: Record<string, string | boolean | undefined>,
   fresh: boolean,
 ): ApplicationBootstrapInput | undefined {
-  const projectType = stringValue(values['project-type']) ?? (fresh ? 'application' : 'package');
-  if (projectType === 'package') return undefined;
-  if (projectType !== 'application')
-    throw new Error('Expected --project-type to be application or package.');
+  if (!fresh || values.kind !== 'application') return undefined;
   const target = stringValue(values['application-target']) ?? 'universal-expo';
   if (target !== 'universal-expo')
     throw new Error('Application bootstrap supports --application-target universal-expo only.');

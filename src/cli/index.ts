@@ -16,9 +16,10 @@
  * unrelated repository-local skills and create-only local extension files remain repository-owned,
  * and package metadata is merge-updated without replacing unrelated fields.
  *
- * `ankh devtools init .` offers an interactive terminal plan for a standalone TypeScript package,
- * including identity, licensing, release, GitHub, and repository lifecycle choices. Explicit CLI
- * inputs remain suitable for non-interactive automation. Devtools preserves repository-owned
+ * `ankh devtools init .` offers an interactive terminal plan with native prompts: package name,
+ * a single description, a selected repository kind, and only the application, licensing, release,
+ * GitHub, and repository lifecycle choices that apply. `ankh devtools init --help` lists every
+ * option. Explicit CLI inputs remain suitable for non-interactive automation. Devtools preserves repository-owned
  * ESLint and Prettier configuration during sync.
  *
  * APM owner releases opt in through `ankh.apm`. `ankh devtools apm sync .` binds a valid
