@@ -147,39 +147,12 @@ test('materializes the released ZORA application before managed bootstrap preser
   temporaryDirectories.push(target);
   const context = { cwd: target, writeStderr: () => undefined, writeStdout: () => undefined };
 
-  const result = await init(
-    [
-      '--copyright-owner',
-      'Example Owner',
-      '--description',
-      'A generated application',
-      '--keywords',
-      'example',
-      '--kind',
-      'application',
-      '--license',
-      'MIT',
-      '--name',
-      '@example/application',
-      '--purpose',
-      'Exercise released application materialization.',
-      '--release-profile',
-      'none',
-      '--repository',
-      'example/application',
-      '--summary',
-      'Application bootstrap coverage.',
-      '--title',
-      'Application',
-    ],
-    context,
-    {
-      publishBootstrapRepositoryAsync: () => Promise.resolve(),
-      runBootstrapScriptsAsync: () => Promise.resolve(),
-      runRepositoryCommand: () => Promise.resolve({ exitCode: 0 }),
-      runRepositoryMetadataCommandAsync: () => Promise.resolve({ exitCode: 0 }),
-    },
-  );
+  const result = await init(applicationArguments, context, {
+    publishBootstrapRepositoryAsync: () => Promise.resolve(),
+    runBootstrapScriptsAsync: () => Promise.resolve(),
+    runRepositoryCommand: () => Promise.resolve({ exitCode: 0 }),
+    runRepositoryMetadataCommandAsync: () => Promise.resolve({ exitCode: 0 }),
+  });
 
   expect(result).toEqual({ exitCode: 0 });
   expect(await Bun.file(join(target, 'src', 'app', 'index.tsx')).exists()).toBe(true);
@@ -235,6 +208,24 @@ test('materializes the released plain Expo application without ZORA', async () =
   const manifest = await readFile(join(target, 'package.json'), 'utf8');
   expect(manifest).toContain('"expo"');
   expect(manifest).toContain('"name": "@example/plain-application"');
+});
+
+test('plans a fresh application dry run without materializing files', async () => {
+  const target = await mkdtemp('/tmp/devtools-bootstrap-application-dry-run-');
+  temporaryDirectories.push(target);
+  const context = { cwd: target, writeStderr: () => undefined, writeStdout: () => undefined };
+
+  const result = await init([...applicationArguments, '--dry-run'], context, {
+    publishBootstrapRepositoryAsync: () => Promise.resolve(),
+    runBootstrapScriptsAsync: () => Promise.resolve(),
+    runRepositoryCommand: () => Promise.resolve({ exitCode: 0 }),
+    runRepositoryMetadataCommandAsync: () => Promise.resolve({ exitCode: 0 }),
+  });
+
+  expect(result).toEqual({ exitCode: 0 });
+  expect(await Bun.file(join(target, 'package.json')).exists()).toBe(false);
+  expect(await Bun.file(join(target, 'app', 'index.tsx')).exists()).toBe(false);
+  expect(await Bun.file(join(target, 'src', 'app', 'index.tsx')).exists()).toBe(false);
 });
 
 test('rejects incomplete infrastructure before bootstrap mutates the target or GitHub', async () => {
@@ -302,6 +293,20 @@ const incompleteApplicationArguments = [
   '--title',
   'Incomplete application',
 ] as const;
+
+const applicationArguments = [
+  ['--copyright-owner', 'Example Owner'],
+  ['--description', 'A generated application'],
+  ['--keywords', 'example'],
+  ['--kind', 'application'],
+  ['--license', 'MIT'],
+  ['--name', '@example/application'],
+  ['--purpose', 'Exercise released application materialization.'],
+  ['--release-profile', 'none'],
+  ['--repository', 'example/application'],
+  ['--summary', 'Application bootstrap coverage.'],
+  ['--title', 'Application'],
+].flat();
 
 async function createTargetAsync(): Promise<string> {
   const target = await mkdtemp('/tmp/devtools-bootstrap-init-');

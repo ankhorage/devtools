@@ -9,6 +9,12 @@ const defaults = {
   docs: 'paradox',
   status: 'ankhorage-repository package status',
 } as const;
+const applicationDefaults = {
+  build: 'expo export --platform web',
+  start: 'expo start',
+  test: 'bun test --pass-with-no-tests',
+  typecheck: 'tsc --noEmit -p tsconfig.json',
+} as const;
 
 /*** Plan manifest additions for a standalone package using explicit bootstrap identity inputs. */
 export function planBootstrapManifest(
@@ -53,7 +59,7 @@ export function planBootstrapManifest(
 
   return {
     ...planned,
-    scripts: { ...defaults, ...scripts },
+    scripts: { ...defaultBootstrapScripts(authored), ...scripts },
     devDependencies: {
       ...missingToolchain(toolchain, dependencies, devDependencies),
       ...devDependencies,
@@ -87,7 +93,7 @@ function planPrivateManifest(
   return {
     type: REPOSITORY_RULE_METADATA.publicPackage.packageType.value,
     ...manifest,
-    scripts: { ...defaults, ...scripts },
+    scripts: { ...defaultBootstrapScripts(manifest), ...scripts },
     devDependencies: {
       ...Object.fromEntries(
         Object.entries(toolchain).filter(([name]) =>
@@ -97,6 +103,11 @@ function planPrivateManifest(
       ...devDependencies,
     },
   };
+}
+
+/*** Select native Expo application commands without applying package-only documentation defaults. */
+function defaultBootstrapScripts(manifest: Record<string, unknown>): Record<string, string> {
+  return manifest.main === 'expo-router/entry' ? applicationDefaults : defaults;
 }
 
 /*** Report absent owner inputs using the Rules-owned field list. */

@@ -3,9 +3,12 @@ import { spawn } from 'node:child_process';
 import { readCurrentDoctorVersion } from '../../tools/workflows/readCurrentDoctorVersion.js';
 
 /*** Materialize and validate a standalone package before an optional initial Git publication. */
-export async function runBootstrapScriptsAsync(targetDirectory: string): Promise<void> {
+export async function runBootstrapScriptsAsync(
+  targetDirectory: string,
+  application = false,
+): Promise<void> {
   for (const script of [
-    'docs',
+    ...(application ? [] : ['docs']),
     'format',
     'build',
     'typecheck',

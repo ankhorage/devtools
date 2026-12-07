@@ -126,7 +126,8 @@ async function runBootstrapAsync(
     bootstrap: true,
   });
   if (result.exitCode !== 0 || metadata.exitCode !== 0) return { exitCode: 1 };
-  if (!input.dryRun) await operations.runBootstrapScriptsAsync(input.target);
+  if (!input.dryRun)
+    await operations.runBootstrapScriptsAsync(input.target, input.application !== undefined);
   await operations.publishBootstrapRepositoryAsync({
     baseBranch: input.baseBranch,
     dryRun: input.dryRun,
@@ -229,7 +230,8 @@ function applicationManifest(
   existing: Record<string, unknown> | undefined,
   input: BootstrapArguments,
 ): Record<string, unknown> {
-  if (input.application === undefined || existing === undefined) return existing ?? {};
+  if (input.application === undefined) return existing ?? {};
+  if (existing === undefined) return input.manifest;
   return {
     ...existing,
     ...input.manifest,
