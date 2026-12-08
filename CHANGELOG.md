@@ -1,5 +1,11 @@
 # Changelog
 
+## 2.16.5
+
+### Patch Changes
+
+- 38df1f3: Skip managed PR validation for trusted same-repository Renovate patch updates and cancel superseded PR runs while preserving all main-push validation.
+
 ## 2.16.4
 
 ### Patch Changes
