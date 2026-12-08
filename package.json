@@ -545,7 +545,7 @@
     "@ankhorage/contracts": "^28.5.0",
     "@ankhorage/infra": "^7.8.0",
     "@ankhorage/project-detector": "^0.3.6",
-    "@ankhorage/projects": "^0.11.2",
+    "@ankhorage/projects": "^0.11.3",
     "@ankhorage/repository": "^0.14.8",
     "@ankhorage/rules-repository": "^0.6.2",
     "@ankhorage/templates": "13.1.0",
