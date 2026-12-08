@@ -1,5 +1,11 @@
 # Changelog
 
+## 2.16.6
+
+### Patch Changes
+
+- fbdeb57: Update Devtools-owned dependencies: `@ankhorage/projects`.
+
 ## 2.16.5
 
 ### Patch Changes
