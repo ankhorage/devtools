@@ -25,7 +25,9 @@ describe('managed workflows', () => {
 
     for (const definition of workflowManagedFiles.slice(0, 2)) {
       const rendered = await definition.render?.('.');
-      expect(rendered).toContain(`bunx @ankhorage/doctor@${doctorVersion} validate .`);
+      expect(rendered).toContain(
+        `bunx @ankhorage/doctor@${doctorVersion} validate . --enforce-repository-metadata`,
+      );
     }
   });
 
@@ -43,18 +45,20 @@ describe('managed workflows', () => {
     }
   });
 
-  test('renders the canonical Changesets commands into CI and release', async () => {
+  test('renders canonical Changesets commands and verifies release candidates before publication', async () => {
     const ci = await workflowManagedFiles[0].render?.('.');
     const release = await workflowManagedFiles[1].render?.('.');
+
+    if (release === undefined) throw new Error('Expected the managed release workflow renderer.');
 
     expect(ci).toContain(REPOSITORY_RULE_METADATA.changesets.workflowCommands.status);
     expect(release).toContain(REPOSITORY_RULE_METADATA.changesets.workflowCommands.version);
     expect(release).toContain(REPOSITORY_RULE_METADATA.changesets.workflowCommands.publish);
     expect(release).toContain('id: release');
     expect(release).toContain('git checkout -B main origin/main');
-    expect(release).toContain('git rebase origin/main');
     expect(release).toContain('git push origin HEAD:main');
     expect(release).toContain('chore(release): version packages [skip ci]');
+    expectVerifiedReleaseCandidateWorkflow(release);
     expect(release).not.toContain('changesets/action');
     expect(release).not.toContain('changeset-release/main');
     expect(release).toContain('Finalize Changesets v3 tag and GitHub release');
@@ -62,18 +66,34 @@ describe('managed workflows', () => {
   });
 });
 
+/*** Assert that release publication follows the verified candidate rather than committing beforehand. */
+function expectVerifiedReleaseCandidateWorkflow(release: string): void {
+  expect(release).toContain('Prepare versioned release candidate');
+  expect(release).toContain('Verify standalone packed install');
+  expect(release).toContain('Commit verified release candidate');
+  expect(release.indexOf('Prepare versioned release candidate')).toBeLessThan(
+    release.indexOf('Verify standalone packed install'),
+  );
+  expect(release.indexOf('Verify standalone packed install')).toBeLessThan(
+    release.indexOf('Commit verified release candidate'),
+  );
+  expect(release).toContain('id: commit-release');
+  expect(release).toContain('release_sha: ${{ steps.commit-release.outputs.release_sha }}');
+  expect(release).not.toContain('git rebase origin/main');
+}
+
 test('dispatches every published Ankhorage package to the trusted Renovate rollout', async () => {
   const release = await workflowManagedFiles[1].render?.('.');
 
   if (release === undefined) throw new Error('Expected the managed release workflow renderer.');
 
   expect(release).toContain(
-    'actions/create-github-app-token@bcd2ba49218906704ab6c1aa796996da409d3eb1',
+    'actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc',
   );
   expect(release).toContain('repositories: renovate');
   expect(release).toContain('permission-contents: write');
   expect(release).toContain('permission-workflows: write');
-  expect(release.match(/permission-workflows: write/gu)).toHaveLength(1);
+  expect(release.match(/permission-workflows: write/gu)).toHaveLength(2);
   expect(release).toContain('github-token: ${{ steps.rollout-token.outputs.token }}');
   expect(release).not.toContain("needs.release.outputs.package_name == '@ankhorage/devtools'");
   expect(release).toContain('!/^@ankhorage\\/[a-z0-9][a-z0-9-]*$/.test');
@@ -132,8 +152,12 @@ test('regenerates structure evidence and docs after versioning before the releas
   const structureIndex = release.indexOf('node ./dist/cli/bin/structure.js build .');
   const docsIndex = release.indexOf('bun run docs');
   const commitIndex = release.indexOf('git commit -m "chore(release): version packages [skip ci]"');
+  const candidateIndex = release.indexOf('      - name: Prepare versioned release candidate');
 
   expect(release).toContain('if [ "$before_version" != "$after_version" ]; then');
+  expect(release.indexOf('GITHUB_TOKEN: ${{ steps.release-token.outputs.token }}')).toBeGreaterThan(
+    candidateIndex,
+  );
   expect(release).toContain('process.exit(p.ankh?.structure === undefined ? 1 : 0)');
   expect(release).toContain('process.exit(p.scripts?.docs ? 0 : 1)');
   expect(versionIndex).toBeGreaterThanOrEqual(0);
@@ -142,56 +166,21 @@ test('regenerates structure evidence and docs after versioning before the releas
   expect(commitIndex).toBeGreaterThan(docsIndex);
 });
 
-test('managed release synchronizes main before build and recovers a matching historical release', async () => {
-  const release = await workflowManagedFiles[1].render?.('.');
-  if (release === undefined) throw new Error('Expected the managed release workflow renderer.');
-
-  const syncIndex = release.indexOf('Synchronize latest main');
-  const installIndex = release.indexOf('Install dependencies');
-  const buildIndex = release.indexOf('Build package');
-  expect(syncIndex).toBeGreaterThanOrEqual(0);
-  expect(syncIndex).toBeLessThan(installIndex);
-  expect(syncIndex).toBeLessThan(buildIndex);
-  expect(release.match(/git checkout -B main origin\/main/gu)).toHaveLength(1);
-
-  expect(release).toContain(
-    `find .changeset -maxdepth 1 -type f -name '*.md' ! -name README.md -print -quit`,
-  );
-  expect(release).toContain('current_version="$(node -p "require(\'./package.json\').version")"');
-  expect(release).toContain('for candidate_sha in $(git rev-list HEAD); do');
-  expect(release).toContain('candidate_subject="$(git show -s --format=%s "$candidate_sha")"');
-  expect(release).toContain(
-    'if [ "$candidate_subject" != "chore(release): version packages [skip ci]" ]; then',
-  );
-  expect(release).toContain('git show "${candidate_sha}:package.json"');
-  expect(release).toContain('if [ "$candidate_version" = "$current_version" ]; then');
-  expect(release).toContain('release_tag="v$current_version"');
-  expect(release).toContain(
-    'tagged_sha="$(git rev-parse -q --verify "refs/tags/${release_tag}^{commit}"',
-  );
-  expect(release).toContain('Release tag mismatch');
-  expect(release).toContain('resuming idempotent finalization');
-  expect(release).not.toContain('is already finalized at');
-  expect(release).not.toContain('no release requested.');
-  expect(release).toContain('git checkout --detach "$release_sha"');
-  expect(release).toContain('echo "package_version=$current_version" >> "$GITHUB_OUTPUT"');
-  expect(release).toContain('echo "release_sha=$release_sha" >> "$GITHUB_OUTPUT"');
-  expect(release).toContain('echo "versioned=false" >> "$GITHUB_OUTPUT"');
-});
-
-describe('managed PKGViz audit', () => {
+describe('managed Atlas audit', () => {
   test('renders the pinned blocking audit and diagnostic artifact for source repositories', async () => {
     const target = await createWorkflowTarget();
     await mkdir(join(target, 'src'));
 
     const ci = await workflowManagedFiles[0].render?.(target);
 
-    expect(ci).toContain(REPOSITORY_RULE_METADATA.pkgvizAudit.command);
+    expect(ci).toContain(REPOSITORY_RULE_METADATA.atlasAudit.command);
     expect(ci).toContain(
-      `if: always() && hashFiles('${REPOSITORY_RULE_METADATA.pkgvizAudit.artifactPath}') != ''`,
+      `if: always() && hashFiles('${REPOSITORY_RULE_METADATA.atlasAudit.artifactPath}') != ''`,
     );
-    expect(ci).toContain(`name: ${REPOSITORY_RULE_METADATA.pkgvizAudit.artifactName}`);
-    expect(ci).toContain(`path: ${REPOSITORY_RULE_METADATA.pkgvizAudit.artifactPath}`);
+    expect(ci).toContain(`name: ${REPOSITORY_RULE_METADATA.atlasAudit.artifactName}`);
+    expect(ci).toContain(`path: ${REPOSITORY_RULE_METADATA.atlasAudit.artifactPath}`);
+    expect(ci).not.toContain('PKGViz');
+    expect(ci).not.toContain('__ANKH_PKGVIZ_AUDIT_STEPS__');
   });
 
   test('omits the audit from repositories without analyzable source', async () => {
@@ -199,8 +188,8 @@ describe('managed PKGViz audit', () => {
 
     const ci = await workflowManagedFiles[0].render?.(target);
 
-    expect(ci).not.toContain('Enforce PKGViz cyclic-dependencies rule');
-    expect(ci).not.toContain('pkgviz-audit.json');
+    expect(ci).not.toContain('Enforce Atlas cyclic-dependencies rule');
+    expect(ci).not.toContain('atlas-audit.json');
     expect(ci?.endsWith('\n')).toBe(true);
     expect(ci?.endsWith('\n\n')).toBe(false);
   });
@@ -219,6 +208,7 @@ describe('managed CI Changesets contract', () => {
     );
     expect(ci).toContain('No pull-request-owned Changeset files; no release requested.');
     expect(ci).toContain('Empty Changesets are not supported. Remove ');
+    expect(ci).toContain('git branch --force main "$base_sha"');
     expect(ci).toContain(REPOSITORY_RULE_METADATA.changesets.workflowCommands.status);
     expect(REPOSITORY_RULE_METADATA.changesets.packageScripts['changeset:status']).toContain(
       '--since=origin/main',
@@ -244,9 +234,15 @@ describe('managed Renovate workflow', () => {
     );
     expect(rendered).toContain('cancel-in-progress: true');
     const template = await readFile(new URL('./files/renovate.yml', import.meta.url), 'utf8');
-    expect(template).toContain(
-      'ankhorage/renovate/.github/workflows/changeset.yml@60f0b8c853ecc2c3601d947e8c9414c8a89bd481',
+    const ownerWorkflow = await readFile(
+      new URL('../../../.github/workflows/renovate.yml', import.meta.url),
+      'utf8',
     );
+    const digestPattern =
+      /ankhorage\/renovate\/\.github\/workflows\/changeset\.yml@([0-9a-f]{40})/u;
+    const ownerDigest = digestPattern.exec(ownerWorkflow)?.[1];
+    expect(ownerDigest).toBeDefined();
+    expect(digestPattern.exec(template)?.[1]).toBe(ownerDigest);
     expect(rendered).toContain('contents: read');
     expect(rendered).toContain('checks: read');
     expect(rendered).toContain('issues: read');
@@ -275,6 +271,7 @@ test('preserves a valid Renovate-managed digest across status, dry-run, and sync
     `$1${PRESERVED_RENOVATE_DIGEST}`,
   );
   const workflowPath = join(target, definition.relativePath);
+  const legacy = bootstrap.replace(/ # renovate: workflow=v\d+\.\d+\.\d+/u, '');
   const outdated = preserved.replace('contents: read', 'contents: none');
   await writeFile(workflowPath, outdated);
 
@@ -292,6 +289,14 @@ test('preserves a valid Renovate-managed digest across status, dry-run, and sync
   expect(await syncManagedFiles(target, [definition], { dryRun: false })).toEqual([
     { relativePath: definition.relativePath, action: 'unchanged' },
   ]);
+  await writeFile(workflowPath, legacy);
+  expect(await syncManagedFiles(target, [definition], { dryRun: false })).toEqual([
+    { relativePath: definition.relativePath, action: 'updated' },
+  ]);
+  expect(await readFile(workflowPath, 'utf8')).toBe(bootstrap);
+  expect(await syncManagedFiles(target, [definition], { dryRun: false })).toEqual([
+    { relativePath: definition.relativePath, action: 'unchanged' },
+  ]);
 });
 
 test('rejects mutable and ambiguous Renovate workflow references', async () => {
@@ -300,22 +305,22 @@ test('rejects mutable and ambiguous Renovate workflow references', async () => {
   const bootstrap = await definition.render?.(target);
   if (bootstrap === undefined) throw new Error('Expected the Renovate workflow renderer.');
   const workflowPath = join(target, definition.relativePath);
+  const legacy = bootstrap.replace(/ # renovate: workflow=v\d+\.\d+\.\d+/u, '');
 
-  await writeFile(
-    workflowPath,
+  const invalidReferences = [
     bootstrap.replace(/changeset\.yml@[0-9a-f]{40}/u, 'changeset.yml@main'),
-  );
-  expect(definition.render?.(target)).rejects.toThrow(
-    'Expected exactly one immutable Renovate digest in the target workflow.',
-  );
+    `${bootstrap}    uses: ankhorage/renovate/.github/workflows/changeset.yml@${PRESERVED_RENOVATE_DIGEST} # renovate: workflow=v0.3.17\n`,
+    `${bootstrap}${legacy}`,
+    `${bootstrap}    uses: ankhorage/renovate/.github/workflows/changeset.yml@main\n`,
+    bootstrap.replace(/workflow=v(?=\d+\.\d+\.\d+)/u, 'workflow='),
+  ];
 
-  await writeFile(
-    workflowPath,
-    `${bootstrap}    uses: ankhorage/renovate/.github/workflows/changeset.yml@${PRESERVED_RENOVATE_DIGEST}\n`,
-  );
-  expect(definition.render?.(target)).rejects.toThrow(
-    'Expected exactly one immutable Renovate digest in the target workflow.',
-  );
+  for (const reference of invalidReferences) {
+    await writeFile(workflowPath, reference);
+    expect(definition.render?.(target)).rejects.toThrow(
+      'Expected exactly one immutable Renovate workflow release in the target workflow.',
+    );
+  }
 });
 
 function getRenovateWorkflowDefinition() {

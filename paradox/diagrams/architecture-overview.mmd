@@ -1,5 +1,5 @@
 graph TD
-  package__ankhorage_devtools["@ankhorage/devtools"]
+  package__ankhorage_devtools["Ankhorage Devtools"]
   entrypoint_src_apmRelease_ts["src/apmRelease.ts"]
   package__ankhorage_devtools --> entrypoint_src_apmRelease_ts
   entrypoint_src_cli_index_ts["src/cli/index.ts"]
@@ -13,12 +13,17 @@ graph TD
   module_src_apmRelease_ts["src/apmRelease.ts"]
   module_src_capabilities_index_ts["src/capabilities/index.ts"]
   package__ankhorage_devtools -.-> module_src_capabilities_index_ts
+  module_src_ci_impact_ts["src/ci-impact.ts"]
+  package__ankhorage_devtools -.-> module_src_ci_impact_ts
   module_src_cli_bin_apm_release_ts["src/cli/bin/apm-release.ts"]
   package__ankhorage_devtools -.-> module_src_cli_bin_apm_release_ts
   module_src_cli_bin_apm_release_ts --> module_src_cli_commands_apm_runApmReleaseCommandAsync_ts
   module_src_cli_bin_changeset_ts["src/cli/bin/changeset.ts"]
   package__ankhorage_devtools -.-> module_src_cli_bin_changeset_ts
-  module_src_cli_bin_changeset_ts --> module_src_cli_runStandaloneTool_ts
+  module_src_cli_bin_changeset_ts --> module_src_cli_runChangesetAsync_ts
+  module_src_cli_bin_ci_impact_ts["src/cli/bin/ci-impact.ts"]
+  package__ankhorage_devtools -.-> module_src_cli_bin_ci_impact_ts
+  module_src_cli_bin_ci_impact_ts --> module_src_ci_impact_ts
   module_src_cli_bin_eslint_ts["src/cli/bin/eslint.ts"]
   package__ankhorage_devtools -.-> module_src_cli_bin_eslint_ts
   module_src_cli_bin_eslint_ts --> module_src_cli_runStandaloneTool_ts
@@ -50,6 +55,59 @@ graph TD
   package__ankhorage_devtools -.-> module_src_cli_commands_apm_validate_ts
   module_src_cli_commands_apm_validate_ts --> module_src_cli_commands_apm_runApmReleaseCommandAsync_ts
   module_src_cli_commands_apm_validate_ts --> module_src_types_provider_command_ts
+  module_src_cli_commands_init_ts["src/cli/commands/init.ts"]
+  package__ankhorage_devtools -.-> module_src_cli_commands_init_ts
+  module_src_cli_commands_init_ts --> module_src_cli_commands_ts
+  module_src_cli_commands_init_ts --> module_src_cli_commands_init_applyFreshBootstrapDefaults_ts
+  module_src_cli_commands_init_ts --> module_src_cli_commands_init_collectBootstrapInputsAsync_ts
+  module_src_cli_commands_init_ts --> module_src_cli_commands_init_createBootstrapManifest_ts
+  module_src_cli_commands_init_ts --> module_src_cli_commands_init_materializeBootstrapApplicationAsync_ts
+  module_src_cli_commands_init_ts --> module_src_cli_commands_init_renderInitHelp_ts
+  module_src_cli_commands_init_ts --> module_src_cli_commands_init_resolveApplicationBootstrap_ts
+  module_src_cli_commands_init_ts --> module_src_cli_runRepositoryCommand_ts
+  module_src_cli_commands_init_ts --> module_src_features_managed_files_managedFiles_ts
+  module_src_cli_commands_init_ts --> module_src_features_repository_bootstrap_bootstrapFiles_ts
+  module_src_cli_commands_init_ts --> module_src_features_repository_bootstrap_initializeBootstrapChangesetsAsync_ts
+  module_src_cli_commands_init_ts --> module_src_features_repository_bootstrap_planBootstrapManifest_ts
+  module_src_cli_commands_init_ts --> module_src_features_repository_bootstrap_publishBootstrapRepositoryAsync_ts
+  module_src_cli_commands_init_ts --> module_src_features_repository_bootstrap_resolveBootstrapReleaseProfile_ts
+  module_src_cli_commands_init_ts --> module_src_features_repository_bootstrap_runBootstrapScriptsAsync_ts
+  module_src_cli_commands_init_ts --> module_src_features_repository_metadata_application_runRepositoryMetadataCommandAsync_ts
+  module_src_cli_commands_init_ts --> module_src_tools_package_index_ts
+  module_src_cli_commands_init_ts --> module_src_tools_package_readPackageManifestAsync_ts
+  module_src_cli_commands_init_ts --> module_src_types_provider_command_ts
+  module_src_cli_commands_init_applyFreshBootstrapDefaults_ts["src/cli/commands/init/applyFreshBootstrapDefaults.ts"]
+  package__ankhorage_devtools -.-> module_src_cli_commands_init_applyFreshBootstrapDefaults_ts
+  module_src_cli_commands_init_applyFreshBootstrapDefaults_ts --> module_src_cli_commands_init_createBootstrapManifest_ts
+  module_src_cli_commands_init_applyFreshBootstrapDefaults_ts --> module_src_cli_commands_init_validateBootstrapPackageName_ts
+  module_src_cli_commands_init_bootstrapPrompts_ts["src/cli/commands/init/bootstrapPrompts.ts"]
+  package__ankhorage_devtools -.-> module_src_cli_commands_init_bootstrapPrompts_ts
+  module_src_cli_commands_init_collectBootstrapInputsAsync_ts["src/cli/commands/init/collectBootstrapInputsAsync.ts"]
+  package__ankhorage_devtools -.-> module_src_cli_commands_init_collectBootstrapInputsAsync_ts
+  module_src_cli_commands_init_collectBootstrapInputsAsync_ts --> module_src_cli_commands_init_bootstrapPrompts_ts
+  module_src_cli_commands_init_collectBootstrapInputsAsync_ts --> module_src_cli_commands_init_resolveApplicationBootstrap_ts
+  module_src_cli_commands_init_collectBootstrapInputsAsync_ts --> module_src_cli_commands_init_validateBootstrapPackageName_ts
+  module_src_cli_commands_init_collectBootstrapInputsAsync_ts --> module_src_constants_repositoryMetadataKinds_ts
+  module_src_cli_commands_init_collectBootstrapInputsAsync_ts --> module_src_features_repository_bootstrap_materializeApplicationStarterAsync_ts
+  module_src_cli_commands_init_createBootstrapManifest_ts["src/cli/commands/init/createBootstrapManifest.ts"]
+  package__ankhorage_devtools -.-> module_src_cli_commands_init_createBootstrapManifest_ts
+  module_src_cli_commands_init_createBootstrapManifest_ts --> module_src_features_repository_bootstrap_renderBootstrapLicense_ts
+  module_src_cli_commands_init_materializeBootstrapApplicationAsync_ts["src/cli/commands/init/materializeBootstrapApplicationAsync.ts"]
+  package__ankhorage_devtools -.-> module_src_cli_commands_init_materializeBootstrapApplicationAsync_ts
+  module_src_cli_commands_init_materializeBootstrapApplicationAsync_ts --> module_src_cli_commands_init_resolveApplicationBootstrap_ts
+  module_src_cli_commands_init_materializeBootstrapApplicationAsync_ts --> module_src_features_repository_bootstrap_materializeApplicationStarterAsync_ts
+  module_src_cli_commands_init_materializeBootstrapApplicationAsync_ts --> module_src_tools_package_readPackageManifestAsync_ts
+  module_src_cli_commands_init_renderInitHelp_ts["src/cli/commands/init/renderInitHelp.ts"]
+  package__ankhorage_devtools -.-> module_src_cli_commands_init_renderInitHelp_ts
+  module_src_cli_commands_init_resolveApplicationBootstrap_ts["src/cli/commands/init/resolveApplicationBootstrap.ts"]
+  package__ankhorage_devtools -.-> module_src_cli_commands_init_resolveApplicationBootstrap_ts
+  module_src_cli_commands_init_resolveApplicationBootstrap_ts --> module_src_features_repository_bootstrap_materializeApplicationStarterAsync_ts
+  module_src_cli_commands_init_validateBootstrapPackageName_ts["src/cli/commands/init/validateBootstrapPackageName.ts"]
+  package__ankhorage_devtools -.-> module_src_cli_commands_init_validateBootstrapPackageName_ts
+  module_src_cli_commands_metadata_runMetadataCommandAsync_ts["src/cli/commands/metadata/runMetadataCommandAsync.ts"]
+  package__ankhorage_devtools -.-> module_src_cli_commands_metadata_runMetadataCommandAsync_ts
+  module_src_cli_commands_metadata_runMetadataCommandAsync_ts --> module_src_features_repository_metadata_application_runRepositoryMetadataCommandAsync_ts
+  module_src_cli_commands_metadata_runMetadataCommandAsync_ts --> module_src_types_provider_command_ts
   module_src_cli_commands_structure_build_ts["src/cli/commands/structure/build.ts"]
   package__ankhorage_devtools -.-> module_src_cli_commands_structure_build_ts
   module_src_cli_commands_structure_build_ts --> module_src_cli_commands_structure_runStructureGenerationCommandAsync_ts
@@ -65,6 +123,10 @@ graph TD
   module_src_cli_index_ts --> module_src_capabilities_index_ts
   module_src_cli_index_ts --> module_src_cli_commands_ts
   module_src_cli_index_ts --> module_src_cli_runProviderCommand_ts
+  module_src_cli_runChangesetAsync_ts["src/cli/runChangesetAsync.ts"]
+  package__ankhorage_devtools -.-> module_src_cli_runChangesetAsync_ts
+  module_src_cli_runChangesetAsync_ts --> module_src_cli_commands_ts
+  module_src_cli_runChangesetAsync_ts --> module_src_cli_runExternalTool_ts
   module_src_cli_runExternalTool_ts["src/cli/runExternalTool.ts"]
   package__ankhorage_devtools -.-> module_src_cli_runExternalTool_ts
   module_src_cli_runExternalTool_ts --> module_src_cli_commands_ts
@@ -73,6 +135,8 @@ graph TD
   module_src_cli_runProviderCommand_ts --> module_src_cli_commands_ts
   module_src_cli_runProviderCommand_ts --> module_src_cli_commands_apm_sync_ts
   module_src_cli_runProviderCommand_ts --> module_src_cli_commands_apm_validate_ts
+  module_src_cli_runProviderCommand_ts --> module_src_cli_commands_init_ts
+  module_src_cli_runProviderCommand_ts --> module_src_cli_commands_metadata_runMetadataCommandAsync_ts
   module_src_cli_runProviderCommand_ts --> module_src_cli_commands_structure_build_ts
   module_src_cli_runProviderCommand_ts --> module_src_cli_commands_structure_check_ts
   module_src_cli_runProviderCommand_ts --> module_src_cli_runExternalTool_ts
@@ -81,17 +145,21 @@ graph TD
   module_src_cli_runRepositoryCommand_ts["src/cli/runRepositoryCommand.ts"]
   package__ankhorage_devtools -.-> module_src_cli_runRepositoryCommand_ts
   module_src_cli_runRepositoryCommand_ts --> module_src_cli_commands_ts
+  module_src_cli_runRepositoryCommand_ts --> module_src_features_build_targets_application_resolveBuildTargetManagedFilesAsync_ts
   module_src_cli_runRepositoryCommand_ts --> module_src_features_managed_files_managedFiles_ts
+  module_src_cli_runRepositoryCommand_ts --> module_src_features_repository_bootstrap_bootstrapFiles_ts
   module_src_cli_runRepositoryCommand_ts --> module_src_tools_agents_index_ts
   module_src_cli_runRepositoryCommand_ts --> module_src_tools_eslint_managed_ts
   module_src_cli_runRepositoryCommand_ts --> module_src_tools_gitignore_index_ts
   module_src_cli_runRepositoryCommand_ts --> module_src_tools_knip_managed_ts
   module_src_cli_runRepositoryCommand_ts --> module_src_tools_package_index_ts
+  module_src_cli_runRepositoryCommand_ts --> module_src_tools_package_inspectMissingPackageScriptsAsync_ts
   module_src_cli_runRepositoryCommand_ts --> module_src_tools_package_syncBunDependencies_ts
   module_src_cli_runRepositoryCommand_ts --> module_src_tools_prettier_managed_ts
   module_src_cli_runRepositoryCommand_ts --> module_src_tools_skills_managed_ts
   module_src_cli_runRepositoryCommand_ts --> module_src_tools_vscode_index_ts
   module_src_cli_runRepositoryCommand_ts --> module_src_tools_workflows_index_ts
+  module_src_cli_runRepositoryCommand_ts --> module_src_tools_workflows_synchronizeReleaseTokenPermissionsAsync_ts
   module_src_cli_runRepositoryCommand_ts --> module_src_types_provider_command_ts
   module_src_cli_runStandaloneTool_ts["src/cli/runStandaloneTool.ts"]
   package__ankhorage_devtools -.-> module_src_cli_runStandaloneTool_ts
@@ -99,6 +167,8 @@ graph TD
   module_src_cli_runStandaloneTool_ts --> module_src_cli_runExternalTool_ts
   module_src_constants_eslint_ts["src/constants/eslint.ts"]
   package__ankhorage_devtools -.-> module_src_constants_eslint_ts
+  module_src_constants_repositoryMetadataKinds_ts["src/constants/repositoryMetadataKinds.ts"]
+  package__ankhorage_devtools -.-> module_src_constants_repositoryMetadataKinds_ts
   module_src_features_apm_release_validation_adapters_outbound_createApmReleaseDescriptorPort_ts["src/features/apm-release-validation/adapters/outbound/createApmReleaseDescriptorPort.ts"]
   package__ankhorage_devtools -.-> module_src_features_apm_release_validation_adapters_outbound_createApmReleaseDescriptorPort_ts
   module_src_features_apm_release_validation_adapters_outbound_createApmReleaseDescriptorPort_ts --> module_src_features_apm_release_validation_adapters_outbound_readApmReleaseManifestAsync_ts
@@ -136,8 +206,55 @@ graph TD
   module_src_features_apm_release_validation_composition_validatePackedApmReleaseAsync_ts --> module_src_types_apm_release_validation_ts
   module_src_features_apm_release_validation_utils_readApmReleaseMetadata_ts["src/features/apm-release-validation/utils/readApmReleaseMetadata.ts"]
   package__ankhorage_devtools -.-> module_src_features_apm_release_validation_utils_readApmReleaseMetadata_ts
+  module_src_features_build_targets_application_resolveBuildTargetManagedFilesAsync_ts["src/features/build-targets/application/resolveBuildTargetManagedFilesAsync.ts"]
+  package__ankhorage_devtools -.-> module_src_features_build_targets_application_resolveBuildTargetManagedFilesAsync_ts
+  module_src_features_build_targets_application_resolveBuildTargetManagedFilesAsync_ts --> module_src_features_managed_files_managedFiles_ts
+  module_src_features_build_targets_application_resolveBuildTargetManagedFilesAsync_ts --> module_src_features_repository_metadata_application_readRepositoryMetadataFactAsync_ts
+  module_src_features_build_targets_application_resolveBuildTargetManagedFilesAsync_ts --> module_src_tools_prettier_formatJsonAsync_ts
+  module_src_features_ci_impact_ciImpact_ts["src/features/ci-impact/ciImpact.ts"]
+  package__ankhorage_devtools -.-> module_src_features_ci_impact_ciImpact_ts
+  module_src_features_ci_impact_ciImpact_ts --> module_src_features_ci_impact_ciImpactGitHub_ts
+  module_src_features_ci_impact_ciImpactGitHub_ts["src/features/ci-impact/ciImpactGitHub.ts"]
+  package__ankhorage_devtools -.-> module_src_features_ci_impact_ciImpactGitHub_ts
+  module_src_features_ci_impact_ciImpactGitHub_ts --> module_src_features_ci_impact_ciImpact_ts
   module_src_features_managed_files_managedFiles_ts["src/features/managed-files/managedFiles.ts"]
   package__ankhorage_devtools -.-> module_src_features_managed_files_managedFiles_ts
+  module_src_features_repository_bootstrap_bootstrapFiles_ts["src/features/repository-bootstrap/bootstrapFiles.ts"]
+  package__ankhorage_devtools -.-> module_src_features_repository_bootstrap_bootstrapFiles_ts
+  module_src_features_repository_bootstrap_bootstrapFiles_ts --> module_src_features_managed_files_managedFiles_ts
+  module_src_features_repository_bootstrap_initializeBootstrapChangesetsAsync_ts["src/features/repository-bootstrap/initializeBootstrapChangesetsAsync.ts"]
+  package__ankhorage_devtools -.-> module_src_features_repository_bootstrap_initializeBootstrapChangesetsAsync_ts
+  module_src_features_repository_bootstrap_initializeBootstrapChangesetsAsync_ts --> module_src_features_managed_files_managedFiles_ts
+  module_src_features_repository_bootstrap_materializeApplicationStarterAsync_ts["src/features/repository-bootstrap/materializeApplicationStarterAsync.ts"]
+  package__ankhorage_devtools -.-> module_src_features_repository_bootstrap_materializeApplicationStarterAsync_ts
+  module_src_features_repository_bootstrap_planBootstrapManifest_ts["src/features/repository-bootstrap/planBootstrapManifest.ts"]
+  package__ankhorage_devtools -.-> module_src_features_repository_bootstrap_planBootstrapManifest_ts
+  module_src_features_repository_bootstrap_publishBootstrapRepositoryAsync_ts["src/features/repository-bootstrap/publishBootstrapRepositoryAsync.ts"]
+  package__ankhorage_devtools -.-> module_src_features_repository_bootstrap_publishBootstrapRepositoryAsync_ts
+  module_src_features_repository_bootstrap_publishBootstrapRepositoryAsync_ts --> module_src_features_build_targets_application_resolveBuildTargetManagedFilesAsync_ts
+  module_src_features_repository_bootstrap_publishBootstrapRepositoryAsync_ts --> module_src_features_repository_bootstrap_bootstrapFiles_ts
+  module_src_features_repository_bootstrap_publishBootstrapRepositoryAsync_ts --> module_src_tools_agents_index_ts
+  module_src_features_repository_bootstrap_publishBootstrapRepositoryAsync_ts --> module_src_tools_eslint_managed_ts
+  module_src_features_repository_bootstrap_publishBootstrapRepositoryAsync_ts --> module_src_tools_gitignore_index_ts
+  module_src_features_repository_bootstrap_publishBootstrapRepositoryAsync_ts --> module_src_tools_knip_managed_ts
+  module_src_features_repository_bootstrap_publishBootstrapRepositoryAsync_ts --> module_src_tools_package_index_ts
+  module_src_features_repository_bootstrap_publishBootstrapRepositoryAsync_ts --> module_src_tools_prettier_managed_ts
+  module_src_features_repository_bootstrap_publishBootstrapRepositoryAsync_ts --> module_src_tools_skills_managed_ts
+  module_src_features_repository_bootstrap_publishBootstrapRepositoryAsync_ts --> module_src_tools_vscode_index_ts
+  module_src_features_repository_bootstrap_publishBootstrapRepositoryAsync_ts --> module_src_tools_workflows_index_ts
+  module_src_features_repository_bootstrap_renderBootstrapLicense_ts["src/features/repository-bootstrap/renderBootstrapLicense.ts"]
+  package__ankhorage_devtools -.-> module_src_features_repository_bootstrap_renderBootstrapLicense_ts
+  module_src_features_repository_bootstrap_resolveBootstrapReleaseProfile_ts["src/features/repository-bootstrap/resolveBootstrapReleaseProfile.ts"]
+  package__ankhorage_devtools -.-> module_src_features_repository_bootstrap_resolveBootstrapReleaseProfile_ts
+  module_src_features_repository_bootstrap_runBootstrapScriptsAsync_ts["src/features/repository-bootstrap/runBootstrapScriptsAsync.ts"]
+  package__ankhorage_devtools -.-> module_src_features_repository_bootstrap_runBootstrapScriptsAsync_ts
+  module_src_features_repository_bootstrap_runBootstrapScriptsAsync_ts --> module_src_tools_workflows_readCurrentDoctorVersion_ts
+  module_src_features_repository_metadata_application_readRepositoryMetadataFactAsync_ts["src/features/repository-metadata/application/readRepositoryMetadataFactAsync.ts"]
+  package__ankhorage_devtools -.-> module_src_features_repository_metadata_application_readRepositoryMetadataFactAsync_ts
+  module_src_features_repository_metadata_application_runRepositoryMetadataCommandAsync_ts["src/features/repository-metadata/application/runRepositoryMetadataCommandAsync.ts"]
+  package__ankhorage_devtools -.-> module_src_features_repository_metadata_application_runRepositoryMetadataCommandAsync_ts
+  module_src_features_repository_metadata_application_runRepositoryMetadataCommandAsync_ts --> module_src_features_repository_metadata_application_readRepositoryMetadataFactAsync_ts
+  module_src_features_repository_metadata_application_runRepositoryMetadataCommandAsync_ts --> module_src_types_provider_command_ts
   module_src_features_structure_descriptor_generation_adapters_outbound_createStructureGenerationWorkspacePort_ts["src/features/structure-descriptor-generation/adapters/outbound/createStructureGenerationWorkspacePort.ts"]
   package__ankhorage_devtools -.-> module_src_features_structure_descriptor_generation_adapters_outbound_createStructureGenerationWorkspacePort_ts
   module_src_features_structure_descriptor_generation_adapters_outbound_createStructureGenerationWorkspacePort_ts --> module_src_features_structure_descriptor_generation_adapters_outbound_generateStructureArtifactFromTypescriptAsync_ts
@@ -184,11 +301,18 @@ graph TD
   package__ankhorage_devtools -.-> module_src_policy_applyBunRuntimePolicy_ts
   module_src_policy_renderBunPolicyDocumentation_ts["src/policy/renderBunPolicyDocumentation.ts"]
   package__ankhorage_devtools -.-> module_src_policy_renderBunPolicyDocumentation_ts
-  module_src_policy_resolvePkgvizAuditPolicyAsync_ts["src/policy/resolvePkgvizAuditPolicyAsync.ts"]
-  package__ankhorage_devtools -.-> module_src_policy_resolvePkgvizAuditPolicyAsync_ts
+  module_src_policy_resolveAtlasAuditPolicyAsync_ts["src/policy/resolveAtlasAuditPolicyAsync.ts"]
+  package__ankhorage_devtools -.-> module_src_policy_resolveAtlasAuditPolicyAsync_ts
   module_src_tools_agents_index_ts["src/tools/agents/index.ts"]
   package__ankhorage_devtools -.-> module_src_tools_agents_index_ts
   module_src_tools_agents_index_ts --> module_src_features_managed_files_managedFiles_ts
+  module_src_tools_agents_index_ts --> module_src_tools_agents_renderAgentGovernanceProtection_ts
+  module_src_tools_agents_index_ts --> module_src_tools_agents_renderRepositorySectionsAsync_ts
+  module_src_tools_agents_renderAgentGovernanceProtection_ts["src/tools/agents/renderAgentGovernanceProtection.ts"]
+  package__ankhorage_devtools -.-> module_src_tools_agents_renderAgentGovernanceProtection_ts
+  module_src_tools_agents_renderRepositorySectionsAsync_ts["src/tools/agents/renderRepositorySectionsAsync.ts"]
+  package__ankhorage_devtools -.-> module_src_tools_agents_renderRepositorySectionsAsync_ts
+  module_src_tools_agents_renderRepositorySectionsAsync_ts --> module_src_features_repository_metadata_application_readRepositoryMetadataFactAsync_ts
   module_src_tools_eslint_index_ts["src/tools/eslint/index.ts"]
   module_src_tools_eslint_index_ts --> module_src_tools_eslint_resolveEslintProfile_ts
   module_src_tools_eslint_index_ts --> module_src_tools_eslint_types_ts
@@ -217,22 +341,41 @@ graph TD
   module_src_tools_knip_managed_ts["src/tools/knip/managed.ts"]
   package__ankhorage_devtools -.-> module_src_tools_knip_managed_ts
   module_src_tools_knip_managed_ts --> module_src_features_managed_files_managedFiles_ts
+  module_src_tools_package_assertToolchainVersions_ts["src/tools/package/assertToolchainVersions.ts"]
+  package__ankhorage_devtools -.-> module_src_tools_package_assertToolchainVersions_ts
   module_src_tools_package_index_ts["src/tools/package/index.ts"]
   package__ankhorage_devtools -.-> module_src_tools_package_index_ts
   module_src_tools_package_index_ts --> module_src_features_managed_files_managedFiles_ts
   module_src_tools_package_index_ts --> module_src_policy_applyBunRuntimePolicy_ts
+  module_src_tools_package_index_ts --> module_src_tools_package_assertToolchainVersions_ts
   module_src_tools_package_index_ts --> module_src_tools_package_isCompatibleDevtoolsRange_ts
+  module_src_tools_package_index_ts --> module_src_tools_package_isPublicPublishingPackage_ts
+  module_src_tools_package_index_ts --> module_src_tools_package_readPackageManifestAsync_ts
   module_src_tools_package_index_ts --> module_src_tools_package_resolvePackageCapabilitiesAsync_ts
+  module_src_tools_package_index_ts --> module_src_tools_package_standaloneTypeScriptScripts_ts
+  module_src_tools_package_inspectMissingPackageScriptsAsync_ts["src/tools/package/inspectMissingPackageScriptsAsync.ts"]
+  package__ankhorage_devtools -.-> module_src_tools_package_inspectMissingPackageScriptsAsync_ts
+  module_src_tools_package_inspectMissingPackageScriptsAsync_ts --> module_src_features_managed_files_managedFiles_ts
+  module_src_tools_package_inspectMissingPackageScriptsAsync_ts --> module_src_tools_package_isPublicPublishingPackage_ts
+  module_src_tools_package_inspectMissingPackageScriptsAsync_ts --> module_src_tools_package_readPackageManifestAsync_ts
   module_src_tools_package_isCompatibleDevtoolsRange_ts["src/tools/package/isCompatibleDevtoolsRange.ts"]
   package__ankhorage_devtools -.-> module_src_tools_package_isCompatibleDevtoolsRange_ts
+  module_src_tools_package_isPublicPublishingPackage_ts["src/tools/package/isPublicPublishingPackage.ts"]
+  package__ankhorage_devtools -.-> module_src_tools_package_isPublicPublishingPackage_ts
+  module_src_tools_package_readPackageManifestAsync_ts["src/tools/package/readPackageManifestAsync.ts"]
+  package__ankhorage_devtools -.-> module_src_tools_package_readPackageManifestAsync_ts
   module_src_tools_package_refreshAnkhorageBunResolutionsAsync_ts["src/tools/package/refreshAnkhorageBunResolutionsAsync.ts"]
   package__ankhorage_devtools -.-> module_src_tools_package_refreshAnkhorageBunResolutionsAsync_ts
   module_src_tools_package_resolvePackageCapabilitiesAsync_ts["src/tools/package/resolvePackageCapabilitiesAsync.ts"]
   package__ankhorage_devtools -.-> module_src_tools_package_resolvePackageCapabilitiesAsync_ts
+  module_src_tools_package_standaloneTypeScriptScripts_ts["src/tools/package/standaloneTypeScriptScripts.ts"]
+  package__ankhorage_devtools -.-> module_src_tools_package_standaloneTypeScriptScripts_ts
   module_src_tools_package_syncBunDependencies_ts["src/tools/package/syncBunDependencies.ts"]
   package__ankhorage_devtools -.-> module_src_tools_package_syncBunDependencies_ts
   module_src_tools_package_syncBunDependencies_ts --> module_src_features_managed_files_managedFiles_ts
   module_src_tools_package_syncBunDependencies_ts --> module_src_tools_package_refreshAnkhorageBunResolutionsAsync_ts
+  module_src_tools_prettier_formatJsonAsync_ts["src/tools/prettier/formatJsonAsync.ts"]
+  package__ankhorage_devtools -.-> module_src_tools_prettier_formatJsonAsync_ts
   module_src_tools_prettier_formatYamlAsync_ts["src/tools/prettier/formatYamlAsync.ts"]
   package__ankhorage_devtools -.-> module_src_tools_prettier_formatYamlAsync_ts
   module_src_tools_prettier_managed_ts["src/tools/prettier/managed.ts"]
@@ -254,18 +397,31 @@ graph TD
   module_src_tools_vscode_index_ts["src/tools/vscode/index.ts"]
   package__ankhorage_devtools -.-> module_src_tools_vscode_index_ts
   module_src_tools_vscode_index_ts --> module_src_features_managed_files_managedFiles_ts
+  module_src_tools_vscode_index_ts --> module_src_tools_vscode_renderLaunchConfigAsync_ts
+  module_src_tools_vscode_renderLaunchConfigAsync_ts["src/tools/vscode/renderLaunchConfigAsync.ts"]
+  package__ankhorage_devtools -.-> module_src_tools_vscode_renderLaunchConfigAsync_ts
+  module_src_tools_workflows_createCiImpactRunnerDefinition_ts["src/tools/workflows/createCiImpactRunnerDefinition.ts"]
+  package__ankhorage_devtools -.-> module_src_tools_workflows_createCiImpactRunnerDefinition_ts
+  module_src_tools_workflows_createCiImpactRunnerDefinition_ts --> module_src_features_managed_files_managedFiles_ts
+  module_src_tools_workflows_files_ci_impact_ts["src/tools/workflows/files/ci-impact.ts"]
+  package__ankhorage_devtools -.-> module_src_tools_workflows_files_ci_impact_ts
+  module_src_tools_workflows_files_ci_impact_ts --> module_src_ci_impact_ts
   module_src_tools_workflows_index_ts["src/tools/workflows/index.ts"]
   package__ankhorage_devtools -.-> module_src_tools_workflows_index_ts
   module_src_tools_workflows_index_ts --> module_src_features_apm_release_validation_adapters_outbound_resolveApmReleaseCommandAsync_ts
   module_src_tools_workflows_index_ts --> module_src_features_managed_files_managedFiles_ts
   module_src_tools_workflows_index_ts --> module_src_features_structure_descriptor_generation_adapters_outbound_resolveStructureReleaseCommandAsync_ts
-  module_src_tools_workflows_index_ts --> module_src_policy_resolvePkgvizAuditPolicyAsync_ts
+  module_src_tools_workflows_index_ts --> module_src_policy_resolveAtlasAuditPolicyAsync_ts
+  module_src_tools_workflows_index_ts --> module_src_tools_workflows_createCiImpactRunnerDefinition_ts
   module_src_tools_workflows_index_ts --> module_src_tools_workflows_readCurrentDoctorVersion_ts
+  module_src_tools_workflows_index_ts --> module_src_tools_workflows_readGitHubArtifactReleaseDescriptorAsync_ts
   module_src_tools_workflows_index_ts --> module_src_tools_workflows_renderRenovateConfigAsync_ts
   module_src_tools_workflows_index_ts --> module_src_tools_workflows_renderRenovateWorkflowAsync_ts
   module_src_tools_workflows_index_ts --> module_src_tools_workflows_renderWorkflowAsync_ts
   module_src_tools_workflows_readCurrentDoctorVersion_ts["src/tools/workflows/readCurrentDoctorVersion.ts"]
   package__ankhorage_devtools -.-> module_src_tools_workflows_readCurrentDoctorVersion_ts
+  module_src_tools_workflows_readGitHubArtifactReleaseDescriptorAsync_ts["src/tools/workflows/readGitHubArtifactReleaseDescriptorAsync.ts"]
+  package__ankhorage_devtools -.-> module_src_tools_workflows_readGitHubArtifactReleaseDescriptorAsync_ts
   module_src_tools_workflows_renderRenovateConfigAsync_ts["src/tools/workflows/renderRenovateConfigAsync.ts"]
   package__ankhorage_devtools -.-> module_src_tools_workflows_renderRenovateConfigAsync_ts
   module_src_tools_workflows_renderRenovateWorkflowAsync_ts["src/tools/workflows/renderRenovateWorkflowAsync.ts"]
@@ -274,6 +430,8 @@ graph TD
   module_src_tools_workflows_renderWorkflowAsync_ts["src/tools/workflows/renderWorkflowAsync.ts"]
   package__ankhorage_devtools -.-> module_src_tools_workflows_renderWorkflowAsync_ts
   module_src_tools_workflows_renderWorkflowAsync_ts --> module_src_tools_prettier_formatYamlAsync_ts
+  module_src_tools_workflows_synchronizeReleaseTokenPermissionsAsync_ts["src/tools/workflows/synchronizeReleaseTokenPermissionsAsync.ts"]
+  package__ankhorage_devtools -.-> module_src_tools_workflows_synchronizeReleaseTokenPermissionsAsync_ts
   module_src_types_apm_release_validation_ts["src/types/apm-release-validation.ts"]
   package__ankhorage_devtools -.-> module_src_types_apm_release_validation_ts
   module_src_types_provider_command_ts["src/types/provider-command.ts"]

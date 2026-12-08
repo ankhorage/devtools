@@ -1,5 +1,751 @@
 # Changelog
 
+## 2.16.4
+
+### Patch Changes
+
+- 1ce951b: Update Devtools-owned dependencies: `@ankhorage/templates`.
+
+## 2.16.3
+
+### Patch Changes
+
+- 30b5ba4: Update Devtools-owned dependencies: `typescript-eslint`.
+
+## 2.16.2
+
+### Patch Changes
+
+- de4d1d4: Update Devtools-owned dependencies: `@ankhorage/templates`.
+
+## 2.16.1
+
+### Patch Changes
+
+- 7503d25: Update Devtools-owned dependencies: `@ankhorage/templates`.
+
+## 2.16.0
+
+### Minor Changes
+
+- 5b40c75: Complete the `ankh devtools init` wizard: native `prompts` selection, package name validation, a single description, an independent `--project-type` (application or package) and canonical repository kind selection, `--help`, and library bootstrap defaults (`sideEffects: false`, canonical Node engines, `types`-first exports).
+
+## 2.15.4
+
+### Patch Changes
+
+- d1fe823: Update Devtools-owned dependencies: `@next/eslint-plugin-next`.
+
+## 2.15.3
+
+### Patch Changes
+
+- 24a408e: Update Devtools-owned dependencies: `@ankhorage/projects`.
+
+## 2.15.2
+
+### Patch Changes
+
+- 58f702e: Update Devtools-owned dependencies: `@ankhorage/templates`.
+
+## 2.15.1
+
+### Patch Changes
+
+- c1177dd: Update Devtools-owned dependencies: `@ankhorage/templates`.
+
+## 2.15.0
+
+### Minor Changes
+
+- 1b023d0: Add released Universal Expo ZORA and plain-Expo bootstrap selection, including Infra-owned validated configuration materialization, exact provider package identities, and initial-publication inventory.
+
+## 2.14.11
+
+### Patch Changes
+
+- cf863c3: Update Devtools-owned dependencies: `@ankhorage/repository`.
+
+## 2.14.10
+
+### Patch Changes
+
+- 62fde9b: Preserve authored TypeScript configuration ownership during repository synchronization.
+
+## 2.14.9
+
+### Patch Changes
+
+- cea5dd0: Update Devtools-owned dependencies: `knip`.
+
+## 2.14.8
+
+### Patch Changes
+
+- 930a322: Update Devtools-owned dependencies: `@ankhorage/contracts`.
+
+## 2.14.7
+
+### Patch Changes
+
+- aa8eade: Protect managed agent governance from unauthorized self-modification.
+
+## 2.14.6
+
+### Patch Changes
+
+- 7dcf9be: Constrain managed agent scope and validation policy, and require explicit ZORA Designer invocation.
+
+## 2.14.5
+
+### Patch Changes
+
+- c5bcfc2: Update Devtools-owned dependencies: `knip`.
+
+## 2.14.4
+
+### Patch Changes
+
+- 4475444: Update Devtools-owned dependencies: `@ankhorage/contracts`, `@ankhorage/doctor`, `@ankhorage/repository`.
+
+## 2.14.3
+
+### Patch Changes
+
+- 437b6cd: Update Devtools-owned dependencies: `@ankhorage/contracts`.
+
+## 2.14.2
+
+### Patch Changes
+
+- fbaccb9: Update Devtools-owned dependencies: `@ankhorage/repository`.
+
+## 2.14.1
+
+### Patch Changes
+
+- f8a5e31: Resolve ZORA designer tone pairs from the canonical Color Theory owner.
+
+## 2.14.0
+
+### Minor Changes
+
+- 7eb790b: Add an interactive terminal wizard for standalone project bootstrap planning.
+
+## 2.13.5
+
+### Patch Changes
+
+- 564ccb3: Register managed tool configuration and script-built canonical Worker files as Knip entrypoints.
+
+## 2.13.4
+
+### Patch Changes
+
+- a911695: Support opt-in native initial Git publication after standalone bootstrap validation.
+
+## 2.13.3
+
+### Patch Changes
+
+- 0ea5287: Update Devtools-owned dependencies: `@ankhorage/doctor`, `@ankhorage/repository`.
+
+## 2.13.2
+
+### Patch Changes
+
+- 933aa27: Update Devtools-owned dependencies: `@ankhorage/contracts`.
+
+## 2.13.1
+
+### Patch Changes
+
+- b074257: Update Devtools-owned dependencies: `@ankhorage/repository`.
+
+## 2.13.0
+
+### Minor Changes
+
+- 0518bab: Initialize standalone TypeScript packages with explicit npm publication profiles, independent GitHub visibility, metadata, and license inputs.
+
+## 2.12.23
+
+### Patch Changes
+
+- 4ad992a: Update Devtools-owned dependencies: `knip`.
+
+## 2.12.22
+
+### Patch Changes
+
+- cbaa185: Update Devtools-owned dependencies: `knip`, `prettier`.
+
+## 2.12.21
+
+### Patch Changes
+
+- d5201df: Update Devtools-owned dependencies: `@next/eslint-plugin-next`.
+
+## 2.12.20
+
+### Patch Changes
+
+- 265108c: Converge release package metadata after compatible Devtools dependency refreshes before validating it.
+
+## 2.12.19
+
+### Patch Changes
+
+- 0742945: Update Devtools-owned dependencies: `@ankhorage/contracts`.
+
+## 2.12.18
+
+### Patch Changes
+
+- 587adff: Update Devtools-owned dependencies: `knip`.
+
+## 2.12.17
+
+### Patch Changes
+
+- b02dc69: Format managed TypeScript configuration files with the canonical Prettier policy.
+- 2cde0ca: Make GitHub release finalization verify existing releases and safely recover concurrent creation.
+
+## 2.12.16
+
+### Patch Changes
+
+- d1ac4ed: Synchronize Renovate workflows with immutable released workflow pins.
+
+## 2.12.15
+
+### Patch Changes
+
+- 65beb93: Document ZORA as the sole Surface consumer in the canonical managed project-structure skill.
+
+## 2.12.14
+
+### Patch Changes
+
+- 2b007c3: Update Devtools-owned dependencies: `@ankhorage/contracts`.
+
+## 2.12.13
+
+### Patch Changes
+
+- 6f97247: Resolve annotated release tags to their commit targets and update managed GitHub Actions to Node 24-native releases.
+
+## 2.12.12
+
+### Patch Changes
+
+- 5063edc: Omit the managed skill-script Knip ignore glob when the repository has no matching scripts.
+
+## 2.12.11
+
+### Patch Changes
+
+- d31c02c: Update Devtools-owned dependencies: `@ankhorage/contracts`.
+
+## 2.12.10
+
+### Patch Changes
+
+- 35eae9e: Skip React Native packed-platform verification for React-only applications without a declared React Native or Expo contract.
+
+## 2.12.9
+
+### Patch Changes
+
+- ccac473: Update Devtools-owned dependencies: `@ankhorage/contracts`.
+
+## 2.12.8
+
+### Patch Changes
+
+- b56ef26: Ignore Devtools-managed skill scripts during Knip discovery.
+
+## 2.12.7
+
+### Patch Changes
+
+- 1b131a8: Ignore binary generated project revision artifacts in the managed Prettier policy.
+
+## 2.12.6
+
+### Patch Changes
+
+- 7fddd2a: Synchronize managed repository runtime policy with Bun 1.4.5.
+
+## 2.12.5
+
+### Patch Changes
+
+- 2057d23: Update Devtools-owned dependencies: `@changesets/cli`, `knip`.
+
+## 2.12.4
+
+### Patch Changes
+
+- 4e784f6: Update Devtools-owned dependencies: `@ankhorage/contracts`, `@ankhorage/rules-repository`, `eslint`.
+
+## 2.12.3
+
+### Patch Changes
+
+- 4c4a520: Provide the scoped release token to generated documentation during managed release versioning.
+
+## 2.12.2
+
+### Patch Changes
+
+- ea0e283: Update Devtools-owned dependencies: `@ankhorage/paradox`, `eslint-config-prettier`.
+
+## 2.12.1
+
+### Patch Changes
+
+- 43151cb: Synchronize the CI impact runner only with managed workflows that dispatch it.
+
+## 2.12.0
+
+### Minor Changes
+
+- b7ff1c4: Synchronize a universal Bun launch configuration and enable Bun in the VS Code Debug Terminal.
+
+## 2.11.5
+
+### Patch Changes
+
+- 5f794ef: Initialize Changesets for publishing repositories, report missing project scripts, and create a minimal missing gitignore.
+
+## 2.11.4
+
+### Patch Changes
+
+- 43479b4: Reuse compatible React Hooks and React Native ESLint plugins across composed configurations.
+
+## 2.11.3
+
+### Patch Changes
+
+- 08cdd74: Verify condition-only React Native exports without inventing an undeclared platform toolchain.
+
+## 2.11.2
+
+### Patch Changes
+
+- e3f0c3a: Update Devtools-owned dependencies: `@ankhorage/contracts`, `@ankhorage/doctor`.
+
+## 2.11.1
+
+### Patch Changes
+
+- a87ba27: Update Devtools-owned dependencies: `@ankhorage/doctor`, `@ankhorage/rules-repository`.
+
+## 2.11.0
+
+### Minor Changes
+
+- f38bf36: Generate managed TypeScript target configurations from declared repository build targets.
+
+## 2.10.17
+
+### Patch Changes
+
+- 0725585: Resolve the packaged Playwright CLI through its exported package metadata in managed release workflows.
+
+## 2.10.16
+
+### Patch Changes
+
+- cccb7af: Provision optional package peers when validating packed React Native exports with Metro.
+
+## 2.10.15
+
+### Patch Changes
+
+- 561c77f: Keep managed release Playwright provisioning and optional starter Knip paths valid for repositories that do not use them.
+
+## 2.10.14
+
+### Patch Changes
+
+- f2fcfc0: Update Devtools-owned dependencies: `@ankhorage/contracts`.
+
+## 2.10.13
+
+### Patch Changes
+
+- 6377bf0: Verify React Native packages without an Expo contract through their declared React Native CLI.
+
+## 2.10.12
+
+### Patch Changes
+
+- 2e4eb66: Render a declared `typecheck` script in managed AGENTS instructions when `check-types` is absent.
+
+## 2.10.11
+
+### Patch Changes
+
+- b465c72: Derive an Expo verification toolchain from bounded SDK-aligned Expo Router contracts in managed packed-release workflows.
+
+## 2.10.10
+
+### Patch Changes
+
+- 8970da8: Provision declared Playwright Chromium before packed-consumer release validation.
+
+## 2.10.9
+
+### Patch Changes
+
+- a5d1b14: Pin generated CI and release workflow validation to @ankhorage/doctor 0.15.6.
+
+## 2.10.8
+
+### Patch Changes
+
+- 57faa49: Verify import-only ESM package exports through `import()` and reserve `require()` checks for explicit CommonJS exports.
+
+## 2.10.7
+
+### Patch Changes
+
+- d1863db: Isolate generated Expo verification hosts so Metro DOM transforms cannot reuse another packed consumer's module path.
+
+## 2.10.6
+
+### Patch Changes
+
+- 502a4a6: Provision the Expo SDK-compatible Metro runtime in managed packed React Native verification hosts so DOM Components bundle successfully.
+
+## 2.10.5
+
+### Patch Changes
+
+- 397f397: Resolve the compatible Expo SDK when verifying packed React Native packages.
+
+## 2.10.4
+
+### Patch Changes
+
+- f72e79c: Verify versioned packed release candidates before committing their release metadata to main.
+
+## 2.10.3
+
+### Patch Changes
+
+- 23b186a: Verify React Native package roots with Expo during optional-dependency isolation.
+
+## 2.10.2
+
+### Patch Changes
+
+- 7ff8007: Update Devtools-owned dependencies: `@ankhorage/contracts`.
+
+## 2.10.1
+
+### Patch Changes
+
+- f9aef4e: Align generated agent instructions and canonical skills with strict task scope, security stop rules, and recoverable remote handoff.
+
+## 2.10.0
+
+### Minor Changes
+
+- e276409: Add a fail-closed selective workflow sync mode for scoped release-token permissions.
+
+## 2.9.10
+
+### Patch Changes
+
+- ad137bf: Permit bootstrap repositories to add their initial package manifest while preserving rollback checks for existing packages.
+
+## 2.9.9
+
+### Patch Changes
+
+- f16969c: Fix the managed Renovate workflow's dangling reusable-workflow commit pin.
+
+## 2.9.8
+
+### Patch Changes
+
+- be459e5: Update Devtools-owned dependencies: `knip`.
+
+## 2.9.7
+
+### Patch Changes
+
+- f1d2f84: Update Devtools-owned dependencies: `@ankhorage/contracts`.
+
+## 2.9.6
+
+### Patch Changes
+
+- 2e60578: Fix generated ESLint configurations so they satisfy the managed Prettier policy without consumer-side formatting.
+
+## 2.9.5
+
+### Patch Changes
+
+- 3639eea: Enable Doctor repository-metadata enforcement in managed CI and release workflows.
+
+## 2.9.4
+
+### Patch Changes
+
+- e5bf62c: Update Devtools-owned dependencies: `@ankhorage/doctor`, `knip`.
+
+## 2.9.3
+
+### Patch Changes
+
+- fe06775: Update Devtools-owned dependencies: `knip`.
+
+## 2.9.2
+
+### Patch Changes
+
+- 76ad959: Add the opt-in durable Renovate pre-publish release-wave acknowledgement gate.
+
+## 2.9.1
+
+### Patch Changes
+
+- 4d7decf: Update Devtools-owned dependencies: `@ankhorage/contracts`.
+
+## 2.9.0
+
+### Minor Changes
+
+- 75fb852: Standardize managed GitHub task workspace isolation, delivery verification, and safe cleanup guidance.
+
+## 2.8.4
+
+### Patch Changes
+
+- 29d9fe8: Preserve Next.js-managed AGENTS instructions and lint Next application source roots during repository sync.
+
+## 2.8.3
+
+### Patch Changes
+
+- 6464301: Update Devtools-owned dependencies: `typescript-eslint`.
+
+## 2.8.2
+
+### Patch Changes
+
+- 528884f: Update Devtools-owned dependencies: `@ankhorage/rules-repository`.
+
+## 2.8.1
+
+### Patch Changes
+
+- ab338b5: Run declared packed-consumer acceptance before publishing managed package releases.
+
+## 2.8.0
+
+### Minor Changes
+
+- c4b278d: Render managed AGENTS guidance from validated repository metadata while preserving the package-description fallback when metadata is absent.
+
+### Patch Changes
+
+- 100692f: Preserve fixed source on main when completing an already-versioned but unpublished release.
+- 944259d: Update Devtools-owned dependencies: `@ankhorage/contracts`.
+- 0d6926f: Update Devtools-owned dependencies: `@ankhorage/ankh`, `@ankhorage/paradox`, `@next/eslint-plugin-next`, `eslint`, `knip`, `prettier`, `typescript-eslint`.
+- 633f401: Update Devtools-owned dependencies: `@ankhorage/rules-repository`.
+
+## 2.7.0
+
+### Minor Changes
+
+- 553645f: Add advisory repository metadata init and status commands backed by published metadata policy.
+
+## 2.6.0
+
+### Minor Changes
+
+- 442b95f: Expose the canonical CI impact planner through the `@ankhorage/devtools/ci-impact` public subpath and `ankhorage-ci-impact` binary, with machine-readable per-suite GitHub Actions decisions and fail-closed fallbacks.
+
+## 2.5.0
+
+### Minor Changes
+
+- 5ca0fd9: Add an opt-in managed GitHub artifact-only release workflow for non-npm distributions.
+
+## 2.4.4
+
+### Patch Changes
+
+- ff38731: Verify packed package roots without optional dependencies before publication.
+
+## 2.4.3
+
+### Patch Changes
+
+- d6428c5: Roll the published Doctor 0.14.35 first-release CHANGELOG bootstrap fix and Ankh 0.13.5 exact-installed provider selection into the canonical managed toolchain.
+
+## 2.4.2
+
+### Patch Changes
+
+- dc4ff8a: Preserve managed workflow templates at their canonical runtime paths when TypeScript creates the destination directory before build asset copying.
+
+## 2.4.1
+
+### Patch Changes
+
+- a365b0e: Update Devtools-owned dependencies: `@ankhorage/contracts`.
+
+## 2.4.0
+
+### Minor Changes
+
+- b5dba9f: Add centrally managed impact-aware CI for Bun unit tests and explicitly scoped E2E/Smoke suites, with conservative full-suite fallbacks.
+
+## 2.3.47
+
+### Patch Changes
+
+- 668ff95: Update Devtools-owned dependencies: `@next/eslint-plugin-next`.
+
+## 2.3.46
+
+### Patch Changes
+
+- b1ff0fa: Update Devtools-owned dependencies: `@next/eslint-plugin-next`.
+
+## 2.3.45
+
+### Patch Changes
+
+- 9dd3f39: Update Devtools-owned dependencies: `knip`.
+
+## 2.3.44
+
+### Patch Changes
+
+- ed5e76a: Skip mutating package synchronization when release recovery has verified the published version and canonical release commit, with either its exact tag or no finalized tag. A conflicting tag remains an error.
+
+## 2.3.43
+
+### Patch Changes
+
+- 5e063c5: Run the installed repository capability synchronizer with Bun in managed release workflows.
+
+## 2.3.42
+
+### Patch Changes
+
+- 8199a58: Run managed release capability synchronization with Bun without resolving dependencies or changing the lockfile.
+
+## 2.3.41
+
+### Patch Changes
+
+- e324311: Grant the managed finalization token workflow-write access so releases that change workflows can create their canonical tag.
+
+## 2.3.40
+
+### Patch Changes
+
+- 51bb533: Fix managed release recovery after lockfile mutation and use the frozen-installed repository command.
+
+## 2.3.39
+
+### Patch Changes
+
+- 783d3e1: Update Devtools-owned dependencies: `eslint`.
+
+## 2.3.38
+
+### Patch Changes
+
+- 0fbb675: Restore frozen initial workflow installs and robust independent npm publication verification.
+
+## 2.3.37
+
+### Patch Changes
+
+- 515ca4e: Update Devtools-owned dependencies: `eslint-plugin-security`.
+
+## 2.3.36
+
+### Patch Changes
+
+- cbade7c: Replace the managed PKGViz cycle audit workflow contract with the published Atlas audit.
+
+## 2.3.35
+
+### Patch Changes
+
+- 7b83576: Update Devtools-owned dependencies: `knip`.
+
+## 2.3.34
+
+### Patch Changes
+
+- 58b13ad: Update Devtools-owned dependencies: `@ankhorage/contracts`, `@types/node`.
+
+## 2.3.33
+
+### Patch Changes
+
+- f489ee4: Update Devtools-owned dependencies: `typescript-eslint`.
+
+## 2.3.32
+
+### Patch Changes
+
+- 6c20393: Update Devtools-owned dependencies: `@ankhorage/contracts`.
+
+## 2.3.31
+
+### Patch Changes
+
+- ed12b9c: Update Devtools-owned dependencies: `@ankhorage/contracts`.
+
+## 2.3.30
+
+### Patch Changes
+
+- 292b0a5: Configure the npm registry for managed OIDC publishing without restoring static authentication.
+
+## 2.3.29
+
+### Patch Changes
+
+- fa91b9a: Fix managed npm publishing workflows to use GitHub OIDC without generated registry authentication.
+
+## 2.3.28
+
+### Patch Changes
+
+- dcc0956: Support Changesets status validation when a repository renames its root package identity.
+
+## 2.3.27
+
+### Patch Changes
+
+- bd23b61: Fail closed when a managed release verifies an npm first-publication baseline.
+
+## 2.3.26
+
+### Patch Changes
+
+- 186781d: Align React DOM with the installed React version during managed standalone packed-consumer release verification to prevent mismatched React runtime dependencies.
+
+## 2.3.25
+
+### Patch Changes
+
+- 50fa9ec: Update Devtools-owned dependencies: `knip`.
+
 ## 2.3.24
 
 ### Patch Changes

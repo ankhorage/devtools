@@ -34,11 +34,18 @@ interface DevtoolsStructureCommandDefinition extends DevtoolsCommandBase {
   readonly operation: 'build' | 'check';
 }
 
+interface DevtoolsMetadataCommandDefinition extends DevtoolsCommandBase {
+  readonly kind: 'metadata';
+  readonly operation: 'init' | 'status';
+}
+
 export type DevtoolsCommandDefinition =
   | DevtoolsExternalCommandDefinition
   | DevtoolsRepositoryCommandDefinition
   | DevtoolsApmReleaseCommandDefinition
-  | DevtoolsStructureCommandDefinition;
+  | DevtoolsStructureCommandDefinition
+  | DevtoolsMetadataCommandDefinition
+  | (DevtoolsCommandBase & { readonly kind: 'init' });
 
 const DEVTOOLS_COMMANDS = [
   {
@@ -69,6 +76,20 @@ const DEVTOOLS_COMMANDS = [
     capability: 'devtools.structure.check',
     summary: 'Verify structural descriptor evidence is current.',
   },
+  {
+    kind: 'metadata',
+    operation: 'init',
+    path: ['metadata', 'init'],
+    capability: 'devtools.metadata.init',
+    summary: 'Create only missing repository metadata templates.',
+  },
+  {
+    kind: 'metadata',
+    operation: 'status',
+    path: ['metadata', 'status'],
+    capability: 'devtools.metadata.status',
+    summary: 'Report advisory authored repository metadata status.',
+  },
   externalCommand(
     'changeset',
     'devtools.changeset',
@@ -85,6 +106,12 @@ const DEVTOOLS_COMMANDS = [
     'prettier',
   ),
   externalCommand('knip', 'devtools.knip', 'Run the shared Knip toolchain.', 'knip', 'knip'),
+  {
+    kind: 'init',
+    path: ['init'],
+    capability: 'devtools.init',
+    summary: 'Initialize a standalone public TypeScript package.',
+  },
   repositoryCommand(
     ['sync'],
     'devtools.sync',

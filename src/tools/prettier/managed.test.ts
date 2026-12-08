@@ -24,7 +24,7 @@ test('preserves custom Prettier ignores and appends generated artifacts once', a
   const first = await syncManagedFiles(target, prettierManagedFiles, { dryRun: false });
   expect(first.find((result) => result.relativePath === '.prettierignore')?.action).toBe('updated');
   expect(await readFile(join(target, '.prettierignore'), 'utf8')).toBe(
-    '# repository-owned\ncoverage\nnode_modules\ndist\nREADME.md\nparadox/\n',
+    '# repository-owned\ncoverage\nnode_modules\ndist\nREADME.md\ndocs/\nankh.project-revision.json\n',
   );
 
   const second = await syncManagedFiles(target, prettierManagedFiles, { dryRun: false });
@@ -46,7 +46,7 @@ test('creates the canonical Prettier ignore file when it is missing', async () =
     'created',
   );
   expect(await readFile(join(target, '.prettierignore'), 'utf8')).toBe(
-    'node_modules\ndist\nREADME.md\nparadox/\n',
+    'node_modules\ndist\nREADME.md\ndocs/\nankh.project-revision.json\n',
   );
 });
 

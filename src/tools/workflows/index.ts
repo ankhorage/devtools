@@ -6,32 +6,34 @@ import { REPOSITORY_RULE_METADATA } from '@ankhorage/rules-repository';
 import { resolveApmReleaseCommandAsync } from '../../features/apm-release-validation/adapters/outbound/resolveApmReleaseCommandAsync.js';
 import type { ManagedFileDefinition } from '../../features/managed-files/managedFiles.js';
 import { resolveStructureReleaseCommandAsync } from '../../features/structure-descriptor-generation/adapters/outbound/resolveStructureReleaseCommandAsync.js';
-import { resolvePkgvizAuditPolicyAsync } from '../../policy/resolvePkgvizAuditPolicyAsync.js';
+import { resolveAtlasAuditPolicyAsync } from '../../policy/resolveAtlasAuditPolicyAsync.js';
+import { createCiImpactRunnerDefinition } from './createCiImpactRunnerDefinition.js';
 import { readCurrentDoctorVersion } from './readCurrentDoctorVersion.js';
+import {
+  hasGitHubArtifactReleaseDescriptorAsync,
+  readGitHubArtifactReleaseDescriptorAsync,
+} from './readGitHubArtifactReleaseDescriptorAsync.js';
 import { renderRenovateConfigAsync } from './renderRenovateConfigAsync.js';
 import { renderRenovateWorkflowAsync } from './renderRenovateWorkflowAsync.js';
 import { renderWorkflowAsync } from './renderWorkflowAsync.js';
 
+const ciWorkflowDefinition = createWorkflowDefinition('.github/workflows/ci.yml', './files/ci.yml');
+const RELEASE_WORKFLOW = createReleaseWorkflowDefinition();
+
 export const workflowManagedFiles: readonly ManagedFileDefinition[] = [
-  createWorkflowDefinition('.github/workflows/ci.yml', './files/ci.yml'),
-  {
-    ...createWorkflowDefinition('.github/workflows/release.yml', './files/release.yml'),
-    isApplicable: async (targetDirectory) => {
-      try {
-        await access(join(targetDirectory, '.changeset/config.json'));
-        return true;
-      } catch (error) {
-        if (error instanceof Error && 'code' in error && error.code === 'ENOENT') return false;
-        throw error;
-      }
-    },
-  },
+  ciWorkflowDefinition,
+  RELEASE_WORKFLOW,
   createRenovateWorkflowDefinition(),
+  createCiImpactRunnerDefinition(ciWorkflowDefinition),
   {
     relativePath: 'renovate.json5',
     render: renderRenovateConfigAsync,
   },
 ];
+
+export const releaseWorkflowForBootstrap = workflowManagedFiles.map((definition) =>
+  definition === RELEASE_WORKFLOW ? { ...definition, isApplicable: () => true } : definition,
+);
 
 /*** Create a managed workflow definition rendered from current shared runtime policies. */
 function createWorkflowDefinition(relativePath: string, sourcePath: string): ManagedFileDefinition {
@@ -45,9 +47,47 @@ function createWorkflowDefinition(relativePath: string, sourcePath: string): Man
         bunVersion: REPOSITORY_RULE_METADATA.runtime.bun.version,
         doctorVersion: readCurrentDoctorVersion(),
         nodeVersion: REPOSITORY_RULE_METADATA.runtime.node.setupVersion,
-        pkgvizAudit: await resolvePkgvizAuditPolicyAsync(targetDirectory),
+        atlasAudit: await resolveAtlasAuditPolicyAsync(targetDirectory),
       }),
   };
+}
+
+/*** Render the legacy npm lane unchanged unless a repository explicitly opts into artifact-only release. */
+function createReleaseWorkflowDefinition(): ManagedFileDefinition {
+  return {
+    relativePath: '.github/workflows/release.yml',
+    isApplicable: async (targetDirectory) =>
+      (await hasGitHubArtifactReleaseDescriptorAsync(targetDirectory)) ||
+      (await hasChangesetsConfigAsync(targetDirectory)),
+    render: async (targetDirectory) => {
+      const artifactRelease = await readGitHubArtifactReleaseDescriptorAsync(targetDirectory);
+      return await renderWorkflowAsync(
+        new URL(
+          artifactRelease === undefined ? './files/release.yml' : './files/release-artifact.yml',
+          import.meta.url,
+        ),
+        {
+          apmReleaseCommand: await resolveApmReleaseCommandAsync(targetDirectory),
+          structureReleaseCommand: await resolveStructureReleaseCommandAsync(targetDirectory),
+          bunVersion: REPOSITORY_RULE_METADATA.runtime.bun.version,
+          doctorVersion: readCurrentDoctorVersion(),
+          nodeVersion: REPOSITORY_RULE_METADATA.runtime.node.setupVersion,
+          atlasAudit: await resolveAtlasAuditPolicyAsync(targetDirectory),
+        },
+      );
+    },
+  };
+}
+
+/*** Check the established Changesets opt-in without treating any read failure as absence. */
+async function hasChangesetsConfigAsync(targetDirectory: string): Promise<boolean> {
+  try {
+    await access(join(targetDirectory, '.changeset/config.json'));
+    return true;
+  } catch (error) {
+    if (error instanceof Error && 'code' in error && error.code === 'ENOENT') return false;
+    throw error;
+  }
 }
 
 /*** Creates the managed workflow whose immutable digest remains Renovate-owned. */

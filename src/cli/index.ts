@@ -8,15 +8,19 @@
  * `prettier`, `knip`, `package`, `workflows`, and `vscode` sync/status subcommands.
  * Owner packages can opt into deterministic structural metadata with
  * `ankh devtools structure build` and verify committed evidence with `ankh devtools structure check`.
+ * Repository metadata authoring is available through `ankh devtools metadata init` and
+ * `ankh devtools metadata status`; it is advisory and never enables Doctor enforcement.
  *
  * Sync commands accept an optional target directory and `--dry-run`. Aggregate sync is
  * deterministic and idempotent: canonical managed files and skill trees are created or updated,
  * unrelated repository-local skills and create-only local extension files remain repository-owned,
  * and package metadata is merge-updated without replacing unrelated fields.
  *
- * Fresh repositories can bootstrap the standard setup with `ankh devtools sync .` after adding
- * `@ankhorage/devtools`. Existing ESLint configuration is preserved during first migration as a
- * local extension before the canonical auto-detecting wrapper is installed.
+ * `ankh devtools init .` offers an interactive terminal plan with native prompts: package name,
+ * a single description, a selected repository kind, and only the application, licensing, release,
+ * GitHub, and repository lifecycle choices that apply. `ankh devtools init --help` lists every
+ * option. Explicit CLI inputs remain suitable for non-interactive automation. Devtools preserves repository-owned
+ * ESLint and Prettier configuration during sync.
  *
  * APM owner releases opt in through `ankh.apm`. `ankh devtools apm sync .` binds a valid
  * descriptor to the selected Changesets version. `ankh devtools apm validate .` checks a

@@ -11,10 +11,13 @@ const repositoryCommandPaths = [
   'apm validate',
   'structure build',
   'structure check',
+  'metadata init',
+  'metadata status',
   'changeset',
   'lint',
   'format',
   'knip',
+  'init',
   'sync',
   'status',
   'agents sync',
@@ -49,6 +52,7 @@ describe('devtools command table', () => {
       binName: 'changeset',
     });
     expect(getDevtoolsToolCommand('lint').capability).toBe('devtools.lint');
+    expect(findDevtoolsCommandByPath(['init'])?.capability).toBe('devtools.init');
     expect(findDevtoolsCommandByPath(['agents', 'sync'])?.capability).toBe('devtools.agents.sync');
     expect(findDevtoolsCommandByPath(['skills', 'status'])?.capability).toBe(
       'devtools.skills.status',
@@ -58,6 +62,9 @@ describe('devtools command table', () => {
     );
     expect(findDevtoolsCommandByPath(['structure', 'check'])?.capability).toBe(
       'devtools.structure.check',
+    );
+    expect(findDevtoolsCommandByPath(['metadata', 'init'])?.capability).toBe(
+      'devtools.metadata.init',
     );
     expect(findDevtoolsCommandByPath(['eslint', 'sync'])?.capability).toBe('devtools.eslint.sync');
     expect(findDevtoolsCommandByPath(['package', 'status'])?.capability).toBe(

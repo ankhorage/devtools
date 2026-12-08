@@ -1,9 +1,12 @@
-import { lstat, mkdtemp, readFile, readlink, rm, writeFile } from 'node:fs/promises';
+import { lstat, mkdir, mkdtemp, readFile, readlink, rm, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 
 import { afterEach, expect, test } from 'bun:test';
 
-import { syncManagedFiles } from '../../features/managed-files/managedFiles.js';
+import {
+  inspectManagedFiles,
+  syncManagedFiles,
+} from '../../features/managed-files/managedFiles.js';
 import { agentsManagedFiles } from './index.js';
 
 const temporaryDirectories: string[] = [];
@@ -14,7 +17,7 @@ afterEach(async () => {
   );
 });
 
-test('managed AGENTS.md renders package identity and current architecture policy', async () => {
+test('managed AGENTS.md renders scope-frozen policy with repository identity', async () => {
   const target = await createTarget({
     name: '@ankhorage/example',
     description: 'Example package.',
@@ -28,57 +31,220 @@ test('managed AGENTS.md renders package identity and current architecture policy
   const contents = await readFile(join(target, 'AGENTS.md'), 'utf8');
   expect(contents).toContain('Package: `@ankhorage/example`');
   expect(contents).toContain('Example package.');
+  expect(contents).toContain("The user's current explicit");
   expect(contents).toContain('Only the current Ankhorage architecture is valid.');
-  expect(contents).toContain('Do not add or retain deprecated APIs');
-  expect(contents).toContain('Every repository managed by `@ankhorage/devtools` is standalone.');
-  expect(contents).toContain('consumer-agnostic and reusable outside Ankhorage');
-  expect(contents).toContain('architecture debt to remove, not');
-  expect(contents).not.toContain('AGENTS.override.md');
+  expect(contents).toContain('Previous tasks, conversations, reviews, acceptance criteria');
+  expect(contents).toContain('Architecture and dependencies');
+  expect(contents).toContain('No unpublished sibling sources');
+  expect(contents).toContain('hidden organization-local state, or implicit deployment assumptions');
+  expect(contents).not.toContain('architecture debt to remove, not');
+  expect(contents).toContain('Agents are consumers of governance policy, not its owners.');
+  expect(contents).toContain('`AGENTS.md` and `AGENTS.override.md`');
+  expect(contents).toContain('Managed instruction generators');
+  expect(contents).toContain('Managed-file ownership manifests and integrity hashes');
+  expect(contents).toContain('Plugin activation settings');
+  expect(contents).toContain('CI requirements and repository protection rules');
+  expect(contents).toContain('Changes require explicit authorization for the specific governance');
+  expect(contents).toContain('Never introduce alternative instruction files or overrides');
   expect((await lstat(join(target, 'CLAUDE.md'))).isSymbolicLink()).toBe(true);
   expect((await lstat(join(target, 'GEMINI.md'))).isSymbolicLink()).toBe(true);
   expect(await readlink(join(target, 'CLAUDE.md'))).toBe('AGENTS.md');
   expect(await readlink(join(target, 'GEMINI.md'))).toBe('AGENTS.md');
 });
 
-test('managed AGENTS.md renders contextual skill, documentation, and delivery instructions', async () => {
+test('managed AGENTS.md preserves Next.js-owned instructions idempotently', async () => {
+  const target = await createTarget({ name: 'next-fixture', dependencies: { next: '16.4.6' } });
+  const nextBlock = `<!-- BEGIN:nextjs-agent-rules -->\n\n## Next.js guidance\n\n<!-- END:nextjs-agent-rules -->`;
+  await writeFile(join(target, 'AGENTS.md'), `${nextBlock}\n`);
+
+  await syncManagedFiles(target, agentsManagedFiles, { dryRun: false });
+  expect(await readFile(join(target, 'AGENTS.md'), 'utf8')).toContain(nextBlock);
+  expect(await syncManagedFiles(target, agentsManagedFiles, { dryRun: false })).toEqual([
+    { relativePath: 'AGENTS.md', action: 'unchanged' },
+    { relativePath: 'CLAUDE.md', action: 'unchanged' },
+    { relativePath: 'GEMINI.md', action: 'unchanged' },
+  ]);
+});
+
+test('managed AGENTS.md preserves CRLF Next.js instructions through sync and status', async () => {
+  const target = await createTarget({ name: 'next-fixture', dependencies: { next: '16.4.6' } });
+  const nextBlock = [
+    '<!-- BEGIN:nextjs-agent-rules -->',
+    '',
+    '## Next.js guidance',
+    '',
+    '<!-- END:nextjs-agent-rules -->',
+  ].join('\r\n');
+  await writeFile(join(target, 'AGENTS.md'), `${nextBlock}\r\n`);
+
+  await syncManagedFiles(target, agentsManagedFiles, { dryRun: false });
+  expect(await readFile(join(target, 'AGENTS.md'), 'utf8')).toContain(nextBlock);
+  expect(await inspectManagedFiles(target, agentsManagedFiles)).toEqual([
+    { relativePath: 'AGENTS.md', state: 'current' },
+    { relativePath: 'CLAUDE.md', state: 'current' },
+    { relativePath: 'GEMINI.md', state: 'current' },
+  ]);
+  expect(await syncManagedFiles(target, agentsManagedFiles, { dryRun: false })).toEqual([
+    { relativePath: 'AGENTS.md', action: 'unchanged' },
+    { relativePath: 'CLAUDE.md', action: 'unchanged' },
+    { relativePath: 'GEMINI.md', action: 'unchanged' },
+  ]);
+});
+
+test('managed AGENTS.md includes scope, safety, testing, delivery and release rules', async () => {
   const target = await createTarget({ name: '@ankhorage/example' });
   await syncManagedFiles(target, agentsManagedFiles, { dryRun: false });
   const contents = await readFile(join(target, 'AGENTS.md'), 'utf8');
 
-  expect(contents).toContain('Before changing any file, read this `AGENTS.md` completely');
-  expect(contents).toContain('Treat skill selection as a mandatory precondition to editing');
-  expect(contents).toContain('.agents/skills/ankhorage-coding-rules/SKILL.md');
-  expect(contents).toContain('.agents/skills/ankhorage-project-structure/SKILL.md');
-  expect(contents).toContain('These rules define mandatory minimums');
-  expect(contents).toContain('allow-list; do not skip a useful relevant skill');
-  expect(contents).toContain('If the task scope expands, inspect');
-  expect(contents).toContain('`.agents/skills/` again and load the newly relevant skills');
-  expect(contents).toContain(
-    '`README.md` and the configured Paradox output are generated release artifacts',
-  );
-  expect(contents).toContain('do not regenerate or commit them in ordinary feature pull requests');
-  expect(contents).toContain('leading `@usage` comments in real');
-  expect(contents).toContain('`examples/<example>/...` source files');
-  expect(contents).toContain(
-    'The managed release workflow runs `bun run docs` after the package version bump',
-  );
-  expect(contents).toContain(
-    `Before creating a pull request, run all of these commands in this order and resolve every failure:
-
-\`\`\`sh
-bun run build
-bun run check-types
-bun run lint
-bun run knip:check
-bun run changeset
-bun run format
-\`\`\``,
-  );
-  expect(contents).toContain('No Changeset means no release is requested.');
-  expect(contents).toContain('Never add an empty Changeset to satisfy CI');
+  const requiredInstructions = [
+    'Feature implementation is the default task mode.',
+    'Agents are consumers of governance policy, not its owners.',
+    'Ordinary implementation, bug fixing, review, validation, CI',
+    'Canonical synchronization of unchanged, published governance',
+    'STOP always means graceful stop:',
+    'If implementation requires changes in another repository, STOP.',
+    'Never add new dependencies without explicit user approval.',
+    'Use `bun update` for authorized existing dependency updates.',
+    'Use `--frozen-lockfile` for reproducible CI and release builds.',
+    'Never directly edit generated or centrally managed files',
+    'Database schema changes, data migrations, destructive operations,',
+    'Do not initiate a security audit or security-hardening campaign',
+    'Create new unit tests only.',
+    'This list is exhaustive.',
+    'Do not modify or extend non-unit tests without',
+    'Never weaken assertions to conceal regressions or bypass existing required CI.',
+    'Assign all issues and PRs to `artiphishle`.',
+    'Never assign or request PR reviews from any user or team.',
+    'Leave the requested reviewers list empty; report review readiness in the handoff.',
+    'Verify the exact remote HEAD SHA.',
+    'If remote persistence is technically impossible, preserve local work',
+    'Read-only reviews report findings without creating commits.',
+    'Never claim failing or unverified mandatory checks have passed.',
+    'The release workflow regenerates documentation after the version bump.',
+    'After Changeset creation, run `bun run format`',
+    'Include the Changeset file in formatting.',
+    'Skill scripts must use TypeScript (`.ts`) and run with Bun.',
+  ];
+  for (const instruction of requiredInstructions) {
+    expect(contents).toContain(instruction);
+  }
+  expect(contents).not.toContain('If the task scope expands');
+  expect(contents).not.toContain('resolve every failure');
   expect(contents).not.toContain('bun run knip:test');
-  expect(contents).toContain('Scripts inside an Agent Skill must always be TypeScript files');
-  expect(contents).toContain('`.js`, `.mjs`, or `.cjs` are not allowed');
+  expect(contents).not.toContain('and other quality checks');
+  expect(contents).not.toContain('All security findings (P0–P3) are hard blockers.');
+  expect(contents).not.toContain('Existing tests of all types may be executed');
+  expect(contents.match(/## GitHub task lifecycle and delivery/gu)).toHaveLength(1);
+
+  expect(await syncManagedFiles(target, agentsManagedFiles, { dryRun: false })).toEqual([
+    { relativePath: 'AGENTS.md', action: 'unchanged' },
+    { relativePath: 'CLAUDE.md', action: 'unchanged' },
+    { relativePath: 'GEMINI.md', action: 'unchanged' },
+  ]);
+});
+
+test('managed AGENTS.md renders the declared typecheck command', async () => {
+  const checkTypesTarget = await createTarget({
+    scripts: { 'check-types': 'tsc --noEmit', typecheck: 'tsc --noEmit' },
+  });
+  const typecheckTarget = await createTarget({ scripts: { typecheck: 'tsc --noEmit' } });
+  const noTypecheckTarget = await createTarget({ scripts: { build: 'tsc' } });
+
+  await Promise.all(
+    [checkTypesTarget, typecheckTarget, noTypecheckTarget].map((target) =>
+      syncManagedFiles(target, agentsManagedFiles, { dryRun: false }),
+    ),
+  );
+
+  const [checkTypesContents, typecheckContents, noTypecheckContents] = await Promise.all(
+    [checkTypesTarget, typecheckTarget, noTypecheckTarget].map((target) =>
+      readFile(join(target, 'AGENTS.md'), 'utf8'),
+    ),
+  );
+  expect(checkTypesContents).toContain('- `bun run check-types`');
+  expect(checkTypesContents).not.toContain('- `bun run typecheck`');
+  expect(typecheckContents).toContain('- `bun run typecheck`');
+  expect(typecheckContents).not.toContain('- `bun run check-types`');
+  expect(noTypecheckContents).not.toContain('bun run check-types');
+  expect(noTypecheckContents).not.toContain('bun run typecheck');
+});
+
+test('managed AGENTS.md renders validated source metadata without consulting README content', async () => {
+  const target = await createTarget({
+    name: '@ankhorage/example',
+    description: 'Generic manifest description.',
+  });
+  await writeRepositoryMetadata(target, 'source', {
+    ...validMetadata,
+    title: 'Example `tool`',
+    summary: 'Coordinates *trusted* <tasks>.',
+    audience: ['Maintainers [and] integrators.'],
+    boundaries: ['Does not own _deployment_.'],
+    responsibilities: ['Render canonical agent guidance.'],
+    architecture: {
+      role: 'Tooling edge over authored metadata.',
+      invariants: ['Never execute repository-owned code.'],
+    },
+  });
+  await writeFile(join(target, 'README.md'), 'README content must not become agent guidance.\n');
+
+  await syncManagedFiles(target, agentsManagedFiles, { dryRun: false });
+  const contents = await readFile(join(target, 'AGENTS.md'), 'utf8');
+
+  expect(contents).toMatch(/Title: Example \\`tool\\`/u);
+  expect(contents).toContain('Coordinates \\*trusted\\* \\<tasks\\>.');
+  expect(contents).toContain('- Maintainers \\[and\\] integrators.');
+  expect(contents).toContain('## Scope and boundaries');
+  expect(contents).toContain('- Does not own \\_deployment\\_.');
+  expect(contents).toContain('Architecture role: Tooling edge over authored metadata.');
+  expect(contents).toContain('- Never execute repository-owned code.');
+  expect(contents).not.toContain('Generic manifest description.');
+  expect(contents).not.toContain('README content must not become agent guidance.');
+  expect(await syncManagedFiles(target, agentsManagedFiles, { dryRun: false })).toEqual([
+    { relativePath: 'AGENTS.md', action: 'unchanged' },
+    { relativePath: 'CLAUDE.md', action: 'unchanged' },
+    { relativePath: 'GEMINI.md', action: 'unchanged' },
+  ]);
+});
+
+test('managed AGENTS.md supports the canonical non-source metadata profile', async () => {
+  const target = await createTarget({ name: 'configuration-repository' });
+  await writeRepositoryMetadata(target, 'non-source', {
+    ...validMetadata,
+    kind: 'configuration',
+    title: 'Configuration repository',
+  });
+
+  await syncManagedFiles(target, agentsManagedFiles, { dryRun: false });
+  expect(await readFile(join(target, 'AGENTS.md'), 'utf8')).toContain(
+    'Title: Configuration repository',
+  );
+});
+
+test('managed AGENTS.md rejects invalid present metadata instead of using the fallback', async () => {
+  const target = await createTarget({
+    name: '@ankhorage/example',
+    description: 'Fallback must not hide invalid metadata.',
+  });
+  await mkdir(join(target, 'src/metadata'), { recursive: true });
+  await writeFile(
+    join(target, 'src/metadata/repository.json'),
+    JSON.stringify({ ...validMetadata, boundaries: 'not-an-array' }),
+  );
+
+  let thrownError: unknown;
+  try {
+    await syncManagedFiles(target, agentsManagedFiles, { dryRun: false });
+  } catch (error) {
+    thrownError = error;
+  }
+  if (!(thrownError instanceof Error)) {
+    throw new Error('Expected invalid present metadata to fail managed AGENTS rendering.');
+  }
+  expect(thrownError.message).toContain(
+    'Invalid repository metadata at src/metadata/repository.json',
+  );
+  expect(await Bun.file(join(target, 'AGENTS.md')).exists()).toBe(false);
 });
 
 test('managed AGENTS.md updates package identity and handles missing identity truthfully', async () => {
@@ -105,3 +271,21 @@ async function createTarget(manifest: Record<string, unknown>): Promise<string> 
   await writeFile(join(target, 'package.json'), `${JSON.stringify(manifest, null, 2)}\n`);
   return target;
 }
+
+async function writeRepositoryMetadata(
+  target: string,
+  profile: 'non-source' | 'source',
+  metadata: Record<string, unknown>,
+): Promise<void> {
+  const directory = profile === 'source' ? join(target, 'src/metadata') : join(target, 'metadata');
+  await mkdir(directory, { recursive: true });
+  await writeFile(join(directory, 'repository.json'), `${JSON.stringify(metadata, null, 2)}\n`);
+}
+
+const validMetadata = {
+  schemaVersion: 1,
+  kind: 'tooling',
+  title: 'Example tooling',
+  summary: 'Coordinates repository automation.',
+  purpose: 'Provide deterministic managed agent guidance.',
+};

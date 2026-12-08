@@ -1,3 +1,6 @@
+import { join } from 'node:path';
+
+import { resolveBuildTargetManagedFilesAsync } from '../features/build-targets/application/resolveBuildTargetManagedFilesAsync.js';
 import {
   inspectManagedFiles,
   type ManagedFileDefinition,
@@ -6,15 +9,18 @@ import {
   resolveManagedTargetDirectory,
   syncManagedFiles,
 } from '../features/managed-files/managedFiles.js';
+import { bootstrapFiles } from '../features/repository-bootstrap/bootstrapFiles.js';
 import { agentsManagedFiles } from '../tools/agents/index.js';
 import { eslintManagedFiles } from '../tools/eslint/managed.js';
 import { gitignoreManagedFiles } from '../tools/gitignore/index.js';
-import { knipManagedFiles } from '../tools/knip/managed.js';
+import { getKnipManagedFiles } from '../tools/knip/managed.js';
 import {
+  inspectChangesetsConfigAsync,
   inspectPackageManifest,
   readCurrentDevtoolsVersion,
   syncPackageManifest,
 } from '../tools/package/index.js';
+import { inspectMissingPackageScriptsAsync } from '../tools/package/inspectMissingPackageScriptsAsync.js';
 import {
   planBunDependencySync,
   syncBunDependencies,
@@ -22,7 +28,8 @@ import {
 import { prettierManagedFiles } from '../tools/prettier/managed.js';
 import { inspectManagedSkills, syncManagedSkills } from '../tools/skills/managed.js';
 import { vscodeManagedFiles } from '../tools/vscode/index.js';
-import { workflowManagedFiles } from '../tools/workflows/index.js';
+import { releaseWorkflowForBootstrap, workflowManagedFiles } from '../tools/workflows/index.js';
+import { synchronizeReleaseTokenPermissionsAsync } from '../tools/workflows/synchronizeReleaseTokenPermissionsAsync.js';
 import type { DevtoolsRepositoryCommandContext } from '../types/provider-command.js';
 import type { DevtoolsRepositoryCommandDefinition } from './commands.js';
 
@@ -32,6 +39,7 @@ export interface DevtoolsRepositoryCommandResult {
 
 interface ParsedRepositoryArguments {
   readonly dryRun: boolean;
+  readonly releaseTokenPermissionsOnly: boolean;
   readonly targetPath: string | undefined;
 }
 
@@ -41,10 +49,13 @@ export async function runRepositoryCommand(
   context: DevtoolsRepositoryCommandContext,
 ): Promise<DevtoolsRepositoryCommandResult> {
   try {
-    const parsed = parseRepositoryArguments(argv, command.operation === 'sync');
+    const parsed = parseRepositoryArguments(argv, command.operation === 'sync', command.scope);
     const targetDirectory = await resolveManagedTargetDirectory(context.cwd, parsed.targetPath);
     const devtoolsVersion = readCurrentDevtoolsVersion();
 
+    if (parsed.releaseTokenPermissionsOnly) {
+      return await runReleaseTokenPermissionsOnly(command, targetDirectory, parsed, context);
+    }
     return command.operation === 'status'
       ? await runStatus(command.scope, targetDirectory, devtoolsVersion, context)
       : await runSync(command.scope, targetDirectory, devtoolsVersion, parsed.dryRun, context);
@@ -57,8 +68,10 @@ export async function runRepositoryCommand(
 export function parseRepositoryArguments(
   argv: readonly string[],
   allowDryRun: boolean,
+  scope?: DevtoolsRepositoryCommandDefinition['scope'],
 ): ParsedRepositoryArguments {
   let dryRun = false;
+  let releaseTokenPermissionsOnly = false;
   let targetPath: string | undefined;
 
   for (const argument of argv) {
@@ -67,6 +80,13 @@ export function parseRepositoryArguments(
         throw new Error('--dry-run is only valid for sync commands.');
       }
       dryRun = true;
+      continue;
+    }
+    if (argument === '--release-token-permissions-only') {
+      if (scope !== 'workflows') {
+        throw new Error('--release-token-permissions-only is only valid for workflows commands.');
+      }
+      releaseTokenPermissionsOnly = true;
       continue;
     }
 
@@ -79,7 +99,27 @@ export function parseRepositoryArguments(
     targetPath = argument;
   }
 
-  return { dryRun, targetPath };
+  return { dryRun, releaseTokenPermissionsOnly, targetPath };
+}
+
+/*** Run the opt-in release-token permission repair without synchronizing unrelated workflow files. */
+async function runReleaseTokenPermissionsOnly(
+  command: DevtoolsRepositoryCommandDefinition,
+  targetDirectory: string,
+  parsed: ParsedRepositoryArguments,
+  context: DevtoolsRepositoryCommandContext,
+): Promise<DevtoolsRepositoryCommandResult> {
+  const result = await synchronizeReleaseTokenPermissionsAsync({
+    targetDirectory,
+    operation: command.operation,
+    dryRun: parsed.dryRun,
+  });
+  if ('state' in result) {
+    writeStatusOutput([result], context);
+    return { exitCode: result.state === 'current' ? 0 : 1 };
+  }
+  writeSyncOutput([result], context);
+  return { exitCode: 0 };
 }
 
 async function runStatus(
@@ -91,8 +131,16 @@ async function runStatus(
   const statuses: ManagedFileStatus[] = [];
   if (scope === 'all' || scope === 'package') {
     statuses.push(await inspectPackageManifest(targetDirectory, devtoolsVersion));
+    const changesets = await inspectChangesetsConfigAsync(targetDirectory);
+    if (changesets !== undefined) statuses.push(changesets);
+    statuses.push(...(await inspectMissingPackageScriptsAsync(targetDirectory)));
   }
-  statuses.push(...(await inspectManagedFiles(targetDirectory, getManagedFiles(scope))));
+  statuses.push(
+    ...(await inspectManagedFiles(
+      targetDirectory,
+      await getManagedFilesAsync(scope, targetDirectory),
+    )),
+  );
   if (scope === 'all' || scope === 'skills') {
     statuses.push(...(await inspectManagedSkills(targetDirectory, devtoolsVersion)));
   }
@@ -110,10 +158,15 @@ async function runSync(
 ): Promise<DevtoolsRepositoryCommandResult> {
   const results: ManagedFileSyncResult[] = [];
   if (scope === 'all' || scope === 'package') {
-    const packageResult = await syncPackageManifest(targetDirectory, devtoolsVersion, { dryRun });
-    results.push(packageResult);
+    results.push(await syncPackageManifest(targetDirectory, devtoolsVersion, { dryRun }));
   }
-  results.push(...(await syncManagedFiles(targetDirectory, getManagedFiles(scope), { dryRun })));
+  results.push(
+    ...(await syncManagedFiles(
+      targetDirectory,
+      await getManagedFilesAsync(scope, targetDirectory, context.bootstrap === true),
+      { dryRun, preserveExisting: context.bootstrap === true },
+    )),
+  );
   if (scope === 'all' || scope === 'skills') {
     results.push(...(await syncManagedSkills(targetDirectory, devtoolsVersion, { dryRun })));
   }
@@ -128,24 +181,47 @@ async function runSync(
   }
 
   writeSyncOutput(results, context);
+  if (shouldSyncDependencies && !(dryRun && context.bootstrap === true)) {
+    const changesets = await inspectChangesetsConfigAsync(targetDirectory);
+    if (changesets?.state === 'missing' && context.bootstrap !== true) {
+      writeStatusOutput([changesets], context);
+    }
+    writeStatusOutput(await inspectMissingPackageScriptsAsync(targetDirectory), context);
+  }
   return { exitCode: 0 };
 }
 
-function getManagedFiles(
+async function getManagedFilesAsync(
   scope: DevtoolsRepositoryCommandDefinition['scope'],
-): readonly ManagedFileDefinition[] {
+  targetDirectory: string,
+  bootstrap = false,
+): Promise<readonly ManagedFileDefinition[]> {
   const definitionsByScope = {
     agents: agentsManagedFiles,
     eslint: eslintManagedFiles,
-    knip: knipManagedFiles,
+    knip: getKnipManagedFiles(bootstrap),
     prettier: prettierManagedFiles,
     skills: [],
     vscode: vscodeManagedFiles,
-    workflows: workflowManagedFiles,
+    workflows: bootstrap ? releaseWorkflowForBootstrap : workflowManagedFiles,
   } as const;
 
   if (scope === 'all') {
-    return [...Object.values(definitionsByScope).flat(), ...gitignoreManagedFiles];
+    const shouldInitializeTypeScriptConfigs =
+      (await Bun.file(join(targetDirectory, 'src/index.ts')).exists()) &&
+      !(await Bun.file(join(targetDirectory, 'tsconfig.json')).exists());
+    return [
+      ...Object.values(definitionsByScope).flat(),
+      ...gitignoreManagedFiles,
+      ...((await Bun.file(join(targetDirectory, 'src/index.ts')).exists())
+        ? bootstrapFiles.filter(
+            (file) =>
+              file.relativePath === 'paradox.config.json' ||
+              (shouldInitializeTypeScriptConfigs && file.relativePath.startsWith('tsconfig')),
+          )
+        : []),
+      ...(await resolveBuildTargetManagedFilesAsync(targetDirectory)),
+    ];
   }
   if (scope === 'package') {
     return [];

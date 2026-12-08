@@ -8,6 +8,7 @@ import {
   syncManagedFiles,
 } from '../../features/managed-files/managedFiles.js';
 import { formatYamlAsync } from '../prettier/formatYamlAsync.js';
+import { createCiImpactRunnerDefinition } from './createCiImpactRunnerDefinition.js';
 import { workflowManagedFiles } from './index.js';
 
 const temporaryDirectories: string[] = [];
@@ -42,19 +43,84 @@ test('synchronizes CI and release as shared-Prettier-stable YAML', async () => {
   ]);
 });
 
-test('skips patch-only Renovate PR validation but retains all main and regular PR gates', async () => {
-  const ci = await workflowManagedFiles[0].render?.('.');
-  expect(ci).toBeDefined();
-  expect(ci).toContain("github.event_name != 'pull_request' ||");
-  expect(ci).toContain('renovate[bot]');
-  expect(ci).toContain('ankhorage-renovate-sync[bot]');
-  expect(ci).toContain("startsWith(github.head_ref, 'renovate/patch-')");
-  expect(ci).toContain("contains(github.event.pull_request.labels.*.name, 'renovate:patch')");
+test('skips validation only for trusted same-repository Renovate patch PRs', async () => {
+  const target = await createWorkflowTarget();
+  const ci = await workflowManagedFiles[0].render?.(target);
+
   expect(ci).toContain('  validate:');
-  expect(ci).toContain("cancel-in-progress: ${{ github.event_name == 'pull_request' }}");
-  expect(ci).toContain('github.event.pull_request.number || github.ref');
-  expect(ci).toContain('    branches:\n      - main');
+  expect(ci).toContain("github.event_name != 'pull_request' ||");
+  expect(ci).toContain('github.event.pull_request.head.repo.full_name != github.repository ||');
+  expect(ci).toContain(
+    `!contains(fromJSON('["renovate[bot]","ankhorage-renovate-sync[bot]"]'), github.event.pull_request.user.login) ||`,
+  );
+  expect(ci).toContain("!startsWith(github.head_ref, 'renovate/patch-') ||");
+  expect(ci).toContain("!contains(github.event.pull_request.labels.*.name, 'renovate:patch')");
 });
+
+test('cancels superseded PR runs without replacing main-push runs', async () => {
+  const target = await createWorkflowTarget();
+  const ci = await workflowManagedFiles[0].render?.(target);
+
+  expect(ci).toContain('    branches:\n      - main');
+  expect(ci).toContain(
+    'group: ci-${{ github.workflow }}-${{ github.event_name }}-${{ github.event.pull_request.number || github.run_id }}',
+  );
+  expect(ci).toContain("cancel-in-progress: ${{ github.event_name == 'pull_request' }}");
+});
+
+test('synchronizes the managed impact runner only with its CI workflow', async () => {
+  const target = await createWorkflowTarget();
+  const ciWithoutImpact = createFixtureCiWorkflow(false);
+  const absentRunner = createCiImpactRunnerDefinition(ciWithoutImpact);
+  expect(await syncManagedFiles(target, [absentRunner], { dryRun: false })).toEqual([]);
+  expect(await Bun.file(join(target, absentRunner.relativePath)).exists()).toBe(false);
+
+  const ciWorkflow = createFixtureCiWorkflow(true);
+  const runner = createCiImpactRunnerDefinition(ciWorkflow);
+  const definitions = [ciWorkflow, runner];
+
+  expect(await syncManagedFiles(target, definitions, { dryRun: false })).toEqual([
+    { relativePath: '.github/workflows/ci.yml', action: 'created' },
+    { relativePath: '.github/scripts/ci-impact.ts', action: 'created' },
+  ]);
+  expect(await readFile(join(target, runner.relativePath), 'utf8')).toContain(
+    "import { runCiImpact } from '@ankhorage/devtools/ci-impact';",
+  );
+  expect(await inspectManagedFiles(target, definitions)).toEqual([
+    { relativePath: '.github/workflows/ci.yml', state: 'current' },
+    { relativePath: '.github/scripts/ci-impact.ts', state: 'current' },
+  ]);
+  expect(await syncManagedFiles(target, definitions, { dryRun: false })).toEqual([
+    { relativePath: '.github/workflows/ci.yml', action: 'unchanged' },
+    { relativePath: '.github/scripts/ci-impact.ts', action: 'unchanged' },
+  ]);
+
+  await writeFile(join(target, runner.relativePath), 'outdated runner\n');
+  expect(await syncManagedFiles(target, definitions, { dryRun: false })).toEqual([
+    { relativePath: '.github/workflows/ci.yml', action: 'unchanged' },
+    { relativePath: '.github/scripts/ci-impact.ts', action: 'updated' },
+  ]);
+
+  const removedRunner = createCiImpactRunnerDefinition(ciWithoutImpact);
+  expect(
+    await syncManagedFiles(target, [ciWithoutImpact, removedRunner], { dryRun: false }),
+  ).toEqual([
+    { relativePath: '.github/workflows/ci.yml', action: 'updated' },
+    { relativePath: '.github/scripts/ci-impact.ts', action: 'removed' },
+  ]);
+  expect(await Bun.file(join(target, runner.relativePath)).exists()).toBe(false);
+});
+
+/*** Render a fixture workflow that either dispatches every impact suite or uses ordinary tests. */
+function createFixtureCiWorkflow(withImpact: boolean) {
+  return {
+    relativePath: '.github/workflows/ci.yml',
+    render: () =>
+      withImpact
+        ? `jobs:\n  validate:\n    steps:\n      - id: impact\n        run: bun .github/scripts/ci-impact.ts plan\n      - run: bun .github/scripts/ci-impact.ts unit\n      - run: bun .github/scripts/ci-impact.ts e2e\n      - run: bun .github/scripts/ci-impact.ts smoke\n`
+        : 'jobs:\n  validate:\n    steps:\n      - run: bun test\n',
+  };
+}
 
 /*** Create a consumer fixture that opts into managed release workflows. */
 async function createWorkflowTarget(): Promise<string> {

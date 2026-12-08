@@ -39,10 +39,11 @@ test('coding rules prohibit embedded code and fake config surfaces', async () =>
   expect(contents).toContain('`src/types/config.ts`');
 });
 
-test('coding rules prevent agents from contaminating Renovate-owned branches', async () => {
+test('coding rules defer governance ownership to managed AGENTS instructions', async () => {
   const contents = await readFile(canonicalSkillUrl, 'utf8');
-  expect(contents).toContain(
-    'Never commit, push, rebase, reset, or otherwise mutate a `renovate/*` branch',
-  );
-  expect(contents).toContain('separate task branch and PR');
+
+  expect(contents).toContain('Agent governance is owned by the managed `AGENTS.md` policy');
+  expect(contents).toContain('authorization for that specific change in the current task');
+  expect(contents).toContain('alternative instruction files or overrides');
+  expect(contents).toContain('unchanged published governance remains permitted');
 });

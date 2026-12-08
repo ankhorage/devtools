@@ -16,27 +16,31 @@ jobs:
 
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           fetch-depth: 0
 
       - name: Setup Bun
         uses: oven-sh/setup-bun@v2
         with:
-          bun-version: '1.4.2'
+          bun-version: '1.4.5'
 
       - name: Setup Node
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v7
         with:
           node-version: '24'
 
       - name: Install dependencies
-        run: bun install
+        run: bun install --frozen-lockfile
 
       - name: Reject package version rollback
         if: github.event_name == 'pull_request'
         run: |
           base_sha='${{ github.event.pull_request.base.sha }}'
+          if ! git cat-file -e "${base_sha}:package.json"; then
+            echo "Base revision has no package.json; accepting initial package manifest."
+            exit 0
+          fi
           base_version="$(git show "${base_sha}:package.json" | node -e "let source=''; process.stdin.on('data',(chunk)=>source+=chunk); process.stdin.on('end',()=>process.stdout.write(JSON.parse(source).version ?? ''))")"
           candidate_version="$(node -p "require('./package.json').version")"
           BASE_VERSION="$base_version" CANDIDATE_VERSION="$candidate_version" node -e '
@@ -71,9 +75,9 @@ jobs:
       - name: Validate Ankhorage repository
         run: |
           if node -e "const p=require('./package.json'); process.exit(p.name === '@ankhorage/doctor' ? 0 : 1)"; then
-            bun ./dist/cli/standalone.js validate .
+            bun ./dist/cli/standalone.js validate . --enforce-repository-metadata
           else
-            BUN_INSTALL_CACHE_DIR="${RUNNER_TEMP}/doctor-cache" bunx @ankhorage/doctor@0.14.23 validate .
+            BUN_INSTALL_CACHE_DIR="${RUNNER_TEMP}/doctor-cache" bunx @ankhorage/doctor@0.15.35 validate . --enforce-repository-metadata
           fi
 
       - name: Run lint
@@ -100,13 +104,23 @@ jobs:
             echo "No knip:check script found; skipping."
           fi
 
-      - name: Run tests
-        run: |
-          if node -e "const p=require('./package.json'); process.exit(p.scripts?.test ? 0 : 1)"; then
-            bun run test
-          else
-            echo "No test script found; skipping."
-          fi
+      - name: Analyze test impact
+        id: impact
+        env:
+          ANKH_CI_BASE_SHA: ${{ github.event.pull_request.base.sha }}
+        run: bun .github/scripts/ci-impact.ts plan
+
+      - name: Run unit tests
+        if: steps.impact.outputs.unit != 'skip'
+        run: bun .github/scripts/ci-impact.ts unit
+
+      - name: Run E2E tests
+        if: steps.impact.outputs.e2e != 'skip'
+        run: bun .github/scripts/ci-impact.ts e2e
+
+      - name: Run Smoke tests
+        if: steps.impact.outputs.smoke != 'skip'
+        run: bun .github/scripts/ci-impact.ts smoke
 
       - name: Run typecheck
         run: |
@@ -121,6 +135,7 @@ jobs:
         run: |
           base_sha='${{ github.event.pull_request.base.sha }}'
           head_sha='${{ github.event.pull_request.head.sha }}'
+          git branch --force main "$base_sha"
           export ANKH_PR_CHANGESET_FILES
           ANKH_PR_CHANGESET_FILES="$(git diff --name-only --diff-filter=AMCR "$base_sha" "$head_sha" -- .changeset)"
           if [ -z "$ANKH_PR_CHANGESET_FILES" ]; then

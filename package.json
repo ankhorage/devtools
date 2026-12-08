@@ -1,6 +1,6 @@
 {
   "name": "@ankhorage/devtools",
-  "version": "2.3.24",
+  "version": "2.16.4",
   "description": "Shared tooling, repository automation, and agent standards for Ankhorage TypeScript projects",
   "license": "MIT",
   "homepage": "https://github.com/ankhorage/devtools#readme",
@@ -80,6 +80,36 @@
         "description": "Verify structural descriptor evidence is current."
       },
       {
+        "id": "devtools.metadata.init",
+        "owner": "@ankhorage/devtools",
+        "access": [
+          "invoke"
+        ],
+        "binding": {
+          "kind": "action",
+          "bindableAs": [
+            "target"
+          ]
+        },
+        "label": "Initialize repository metadata",
+        "description": "Create only missing repository metadata templates."
+      },
+      {
+        "id": "devtools.metadata.status",
+        "owner": "@ankhorage/devtools",
+        "access": [
+          "invoke"
+        ],
+        "binding": {
+          "kind": "action",
+          "bindableAs": [
+            "target"
+          ]
+        },
+        "label": "Check repository metadata",
+        "description": "Report advisory authored repository metadata status."
+      },
+      {
         "id": "devtools.changeset",
         "owner": "@ankhorage/devtools",
         "access": [
@@ -138,6 +168,21 @@
         },
         "label": "Run Knip",
         "description": "Run the shared Knip toolchain."
+      },
+      {
+        "id": "devtools.init",
+        "owner": "@ankhorage/devtools",
+        "access": [
+          "invoke"
+        ],
+        "binding": {
+          "kind": "action",
+          "bindableAs": [
+            "target"
+          ]
+        },
+        "label": "Initialize repository",
+        "description": "Initialize a standalone public TypeScript package."
       },
       {
         "id": "devtools.sync",
@@ -427,6 +472,7 @@
   ],
   "bin": {
     "ankhorage-changeset": "./dist/cli/bin/changeset.js",
+    "ankhorage-ci-impact": "./dist/cli/bin/ci-impact.js",
     "ankhorage-eslint": "./dist/cli/bin/eslint.js",
     "ankhorage-knip": "./dist/cli/bin/knip.js",
     "ankhorage-prettier": "./dist/cli/bin/prettier.js",
@@ -463,6 +509,10 @@
     "./capabilities": {
       "types": "./dist/capabilities/index.d.ts",
       "import": "./dist/capabilities/index.js"
+    },
+    "./ci-impact": {
+      "types": "./dist/ci-impact.d.ts",
+      "import": "./dist/ci-impact.js"
     }
   },
   "files": [
@@ -472,7 +522,7 @@
     "examples"
   ],
   "scripts": {
-    "build": "rm -rf dist tsconfig.tsbuildinfo && tsc && mkdir -p dist/tools/prettier dist/tools/workflows dist/tools/vscode dist/tools/skills && cp src/tools/prettier/index.cjs dist/tools/prettier/index.cjs && cp -R src/tools/workflows/files dist/tools/workflows/files && cp -R src/tools/vscode/files dist/tools/vscode/files && cp -R src/tools/skills/assets dist/tools/skills/assets",
+    "build": "rm -rf dist tsconfig.tsbuildinfo && tsc && mkdir -p dist/tools/prettier dist/tools/workflows/files dist/tools/vscode dist/tools/skills && cp src/tools/prettier/index.cjs dist/tools/prettier/index.cjs && cp -R src/tools/workflows/files/. dist/tools/workflows/files/ && cp -R src/tools/vscode/files dist/tools/vscode/files && cp -R src/tools/skills/assets dist/tools/skills/assets",
     "typecheck": "bun run check-types",
     "doctor": "ankhorage-doctor validate .",
     "knip:check": "knip",
@@ -491,38 +541,45 @@
   },
   "dependencies": {
     "@ankhorage/apm": "^0.8.15",
-    "@ankhorage/capability": "^0.2.2",
-    "@ankhorage/contracts": "^26.0.2",
-    "@ankhorage/project-detector": "^0.3.5",
-    "@ankhorage/rules-repository": "^0.2.0",
+    "@ankhorage/capability": "^0.2.3",
+    "@ankhorage/contracts": "^28.5.0",
+    "@ankhorage/infra": "^7.8.0",
+    "@ankhorage/project-detector": "^0.3.6",
+    "@ankhorage/projects": "^0.11.2",
+    "@ankhorage/repository": "^0.14.8",
+    "@ankhorage/rules-repository": "^0.6.2",
+    "@ankhorage/templates": "13.1.0",
     "@ankhorage/utility": "^0.5.5",
-    "@changesets/cli": "^3.0.3",
+    "@changesets/cli": "^3.1.0",
     "@eslint/compat": "^2.1.1",
     "@eslint/js": "^10.0.1",
-    "@next/eslint-plugin-next": "^16.4.3",
-    "eslint": "^10.13.0",
-    "eslint-config-prettier": "^10.1.8",
+    "@next/eslint-plugin-next": "^16.5.1",
+    "eslint": "^10.16.0",
+    "eslint-config-prettier": "^10.1.9",
     "eslint-plugin-import": "^2.32.0",
     "eslint-plugin-prettier": "^5.5.7",
     "eslint-plugin-react": "^7.37.5",
     "eslint-plugin-react-hooks": "^7.1.1",
     "eslint-plugin-react-native": "^5.0.0",
-    "eslint-plugin-security": "^4.2.0",
+    "eslint-plugin-security": "^4.2.1",
     "eslint-plugin-simple-import-sort": "^14.0.0",
     "eslint-plugin-unused-imports": "^4.4.1",
-    "knip": "^6.42.1",
-    "prettier": "^3.9.10",
+    "knip": "^6.53.0",
+    "prettier": "^3.10.2",
+    "prompts": "^2.4.2",
     "typescript": "~6.0.3",
-    "typescript-eslint": "^8.72.0"
+    "typescript-eslint": "^8.75.0",
+    "yaml": "^2.9.1"
   },
   "devDependencies": {
-    "@ankhorage/paradox": "^0.3.5",
-    "@ankhorage/ankh": "^0.13.2",
-    "@ankhorage/doctor": "0.14.24",
+    "@ankhorage/ankh": "^0.13.8",
+    "@ankhorage/doctor": "0.15.35",
+    "@ankhorage/paradox": "^0.7.2",
     "@techstark/opencv-js": "^5.0.0-release.1",
-    "@types/bun": "^1.4.2",
-    "@types/node": "^26.6.5",
-    "sharp": "^0.35.5"
+    "@types/bun": "^1.4.5",
+    "@types/node": "^26.6.11",
+    "@types/prompts": "^2.4.9",
+    "sharp": "^0.35.6"
   },
-  "packageManager": "bun@1.4.2"
+  "packageManager": "bun@1.4.5"
 }

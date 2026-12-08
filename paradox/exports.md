@@ -60,7 +60,7 @@ Evidence for one exact packed release; inapplicable never means migration-safe.
 
 Kind: `function`
 Module: `src/tools/eslint/index.ts`
-Source: `src/tools/eslint/index.ts:77:1`
+Source: `src/tools/eslint/index.ts:82:1`
 
 ### Signatures
 
@@ -72,7 +72,7 @@ Source: `src/tools/eslint/index.ts:77:1`
 
 Kind: `function`
 Module: `src/tools/knip/index.ts`
-Source: `src/tools/knip/index.ts:43:1`
+Source: `src/tools/knip/index.ts:52:1`
 
 Build shared Knip configuration while preserving repository-specific discovery.
 
@@ -86,7 +86,7 @@ Build shared Knip configuration while preserving repository-specific discovery.
 
 Kind: `function`
 Module: `src/tools/knip/index.ts`
-Source: `src/tools/knip/index.ts:62:1`
+Source: `src/tools/knip/index.ts:132:1`
 
 Build shared monorepo Knip configuration.
 
@@ -100,13 +100,13 @@ Build shared monorepo Knip configuration.
 
 Kind: `value`
 Module: `src/tools/eslint/index.ts`
-Source: `src/tools/eslint/index.ts:45:14`
+Source: `src/tools/eslint/index.ts:49:14`
 
 ## defaultRestrictedImports
 
 Kind: `value`
 Module: `src/tools/eslint/index.ts`
-Source: `src/tools/eslint/index.ts:58:14`
+Source: `src/tools/eslint/index.ts:62:14`
 
 ## DevtoolsConfigOptions
 
@@ -122,6 +122,7 @@ Source: `src/tools/eslint/types.ts:13:1`
 | allowDefaultProject | property | `string[] \| undefined` | no |  |
 | files | property | `string[]` | yes |  |
 | includePrettier | property | `boolean \| undefined` | no |  |
+| javascriptFiles | property | `string[] \| undefined` | no |  |
 | overrides | property | `FlatConfigItem[] \| undefined` | no |  |
 | packageJsonPath | property | `string \| undefined` | no |  |
 | profile | property | `DevtoolsEslintProfile \| undefined` | no |  |
@@ -139,7 +140,7 @@ Source: `src/tools/eslint/types.ts:10:1`
 
 Kind: `type`
 Module: `src/tools/knip/index.ts`
-Source: `src/tools/knip/index.ts:28:1`
+Source: `src/tools/knip/index.ts:29:1`
 
 ### Members
 
@@ -157,7 +158,7 @@ Source: `src/tools/knip/index.ts:28:1`
 
 Kind: `type`
 Module: `src/tools/knip/index.ts`
-Source: `src/tools/knip/index.ts:32:1`
+Source: `src/tools/knip/index.ts:33:1`
 
 ### Members
 
@@ -172,7 +173,7 @@ Source: `src/tools/knip/index.ts:32:1`
 
 Kind: `type`
 Module: `src/tools/knip/index.ts`
-Source: `src/tools/knip/index.ts:19:1`
+Source: `src/tools/knip/index.ts:20:1`
 
 ### Members
 
@@ -195,7 +196,7 @@ Source: `src/tools/eslint/types.ts:3:1`
 
 Kind: `value`
 Module: `src/cli/index.ts`
-Source: `src/cli/index.ts:43:7`
+Source: `src/cli/index.ts:47:7`
 
 ## ResolvedDevtoolsEslintProfile
 

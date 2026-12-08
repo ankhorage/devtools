@@ -2,6 +2,7 @@ import { mkdir, mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 
 import { afterEach, expect, test } from 'bun:test';
+import { format } from 'prettier';
 
 import {
   inspectManagedFiles,
@@ -44,6 +45,80 @@ test('synchronizes the examples config only while a root TypeScript example exis
 
   await syncManagedFiles(target, eslintManagedFiles, { dryRun: false });
   expect(await Bun.file(join(target, 'eslint.examples.config.mjs')).exists()).toBe(false);
+});
+
+test('includes Next.js application TypeScript and JavaScript source roots in the managed scope', async () => {
+  const target = await mkdtemp('/tmp/devtools-eslint-managed-');
+  temporaryDirectories.push(target);
+  await writeFile(
+    join(target, 'package.json'),
+    JSON.stringify({ dependencies: { next: '16.4.6' } }),
+  );
+
+  await syncManagedFiles(target, eslintManagedFiles, { dryRun: false });
+
+  const config = await readFile(join(target, 'eslint.config.mjs'), 'utf8');
+  for (const directory of ['app', 'components', 'lib', 'worker', 'scripts', 'tests']) {
+    expect(config).toContain(`'${directory}/**/*.{ts,tsx}'`);
+    expect(config).toContain(`'${directory}/**/*.{js,mjs,cjs}'`);
+  }
+  expect(await syncManagedFiles(target, eslintManagedFiles, { dryRun: false })).toContainEqual({
+    relativePath: 'eslint.config.mjs',
+    action: 'unchanged',
+  });
+});
+
+test('keeps Expo application source in scope while excluding owner-generated runtime files', async () => {
+  const target = await mkdtemp('/tmp/devtools-eslint-managed-');
+  temporaryDirectories.push(target);
+  await writeFile(join(target, 'package.json'), JSON.stringify({ main: 'expo-router/entry' }));
+
+  await syncManagedFiles(target, eslintManagedFiles, { dryRun: false });
+
+  const config = await readFile(join(target, 'eslint.config.mjs'), 'utf8');
+  expect(config).toContain("'app/**/*.{ts,tsx}'");
+  expect(config).toContain("additionalIgnores: ['src/generated/**']");
+});
+
+test('renders a Prettier-stable managed ESLint config', async () => {
+  const target = await mkdtemp('/tmp/devtools-eslint-managed-');
+  temporaryDirectories.push(target);
+
+  await syncManagedFiles(target, eslintManagedFiles, { dryRun: false });
+  expect(
+    await format(await readFile(join(target, 'eslint.config.mjs'), 'utf8'), {
+      arrowParens: 'always',
+      filepath: 'eslint.config.mjs',
+      printWidth: 100,
+      semi: true,
+      singleQuote: true,
+      tabWidth: 2,
+      trailingComma: 'all',
+    }),
+  ).toBe(await readFile(join(target, 'eslint.config.mjs'), 'utf8'));
+
+  await writeFile(
+    join(target, 'package.json'),
+    JSON.stringify({ dependencies: { next: '16.4.6' } }),
+  );
+  await syncManagedFiles(target, eslintManagedFiles, { dryRun: false });
+
+  const config = await readFile(join(target, 'eslint.config.mjs'), 'utf8');
+  expect(
+    await format(config, {
+      arrowParens: 'always',
+      filepath: 'eslint.config.mjs',
+      printWidth: 100,
+      semi: true,
+      singleQuote: true,
+      tabWidth: 2,
+      trailingComma: 'all',
+    }),
+  ).toBe(config);
+  expect(await syncManagedFiles(target, eslintManagedFiles, { dryRun: false })).toContainEqual({
+    relativePath: 'eslint.config.mjs',
+    action: 'unchanged',
+  });
 });
 
 test('ignores dependency, generated, and declaration files when detecting TypeScript examples', async () => {

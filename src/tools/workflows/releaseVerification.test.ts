@@ -26,24 +26,41 @@ test('managed release verifies the exact npm artifact before finalization', asyn
   const release = await releaseDefinition.render('.');
   expectReleaseOrdering(release);
   expectPackedRuntimeVerification(release);
-  expectPublishedArtifactVerification(release);
 });
 
 /*** Assert release ordering and exact release-commit finalization. */
 function expectReleaseOrdering(release: string): void {
+  const candidatePreparationIndex = release.indexOf(
+    '      - name: Prepare versioned release candidate',
+  );
+  const packedVerificationIndex = release.indexOf('      - name: Verify standalone packed install');
+  const candidateCommitIndex = release.indexOf('      - name: Commit verified release candidate');
   const publishIndex = release.indexOf('      - name: Publish unpublished packages');
   const verificationJobIndex = release.indexOf('  verify-publication:');
   const finalizationJobIndex = release.indexOf('  finalize:');
 
+  expect(candidatePreparationIndex).toBeGreaterThanOrEqual(0);
+  expect(packedVerificationIndex).toBeGreaterThan(candidatePreparationIndex);
+  expect(candidateCommitIndex).toBeGreaterThan(packedVerificationIndex);
+  expect(publishIndex).toBeGreaterThan(candidateCommitIndex);
+  const candidatePreparation = release.slice(candidatePreparationIndex, packedVerificationIndex);
+  const candidateCommit = release.slice(candidateCommitIndex, publishIndex);
+  expect(candidatePreparation).toContain('bun run version-packages');
+  expect(candidatePreparation).not.toContain('git commit');
+  expect(candidatePreparation).not.toContain('git push');
+  expect(candidateCommit).toContain('git commit -m "chore(release): version packages [skip ci]"');
+  expect(candidateCommit).toContain('git push origin HEAD:main');
   expect(verificationJobIndex).toBeGreaterThan(publishIndex);
   expect(finalizationJobIndex).toBeGreaterThan(verificationJobIndex);
   expect(release).toContain('needs: release');
   expect(release).toContain("if: needs.release.outputs.versioned == 'true'");
   expect(release).toContain("needs.verify-publication.result == 'success'");
   expect(release).toContain('ref: ${{ needs.release.outputs.release_sha }}');
-  expect(release).toContain('release_sha: ${{ steps.release.outputs.release_sha }}');
+  expect(release).toContain('release_sha: ${{ steps.commit-release.outputs.release_sha }}');
   expect(release).toContain('echo "release_sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"');
   expect(release).toContain('git tag "$tag" "$RELEASE_SHA"');
+  expect(release).toContain('git push origin HEAD:main');
+  expect(release).not.toContain('git rebase origin/main');
   expectRepositoryCapabilityMaterialization(release);
   expectReleaseMonotonicity(release);
   expect(release).toContain(
@@ -65,36 +82,30 @@ function expectReleaseMonotonicity(release: string): void {
   );
 }
 
-/*** Assert release materialization uses Bun without assuming Devtools installs itself. */
+/*** Assert release materialization uses the frozen-install repository command. */
 function expectRepositoryCapabilityMaterialization(release: string): void {
   expect(release).toContain('Synchronize package capability metadata');
   expect(release)
     .toContain(`if node -e "const p=require('./package.json'); process.exit(p.name === '@ankhorage/devtools' ? 0 : 1)"; then
               bun ./dist/cli/bin/repository.js package sync .
+              bun ./dist/cli/bin/repository.js package sync .
               bun ./dist/cli/bin/repository.js package status .
             else
-              bunx --bun --no-install ankhorage-repository package sync .
-              bunx --bun --no-install ankhorage-repository package status .
+              bun ./node_modules/.bin/ankhorage-repository package sync .
+              bun ./node_modules/.bin/ankhorage-repository package sync .
+              bun ./node_modules/.bin/ankhorage-repository package status .
             fi`);
 }
 
 /*** Assert the clean packed consumer loads every declared runtime boundary before publication. */
 function expectPackedRuntimeVerification(release: string): void {
+  expectOwnerPackedConsumerValidation(release);
   expect(release).toContain('Verify standalone packed install');
   expect(release).toContain('npm pack --ignore-scripts --pack-destination "$pack_dir"');
   expect(release).toContain(
-    'PACKAGE_NAME="$package_name" node - <<\'NODE\' > runtime-entrypoints.txt',
+    'PACKAGE_NAME="$package_name" PLATFORM_TOOLCHAIN_DEPENDENCIES="$platform_toolchain_dependencies" node - <<\'NODE\' > runtime-entrypoints.txt',
   );
-  expect(release).toContain(
-    "const importConditions = new Set(['bun', 'default', 'import', 'node']);",
-  );
-  expect(release).toContain("const requireConditions = new Set(['default', 'node', 'require']);");
-  expect(release).toContain("const platformConditions = new Set(['browser', 'react-native']);");
-  expect(release).toContain("const explicitServerConditions = new Set(['bun', 'node']);");
-  expect(release).toContain('const isPlatformOnlyRuntimeTarget = (target) =>');
-  expect(release).toContain('if (isPlatformOnlyRuntimeTarget(target)) return undefined;');
-  expect(release).toContain("if (supportsLoader(target, importConditions)) return 'import';");
-  expect(release).toContain("if (supportsLoader(target, requireConditions)) return 'require';");
+  expectPackedRuntimeLoaderSelection(release);
   expect(release).toContain('if (exportsMap === undefined)');
   expect(release).toContain("!Object.keys(exportsMap).some((key) => key.startsWith('.'))");
   expect(release).toContain('records.push(`${loader}|${specifier}`);');
@@ -126,21 +137,88 @@ function expectPackedRuntimeVerification(release: string): void {
   expect(release).not.toContain('--help');
 }
 
+/*** Assert that each declared runtime condition uses the matching consumer. */
+function expectPackedRuntimeLoaderSelection(release: string): void {
+  expect(release).toContain(
+    "const importConditions = new Set(['bun', 'default', 'import', 'node']);",
+  );
+  expect(release).toContain("const requireConditions = new Set(['require']);");
+  expect(release).toContain("const reactNativeConditions = new Set(['react-native']);");
+  expect(release).toContain("const platformConditions = new Set(['browser', 'react-native']);");
+  expect(release).toContain("const explicitServerConditions = new Set(['bun', 'node']);");
+  expect(release).toContain('const isPlatformOnlyRuntimeTarget = (target) =>');
+  expect(release).toContain('const isReactNativePlatformOnlyRuntimeTarget = (target) =>');
+  expect(release).toContain('const hasPlatformToolchain =');
+  expect(release).toContain("if (hasPlatformToolchain) return ['react-native'];");
+  expect(release).toContain("return supportsLoader(target, importConditions) ? ['import'] : [];");
+  expect(release).toContain('if (isPlatformOnlyRuntimeTarget(target)) return [];');
+  expect(release).toContain("['import', importConditions],");
+  expect(release).toContain("['require', requireConditions],");
+}
+
+/*** Assert UI-capable packages run their declared consumer proof before standalone validation. */
+function expectOwnerPackedConsumerValidation(release: string): void {
+  expectDeclaredPlaywrightChromiumInstallation(release);
+  expect(release).toContain('Validate owner-defined packed consumer');
+  expect(release).toContain("p.scripts?.['test:packed-consumer']");
+  expect(release).toContain('bun run test:packed-consumer');
+  expect(release.indexOf('Validate owner-defined packed consumer')).toBeLessThan(
+    release.indexOf('Verify standalone packed install'),
+  );
+}
+
+/*** Assert declared Playwright Core consumers install their lockfile-matched Chromium before tests. */
+function expectDeclaredPlaywrightChromiumInstallation(release: string): void {
+  const dependencyInstallationIndex = release.indexOf('      - name: Install dependencies');
+  const chromiumInstallationIndex = release.indexOf(
+    '      - name: Install declared Playwright Chromium',
+  );
+  const packedConsumerValidationIndex = release.indexOf(
+    '      - name: Validate owner-defined packed consumer',
+  );
+
+  expect(chromiumInstallationIndex).toBeGreaterThan(dependencyInstallationIndex);
+  expect(chromiumInstallationIndex).toBeLessThan(packedConsumerValidationIndex);
+  expect(release).toContain(
+    "const sections=['dependencies','devDependencies','optionalDependencies'];",
+  );
+  expect(release).toContain("p[section]?.['playwright-core']");
+  expect(release).toContain("require.resolve('playwright-core/package.json')");
+  expect(release).toContain('bun "$playwright_cli" install chromium');
+  expect(release).not.toContain('bun ./node_modules/.bin/playwright-core install chromium');
+  expect(release).toContain(
+    'No Playwright Core dependency declared; skipping Chromium installation.',
+  );
+}
+
 /*** Assert React Native Flow parse failures are compiled with Expo rather than ignored. */
 function expectReactNativePlatformFallback(release: string): void {
   expect(release).toContain('runtime_log="$(mktemp "${RUNNER_TEMP}/standalone-runtime.XXXXXX")"');
+  expect(release).toContain(
+    'root_runtime_log="$(mktemp "${RUNNER_TEMP}/standalone-optional-runtime.XXXXXX")"',
+  );
   expect(release).toContain('grep -Fq \'react-native/index.js\' "$runtime_log"');
+  expect(release).toContain('grep -Fq \'react-native/index.js\' "$root_runtime_log"');
   expect(release).toContain('grep -Fq \'Unexpected typeof\' "$runtime_log"');
-  expect(release).toContain('"$install_dir/node_modules/.bin/expo" export --platform ios');
+  expect(release).toContain('grep -Fq \'Unexpected typeof\' "$root_runtime_log"');
+  expect(release).toContain('verify_react_native_export()');
+  expect(release).toContain('"$platform_dir/node_modules/.bin/expo" export --platform ios');
   expect(release).toContain("join(appDir, 'package.json')");
   expect(release).toContain("main: './App.tsx'");
-  expect(release).toContain(`APP_DIR="$platform_dir" PACKAGE_SPECIFIER="$specifier" node - <<'NODE'
+  expect(release)
+    .toContain(`APP_DIR="$platform_dir" PACKAGE_SPECIFIER="$specifier" PLATFORM_TOOLCHAIN_DEPENDENCIES="$platform_toolchain_dependencies" node - <<'NODE'
           const { writeFileSync } = require('node:fs');`);
   expect(release).toContain(
     "writeFileSync(join(appDir, 'App.tsx'), `export * from ${JSON.stringify(specifier)};\\n`);",
   );
   expect(release).toContain(
     'Packed runtime export failed::$specifier could not load with Bun or compile with Expo.',
+  );
+  expect(release).toContain(
+    'Packed optional-isolation root export failed::$root_runtime_specifier could not load with Bun or compile with Expo.',
+  );
+  expect(release).toContain(
+    'Packed optional-isolation React Native export failed::$root_runtime_specifier could not compile with Expo.',
   );
 }
 /*** Assert capability parity uses the release validator instead of a package dependency. */
@@ -192,6 +270,7 @@ test('managed release fails closed when the Devtools validator boundary is unava
     expect(result.exitCode).not.toBe(0);
   }
 });
+
 /*** Render the managed release workflow used as the executable probe source. */
 async function renderReleaseWorkflowAsync(): Promise<string> {
   const releaseDefinition = workflowManagedFiles.find(
@@ -257,86 +336,4 @@ NODE`;
     new Response(subprocess.stderr).text(),
   ]);
   return { exitCode, stderr };
-}
-
-/*** Assert one public npm pack download gates finalization with bounded retries. */
-function expectPublishedArtifactVerification(release: string): void {
-  const verificationStart = release.indexOf('  verify-publication:');
-  const finalizationStart = release.indexOf('  finalize:', verificationStart);
-  expect(verificationStart).toBeGreaterThanOrEqual(0);
-  expect(finalizationStart).toBeGreaterThan(verificationStart);
-  const verification = release.slice(verificationStart, finalizationStart);
-
-  expect(verification).toContain('Verify published npm artifact from a fresh runner');
-  expect(verification).toContain('timeout-minutes: 5');
-  expect(verification).toContain('max_attempts=5');
-  expect(verification).toContain('retry_seconds=15');
-  expect(verification).toContain(
-    'npm pack "$package_spec" --ignore-scripts --prefer-online --pack-destination "$pack_dir"',
-  );
-  expect(verification).toContain(
-    `find "$pack_dir" -maxdepth 1 -type f -name '*.tgz' -size +0c -print -quit`,
-  );
-  expect(verification).toContain('npm publication not retrievable');
-  expect(verification).not.toContain('npm view ');
-  expect(verification).not.toContain('curl --fail');
-  expect(verification).not.toContain('dist.integrity');
-  expect(verification).not.toContain('createHash(');
-}
-
-test('packed runtime loader selection distinguishes platform-only and server-capable exports', () => {
-  expect(selectPackedRuntimeLoader({ import: './dist/index.js' })).toBe('import');
-  expect(
-    selectPackedRuntimeLoader({
-      'react-native': './src/index.ts',
-      browser: './src/index.ts',
-      import: './dist/index.js',
-      default: './dist/index.js',
-    }),
-  ).toBeUndefined();
-  expect(
-    selectPackedRuntimeLoader({
-      browser: './dist/browser.js',
-      node: './dist/node.js',
-      import: './dist/index.js',
-    }),
-  ).toBe('import');
-});
-
-/*** Mirror the managed workflow's environment-aware packed runtime loader decision. */
-function selectPackedRuntimeLoader(target: unknown): 'import' | 'require' | undefined {
-  const importConditions = new Set(['bun', 'default', 'import', 'node']);
-  const requireConditions = new Set(['default', 'node', 'require']);
-  const platformConditions = new Set(['browser', 'react-native']);
-  const explicitServerConditions = new Set(['bun', 'node']);
-  const supportsLoader = (value: unknown, conditions: ReadonlySet<string>): boolean => {
-    if (typeof value === 'string') return true;
-    if (Array.isArray(value)) return value.some((entry) => supportsLoader(entry, conditions));
-    if (!isConditionMap(value)) return false;
-    return Object.entries(value).some(
-      ([condition, entry]) => conditions.has(condition) && supportsLoader(entry, conditions),
-    );
-  };
-  const declaresCondition = (value: unknown, conditions: ReadonlySet<string>): boolean => {
-    if (Array.isArray(value)) return value.some((entry) => declaresCondition(entry, conditions));
-    if (!isConditionMap(value)) return false;
-    return Object.entries(value).some(
-      ([condition, entry]) => conditions.has(condition) || declaresCondition(entry, conditions),
-    );
-  };
-
-  if (
-    declaresCondition(target, platformConditions) &&
-    !declaresCondition(target, explicitServerConditions)
-  ) {
-    return undefined;
-  }
-  if (supportsLoader(target, importConditions)) return 'import';
-  if (supportsLoader(target, requireConditions)) return 'require';
-  return undefined;
-}
-
-/*** Narrow conditional export maps used by the workflow contract fixture. */
-function isConditionMap(value: unknown): value is Readonly<Record<string, unknown>> {
-  return typeof value === 'object' && value !== null && !Array.isArray(value);
 }

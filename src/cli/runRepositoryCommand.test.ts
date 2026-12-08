@@ -30,9 +30,11 @@ test('syncs only the selected concern and aggregate status reports drift', async
   const doctorVersion = readCurrentDoctorVersion();
   const ciWorkflow = await readFile(join(target, '.github/workflows/ci.yml'), 'utf8');
   expect(ciWorkflow).toContain("p.name === '@ankhorage/doctor'");
-  expect(ciWorkflow).toContain('bun ./dist/cli/standalone.js validate .');
   expect(ciWorkflow).toContain(
-    `BUN_INSTALL_CACHE_DIR="\${RUNNER_TEMP}/doctor-cache" bunx @ankhorage/doctor@${doctorVersion} validate .`,
+    'bun ./dist/cli/standalone.js validate . --enforce-repository-metadata',
+  );
+  expect(ciWorkflow).toContain(
+    `BUN_INSTALL_CACHE_DIR="\${RUNNER_TEMP}/doctor-cache" bunx @ankhorage/doctor@${doctorVersion} validate . --enforce-repository-metadata`,
   );
   expect(await Bun.file(join(target, '.vscode/settings.json')).exists()).toBe(false);
 
@@ -40,6 +42,7 @@ test('syncs only the selected concern and aggregate status reports drift', async
   expect((await runRepositoryCommand(allStatus, [], context)).exitCode).toBe(1);
   expect(context.stdout.join('')).toContain('package.json missing');
   expect(context.stdout.join('')).toContain('.vscode/settings.json missing');
+  expect(context.stdout.join('')).toContain('.vscode/launch.json missing');
   expect(context.stderr).toEqual([]);
 });
 
@@ -196,8 +199,10 @@ test('preserves an existing Prettier config during first synchronization', async
   const sync = getRepositoryCommand(['prettier', 'sync']);
 
   expect((await runRepositoryCommand(sync, [], context)).exitCode).toBe(0);
-  expect(await readFile(join(target, 'prettier.local.config.js'), 'utf8')).toBe(existingConfig);
-  expect(await readFile(join(target, '.prettierrc.js'), 'utf8')).toContain('localConfig.overrides');
+  expect(await readFile(join(target, 'prettier.local.config.js'), 'utf8')).toBe(
+    'export default {};\n',
+  );
+  expect(await readFile(join(target, '.prettierrc.js'), 'utf8')).toBe(existingConfig);
 });
 
 test('migrates former shared-only Prettier wrappers to empty local configs', async () => {
@@ -242,8 +247,10 @@ test('preserves an existing ESLint config during first synchronization', async (
   const sync = getRepositoryCommand(['eslint', 'sync']);
 
   expect((await runRepositoryCommand(sync, [], context)).exitCode).toBe(0);
-  expect(await readFile(join(target, 'eslint.local.config.mjs'), 'utf8')).toBe(existingConfig);
-  expect(await readFile(join(target, 'eslint.config.mjs'), 'utf8')).toContain('createConfig');
+  expect(await readFile(join(target, 'eslint.local.config.mjs'), 'utf8')).toBe(
+    'export default [];\n',
+  );
+  expect(await readFile(join(target, 'eslint.config.mjs'), 'utf8')).toBe(existingConfig);
 });
 
 async function assertRepeatedSyncPreservesRenovateDigest(

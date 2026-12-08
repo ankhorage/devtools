@@ -28,24 +28,33 @@ src/
 - `knip`: shared Knip configuration helpers and the bundled Knip runner
 - `package`: merge-aware synchronization of the shared `package.json` tooling and Bun runtime contract
 - `workflows`: canonical `.github/workflows/ci.yml` and `release.yml`
-- `vscode`: canonical `.vscode/settings.json` and `extensions.json`
+- `vscode`: canonical `.vscode/settings.json`, `extensions.json`, and `launch.json` for debugging the active file with Bun. Repository-specific launch configurations are preserved.
 
-The package owns the supported Changesets CLI, ESLint, TypeScript ESLint, Prettier, Knip, security, React, React Hooks, React Native, import/sort, unused-import, and formatting-plugin versions used by consuming repositories. The Bun/Node runtime baseline and canonical Changesets/PKGViz repository-rule values are owned by `@ankhorage/rules-repository` and rendered by Devtools.
+The package owns the supported Changesets CLI, ESLint, TypeScript ESLint, Prettier, Knip, security, React, React Hooks, React Native, import/sort, unused-import, and formatting-plugin versions used by consuming repositories. The Bun/Node runtime baseline and canonical Changesets/Atlas repository-rule values are owned by `@ankhorage/rules-repository` and rendered by Devtools.
 
 ## Bootstrap
 
-For a repository that does not yet depend on the shared toolchain:
+For a fresh standalone Node ESM TypeScript package, supply the package identity, description,
+repository links, license identifier and copyright owner,
+keywords, and an explicit `--release-profile npm` or `--release-profile none` decision. The npm
+profile creates public npm publication metadata and Changesets; the `none` profile creates a private
+package without Changesets. GitHub visibility is separate: only pass `--github-visibility public`
+or `--github-visibility private` when reconciliation should require that remote visibility. Author
+repository metadata with `ankh devtools metadata init .` and complete the indicated fields.
 
 ```bash
-bun add -D @ankhorage/devtools
-bunx @ankhorage/ankh devtools sync .
+ankh devtools init . --release-profile npm --base-branch main --license MIT --copyright-owner "Copyright Owner"
+ankh devtools sync .
+ankh devtools status .
+ankh doctor validate .
 ```
 
-After the first install, the normal workflow is:
-
-```bash
-ankh devtools sync
-```
+Use `--dry-run` to preview initialization. The explicit base branch applies only to the npm release
+profile and must match the managed release workflow. MIT, Apache-2.0, and ISC use their SPDX
+templates with the supplied copyright owner; pass `--license-file` for another license, whose
+source must contain that owner. Existing license and Changesets files are preserved.
+The default build emits Node ESM and declarations from `src/index.ts`. Author package tests
+before running `bun run test`.
 
 The target path is optional and defaults to the current working directory.
 
@@ -63,6 +72,7 @@ The package is discovered under the `devtools` category and exposes these capabi
 - `devtools.changeset`
 - `devtools.format`
 - `devtools.knip`
+- `devtools.init`
 - `devtools.sync`
 - `devtools.status`
 - `devtools.agents.sync`
@@ -140,6 +150,7 @@ ankh devtools prettier sync .
 ankh devtools knip sync .
 ankh devtools package sync .
 ankh devtools workflows sync .
+ankh devtools workflows sync . --release-token-permissions-only
 ankh devtools vscode sync .
 ```
 
@@ -153,6 +164,7 @@ ankh devtools prettier status .
 ankh devtools knip status .
 ankh devtools package status .
 ankh devtools workflows status .
+ankh devtools workflows status . --release-token-permissions-only
 ankh devtools vscode status .
 ```
 
@@ -164,9 +176,15 @@ ankh devtools agents sync . --dry-run
 ankh devtools skills sync . --dry-run
 ankh devtools eslint sync . --dry-run
 ankh devtools package sync . --dry-run
+ankh devtools workflows sync . --release-token-permissions-only --dry-run
 ```
 
 A dry run reports `would create`, `would update`, and `would remove` actions without mutating files. `status` exits with code `1` when managed state has drifted and `0` when it is current.
+
+`workflows sync . --release-token-permissions-only` is an explicit, fail-closed repair for the
+two repository-scoped release tokens in an existing `release.yml`. It validates the complete
+recognized GitHub App token topology before changing only a missing `permission-workflows: write`
+line. It never replaces the workflow or changes rollout-token permissions.
 
 ## Synchronization guarantees
 
@@ -196,7 +214,7 @@ Every Devtools-managed repository is standalone: its own checkout must be suffic
 
 ## Managed repository skills
 
-`ankh devtools skills sync` owns the complete `.agents/skills/ankhorage-coding-rules/`, `.agents/skills/hexagonal-architecture/`, and `.agents/skills/ankhorage-project-structure/` trees from the immutable copies shipped in the Devtools release. It creates `.agents/` when missing, replaces stale files in those managed skills, and preserves every unrelated skill directory. The project-structure skill requires both the coding-rules and hexagonal-architecture skills before structural work can continue.
+`ankh devtools skills sync` owns the complete `.agents/skills/ankhorage-coding-rules/` and `.agents/skills/ankhorage-project-structure/` trees from immutable Devtools release assets. It creates `.agents/` when missing, replaces stale managed files, and preserves unrelated skill directories. The Hexagonal Architecture vendor document is shipped unchanged as `ankhorage-project-structure/references/hexagonal-architecture.md`: it is a reference, not a separately selectable skill. Previously managed standalone Hexagonal skill files are retired through manifest-aware synchronization.
 
 `.agents/.devtools-manifest.json` records the source Devtools version and SHA-256 hashes for every managed skill file. That ownership record allows status and dry-run to report drift and lets later releases remove stale owned files without deleting repository-owned skills.
 
@@ -267,7 +285,7 @@ export default [
 ];
 ```
 
-Use `eslint.local.config.mjs` for narrow repository-specific flat-config overrides, including temporary file-specific migration overrides. On first synchronization, an existing non-canonical `eslint.config.mjs` is preserved as the initial local config before the canonical wrapper is installed. Synchronization never overwrites that local file afterward.
+Use `eslint.local.config.mjs` for narrow repository-specific flat-config overrides, including temporary file-specific migration overrides. Synchronization preserves repository-owned root and local ESLint configurations in place.
 
 Each public example lives in a named directory, such as `examples/basic-usage/*.ts`; example source files do not live directly under `examples/`. The examples wrapper uses root `tsconfig.eslint.json` and `tsconfig.json` when present and discovers TypeScript projects below `examples/`. This covers example directories included only by the root ESLint project as well as standalone applications with their own tsconfig. It applies the same shared policy and appends the same repository-owned local entries.
 
@@ -289,7 +307,7 @@ The consumer delegates formatting policy to:
 @ankhorage/devtools/prettier
 ```
 
-The wrapper merges shared and local `overrides` in that order. On first synchronization, an existing non-canonical `.prettierrc.js` is preserved as `prettier.local.config.js`; former shared-only Devtools delegates become an empty local config. Later synchronization never overwrites the local file.
+The wrapper merges shared and local `overrides` in that order. Synchronization preserves repository-owned root and local Prettier configurations in place. A former shared-only Devtools delegate can be updated to the current managed wrapper.
 
 ## Knip
 
@@ -357,6 +375,17 @@ CI and Release render their `bun-version` from `@ankhorage/rules-repository`, th
 For the **first npm publication** of a new `@ankhorage/*` package, the organization publishing credential must be able to create/publish packages in the `@ankhorage` scope. With a granular npm token, grant package permission **Read and write (publish and stage)** to the `@ankhorage` scope or **All Packages**. If initial publication fails after Changesets has already pushed the release commit, correct the npm credential and rerun Release; the current unpublished version is reused and must not be bumped again. The managed workflow diagnoses this first-publish state separately from registry/network failures.
 
 The Renovate workflow accepts only same-repository branches created by `renovate[bot]`. It calls the SHA-pinned `ankhorage/renovate` workflow to add a release Changeset for runtime Ankhorage dependency updates or an empty Changeset for dev-only updates. The trusted workflow scopes the Ankhorage Renovate Sync GitHub App token to the current repository and uses it only for the validated commit, allowing every normal pull-request CI workflow to start without manual approval. It never checks out or executes pull-request code in the privileged `pull_request_target` context.
+
+### Renovate Actions event policy
+
+The organization administrator owns the Actions event policy; Devtools does not configure it and consumers must not fork this managed workflow to work around it. Active organization policy **17974** (`Ankhorage Trusted Renovate`) applies to `~ALL` repositories and allows only the `pull_request_target` event for `.github/workflows/renovate.yml` through `restrict_action_events`. This is the reviewed exception required by the canonical Renovate workflow, not a general allowlist for privileged workflow events.
+
+The policy was active before the following representative public-consumer Renovate runs, both of which completed successfully on 2026-11-27:
+
+- [`ankhorage/permissions` run 45967122947](https://github.com/ankhorage/permissions/actions/runs/45967122947)
+- [`ankhorage/state-legend` run 45967072619](https://github.com/ankhorage/state-legend/actions/runs/45967072619)
+
+Those runs verify successful execution under the active explicit policy; they are not final verification of GitHub's December 2, 2026 default-enforcement change. After that change takes effect, the organization administrator must confirm a new public-consumer Renovate run under policy 17974 and use Policy insights to investigate any newly affected managed public repository. Retain the workflow's bot identity, same-repository head, `renovate/` branch, read-only permissions, SHA-pinned reusable workflow, and no-untrusted-checkout boundaries during that verification.
 
 ## Managed VS Code configuration
 
