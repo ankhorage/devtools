@@ -1,5 +1,11 @@
 # Changelog
 
+## 2.16.3
+
+### Patch Changes
+
+- 30b5ba4: Update Devtools-owned dependencies: `typescript-eslint`.
+
 ## 2.16.2
 
 ### Patch Changes
