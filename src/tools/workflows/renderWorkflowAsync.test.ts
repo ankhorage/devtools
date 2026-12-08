@@ -43,6 +43,31 @@ test('synchronizes CI and release as shared-Prettier-stable YAML', async () => {
   ]);
 });
 
+test('skips validation only for trusted same-repository Renovate patch PRs', async () => {
+  const target = await createWorkflowTarget();
+  const ci = await workflowManagedFiles[0].render?.(target);
+
+  expect(ci).toContain('  validate:');
+  expect(ci).toContain("github.event_name != 'pull_request' ||");
+  expect(ci).toContain('github.event.pull_request.head.repo.full_name != github.repository ||');
+  expect(ci).toContain(
+    `!contains(fromJSON('["renovate[bot]","ankhorage-renovate-sync[bot]"]'), github.event.pull_request.user.login) ||`,
+  );
+  expect(ci).toContain("!startsWith(github.head_ref, 'renovate/patch-') ||");
+  expect(ci).toContain("!contains(github.event.pull_request.labels.*.name, 'renovate:patch')");
+});
+
+test('cancels superseded PR runs without replacing main-push runs', async () => {
+  const target = await createWorkflowTarget();
+  const ci = await workflowManagedFiles[0].render?.(target);
+
+  expect(ci).toContain('    branches:\n      - main');
+  expect(ci).toContain(
+    'group: ci-${{ github.workflow }}-${{ github.event_name }}-${{ github.event.pull_request.number || github.run_id }}',
+  );
+  expect(ci).toContain("cancel-in-progress: ${{ github.event_name == 'pull_request' }}");
+});
+
 test('synchronizes the managed impact runner only with its CI workflow', async () => {
   const target = await createWorkflowTarget();
   const ciWithoutImpact = createFixtureCiWorkflow(false);
