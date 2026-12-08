@@ -25,7 +25,7 @@ const MINIMAL_APPLICATION_TEMPLATE = {
 } as const;
 const UNIVERSAL_EXPO_NAVIGATOR = {
   bindings: { guards: {}, screens: {} },
-  expoRouterVersion: '57.0.32',
+  expoRouterVersion: '58.0.34',
   platform: 'web',
 } as const;
 
