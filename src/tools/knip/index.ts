@@ -134,20 +134,15 @@ export function createKnipMonorepoConfig(
 ): KnipConfig {
   const explicitWorkspaces = options.workspaces ?? {};
   const workspaceGlobs = options.workspaceGlobs ?? [...DEFAULT_MONOREPO_WORKSPACE_GLOBS];
-  const workspaces: Record<string, DevtoolsKnipWorkspaceConfigOptions> = {
-    '.': options.root ?? {},
-  };
-
-  for (const workspaceGlob of workspaceGlobs) {
-    workspaces[workspaceGlob] = {
-      ...(options.workspaceDefaults ?? {}),
-      ...(explicitWorkspaces[workspaceGlob] ?? {}),
-    };
-  }
-
-  for (const [workspaceGlob, workspaceConfig] of Object.entries(explicitWorkspaces)) {
-    workspaces[workspaceGlob] = workspaceConfig;
-  }
+  const explicit = new Map(Object.entries(explicitWorkspaces));
+  const workspaces = Object.fromEntries<DevtoolsKnipWorkspaceConfigOptions>([
+    ['.', options.root ?? {}],
+    ...workspaceGlobs.map((workspaceGlob) => [
+      workspaceGlob,
+      { ...(options.workspaceDefaults ?? {}), ...(explicit.get(workspaceGlob) ?? {}) },
+    ] as const),
+    ...explicit,
+  ]);
 
   return createKnipConfig({ workspaces });
 }

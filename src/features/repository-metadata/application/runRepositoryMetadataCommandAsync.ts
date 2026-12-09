@@ -66,7 +66,8 @@ function parseMetadataArguments(argv: readonly string[], allowDryRun: boolean): 
   let targetPath: string | undefined;
   let title: string | undefined;
   for (let index = 0; index < argv.length; index += 1) {
-    const argument = argv[index];
+    const argument = argv.at(index);
+    if (argument === undefined) throw new Error('Missing metadata argument.');
     if (argument === '--dry-run') {
       if (!allowDryRun) throw new Error('--dry-run is only valid for metadata init.');
       dryRun = true;

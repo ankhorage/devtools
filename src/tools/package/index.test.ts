@@ -241,15 +241,15 @@ function readNestedValue(
   property: string,
   nestedProperty: string,
 ): unknown {
-  const nested = object[property];
-  return isRecord(nested) ? nested[nestedProperty] : undefined;
+  const nested = new Map(Object.entries(object)).get(property);
+  return isRecord(nested) ? new Map(Object.entries(nested)).get(nestedProperty) : undefined;
 }
 
 function readNestedRecord(
   object: Record<string, unknown>,
   property: string,
 ): Record<string, unknown> {
-  const nested = object[property];
+  const nested = new Map(Object.entries(object)).get(property);
   return isRecord(nested) ? nested : {};
 }
 

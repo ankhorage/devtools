@@ -50,7 +50,7 @@ interface WorkflowRun {
   readonly head_sha: string;
   readonly status: string;
   readonly conclusion: string | null;
-  readonly head_repository: { readonly full_name: string };
+  readonly head_repository: { readonly full_name: string } | null;
   readonly pull_requests: readonly { readonly number: number }[];
 }
 interface WorkflowStep {
@@ -154,10 +154,10 @@ function findPreviousRun(
         candidate.head_repository?.full_name === repository &&
         candidate.pull_requests.some((pull) => pull.number === request.number),
     )
-    .sort((left, right) => right.run_number - left.run_number)[0];
+    .sort((left, right) => right.run_number - left.run_number)
+    .at(0);
   if (
-    run === undefined ||
-    run.status !== 'completed' ||
+    run?.status !== 'completed' ||
     !['success', 'failure'].includes(run.conclusion ?? '') ||
     !Number.isSafeInteger(run.id) ||
     !Number.isSafeInteger(run.run_attempt) ||
@@ -181,10 +181,10 @@ function readPreviousSteps(repository: string, run: WorkflowRun): readonly Workf
       '/jobs?per_page=100',
   );
   const jobs = response.jobs.filter((job) => job.name === 'validate');
-  const job = jobs[0];
+  const job = jobs.at(0);
   if (
     jobs.length !== 1 ||
-    job.status !== 'completed' ||
+    job?.status !== 'completed' ||
     !['success', 'failure'].includes(job.conclusion ?? '')
   ) {
     throw new Error('No completed validation job');
@@ -246,9 +246,14 @@ function selectReusableChecks(
   plan: CiImpactPlan,
   steps: readonly WorkflowStep[],
 ): readonly Check[] {
-  const checks = (['unit', 'e2e', 'smoke', 'typecheck'] as const).filter((check) =>
-    hasSuccessfulStep(steps, STEP_NAMES[check]),
-  );
+  const checks = ([
+    ['unit', STEP_NAMES.unit],
+    ['e2e', STEP_NAMES.e2e],
+    ['smoke', STEP_NAMES.smoke],
+    ['typecheck', STEP_NAMES.typecheck],
+  ] as const)
+    .filter(([, name]) => hasSuccessfulStep(steps, name))
+    .map(([check]) => check);
   const manifest = JSON.parse(readFileSync(join(cwd, 'package.json'), 'utf8')) as {
     readonly name?: string;
     readonly scripts?: Record<string, string>;
@@ -258,9 +263,11 @@ function selectReusableChecks(
     ['@ankhorage/devtools', '@ankhorage/doctor'].includes(manifest.name ?? '') ||
     manifest.ankh?.apm !== undefined ||
     (manifest.scripts?.typecheck !== undefined && !checks.includes('typecheck')) ||
-    (['unit', 'e2e', 'smoke'] as const).some(
-      (kind) => plan[kind].mode !== 'skip' && !checks.includes(kind),
-    );
+    ([
+      ['unit', plan.unit],
+      ['e2e', plan.e2e],
+      ['smoke', plan.smoke],
+    ] as const).some(([kind, selection]) => selection.mode !== 'skip' && !checks.includes(kind));
   return !needsBuild && hasSuccessfulStep(steps, STEP_NAMES.build) ? [...checks, 'build'] : checks;
 }
 

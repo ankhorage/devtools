@@ -268,11 +268,12 @@ function resolveOptionalReleaseProfile(
 function metadataArguments(
   values: Record<string, string | boolean | undefined>,
 ): readonly string[] {
-  return [values.kind, values.title, values.summary, values.purpose].flatMap((value, index) =>
-    typeof value === 'string'
-      ? [['--kind', '--title', '--summary', '--purpose'][index], value]
-      : [],
-  );
+  return Object.entries({
+    '--kind': values.kind,
+    '--title': values.title,
+    '--summary': values.summary,
+    '--purpose': values.purpose,
+  }).flatMap(([flag, value]) => (typeof value === 'string' ? [flag, value] : []));
 }
 
 /*** Create deterministic standalone files and Changesets configuration without overwriting authored files. */

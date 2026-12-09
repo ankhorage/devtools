@@ -226,7 +226,7 @@ async function getManagedFilesAsync(
   if (scope === 'package') {
     return [];
   }
-  return definitionsByScope[scope];
+  return new Map<string, readonly ManagedFileDefinition[]>(Object.entries(definitionsByScope)).get(scope) ?? [];
 }
 
 function writeStatusOutput(

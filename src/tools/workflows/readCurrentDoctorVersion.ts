@@ -13,7 +13,7 @@ export function readCurrentDoctorVersion(): string {
     throw new Error('Devtools package.json must define development dependencies.');
   }
 
-  const version = parsed.devDependencies[DOCTOR_PACKAGE_NAME];
+  const version = new Map(Object.entries(parsed.devDependencies)).get(DOCTOR_PACKAGE_NAME);
   if (typeof version !== 'string' || !/^\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?$/u.test(version)) {
     throw new Error(`Devtools must pin ${DOCTOR_PACKAGE_NAME} to one exact version.`);
   }

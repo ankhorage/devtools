@@ -173,7 +173,7 @@ async function readPackageBinPath(packageName: string, binName: string): Promise
   if (typeof bin === 'string') {
     relativeBinPath = bin;
   } else if (isRecord(bin)) {
-    const namedBin = bin[binName];
+    const namedBin = new Map(Object.entries(bin)).get(binName);
     if (typeof namedBin === 'string') {
       relativeBinPath = namedBin;
     }
