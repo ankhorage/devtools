@@ -7,7 +7,11 @@ export function isEquivalentCiSource(
   current: string,
   normalize: (source: string) => string,
 ): boolean {
-  if (!isSupportedSource(path) || hasSensitiveDirective(previous) || hasSensitiveDirective(current)) {
+  if (
+    !isSupportedSource(path) ||
+    hasSensitiveDirective(previous) ||
+    hasSensitiveDirective(current)
+  ) {
     return false;
   }
   const previousSyntax = readSyntax(path, previous);
@@ -46,7 +50,9 @@ function readSyntax(path: string, source: string): string | undefined {
       jsx: ts.JsxEmit.Preserve,
     },
   });
-  if (result.diagnostics?.some((diagnostic) => diagnostic.category === ts.DiagnosticCategory.Error)) {
+  if (
+    result.diagnostics?.some((diagnostic) => diagnostic.category === ts.DiagnosticCategory.Error)
+  ) {
     return undefined;
   }
   const parsed = ts.createSourceFile(path, source, ts.ScriptTarget.Latest, true);
