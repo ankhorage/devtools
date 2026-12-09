@@ -30,11 +30,11 @@ describe('createConfig sanity check', () => {
       profile: 'react-native',
     });
 
+    const firstPlugins = first.flatMap((entry) => Object.entries(entry.plugins ?? {}));
+    const secondPlugins = second.flatMap((entry) => Object.entries(entry.plugins ?? {}));
     for (const plugin of ['react-hooks', 'react-native'] as const) {
-      const left = first.find((entry) => entry.plugins?.[plugin] !== undefined)?.plugins?.[plugin];
-      const right = second.find((entry) => entry.plugins?.[plugin] !== undefined)?.plugins?.[
-        plugin
-      ];
+      const left = firstPlugins.find(([name]) => name === plugin)?.[1];
+      const right = secondPlugins.find(([name]) => name === plugin)?.[1];
       expect(left).toBeDefined();
       expect(right).toBe(left);
     }

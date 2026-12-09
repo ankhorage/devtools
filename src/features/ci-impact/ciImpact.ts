@@ -1,8 +1,10 @@
 import { execFileSync } from 'node:child_process';
-import { readFileSync, writeFileSync } from 'node:fs';
+import { appendFileSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 
 import { writeCiImpactGitHubOutputs, writeCiImpactGitHubSummary } from './ciImpactGitHub.js';
+import { hasValidCiImpactSuites } from './hasValidCiImpactSuites.js';
+import { resolveCiValidationReuse } from './resolveCiValidationReuse.js';
 
 export type CiImpactKind = 'e2e' | 'smoke';
 export type CiImpactMode = 'skip' | 'full' | 'changed' | 'scoped';
@@ -97,7 +99,7 @@ export function createCiImpactWorkflowOutput(
     (['e2e', 'smoke'] as const).flatMap((kind) =>
       suitesForKind(configuration, kind).map((suite) => [
         suite.script,
-        createJobDecision(plan[kind], suite.script),
+        createJobDecision(kind === 'e2e' ? plan.e2e : plan.smoke, suite.script),
       ]),
     ),
   );
@@ -116,7 +118,23 @@ export function runCiImpact(argv: readonly string[], context: CiImpactExecutionC
     const { configuration, plan } = createPlan(cwd, environment);
     writeFileSync(planPath, JSON.stringify(plan), { encoding: 'utf8' });
     const output = createCiImpactWorkflowOutput(plan, configuration);
-    writeCiImpactGitHubOutputs(output, environment);
+    const reuse = resolveCiValidationReuse(cwd, environment, plan);
+    writeCiImpactGitHubOutputs(output, environment, reuse.checks);
+    if (environment.ANKH_CI_VALIDATION_REUSE === '1') {
+      console.log(
+        'CI validation reuse: ' + reuse.reason + '; checks: ' + (reuse.checks.join(', ') || 'none'),
+      );
+      if (environment.GITHUB_STEP_SUMMARY !== undefined) {
+        appendFileSync(
+          environment.GITHUB_STEP_SUMMARY,
+          '\n### CI validation reuse\n\n' +
+            reuse.reason +
+            '\n\nChecks: ' +
+            (reuse.checks.join(', ') || 'none') +
+            '\n',
+        );
+      }
+    }
     console.log(JSON.stringify(output, null, 2));
     writeCiImpactGitHubSummary(plan, environment);
     return;
@@ -135,29 +153,25 @@ function selectSuites(
   full: boolean,
   docs: boolean,
 ): CiImpactSelection {
+  const scriptMap = new Map(Object.entries(scripts));
   const defaults = (kind === 'e2e' ? ['test:e2e'] : ['test:smoke', 'test:standalone']).filter(
-    (name) => scripts[name] !== undefined,
+    (name) => scriptMap.get(name) !== undefined,
   );
   const suites = suitesForKind(configuration, kind);
-  const validSuites =
-    suites.length > 0 &&
-    new Set(suites.map((suite) => suite.script)).size === suites.length &&
-    suites.every(
-      (suite) =>
-        typeof scripts[suite.script] === 'string' &&
-        suite.paths.length > 0 &&
-        suite.paths.every(isSafePattern),
-    );
+  const validSuites = hasValidCiImpactSuites(suites, scriptMap);
   const fallbackScripts =
     defaults.length > 0
       ? defaults
-      : suites.map((suite) => suite.script).filter((script) => scripts[script] !== undefined);
+      : suites.map((suite) => suite.script).filter((script) => scriptMap.get(script) !== undefined);
 
   if (fallbackScripts.length === 0)
     return { mode: 'skip', scripts: [], reason: 'No suite scripts' };
   if (docs) return { mode: 'skip', scripts: [], reason: 'Documentation only' };
   if (full) return { mode: 'full', scripts: fallbackScripts, reason: 'Unsafe or unavailable diff' };
-  if (configuration?.complete?.[kind] !== true || !validSuites) {
+  if (
+    (kind === 'e2e' ? configuration?.complete?.e2e : configuration?.complete?.smoke) !== true ||
+    !validSuites
+  ) {
     return { mode: 'full', scripts: fallbackScripts, reason: 'No complete suite mapping' };
   }
   const matches = (files ?? []).map((file) =>
@@ -215,16 +229,6 @@ function isDocumentation(file: string): boolean {
     file.startsWith('.changeset/') ||
     (/\.(?:md|mdx)$/u.test(file) && !isUnsafeChange(file)) ||
     file === 'LICENSE'
-  );
-}
-
-/*** Keep mapping syntax deliberately restricted to exact paths and directory descendants. */
-function isSafePattern(pattern: string): boolean {
-  return (
-    !pattern.startsWith('/') &&
-    !pattern.includes('..') &&
-    /^(?:[a-zA-Z0-9_.@-]+\/)*[a-zA-Z0-9_.@*-]+$/u.test(pattern) &&
-    (!pattern.includes('*') || pattern.endsWith('/**'))
   );
 }
 
@@ -309,7 +313,7 @@ function isCiImpactSuite(value: unknown): value is CiImpactSuite {
 
 /*** Execute an already saved CI plan without shell interpolation. */
 function runPlan(plan: CiImpactPlan, kind: 'unit' | CiImpactKind, cwd: string): void {
-  const selection = plan[kind];
+  const selection = kind === 'unit' ? plan.unit : kind === 'e2e' ? plan.e2e : plan.smoke;
   if (selection.mode === 'skip') return;
   if (kind === 'unit' && selection.mode === 'changed') {
     execFileSync('bun', ['test', '--changed=' + plan.base], { cwd, stdio: 'inherit' });

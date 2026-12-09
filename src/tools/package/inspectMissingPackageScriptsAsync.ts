@@ -15,6 +15,9 @@ export async function inspectMissingPackageScriptsAsync(
   const scripts = isRecord(manifest.scripts) ? manifest.scripts : {};
   return REPOSITORY_RULE_METADATA.publicPackage.requiredScripts
     .filter(({ name }) => ['build', 'typecheck', 'test', 'docs'].includes(name))
-    .filter(({ name }) => typeof scripts[name] !== 'string' || scripts[name].trim() === '')
+    .filter(({ name }) => {
+      const command = new Map(Object.entries(scripts)).get(name);
+      return typeof command !== 'string' || command.trim() === '';
+    })
     .map(({ name }) => ({ relativePath: `package.json#scripts.${name}`, state: 'missing' }));
 }

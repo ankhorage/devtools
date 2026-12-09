@@ -14,7 +14,7 @@ export async function askMissingTextAsync(
   initial: string,
   options: { readonly validate?: (answer: string) => boolean | string } = {},
 ): Promise<BootstrapValues> {
-  if (typeof values[field] === 'string') return values;
+  if (typeof new Map(Object.entries(values)).get(field) === 'string') return values;
   const answer = await askAsync(
     { type: 'text', message, initial, ...(options.validate ? { validate: options.validate } : {}) },
     initial,
@@ -30,7 +30,7 @@ export async function selectMissingOptionAsync(
   choices: readonly Choice<string>[],
   defaultValue: string,
 ): Promise<BootstrapValues> {
-  if (typeof values[field] === 'string') return values;
+  if (typeof new Map(Object.entries(values)).get(field) === 'string') return values;
   return { ...values, [field]: await selectOptionAsync(message, choices, defaultValue) };
 }
 

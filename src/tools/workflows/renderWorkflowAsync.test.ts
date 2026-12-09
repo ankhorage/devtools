@@ -57,6 +57,22 @@ test('skips validation only for trusted same-repository Renovate patch PRs', asy
   expect(ci).toContain("!contains(github.event.pull_request.labels.*.name, 'renovate:patch')");
 });
 
+test('gates expensive checks on direct validation reuse without removing the validation job', async () => {
+  const target = await createWorkflowTarget();
+  const ci = await workflowManagedFiles[0].render?.(target);
+
+  expect(ci).toContain('  actions: read');
+  expect(ci).toContain('Validation context base=');
+  expect(ci).toContain("ANKH_CI_VALIDATION_REUSE: '1'");
+  expect(ci).toContain("steps.impact.outputs.reuse_build != 'true'");
+  expect(ci).toContain("steps.impact.outputs.reuse_unit != 'true'");
+  expect(ci).toContain("steps.impact.outputs.reuse_e2e != 'true'");
+  expect(ci).toContain("steps.impact.outputs.reuse_smoke != 'true'");
+  expect(ci).toContain("steps.impact.outputs.reuse_typecheck != 'true'");
+  expect(ci).toContain('      - name: Run lint\n        run:');
+  expect(ci).toContain('      - name: Run format check\n        run:');
+});
+
 test('cancels superseded PR runs without replacing main-push runs', async () => {
   const target = await createWorkflowTarget();
   const ci = await workflowManagedFiles[0].render?.(target);

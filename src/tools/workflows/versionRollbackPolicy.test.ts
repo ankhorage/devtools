@@ -60,7 +60,7 @@ test('managed release executes strict published-version recovery policy', async 
 
 /*** Render one managed workflow by its canonical definition index. */
 async function renderWorkflowAsync(index: number): Promise<string> {
-  const workflow = await workflowManagedFiles[index]?.render?.('.');
+  const workflow = await workflowManagedFiles.at(index)?.render?.('.');
   if (workflow === undefined) throw new Error('Expected a managed workflow renderer.');
   return workflow;
 }

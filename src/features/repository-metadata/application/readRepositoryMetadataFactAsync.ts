@@ -187,7 +187,11 @@ function hasStringFields(
   value: Record<string, unknown>,
   fields: readonly string[],
 ): value is Record<string, string> {
-  return fields.every((field) => typeof value[field] === 'string' && value[field].length > 0);
+  const entries = new Map(Object.entries(value));
+  return fields.every((field) => {
+    const text = entries.get(field);
+    return typeof text === 'string' && text.length > 0;
+  });
 }
 
 /*** Read optional authored text collections from a previously validated document. */

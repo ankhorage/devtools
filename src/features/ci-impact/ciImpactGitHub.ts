@@ -6,6 +6,7 @@ import type { CiImpactPlan, CiImpactWorkflowOutput } from './ciImpact.js';
 export function writeCiImpactGitHubOutputs(
   output: CiImpactWorkflowOutput,
   environment: Readonly<Record<string, string | undefined>>,
+  reusedChecks: readonly string[] = [],
 ): void {
   if (environment.GITHUB_OUTPUT === undefined) return;
   const { plan } = output;
@@ -16,6 +17,7 @@ export function writeCiImpactGitHubOutputs(
       'unit=' + plan.unit.mode,
       'e2e=' + plan.e2e.mode,
       'smoke=' + plan.smoke.mode,
+      ...reusedChecks.map((check) => 'reuse_' + check + '=true'),
     ].join('\n') + '\n',
   );
 }
@@ -29,17 +31,23 @@ export function writeCiImpactGitHubSummary(
   appendFileSync(
     environment.GITHUB_STEP_SUMMARY,
     '### CI impact\n\n| Suite | Mode | Reason | Scripts |\n| --- | --- | --- | --- |\n' +
-      (['unit', 'e2e', 'smoke'] as const)
+      (
+        [
+          ['unit', plan.unit],
+          ['e2e', plan.e2e],
+          ['smoke', plan.smoke],
+        ] as const
+      )
         .map(
-          (kind) =>
+          ([kind, selection]) =>
             '| ' +
             kind +
             ' | ' +
-            plan[kind].mode +
+            selection.mode +
             ' | ' +
-            plan[kind].reason +
+            selection.reason +
             ' | ' +
-            (plan[kind].scripts.join(', ') || '—') +
+            (selection.scripts.join(', ') || '—') +
             ' |',
         )
         .join('\n') +
