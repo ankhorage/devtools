@@ -1,5 +1,11 @@
 # Changelog
 
+## 2.17.0
+
+### Minor Changes
+
+- 89f22e2: Reuse directly successful PR validation steps for verified formatting-equivalent TypeScript changes while preserving required checks and full main and release validation.
+
 ## 2.16.7
 
 ### Patch Changes
