@@ -246,12 +246,14 @@ function selectReusableChecks(
   plan: CiImpactPlan,
   steps: readonly WorkflowStep[],
 ): readonly Check[] {
-  const checks = ([
-    ['unit', STEP_NAMES.unit],
-    ['e2e', STEP_NAMES.e2e],
-    ['smoke', STEP_NAMES.smoke],
-    ['typecheck', STEP_NAMES.typecheck],
-  ] as const)
+  const checks = (
+    [
+      ['unit', STEP_NAMES.unit],
+      ['e2e', STEP_NAMES.e2e],
+      ['smoke', STEP_NAMES.smoke],
+      ['typecheck', STEP_NAMES.typecheck],
+    ] as const
+  )
     .filter(([, name]) => hasSuccessfulStep(steps, name))
     .map(([check]) => check);
   const manifest = JSON.parse(readFileSync(join(cwd, 'package.json'), 'utf8')) as {
@@ -263,11 +265,13 @@ function selectReusableChecks(
     ['@ankhorage/devtools', '@ankhorage/doctor'].includes(manifest.name ?? '') ||
     manifest.ankh?.apm !== undefined ||
     (manifest.scripts?.typecheck !== undefined && !checks.includes('typecheck')) ||
-    ([
-      ['unit', plan.unit],
-      ['e2e', plan.e2e],
-      ['smoke', plan.smoke],
-    ] as const).some(([kind, selection]) => selection.mode !== 'skip' && !checks.includes(kind));
+    (
+      [
+        ['unit', plan.unit],
+        ['e2e', plan.e2e],
+        ['smoke', plan.smoke],
+      ] as const
+    ).some(([kind, selection]) => selection.mode !== 'skip' && !checks.includes(kind));
   return !needsBuild && hasSuccessfulStep(steps, STEP_NAMES.build) ? [...checks, 'build'] : checks;
 }
 

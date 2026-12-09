@@ -205,7 +205,9 @@ export function isManagedPackageContractCurrent(
   return (
     hasStandardScripts(scripts) &&
     (typeof scripts['check-types'] !== 'string' || typeof scripts.typecheck === 'string') &&
-    DEVTOOLS_OWNED_DEV_DEPENDENCIES.every((name) => new Map(Object.entries(devDependencies)).get(name) === undefined) &&
+    DEVTOOLS_OWNED_DEV_DEPENDENCIES.every(
+      (name) => new Map(Object.entries(devDependencies)).get(name) === undefined,
+    ) &&
     dependencies[REPOSITORY_RULE_METADATA.changesets.packageName] === undefined &&
     devDependencies[REPOSITORY_RULE_METADATA.changesets.packageName] === undefined &&
     hasCurrentChangesetsScripts(scripts, changesetsEnabled) &&
@@ -307,7 +309,9 @@ function normalizedDependencies(
 function hasStandardScripts(scripts: Record<string, unknown>): boolean {
   return (
     scripts.knip === undefined &&
-    Object.entries(STANDARD_SCRIPTS).every(([name, command]) => new Map(Object.entries(scripts)).get(name) === command)
+    Object.entries(STANDARD_SCRIPTS).every(
+      ([name, command]) => new Map(Object.entries(scripts)).get(name) === command,
+    )
   );
 }
 

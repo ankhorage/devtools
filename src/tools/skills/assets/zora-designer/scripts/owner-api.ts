@@ -541,7 +541,9 @@ function resolvePublicExportPath(
       ? '.'
       : `./${specifier.slice(requirement.packageName.length + 1)}`;
   const exportsField = packageManifest.exports;
-  const rawExport = isRecord(exportsField) ? new Map(Object.entries(exportsField)).get(exportKey) : null;
+  const rawExport = isRecord(exportsField)
+    ? new Map(Object.entries(exportsField)).get(exportKey)
+    : null;
   const exportTarget = selectImportExportTarget(rawExport);
   if (!exportTarget?.startsWith('./')) {
     throw ownerError(requirement, `does not expose the import target for ${specifier}`);
@@ -573,9 +575,11 @@ function ownerError(requirement: OwnerRequirement, detail: string, cause?: unkno
 function compareVersions(left: string, right: string): number {
   const [leftMajor, leftMinor, leftPatch] = parseVersion(left);
   const [rightMajor, rightMinor, rightPatch] = parseVersion(right);
-  return [leftMajor - rightMajor, leftMinor - rightMinor, leftPatch - rightPatch].find(
-    (difference) => difference !== 0,
-  ) ?? 0;
+  return (
+    [leftMajor - rightMajor, leftMinor - rightMinor, leftPatch - rightPatch].find(
+      (difference) => difference !== 0,
+    ) ?? 0
+  );
 }
 
 /*** Parse the numeric major, minor, and patch tuple from a semantic version. */

@@ -137,10 +137,13 @@ export function createKnipMonorepoConfig(
   const explicit = new Map(Object.entries(explicitWorkspaces));
   const workspaces = Object.fromEntries<DevtoolsKnipWorkspaceConfigOptions>([
     ['.', options.root ?? {}],
-    ...workspaceGlobs.map((workspaceGlob) => [
-      workspaceGlob,
-      { ...(options.workspaceDefaults ?? {}), ...(explicit.get(workspaceGlob) ?? {}) },
-    ] as const),
+    ...workspaceGlobs.map(
+      (workspaceGlob) =>
+        [
+          workspaceGlob,
+          { ...(options.workspaceDefaults ?? {}), ...(explicit.get(workspaceGlob) ?? {}) },
+        ] as const,
+    ),
     ...explicit,
   ]);
 

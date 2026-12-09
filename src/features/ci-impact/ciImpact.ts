@@ -175,7 +175,10 @@ function selectSuites(
     return { mode: 'skip', scripts: [], reason: 'No suite scripts' };
   if (docs) return { mode: 'skip', scripts: [], reason: 'Documentation only' };
   if (full) return { mode: 'full', scripts: fallbackScripts, reason: 'Unsafe or unavailable diff' };
-  if ((kind === 'e2e' ? configuration?.complete?.e2e : configuration?.complete?.smoke) !== true || !validSuites) {
+  if (
+    (kind === 'e2e' ? configuration?.complete?.e2e : configuration?.complete?.smoke) !== true ||
+    !validSuites
+  ) {
     return { mode: 'full', scripts: fallbackScripts, reason: 'No complete suite mapping' };
   }
   const matches = (files ?? []).map((file) =>

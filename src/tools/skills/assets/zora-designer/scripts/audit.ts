@@ -243,7 +243,8 @@ export function serializeArtifact(input: unknown, audit: unknown) {
   };
   const summaries = isRecord(input.summarySections) ? input.summarySections : {};
   const report = HUMAN_SECTIONS.map((section) => {
-    const value = section === 'User notes' ? input.userNotes : new Map(Object.entries(summaries)).get(section);
+    const value =
+      section === 'User notes' ? input.userNotes : new Map(Object.entries(summaries)).get(section);
     return `## ${section}\n\n${typeof value === 'string' ? value : ''}`;
   }).join('\n\n');
   return `---\n${JSON.stringify(frontmatter, null, 2)}\n---\n\n# ZORA Designer\n\n${report}\n`;
@@ -258,7 +259,12 @@ function calculateRule(
 ): RuleResult {
   const assessmentRecord = isRecord(rawAssessments) ? rawAssessments : {};
   const criteria = rule.criteria.map((criterionId) =>
-    normalizeCriterion(criterionId, new Map(Object.entries(assessmentRecord)).get(criterionId), evidenceById, statusFactors),
+    normalizeCriterion(
+      criterionId,
+      new Map(Object.entries(assessmentRecord)).get(criterionId),
+      evidenceById,
+      statusFactors,
+    ),
   );
   const applicable = criteria.filter((criterion) => criterion.applicable);
   const assessed = applicable.filter(isAssessedCriterion);

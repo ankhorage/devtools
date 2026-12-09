@@ -31,11 +31,13 @@ export function writeCiImpactGitHubSummary(
   appendFileSync(
     environment.GITHUB_STEP_SUMMARY,
     '### CI impact\n\n| Suite | Mode | Reason | Scripts |\n| --- | --- | --- | --- |\n' +
-      ([
-        ['unit', plan.unit],
-        ['e2e', plan.e2e],
-        ['smoke', plan.smoke],
-      ] as const)
+      (
+        [
+          ['unit', plan.unit],
+          ['e2e', plan.e2e],
+          ['smoke', plan.smoke],
+        ] as const
+      )
         .map(
           ([kind, selection]) =>
             '| ' +
