@@ -1,9 +1,34 @@
 # Impact-aware CI
 
-The Devtools-managed CI workflow runs an impact planner after the standard install and build gates.
+The Devtools-managed CI workflow runs an impact planner after frozen installation and before the build gate.
 The optimization applies to pull requests only. Pushes to `main`, manual runs, and release
 validation are **full runs**. The existing lint, typecheck, formatting, Doctor, APM, Knip, and
-Changesets checks are unchanged.
+Changesets checks are unchanged, except that typecheck may reuse direct successful evidence as described below.
+
+## Reusing validation for mechanical fixes
+
+The managed workflow records the PR base, head and checked-out merge tree before validation.
+For a subsequent same-repository PR push it queries the preceding run and its exact attempt
+using the read-only Actions API. The previous head must be an ancestor of the current head,
+its reconstructed merge tree must match the recorded context, and the base and changed-path
+impact must remain identical. Only directly successful named steps in that run can be reused.
+A failed, cancelled, missing or skipped step is not evidence; if a prior lint/format failure
+prevented a later step from executing, that step still runs. No older run is substituted.
+
+Reuse is deliberately limited to modified regular TypeScript source files under `src/` with
+equal TypeScript printer output and equal canonical Prettier output under the unchanged
+configuration. Test files, sensitive directives, file additions/removals, mode changes,
+configuration/workflow changes and unsupported transformations fall back to ordinary validation.
+Semantically neutral lint fixes that satisfy the same proof are eligible; arbitrary ESLint
+autofix output is not evidence. Lint and formatting are always rechecked, as are Doctor,
+APM, Knip, Changesets and configured Atlas checks. Build is retained if a remaining runtime
+check needs it or the repository is Devtools, Doctor or an APM owner.
+
+The run summary records the source run, attempt, revision and reused checks. The required
+`validate` job always remains subject to its existing policy. External jobs continue to use
+the ordinary impact output; they do not inherit successful evidence from the managed job.
+Main, manual and release validation are not pruned by reuse. Missing API access or unverifiable
+history results in ordinary validation.
 
 ## Unit tests
 

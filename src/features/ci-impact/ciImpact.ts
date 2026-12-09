@@ -1,8 +1,9 @@
 import { execFileSync } from 'node:child_process';
-import { readFileSync, writeFileSync } from 'node:fs';
+import { appendFileSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 
 import { writeCiImpactGitHubOutputs, writeCiImpactGitHubSummary } from './ciImpactGitHub.js';
+import { resolveCiValidationReuse } from './resolveCiValidationReuse.js';
 
 export type CiImpactKind = 'e2e' | 'smoke';
 export type CiImpactMode = 'skip' | 'full' | 'changed' | 'scoped';
@@ -116,7 +117,14 @@ export function runCiImpact(argv: readonly string[], context: CiImpactExecutionC
     const { configuration, plan } = createPlan(cwd, environment);
     writeFileSync(planPath, JSON.stringify(plan), { encoding: 'utf8' });
     const output = createCiImpactWorkflowOutput(plan, configuration);
-    writeCiImpactGitHubOutputs(output, environment);
+    const reuse = resolveCiValidationReuse(cwd, environment, plan);
+    writeCiImpactGitHubOutputs(output, environment, reuse.checks);
+    if (environment.ANKH_CI_VALIDATION_REUSE === '1') {
+      console.log('CI validation reuse: ' + reuse.reason + '; checks: ' + (reuse.checks.join(', ') || 'none'));
+      if (environment.GITHUB_STEP_SUMMARY !== undefined) {
+        appendFileSync(environment.GITHUB_STEP_SUMMARY, '\n### CI validation reuse\n\n' + reuse.reason + '\n\nChecks: ' + (reuse.checks.join(', ') || 'none') + '\n');
+      }
+    }
     console.log(JSON.stringify(output, null, 2));
     writeCiImpactGitHubSummary(plan, environment);
     return;

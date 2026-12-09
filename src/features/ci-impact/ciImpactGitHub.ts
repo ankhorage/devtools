@@ -6,6 +6,7 @@ import type { CiImpactPlan, CiImpactWorkflowOutput } from './ciImpact.js';
 export function writeCiImpactGitHubOutputs(
   output: CiImpactWorkflowOutput,
   environment: Readonly<Record<string, string | undefined>>,
+  reusedChecks: readonly string[] = [],
 ): void {
   if (environment.GITHUB_OUTPUT === undefined) return;
   const { plan } = output;
@@ -16,6 +17,7 @@ export function writeCiImpactGitHubOutputs(
       'unit=' + plan.unit.mode,
       'e2e=' + plan.e2e.mode,
       'smoke=' + plan.smoke.mode,
+      ...reusedChecks.map((check) => 'reuse_' + check + '=true'),
     ].join('\n') + '\n',
   );
 }
