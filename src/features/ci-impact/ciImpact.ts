@@ -3,6 +3,7 @@ import { appendFileSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 
 import { writeCiImpactGitHubOutputs, writeCiImpactGitHubSummary } from './ciImpactGitHub.js';
+import { hasValidCiImpactSuites } from './hasValidCiImpactSuites.js';
 import { resolveCiValidationReuse } from './resolveCiValidationReuse.js';
 
 export type CiImpactKind = 'e2e' | 'smoke';
@@ -157,15 +158,7 @@ function selectSuites(
     (name) => scriptMap.get(name) !== undefined,
   );
   const suites = suitesForKind(configuration, kind);
-  const validSuites =
-    suites.length > 0 &&
-    new Set(suites.map((suite) => suite.script)).size === suites.length &&
-    suites.every(
-      (suite) =>
-        typeof scriptMap.get(suite.script) === 'string' &&
-        suite.paths.length > 0 &&
-        suite.paths.every(isSafePattern),
-    );
+  const validSuites = hasValidCiImpactSuites(suites, scriptMap);
   const fallbackScripts =
     defaults.length > 0
       ? defaults
@@ -236,16 +229,6 @@ function isDocumentation(file: string): boolean {
     file.startsWith('.changeset/') ||
     (/\.(?:md|mdx)$/u.test(file) && !isUnsafeChange(file)) ||
     file === 'LICENSE'
-  );
-}
-
-/*** Keep mapping syntax deliberately restricted to exact paths and directory descendants. */
-function isSafePattern(pattern: string): boolean {
-  return (
-    !pattern.startsWith('/') &&
-    !pattern.includes('..') &&
-    /^(?:[a-zA-Z0-9_.@-]+\/)*[a-zA-Z0-9_.@*-]+$/u.test(pattern) &&
-    (!pattern.includes('*') || pattern.endsWith('/**'))
   );
 }
 

@@ -131,7 +131,7 @@ export async function syncPackageManifest(
   }
   await writeFile(
     resolve(targetDirectory, PACKAGE_PATH),
-    serializePackageManifest(updatedManifest),
+    `${JSON.stringify(updatedManifest, null, 2)}\n`,
     'utf8',
   );
   return {
@@ -353,9 +353,6 @@ export async function inspectChangesetsConfigAsync(
     relativePath: '.changeset/config.json',
     state: changesetsConfigExists ? 'current' : 'missing',
   };
-}
-function serializePackageManifest(manifest: Record<string, unknown>): string {
-  return `${JSON.stringify(manifest, null, 2)}\n`;
 }
 function toRecord(value: unknown): Record<string, unknown> {
   return isRecord(value) ? { ...value } : {};
