@@ -7,11 +7,10 @@ export default createKnipConfig({
     'src/tools/skills/assets/**/scripts/**/*.ts',
     'paradox.config.ts',
   ],
-  ignoreBinaries: ['ankhorage-repository', 'playwright-core'],
-  ignoreDependencies: ['@techstark/opencv-js'],
+  ignoreBinaries: ['ankhorage-repository'],
   ignoreFiles: [
+    'examples/package/prettier.config.cjs',
     'examples/monorepo/eslint.config.mjs',
     'examples/package/eslint.config.mjs',
-    'examples/package/prettier.config.cjs',
   ],
 });
