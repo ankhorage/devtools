@@ -1,6 +1,9 @@
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { dirname, resolve } from 'node:path';
 
+import { isMissingPathError } from '@ankhorage/utility/node/fs';
+import { isRecord } from '@ankhorage/utility/object';
+
 import { REPOSITORY_RULE_METADATA } from '@ankhorage/rules-repository';
 
 import { resolveApmReleaseCommandAsync } from '../features/apm-release-validation/adapters/outbound/resolveApmReleaseCommandAsync.js';
@@ -129,7 +132,7 @@ async function getOutdatedPathsAsync(
     definitions.map(async ({ contents, relativePath }) => {
       const current = await readFile(resolve(targetDirectory, relativePath), 'utf8').catch(
         (error: unknown) => {
-          if (isNodeError(error) && error.code === 'ENOENT') return null;
+          if (error instanceof Error && isMissingPathError(error)) return null;
           throw error;
         },
       );
@@ -137,16 +140,6 @@ async function getOutdatedPathsAsync(
     }),
   );
   return results.filter((relativePath): relativePath is string => relativePath !== null);
-}
-
-/*** Narrow an unknown error to a Node error carrying an error code. */
-function isNodeError(error: unknown): error is NodeJS.ErrnoException {
-  return error instanceof Error && 'code' in error;
-}
-
-/*** Narrow an unknown JSON-like value to a non-array record. */
-function isRecord(value: unknown): value is Record<string, unknown> {
-  return typeof value === 'object' && value !== null && !Array.isArray(value);
 }
 
 /*** Synchronize the target Bun lock while refreshing every Ankhorage package within its declared range. */
@@ -170,7 +163,7 @@ async function syncDefinitionsAsync(
   for (const { contents, relativePath } of definitions) {
     const targetPath = resolve(targetDirectory, relativePath);
     const current = await readFile(targetPath, 'utf8').catch((error: unknown) => {
-      if (isNodeError(error) && error.code === 'ENOENT') return null;
+      if (error instanceof Error && isMissingPathError(error)) return null;
       throw error;
     });
     if (current === contents) continue;
