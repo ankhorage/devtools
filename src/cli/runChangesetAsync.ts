@@ -4,7 +4,10 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { promisify } from 'node:util';
 
+import { isRecord } from '@ankhorage/utility/object';
+
 import { getDevtoolsToolCommand } from './commands.js';
+import { formatCliError } from './formatCliError.js';
 import type { DevtoolsRunResult } from './runExternalTool.js';
 import { runExternalTool } from './runExternalTool.js';
 
@@ -80,7 +83,7 @@ async function runRenamedPackageStatusAsync(
     );
     return { exitCode: 1 };
   } catch (error) {
-    console.error(`Failed to validate renamed package Changeset: ${getErrorMessage(error)}`);
+    console.error(`Failed to validate renamed package Changeset: ${formatCliError(error)}`);
     return { exitCode: 1 };
   } finally {
     await rm(directory, { force: true, recursive: true });
@@ -150,14 +153,4 @@ function hasReleaseForPackage(value: unknown, packageName: string): boolean {
   if (!isRecord(value) || !Array.isArray(value.releases)) return false;
 
   return value.releases.some((release) => isRecord(release) && release.name === packageName);
-}
-
-/*** Render an unknown error as a deterministic diagnostic. */
-function getErrorMessage(error: unknown): string {
-  return error instanceof Error ? error.message : String(error);
-}
-
-/*** Narrow an unknown JSON value to a plain record. */
-function isRecord(value: unknown): value is Record<string, unknown> {
-  return typeof value === 'object' && value !== null && !Array.isArray(value);
 }
