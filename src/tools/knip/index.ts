@@ -42,7 +42,6 @@ const MANAGED_EXAMPLES_ESLINT_CONFIG = 'eslint.examples.config.mjs';
 const MANAGED_SKILL_SCRIPT_GLOB = '.agents/skills/*/scripts/*.ts';
 const MANAGED_TOOL_ENTRYPOINTS = [
   '.prettierrc.js',
-  'eslint.config.mjs',
   'eslint.local.config.mjs',
   'prettier.local.config.js',
 ] as const;

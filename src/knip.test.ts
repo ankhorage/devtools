@@ -45,7 +45,7 @@ describe('createKnipConfig', () => {
         ignoreFiles: ['examples/package/prettier.config.cjs'],
       }),
     ).toEqual({
-      entry: ['scripts/release.ts', 'eslint.config.mjs'],
+      entry: ['scripts/release.ts'],
       project: ['scripts/**/*.ts'],
       ignore: ['fixtures/**'],
       ignoreBinaries: ['eslint', 'prettier'],
@@ -77,7 +77,7 @@ describe('createKnipConfig', () => {
   });
 });
 
-it('registers managed-tool files and a script-built canonical Worker as entrypoints', () => {
+it('registers managed-tool and Worker entrypoints without duplicating ESLint discovery', () => {
   const target = mkdtempSync(join(tmpdir(), 'devtools-knip-'));
   const current = process.cwd();
 
@@ -103,7 +103,6 @@ it('registers managed-tool files and a script-built canonical Worker as entrypoi
     expect(createKnipConfig()).toEqual({
       entry: [
         '.prettierrc.js',
-        'eslint.config.mjs',
         'eslint.local.config.mjs',
         'prettier.local.config.js',
         'src/worker/index.ts',
