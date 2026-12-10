@@ -1,6 +1,9 @@
 import { readdir, readFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
 
+import { isMissingPathError } from '@ankhorage/utility/node/fs';
+import { isRecord } from '@ankhorage/utility/object';
+
 import { EXAMPLES_ESLINT_OWNERSHIP_MARKER } from '../../constants/eslint.js';
 import type { ManagedFileDefinition } from '../../features/managed-files/managedFiles.js';
 
@@ -134,7 +137,7 @@ async function readPackageManifestAsync(targetDirectory: string): Promise<unknow
   try {
     return JSON.parse(await readFile(resolve(targetDirectory, 'package.json'), 'utf8')) as unknown;
   } catch (error) {
-    if (isNodeError(error) && error.code === 'ENOENT') return undefined;
+    if (error instanceof Error && isMissingPathError(error)) return undefined;
     throw error;
   }
 }
@@ -145,14 +148,6 @@ function isNextApplication(manifest: unknown): boolean {
   return [manifest.dependencies, manifest.devDependencies].some(
     (dependencies) => isRecord(dependencies) && typeof dependencies.next === 'string',
   );
-}
-
-function isNodeError(error: unknown): error is NodeJS.ErrnoException {
-  return error instanceof Error && 'code' in error;
-}
-
-function isRecord(value: unknown): value is Record<string, unknown> {
-  return typeof value === 'object' && value !== null && !Array.isArray(value);
 }
 
 /*** Report whether the target repository owns TypeScript source examples at its root. */
@@ -175,7 +170,7 @@ async function containsTypeScriptExampleAsync(directory: string): Promise<boolea
       )
     ).some(Boolean);
   } catch (error) {
-    if (isNodeError(error) && error.code === 'ENOENT') {
+    if (error instanceof Error && isMissingPathError(error)) {
       return false;
     }
     throw error;
@@ -193,7 +188,7 @@ async function assertExamplesConfigOwnershipAsync(targetDirectory: string): Prom
   try {
     contents = await readFile(resolve(targetDirectory, 'eslint.examples.config.mjs'), 'utf8');
   } catch (error) {
-    if (isNodeError(error) && error.code === 'ENOENT') return;
+    if (error instanceof Error && isMissingPathError(error)) return;
     throw error;
   }
   if (!contents.startsWith(EXAMPLES_ESLINT_OWNERSHIP_MARKER)) {

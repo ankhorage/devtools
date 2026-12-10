@@ -5,6 +5,7 @@ import { createRequire } from 'node:module';
 import { dirname, extname, join, resolve } from 'node:path';
 
 import type { DevtoolsExternalCommandDefinition } from './commands.js';
+import { formatCliError } from './formatCliError.js';
 
 const require = createRequire(import.meta.url);
 
@@ -77,7 +78,7 @@ export async function runExternalToolWithDependencies(
   try {
     executionTarget = await dependencies.resolveExecutionTarget(command);
   } catch (error) {
-    dependencies.logError(`Failed to resolve ${command.binName}: ${getErrorMessage(error)}`);
+    dependencies.logError(`Failed to resolve ${command.binName}: ${formatCliError(error)}`);
     return { exitCode: 1 };
   }
 
@@ -108,7 +109,7 @@ export async function runExternalToolWithDependencies(
     );
 
     child.on('error', (error) => {
-      dependencies.logError(`Failed to start ${command.binName}: ${getErrorMessage(error)}`);
+      dependencies.logError(`Failed to start ${command.binName}: ${formatCliError(error)}`);
       settle({ exitCode: 1 });
     });
 
@@ -194,10 +195,6 @@ async function shouldExecuteWithNode(binPath: string): Promise<boolean> {
 
   const firstLine = (await readFile(binPath, 'utf8')).split('\n', 1)[0] ?? '';
   return firstLine.startsWith('#!') && firstLine.includes('node');
-}
-
-function getErrorMessage(error: unknown): string {
-  return error instanceof Error ? error.message : String(error);
 }
 
 function isRecord(value: unknown): value is Record<string, unknown> {

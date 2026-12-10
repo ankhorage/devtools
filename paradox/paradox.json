@@ -143,7 +143,8 @@
       "path": "src/cli/bin/apm-release.ts",
       "isEntrypoint": false,
       "dependencies": [
-        "src/cli/commands/apm/runApmReleaseCommandAsync.ts"
+        "src/cli/commands/apm/runApmReleaseCommandAsync.ts",
+        "src/cli/createCliProcessContext.ts"
       ],
       "exports": []
     },
@@ -192,6 +193,7 @@
       "isEntrypoint": false,
       "dependencies": [
         "src/cli/commands.ts",
+        "src/cli/createCliProcessContext.ts",
         "src/cli/runRepositoryCommand.ts"
       ],
       "exports": []
@@ -200,7 +202,8 @@
       "path": "src/cli/bin/structure.ts",
       "isEntrypoint": false,
       "dependencies": [
-        "src/cli/commands/structure/runStructureGenerationCommandAsync.ts"
+        "src/cli/commands/structure/runStructureGenerationCommandAsync.ts",
+        "src/cli/createCliProcessContext.ts"
       ],
       "exports": []
     },
@@ -416,6 +419,24 @@
       ]
     },
     {
+      "path": "src/cli/createCliProcessContext.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/types/provider-command.ts"
+      ],
+      "exports": [
+        "createCliProcessContext"
+      ]
+    },
+    {
+      "path": "src/cli/formatCliError.ts",
+      "isEntrypoint": false,
+      "dependencies": [],
+      "exports": [
+        "formatCliError"
+      ]
+    },
+    {
       "path": "src/cli/index.ts",
       "isEntrypoint": true,
       "dependencies": [
@@ -432,6 +453,7 @@
       "isEntrypoint": false,
       "dependencies": [
         "src/cli/commands.ts",
+        "src/cli/formatCliError.ts",
         "src/cli/runExternalTool.ts"
       ],
       "exports": [
@@ -442,7 +464,8 @@
       "path": "src/cli/runExternalTool.ts",
       "isEntrypoint": false,
       "dependencies": [
-        "src/cli/commands.ts"
+        "src/cli/commands.ts",
+        "src/cli/formatCliError.ts"
       ],
       "exports": [
         "DevtoolsRunResult",
@@ -962,7 +985,8 @@
       "dependencies": [
         "src/features/managed-files/managedFiles.ts",
         "src/tools/agents/renderAgentGovernanceProtection.ts",
-        "src/tools/agents/renderRepositorySectionsAsync.ts"
+        "src/tools/agents/renderRepositorySectionsAsync.ts",
+        "src/tools/package/readPackageManifestAsync.ts"
       ],
       "exports": [
         "agentsManagedFiles"
@@ -1264,7 +1288,9 @@
     {
       "path": "src/tools/skills/selection.ts",
       "isEntrypoint": false,
-      "dependencies": [],
+      "dependencies": [
+        "src/tools/package/readPackageManifestAsync.ts"
+      ],
       "exports": [
         "BASELINE_SKILL_NAMES",
         "isZoraDesignerContext",
@@ -3018,6 +3044,28 @@
       }
     },
     {
+      "name": "createCliProcessContext",
+      "description": "Bind the command's existing output and working-directory ports to the current process.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/cli/createCliProcessContext.ts",
+        "line": 4,
+        "column": 1
+      }
+    },
+    {
+      "name": "formatCliError",
+      "description": "Preserve CLI diagnostics for both Error instances and arbitrary thrown values.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/cli/formatCliError.ts",
+        "line": 4,
+        "column": 1
+      }
+    },
+    {
       "name": "readPackageVersion",
       "description": null,
       "see": [],
@@ -3057,7 +3105,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/cli/runChangesetAsync.ts",
-        "line": 27,
+        "line": 30,
         "column": 1
       }
     },
@@ -3068,7 +3116,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/cli/runChangesetAsync.ts",
-        "line": 43,
+        "line": 46,
         "column": 1
       }
     },
@@ -3079,7 +3127,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/cli/runChangesetAsync.ts",
-        "line": 60,
+        "line": 63,
         "column": 1
       }
     },
@@ -3090,7 +3138,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/cli/runChangesetAsync.ts",
-        "line": 91,
+        "line": 94,
         "column": 1
       }
     },
@@ -3101,7 +3149,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/cli/runChangesetAsync.ts",
-        "line": 105,
+        "line": 108,
         "column": 1
       }
     },
@@ -3112,7 +3160,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/cli/runChangesetAsync.ts",
-        "line": 114,
+        "line": 117,
         "column": 1
       }
     },
@@ -3123,7 +3171,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/cli/runChangesetAsync.ts",
-        "line": 120,
+        "line": 123,
         "column": 1
       }
     },
@@ -3134,7 +3182,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/cli/runChangesetAsync.ts",
-        "line": 131,
+        "line": 134,
         "column": 1
       }
     },
@@ -3145,7 +3193,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/cli/runChangesetAsync.ts",
-        "line": 139,
+        "line": 142,
         "column": 1
       }
     },
@@ -3156,29 +3204,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/cli/runChangesetAsync.ts",
-        "line": 149,
-        "column": 1
-      }
-    },
-    {
-      "name": "getErrorMessage",
-      "description": "Render an unknown error as a deterministic diagnostic.",
-      "see": [],
-      "security": [],
-      "sourceLocation": {
-        "filePath": "src/cli/runChangesetAsync.ts",
-        "line": 156,
-        "column": 1
-      }
-    },
-    {
-      "name": "isRecord",
-      "description": "Narrow an unknown JSON value to a plain record.",
-      "see": [],
-      "security": [],
-      "sourceLocation": {
-        "filePath": "src/cli/runChangesetAsync.ts",
-        "line": 161,
+        "line": 152,
         "column": 1
       }
     },
@@ -3189,7 +3215,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/cli/runExternalTool.ts",
-        "line": 61,
+        "line": 62,
         "column": 1
       }
     },
@@ -3200,7 +3226,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/cli/runExternalTool.ts",
-        "line": 69,
+        "line": 70,
         "column": 1
       }
     },
@@ -3211,7 +3237,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/cli/runExternalTool.ts",
-        "line": 90,
+        "line": 91,
         "column": 11
       }
     },
@@ -3222,7 +3248,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/cli/runExternalTool.ts",
-        "line": 127,
+        "line": 128,
         "column": 1
       }
     },
@@ -3233,7 +3259,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/cli/runExternalTool.ts",
-        "line": 146,
+        "line": 147,
         "column": 1
       }
     },
@@ -3244,7 +3270,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/cli/runExternalTool.ts",
-        "line": 162,
+        "line": 163,
         "column": 1
       }
     },
@@ -3255,18 +3281,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/cli/runExternalTool.ts",
-        "line": 189,
-        "column": 1
-      }
-    },
-    {
-      "name": "getErrorMessage",
-      "description": null,
-      "see": [],
-      "security": [],
-      "sourceLocation": {
-        "filePath": "src/cli/runExternalTool.ts",
-        "line": 199,
+        "line": 190,
         "column": 1
       }
     },
@@ -3277,7 +3292,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/cli/runExternalTool.ts",
-        "line": 203,
+        "line": 200,
         "column": 1
       }
     },
@@ -5598,7 +5613,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/owner/synchronizeRenovateOwnerAsync.ts",
-        "line": 18,
+        "line": 20,
         "column": 1
       }
     },
@@ -5609,7 +5624,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/owner/synchronizeRenovateOwnerAsync.ts",
-        "line": 53,
+        "line": 55,
         "column": 1
       }
     },
@@ -5620,7 +5635,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/owner/synchronizeRenovateOwnerAsync.ts",
-        "line": 63,
+        "line": 65,
         "column": 1
       }
     },
@@ -5631,7 +5646,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/owner/synchronizeRenovateOwnerAsync.ts",
-        "line": 113,
+        "line": 115,
         "column": 1
       }
     },
@@ -5642,29 +5657,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/owner/synchronizeRenovateOwnerAsync.ts",
-        "line": 124,
-        "column": 1
-      }
-    },
-    {
-      "name": "isNodeError",
-      "description": "Narrow an unknown error to a Node error carrying an error code.",
-      "see": [],
-      "security": [],
-      "sourceLocation": {
-        "filePath": "src/owner/synchronizeRenovateOwnerAsync.ts",
-        "line": 143,
-        "column": 1
-      }
-    },
-    {
-      "name": "isRecord",
-      "description": "Narrow an unknown JSON-like value to a non-array record.",
-      "see": [],
-      "security": [],
-      "sourceLocation": {
-        "filePath": "src/owner/synchronizeRenovateOwnerAsync.ts",
-        "line": 148,
+        "line": 126,
         "column": 1
       }
     },
@@ -5675,7 +5668,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/owner/synchronizeRenovateOwnerAsync.ts",
-        "line": 153,
+        "line": 145,
         "column": 1
       }
     },
@@ -5686,7 +5679,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/owner/synchronizeRenovateOwnerAsync.ts",
-        "line": 161,
+        "line": 153,
         "column": 1
       }
     },
@@ -5697,7 +5690,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/owner/synchronizeRenovateOwnerAsync.ts",
-        "line": 166,
+        "line": 158,
         "column": 1
       }
     },
@@ -5796,7 +5789,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/tools/agents/index.ts",
-        "line": 24,
+        "line": 29,
         "column": 1
       }
     },
@@ -5807,7 +5800,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/tools/agents/index.ts",
-        "line": 44,
+        "line": 51,
         "column": 1
       }
     },
@@ -5818,7 +5811,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/tools/agents/index.ts",
-        "line": 60,
+        "line": 67,
         "column": 1
       }
     },
@@ -5829,7 +5822,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/tools/agents/index.ts",
-        "line": 67,
+        "line": 74,
         "column": 1
       }
     },
@@ -5840,7 +5833,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/tools/agents/index.ts",
-        "line": 85,
+        "line": 92,
         "column": 1
       }
     },
@@ -5851,7 +5844,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/tools/agents/index.ts",
-        "line": 115,
+        "line": 122,
         "column": 1
       }
     },
@@ -5862,7 +5855,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/tools/agents/index.ts",
-        "line": 144,
+        "line": 151,
         "column": 1
       }
     },
@@ -5873,7 +5866,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/tools/agents/index.ts",
-        "line": 161,
+        "line": 168,
         "column": 1
       }
     },
@@ -5884,7 +5877,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/tools/agents/index.ts",
-        "line": 180,
+        "line": 187,
         "column": 1
       }
     },
@@ -5895,7 +5888,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/tools/agents/index.ts",
-        "line": 195,
+        "line": 202,
         "column": 1
       }
     },
@@ -5906,7 +5899,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/tools/agents/index.ts",
-        "line": 215,
+        "line": 222,
         "column": 1
       }
     },
@@ -5917,7 +5910,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/tools/agents/index.ts",
-        "line": 239,
+        "line": 246,
         "column": 1
       }
     },
@@ -5928,7 +5921,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/tools/agents/index.ts",
-        "line": 255,
+        "line": 262,
         "column": 1
       }
     },
@@ -5939,7 +5932,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/tools/agents/index.ts",
-        "line": 276,
+        "line": 283,
         "column": 1
       }
     },
@@ -5950,51 +5943,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/tools/agents/index.ts",
-        "line": 322,
-        "column": 1
-      }
-    },
-    {
-      "name": "readPackageManifest",
-      "description": "Read the target package manifest used to personalize managed repository instructions.",
-      "see": [],
-      "security": [],
-      "sourceLocation": {
-        "filePath": "src/tools/agents/index.ts",
-        "line": 364,
-        "column": 1
-      }
-    },
-    {
-      "name": "isNodeError",
-      "description": "Check whether an unknown failure carries a Node.js error code.",
-      "see": [],
-      "security": [],
-      "sourceLocation": {
-        "filePath": "src/tools/agents/index.ts",
-        "line": 381,
-        "column": 1
-      }
-    },
-    {
-      "name": "isRecord",
-      "description": "Check whether an unknown value is a plain record-shaped object.",
-      "see": [],
-      "security": [],
-      "sourceLocation": {
-        "filePath": "src/tools/agents/index.ts",
-        "line": 386,
-        "column": 1
-      }
-    },
-    {
-      "name": "readNonEmptyString",
-      "description": "Read and trim a non-empty string value from package metadata.",
-      "see": [],
-      "security": [],
-      "sourceLocation": {
-        "filePath": "src/tools/agents/index.ts",
-        "line": 391,
+        "line": 329,
         "column": 1
       }
     },
@@ -6236,7 +6185,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/tools/eslint/managed.ts",
-        "line": 29,
+        "line": 32,
         "column": 1
       }
     },
@@ -6247,7 +6196,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/tools/eslint/managed.ts",
-        "line": 53,
+        "line": 56,
         "column": 1
       }
     },
@@ -6258,7 +6207,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/tools/eslint/managed.ts",
-        "line": 121,
+        "line": 124,
         "column": 1
       }
     },
@@ -6269,7 +6218,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/tools/eslint/managed.ts",
-        "line": 128,
+        "line": 131,
         "column": 1
       }
     },
@@ -6280,7 +6229,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/tools/eslint/managed.ts",
-        "line": 133,
+        "line": 136,
         "column": 1
       }
     },
@@ -6291,29 +6240,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/tools/eslint/managed.ts",
-        "line": 143,
-        "column": 1
-      }
-    },
-    {
-      "name": "isNodeError",
-      "description": null,
-      "see": [],
-      "security": [],
-      "sourceLocation": {
-        "filePath": "src/tools/eslint/managed.ts",
-        "line": 150,
-        "column": 1
-      }
-    },
-    {
-      "name": "isRecord",
-      "description": null,
-      "see": [],
-      "security": [],
-      "sourceLocation": {
-        "filePath": "src/tools/eslint/managed.ts",
-        "line": 154,
+        "line": 146,
         "column": 1
       }
     },
@@ -6324,7 +6251,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/tools/eslint/managed.ts",
-        "line": 159,
+        "line": 154,
         "column": 1
       }
     },
@@ -6335,7 +6262,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/tools/eslint/managed.ts",
-        "line": 165,
+        "line": 160,
         "column": 1
       }
     },
@@ -6346,7 +6273,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/tools/eslint/managed.ts",
-        "line": 186,
+        "line": 181,
         "column": 1
       }
     },
@@ -6357,7 +6284,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/tools/eslint/managed.ts",
-        "line": 191,
+        "line": 186,
         "column": 1
       }
     },
@@ -7457,7 +7384,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/tools/skills/selection.ts",
-        "line": 28,
+        "line": 30,
         "column": 1
       }
     },
@@ -7468,18 +7395,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/tools/skills/selection.ts",
-        "line": 38,
-        "column": 1
-      }
-    },
-    {
-      "name": "readPackageManifest",
-      "description": "Read package metadata used for profile selection, treating a missing manifest as an empty one.",
-      "see": [],
-      "security": [],
-      "sourceLocation": {
-        "filePath": "src/tools/skills/selection.ts",
-        "line": 52,
+        "line": 44,
         "column": 1
       }
     },
@@ -7490,40 +7406,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/tools/skills/selection.ts",
-        "line": 69,
-        "column": 1
-      }
-    },
-    {
-      "name": "isNodeError",
-      "description": "Narrow filesystem errors that expose a Node error code.",
-      "see": [],
-      "security": [],
-      "sourceLocation": {
-        "filePath": "src/tools/skills/selection.ts",
-        "line": 88,
-        "column": 1
-      }
-    },
-    {
-      "name": "isRecord",
-      "description": "Narrow unknown package metadata to a record.",
-      "see": [],
-      "security": [],
-      "sourceLocation": {
-        "filePath": "src/tools/skills/selection.ts",
-        "line": 93,
-        "column": 1
-      }
-    },
-    {
-      "name": "readNonEmptyString",
-      "description": "Return a trimmed package name when one is declared.",
-      "see": [],
-      "security": [],
-      "sourceLocation": {
-        "filePath": "src/tools/skills/selection.ts",
-        "line": 98,
+        "line": 58,
         "column": 1
       }
     },
@@ -8046,6 +7929,11 @@
         "sourcePath": "src/ci-impact.ts"
       },
       {
+        "fromPath": "src/cli/createCliProcessContext.ts",
+        "toPath": "src/types/provider-command.ts",
+        "sourcePath": "src/cli/createCliProcessContext.ts"
+      },
+      {
         "fromPath": "src/cli/index.ts",
         "toPath": "src/capabilities/index.ts",
         "sourcePath": "src/cli/index.ts"
@@ -8067,12 +7955,22 @@
       },
       {
         "fromPath": "src/cli/runChangesetAsync.ts",
+        "toPath": "src/cli/formatCliError.ts",
+        "sourcePath": "src/cli/runChangesetAsync.ts"
+      },
+      {
+        "fromPath": "src/cli/runChangesetAsync.ts",
         "toPath": "src/cli/runExternalTool.ts",
         "sourcePath": "src/cli/runChangesetAsync.ts"
       },
       {
         "fromPath": "src/cli/runExternalTool.ts",
         "toPath": "src/cli/commands.ts",
+        "sourcePath": "src/cli/runExternalTool.ts"
+      },
+      {
+        "fromPath": "src/cli/runExternalTool.ts",
+        "toPath": "src/cli/formatCliError.ts",
         "sourcePath": "src/cli/runExternalTool.ts"
       },
       {
@@ -8271,6 +8169,11 @@
         "sourcePath": "src/cli/bin/apm-release.ts"
       },
       {
+        "fromPath": "src/cli/bin/apm-release.ts",
+        "toPath": "src/cli/createCliProcessContext.ts",
+        "sourcePath": "src/cli/bin/apm-release.ts"
+      },
+      {
         "fromPath": "src/cli/bin/changeset.ts",
         "toPath": "src/cli/runChangesetAsync.ts",
         "sourcePath": "src/cli/bin/changeset.ts"
@@ -8302,12 +8205,22 @@
       },
       {
         "fromPath": "src/cli/bin/repository.ts",
+        "toPath": "src/cli/createCliProcessContext.ts",
+        "sourcePath": "src/cli/bin/repository.ts"
+      },
+      {
+        "fromPath": "src/cli/bin/repository.ts",
         "toPath": "src/cli/runRepositoryCommand.ts",
         "sourcePath": "src/cli/bin/repository.ts"
       },
       {
         "fromPath": "src/cli/bin/structure.ts",
         "toPath": "src/cli/commands/structure/runStructureGenerationCommandAsync.ts",
+        "sourcePath": "src/cli/bin/structure.ts"
+      },
+      {
+        "fromPath": "src/cli/bin/structure.ts",
+        "toPath": "src/cli/createCliProcessContext.ts",
         "sourcePath": "src/cli/bin/structure.ts"
       },
       {
@@ -8517,6 +8430,11 @@
       },
       {
         "fromPath": "src/tools/agents/index.ts",
+        "toPath": "src/tools/package/readPackageManifestAsync.ts",
+        "sourcePath": "src/tools/agents/index.ts"
+      },
+      {
+        "fromPath": "src/tools/agents/index.ts",
         "toPath": "src/tools/agents/renderAgentGovernanceProtection.ts",
         "sourcePath": "src/tools/agents/index.ts"
       },
@@ -8674,6 +8592,11 @@
         "fromPath": "src/tools/skills/managed.ts",
         "toPath": "src/tools/skills/selection.ts",
         "sourcePath": "src/tools/skills/managed.ts"
+      },
+      {
+        "fromPath": "src/tools/skills/selection.ts",
+        "toPath": "src/tools/package/readPackageManifestAsync.ts",
+        "sourcePath": "src/tools/skills/selection.ts"
       },
       {
         "fromPath": "src/tools/vscode/index.ts",
@@ -9085,6 +9008,12 @@
         "sourcePath": "src/cli/commands.ts"
       },
       {
+        "fromSymbol": "formatCliError",
+        "toSymbol": "toErrorMessage",
+        "callExpression": "toErrorMessage",
+        "sourcePath": "src/cli/formatCliError.ts"
+      },
+      {
         "fromSymbol": "src/cli/index.ts",
         "toSymbol": "readPackageVersion",
         "callExpression": "readPackageVersion",
@@ -9224,8 +9153,8 @@
       },
       {
         "fromSymbol": "runRenamedPackageStatusAsync",
-        "toSymbol": "getErrorMessage",
-        "callExpression": "getErrorMessage",
+        "toSymbol": "formatCliError",
+        "callExpression": "formatCliError",
         "sourcePath": "src/cli/runChangesetAsync.ts"
       },
       {
@@ -9308,8 +9237,8 @@
       },
       {
         "fromSymbol": "runExternalToolWithDependencies",
-        "toSymbol": "getErrorMessage",
-        "callExpression": "getErrorMessage",
+        "toSymbol": "formatCliError",
+        "callExpression": "formatCliError",
         "sourcePath": "src/cli/runExternalTool.ts"
       },
       {
@@ -9338,8 +9267,8 @@
       },
       {
         "fromSymbol": "src/cli/runExternalTool.ts",
-        "toSymbol": "getErrorMessage",
-        "callExpression": "getErrorMessage",
+        "toSymbol": "formatCliError",
+        "callExpression": "formatCliError",
         "sourcePath": "src/cli/runExternalTool.ts"
       },
       {
@@ -9824,8 +9753,8 @@
       },
       {
         "fromSymbol": "src/owner/synchronizeRenovateOwnerAsync.ts",
-        "toSymbol": "isNodeError",
-        "callExpression": "isNodeError",
+        "toSymbol": "isMissingPathError",
+        "callExpression": "isMissingPathError",
         "sourcePath": "src/owner/synchronizeRenovateOwnerAsync.ts"
       },
       {
@@ -9913,6 +9842,12 @@
         "sourcePath": "src/cli/bin/apm-release.ts"
       },
       {
+        "fromSymbol": "src/cli/bin/apm-release.ts",
+        "toSymbol": "createCliProcessContext",
+        "callExpression": "createCliProcessContext",
+        "sourcePath": "src/cli/bin/apm-release.ts"
+      },
+      {
         "fromSymbol": "src/cli/bin/changeset.ts",
         "toSymbol": "runChangesetAsync",
         "callExpression": "runChangesetAsync",
@@ -9955,9 +9890,21 @@
         "sourcePath": "src/cli/bin/repository.ts"
       },
       {
+        "fromSymbol": "src/cli/bin/repository.ts",
+        "toSymbol": "createCliProcessContext",
+        "callExpression": "createCliProcessContext",
+        "sourcePath": "src/cli/bin/repository.ts"
+      },
+      {
         "fromSymbol": "src/cli/bin/structure.ts",
         "toSymbol": "runStructureGenerationCommandAsync",
         "callExpression": "runStructureGenerationCommandAsync",
+        "sourcePath": "src/cli/bin/structure.ts"
+      },
+      {
+        "fromSymbol": "src/cli/bin/structure.ts",
+        "toSymbol": "createCliProcessContext",
+        "callExpression": "createCliProcessContext",
         "sourcePath": "src/cli/bin/structure.ts"
       },
       {
@@ -11072,14 +11019,14 @@
       },
       {
         "fromSymbol": "renderAgentsFile",
-        "toSymbol": "readPackageManifest",
-        "callExpression": "readPackageManifest",
+        "toSymbol": "readPackageManifestAsync",
+        "callExpression": "readPackageManifestAsync",
         "sourcePath": "src/tools/agents/index.ts"
       },
       {
         "fromSymbol": "renderAgentsFile",
-        "toSymbol": "readNonEmptyString",
-        "callExpression": "readNonEmptyString",
+        "toSymbol": "asNonEmptyString",
+        "callExpression": "asNonEmptyString",
         "sourcePath": "src/tools/agents/index.ts"
       },
       {
@@ -11120,8 +11067,8 @@
       },
       {
         "fromSymbol": "readNextAgentsBlockAsync",
-        "toSymbol": "isNodeError",
-        "callExpression": "isNodeError",
+        "toSymbol": "isMissingPathError",
+        "callExpression": "isMissingPathError",
         "sourcePath": "src/tools/agents/index.ts"
       },
       {
@@ -11210,32 +11157,8 @@
       },
       {
         "fromSymbol": "renderPullRequestInstructions",
-        "toSymbol": "readNonEmptyString",
-        "callExpression": "readNonEmptyString",
-        "sourcePath": "src/tools/agents/index.ts"
-      },
-      {
-        "fromSymbol": "readPackageManifest",
-        "toSymbol": "readFile",
-        "callExpression": "readFile",
-        "sourcePath": "src/tools/agents/index.ts"
-      },
-      {
-        "fromSymbol": "readPackageManifest",
-        "toSymbol": "resolve",
-        "callExpression": "resolve",
-        "sourcePath": "src/tools/agents/index.ts"
-      },
-      {
-        "fromSymbol": "readPackageManifest",
-        "toSymbol": "isRecord",
-        "callExpression": "isRecord",
-        "sourcePath": "src/tools/agents/index.ts"
-      },
-      {
-        "fromSymbol": "readPackageManifest",
-        "toSymbol": "isNodeError",
-        "callExpression": "isNodeError",
+        "toSymbol": "asNonEmptyString",
+        "callExpression": "asNonEmptyString",
         "sourcePath": "src/tools/agents/index.ts"
       },
       {
@@ -11468,8 +11391,8 @@
       },
       {
         "fromSymbol": "readPackageManifestAsync",
-        "toSymbol": "isNodeError",
-        "callExpression": "isNodeError",
+        "toSymbol": "isMissingPathError",
+        "callExpression": "isMissingPathError",
         "sourcePath": "src/tools/eslint/managed.ts"
       },
       {
@@ -11528,8 +11451,8 @@
       },
       {
         "fromSymbol": "containsTypeScriptExampleAsync",
-        "toSymbol": "isNodeError",
-        "callExpression": "isNodeError",
+        "toSymbol": "isMissingPathError",
+        "callExpression": "isMissingPathError",
         "sourcePath": "src/tools/eslint/managed.ts"
       },
       {
@@ -11546,8 +11469,8 @@
       },
       {
         "fromSymbol": "assertExamplesConfigOwnershipAsync",
-        "toSymbol": "isNodeError",
-        "callExpression": "isNodeError",
+        "toSymbol": "isMissingPathError",
+        "callExpression": "isMissingPathError",
         "sourcePath": "src/tools/eslint/managed.ts"
       },
       {
@@ -12830,8 +12753,8 @@
       },
       {
         "fromSymbol": "selectManagedSkillNames",
-        "toSymbol": "readPackageManifest",
-        "callExpression": "readPackageManifest",
+        "toSymbol": "readPackageManifestAsync",
+        "callExpression": "readPackageManifestAsync",
         "sourcePath": "src/tools/skills/selection.ts"
       },
       {
@@ -12842,38 +12765,14 @@
       },
       {
         "fromSymbol": "isZoraDesignerContext",
-        "toSymbol": "readNonEmptyString",
-        "callExpression": "readNonEmptyString",
+        "toSymbol": "asNonEmptyString",
+        "callExpression": "asNonEmptyString",
         "sourcePath": "src/tools/skills/selection.ts"
       },
       {
         "fromSymbol": "isZoraDesignerContext",
         "toSymbol": "collectDependencyNames",
         "callExpression": "collectDependencyNames",
-        "sourcePath": "src/tools/skills/selection.ts"
-      },
-      {
-        "fromSymbol": "readPackageManifest",
-        "toSymbol": "readFile",
-        "callExpression": "readFile",
-        "sourcePath": "src/tools/skills/selection.ts"
-      },
-      {
-        "fromSymbol": "readPackageManifest",
-        "toSymbol": "resolve",
-        "callExpression": "resolve",
-        "sourcePath": "src/tools/skills/selection.ts"
-      },
-      {
-        "fromSymbol": "readPackageManifest",
-        "toSymbol": "isRecord",
-        "callExpression": "isRecord",
-        "sourcePath": "src/tools/skills/selection.ts"
-      },
-      {
-        "fromSymbol": "readPackageManifest",
-        "toSymbol": "isNodeError",
-        "callExpression": "isNodeError",
         "sourcePath": "src/tools/skills/selection.ts"
       },
       {

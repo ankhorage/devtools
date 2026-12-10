@@ -1,5 +1,7 @@
-import { readFile } from 'node:fs/promises';
-import { resolve } from 'node:path';
+import { isRecord } from '@ankhorage/utility/object';
+import { asNonEmptyString } from '@ankhorage/utility/value';
+
+import { readPackageManifestAsync } from '../package/readPackageManifestAsync.js';
 
 export const BASELINE_SKILL_NAMES = [
   'ankhorage-coding-rules',
@@ -28,7 +30,11 @@ const ZORA_DESIGNER_APP_DEPENDENCIES = new Set([
 export async function selectManagedSkillNames(
   targetDirectory: string,
 ): Promise<readonly ManagedSkillName[]> {
-  const packageManifest = await readPackageManifest(targetDirectory);
+  const packageManifest =
+    (await readPackageManifestAsync(
+      targetDirectory,
+      'package.json must contain a JSON object for managed-skill selection.',
+    )) ?? {};
   return isZoraDesignerContext(packageManifest)
     ? [...BASELINE_SKILL_NAMES, ...PROFILE_SKILL_NAMES]
     : BASELINE_SKILL_NAMES;
@@ -36,8 +42,8 @@ export async function selectManagedSkillNames(
 
 /*** Identify ZORA owners and generated-app authoring repositories without explicit skill lists. */
 export function isZoraDesignerContext(packageManifest: Readonly<Record<string, unknown>>): boolean {
-  const packageName = readNonEmptyString(packageManifest.name);
-  if (packageName !== null && ZORA_DESIGNER_OWNER_PACKAGES.has(packageName)) {
+  const packageName = asNonEmptyString(packageManifest.name);
+  if (packageName !== undefined && ZORA_DESIGNER_OWNER_PACKAGES.has(packageName)) {
     return true;
   }
 
@@ -46,23 +52,6 @@ export function isZoraDesignerContext(packageManifest: Readonly<Record<string, u
     dependencies.has('@ankhorage/zora') &&
     [...ZORA_DESIGNER_APP_DEPENDENCIES].some((dependency) => dependencies.has(dependency))
   );
-}
-
-/*** Read package metadata used for profile selection, treating a missing manifest as an empty one. */
-async function readPackageManifest(targetDirectory: string): Promise<Record<string, unknown>> {
-  try {
-    const contents = await readFile(resolve(targetDirectory, 'package.json'), 'utf8');
-    const parsed = JSON.parse(contents) as unknown;
-    if (!isRecord(parsed)) {
-      throw new Error('package.json must contain a JSON object for managed-skill selection.');
-    }
-    return parsed;
-  } catch (error) {
-    if (isNodeError(error) && error.code === 'ENOENT') {
-      return {};
-    }
-    throw error;
-  }
 }
 
 /*** Combine all dependency sections that describe the repository's current package context. */
@@ -82,19 +71,4 @@ function collectDependencyNames(packageManifest: Readonly<Record<string, unknown
     }
   }
   return names;
-}
-
-/*** Narrow filesystem errors that expose a Node error code. */
-function isNodeError(error: unknown): error is NodeJS.ErrnoException {
-  return error instanceof Error && 'code' in error;
-}
-
-/*** Narrow unknown package metadata to a record. */
-function isRecord(value: unknown): value is Record<string, unknown> {
-  return typeof value === 'object' && value !== null && !Array.isArray(value);
-}
-
-/*** Return a trimmed package name when one is declared. */
-function readNonEmptyString(value: unknown): string | null {
-  return typeof value === 'string' && value.trim() !== '' ? value.trim() : null;
 }

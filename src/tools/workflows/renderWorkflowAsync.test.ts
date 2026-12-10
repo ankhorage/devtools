@@ -71,6 +71,9 @@ test('gates expensive checks on direct validation reuse without removing the val
   expect(ci).toContain("steps.impact.outputs.reuse_typecheck != 'true'");
   expect(ci).toContain('      - name: Run lint\n        run:');
   expect(ci).toContain('      - name: Run format check\n        run:');
+  expect(ci).toContain(
+    '      - name: Check duplicate code\n        run: bunx fallow dupes --fail-on-issues',
+  );
 });
 
 test('cancels superseded PR runs without replacing main-push runs', async () => {

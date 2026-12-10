@@ -1,7 +1,12 @@
 import { readFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
 
+import { isMissingPathError } from '@ankhorage/utility/node/fs';
+import { isRecord } from '@ankhorage/utility/object';
+import { asNonEmptyString } from '@ankhorage/utility/value';
+
 import type { ManagedFileDefinition } from '../../features/managed-files/managedFiles.js';
+import { readPackageManifestAsync } from '../package/readPackageManifestAsync.js';
 import { renderAgentGovernanceProtection } from './renderAgentGovernanceProtection.js';
 import { renderRepositorySectionsAsync } from './renderRepositorySectionsAsync.js';
 
@@ -22,10 +27,12 @@ export const agentsManagedFiles = [
 
 /*** Render mandatory repository instructions from the target package identity. */
 async function renderAgentsFile(targetDirectory: string): Promise<string> {
-  const manifest = await readPackageManifest(targetDirectory);
-  const packageName = readNonEmptyString(manifest.name) ?? 'Package name not declared';
+  const manifest =
+    (await readPackageManifestAsync(targetDirectory, 'package.json must contain a JSON object.')) ??
+    {};
+  const packageName = asNonEmptyString(manifest.name) ?? 'Package name not declared';
   const description =
-    readNonEmptyString(manifest.description) ?? 'No package description is declared.';
+    asNonEmptyString(manifest.description) ?? 'No package description is declared.';
   const repositorySections = await renderRepositorySectionsAsync(targetDirectory, {
     description,
     packageName,
@@ -51,7 +58,7 @@ async function readNextAgentsBlockAsync(
     const match = NEXT_AGENTS_BLOCK_PATTERN.exec(contents);
     return match === null ? '' : `${match[0]}\n`;
   } catch (error) {
-    if (isNodeError(error) && error.code === 'ENOENT') return '';
+    if (error instanceof Error && isMissingPathError(error)) return '';
     throw error;
   }
 }
@@ -322,9 +329,9 @@ Read-only reviews report findings without creating commits.
 function renderPullRequestInstructions(manifest: Record<string, unknown>): string {
   const scripts = isRecord(manifest.scripts) ? manifest.scripts : {};
   const typecheckCommand =
-    readNonEmptyString(scripts['check-types']) !== null
+    asNonEmptyString(scripts['check-types']) !== undefined
       ? 'check-types'
-      : readNonEmptyString(scripts.typecheck) === null
+      : asNonEmptyString(scripts.typecheck) === undefined
         ? null
         : 'typecheck';
   return `## Pull requests and release preparation
@@ -358,38 +365,6 @@ Never claim failing or unverified mandatory checks have passed.
 
 Complete the delivery and cleanup process defined above.
 `;
-}
-
-/*** Read the target package manifest used to personalize managed repository instructions. */
-async function readPackageManifest(targetDirectory: string): Promise<Record<string, unknown>> {
-  try {
-    const contents = await readFile(resolve(targetDirectory, 'package.json'), 'utf8');
-    const parsed = JSON.parse(contents) as unknown;
-    if (!isRecord(parsed)) {
-      throw new Error('package.json must contain a JSON object.');
-    }
-    return parsed;
-  } catch (error) {
-    if (isNodeError(error) && error.code === 'ENOENT') {
-      return {};
-    }
-    throw error;
-  }
-}
-
-/*** Check whether an unknown failure carries a Node.js error code. */
-function isNodeError(error: unknown): error is NodeJS.ErrnoException {
-  return error instanceof Error && 'code' in error;
-}
-
-/*** Check whether an unknown value is a plain record-shaped object. */
-function isRecord(value: unknown): value is Record<string, unknown> {
-  return typeof value === 'object' && value !== null && !Array.isArray(value);
-}
-
-/*** Read and trim a non-empty string value from package metadata. */
-function readNonEmptyString(value: unknown): string | null {
-  return typeof value === 'string' && value.trim() !== '' ? value.trim() : null;
 }
 
 const NEXT_AGENTS_BLOCK_PATTERN =

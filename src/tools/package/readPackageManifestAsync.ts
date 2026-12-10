@@ -6,12 +6,13 @@ import { isRecord } from '@ankhorage/utility/object';
 /*** Read a repository package manifest, distinguishing an absent file from invalid JSON. */
 export async function readPackageManifestAsync(
   targetDirectory: string,
+  invalidManifestMessage = 'Expected package.json to contain a JSON object.',
 ): Promise<Record<string, unknown> | undefined> {
   try {
     const contents = await readFile(resolve(targetDirectory, 'package.json'), 'utf8');
     const parsed = JSON.parse(contents) as unknown;
     if (!isRecord(parsed)) {
-      throw new Error('Expected package.json to contain a JSON object.');
+      throw new Error(invalidManifestMessage);
     }
     return parsed;
   } catch (error) {
