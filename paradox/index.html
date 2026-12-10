@@ -540,12 +540,17 @@
   </li><li>
     <button class="nav-button" type="button" data-target="src/tools/package/refreshAnkhorageBunResolutionsAsync.ts">
       src/tools/package/refreshAnkhorageBunResolutionsAsync.ts
-      <small>2 functions</small>
+      <small>1 function</small>
     </button>
   </li><li>
     <button class="nav-button" type="button" data-target="src/tools/package/resolvePackageCapabilitiesAsync.ts">
       src/tools/package/resolvePackageCapabilitiesAsync.ts
       <small>6 functions</small>
+    </button>
+  </li><li>
+    <button class="nav-button" type="button" data-target="src/tools/package/runBunCommandAsync.ts">
+      src/tools/package/runBunCommandAsync.ts
+      <small>1 function</small>
     </button>
   </li><li>
     <button class="nav-button" type="button" data-target="src/tools/package/standaloneTypeScriptScripts.ts">
@@ -555,7 +560,7 @@
   </li><li>
     <button class="nav-button" type="button" data-target="src/tools/package/syncBunDependencies.ts">
       src/tools/package/syncBunDependencies.ts
-      <small>3 functions</small>
+      <small>2 functions</small>
     </button>
   </li><li>
     <button class="nav-button" type="button" data-target="src/tools/prettier/formatJsonAsync.ts">
@@ -654,7 +659,7 @@
       <div class="summary">
         <div><strong>20</strong><span class="muted">public exports</span></div>
         <div><strong>0</strong><span class="muted">components</span></div>
-        <div><strong>123</strong><span class="muted">modules</span></div>
+        <div><strong>124</strong><span class="muted">modules</span></div>
         <div><strong>5</strong><span class="muted">entrypoints</span></div>
       </div>
       <h3>Entrypoints</h3>
@@ -1171,25 +1176,30 @@
     <p class="muted">Referenced module</p>
     <p><strong>Dependencies:</strong> <span class="empty">None</span></p>
     <p><strong>Exports:</strong> <code>readPackageManifestAsync</code></p>
-  </article><article class="item" data-search="src/tools/package/refreshAnkhorageBunResolutionsAsync.ts refreshAnkhorageBunResolutionsAsync">
+  </article><article class="item" data-search="src/tools/package/refreshAnkhorageBunResolutionsAsync.ts src/tools/package/runBunCommandAsync.ts refreshAnkhorageBunResolutionsAsync">
     <h3>src/tools/package/refreshAnkhorageBunResolutionsAsync.ts</h3>
     <p class="muted">Referenced module</p>
-    <p><strong>Dependencies:</strong> <span class="empty">None</span></p>
+    <p><strong>Dependencies:</strong> <code>src/tools/package/runBunCommandAsync.ts</code></p>
     <p><strong>Exports:</strong> <code>refreshAnkhorageBunResolutionsAsync</code></p>
   </article><article class="item" data-search="src/tools/package/resolvePackageCapabilitiesAsync.ts resolvePackageCapabilitiesAsync">
     <h3>src/tools/package/resolvePackageCapabilitiesAsync.ts</h3>
     <p class="muted">Referenced module</p>
     <p><strong>Dependencies:</strong> <span class="empty">None</span></p>
     <p><strong>Exports:</strong> <code>resolvePackageCapabilitiesAsync</code></p>
+  </article><article class="item" data-search="src/tools/package/runBunCommandAsync.ts runBunCommandAsync">
+    <h3>src/tools/package/runBunCommandAsync.ts</h3>
+    <p class="muted">Referenced module</p>
+    <p><strong>Dependencies:</strong> <span class="empty">None</span></p>
+    <p><strong>Exports:</strong> <code>runBunCommandAsync</code></p>
   </article><article class="item" data-search="src/tools/package/standaloneTypeScriptScripts.ts applyStandaloneTypeScriptScripts hasStandaloneTypeScriptScripts">
     <h3>src/tools/package/standaloneTypeScriptScripts.ts</h3>
     <p class="muted">Referenced module</p>
     <p><strong>Dependencies:</strong> <span class="empty">None</span></p>
     <p><strong>Exports:</strong> <code>applyStandaloneTypeScriptScripts</code>, <code>hasStandaloneTypeScriptScripts</code></p>
-  </article><article class="item" data-search="src/tools/package/syncBunDependencies.ts src/features/managed-files/managedFiles.ts src/tools/package/refreshAnkhorageBunResolutionsAsync.ts planBunDependencySync syncBunDependencies">
+  </article><article class="item" data-search="src/tools/package/syncBunDependencies.ts src/features/managed-files/managedFiles.ts src/tools/package/refreshAnkhorageBunResolutionsAsync.ts src/tools/package/runBunCommandAsync.ts planBunDependencySync syncBunDependencies">
     <h3>src/tools/package/syncBunDependencies.ts</h3>
     <p class="muted">Referenced module</p>
-    <p><strong>Dependencies:</strong> <code>src/features/managed-files/managedFiles.ts</code>, <code>src/tools/package/refreshAnkhorageBunResolutionsAsync.ts</code></p>
+    <p><strong>Dependencies:</strong> <code>src/features/managed-files/managedFiles.ts</code>, <code>src/tools/package/refreshAnkhorageBunResolutionsAsync.ts</code>, <code>src/tools/package/runBunCommandAsync.ts</code></p>
     <p><strong>Exports:</strong> <code>planBunDependencySync</code>, <code>syncBunDependencies</code></p>
   </article><article class="item" data-search="src/tools/prettier/formatJsonAsync.ts formatJsonAsync">
     <h3>src/tools/prettier/formatJsonAsync.ts</h3>
@@ -2378,14 +2388,18 @@ lifecycle scripts. expectedIntegrity rejects a stale candidate before any owner 
   package__ankhorage_devtools -.-&gt; module_src_tools_package_readPackageManifestAsync_ts
   module_src_tools_package_refreshAnkhorageBunResolutionsAsync_ts[&quot;src/tools/package/refreshAnkhorageBunResolutionsAsync.ts&quot;]
   package__ankhorage_devtools -.-&gt; module_src_tools_package_refreshAnkhorageBunResolutionsAsync_ts
+  module_src_tools_package_refreshAnkhorageBunResolutionsAsync_ts --&gt; module_src_tools_package_runBunCommandAsync_ts
   module_src_tools_package_resolvePackageCapabilitiesAsync_ts[&quot;src/tools/package/resolvePackageCapabilitiesAsync.ts&quot;]
   package__ankhorage_devtools -.-&gt; module_src_tools_package_resolvePackageCapabilitiesAsync_ts
+  module_src_tools_package_runBunCommandAsync_ts[&quot;src/tools/package/runBunCommandAsync.ts&quot;]
+  package__ankhorage_devtools -.-&gt; module_src_tools_package_runBunCommandAsync_ts
   module_src_tools_package_standaloneTypeScriptScripts_ts[&quot;src/tools/package/standaloneTypeScriptScripts.ts&quot;]
   package__ankhorage_devtools -.-&gt; module_src_tools_package_standaloneTypeScriptScripts_ts
   module_src_tools_package_syncBunDependencies_ts[&quot;src/tools/package/syncBunDependencies.ts&quot;]
   package__ankhorage_devtools -.-&gt; module_src_tools_package_syncBunDependencies_ts
   module_src_tools_package_syncBunDependencies_ts --&gt; module_src_features_managed_files_managedFiles_ts
   module_src_tools_package_syncBunDependencies_ts --&gt; module_src_tools_package_refreshAnkhorageBunResolutionsAsync_ts
+  module_src_tools_package_syncBunDependencies_ts --&gt; module_src_tools_package_runBunCommandAsync_ts
   module_src_tools_prettier_formatJsonAsync_ts[&quot;src/tools/prettier/formatJsonAsync.ts&quot;]
   package__ankhorage_devtools -.-&gt; module_src_tools_prettier_formatJsonAsync_ts
   module_src_tools_prettier_formatYamlAsync_ts[&quot;src/tools/prettier/formatYamlAsync.ts&quot;]
@@ -2846,14 +2860,18 @@ lifecycle scripts. expectedIntegrity rejects a stale candidate before any owner 
   package__ankhorage_devtools -.-&gt; module_src_tools_package_readPackageManifestAsync_ts
   module_src_tools_package_refreshAnkhorageBunResolutionsAsync_ts[&quot;src/tools/package/refreshAnkhorageBunResolutionsAsync.ts&quot;]
   package__ankhorage_devtools -.-&gt; module_src_tools_package_refreshAnkhorageBunResolutionsAsync_ts
+  module_src_tools_package_refreshAnkhorageBunResolutionsAsync_ts --&gt; module_src_tools_package_runBunCommandAsync_ts
   module_src_tools_package_resolvePackageCapabilitiesAsync_ts[&quot;src/tools/package/resolvePackageCapabilitiesAsync.ts&quot;]
   package__ankhorage_devtools -.-&gt; module_src_tools_package_resolvePackageCapabilitiesAsync_ts
+  module_src_tools_package_runBunCommandAsync_ts[&quot;src/tools/package/runBunCommandAsync.ts&quot;]
+  package__ankhorage_devtools -.-&gt; module_src_tools_package_runBunCommandAsync_ts
   module_src_tools_package_standaloneTypeScriptScripts_ts[&quot;src/tools/package/standaloneTypeScriptScripts.ts&quot;]
   package__ankhorage_devtools -.-&gt; module_src_tools_package_standaloneTypeScriptScripts_ts
   module_src_tools_package_syncBunDependencies_ts[&quot;src/tools/package/syncBunDependencies.ts&quot;]
   package__ankhorage_devtools -.-&gt; module_src_tools_package_syncBunDependencies_ts
   module_src_tools_package_syncBunDependencies_ts --&gt; module_src_features_managed_files_managedFiles_ts
   module_src_tools_package_syncBunDependencies_ts --&gt; module_src_tools_package_refreshAnkhorageBunResolutionsAsync_ts
+  module_src_tools_package_syncBunDependencies_ts --&gt; module_src_tools_package_runBunCommandAsync_ts
   module_src_tools_prettier_formatJsonAsync_ts[&quot;src/tools/prettier/formatJsonAsync.ts&quot;]
   package__ankhorage_devtools -.-&gt; module_src_tools_prettier_formatJsonAsync_ts
   module_src_tools_prettier_formatYamlAsync_ts[&quot;src/tools/prettier/formatYamlAsync.ts&quot;]
@@ -3025,6 +3043,7 @@ lifecycle scripts. expectedIntegrity rejects a stale candidate before any owner 
   module_src_tools_package_readPackageManifestAsync_ts[&quot;src/tools/package/readPackageManifestAsync.ts&quot;]
   module_src_tools_package_refreshAnkhorageBunResolutionsAsync_ts[&quot;src/tools/package/refreshAnkhorageBunResolutionsAsync.ts&quot;]
   module_src_tools_package_resolvePackageCapabilitiesAsync_ts[&quot;src/tools/package/resolvePackageCapabilitiesAsync.ts&quot;]
+  module_src_tools_package_runBunCommandAsync_ts[&quot;src/tools/package/runBunCommandAsync.ts&quot;]
   module_src_tools_package_standaloneTypeScriptScripts_ts[&quot;src/tools/package/standaloneTypeScriptScripts.ts&quot;]
   module_src_tools_package_syncBunDependencies_ts[&quot;src/tools/package/syncBunDependencies.ts&quot;]
   module_src_tools_prettier_formatJsonAsync_ts[&quot;src/tools/prettier/formatJsonAsync.ts&quot;]
@@ -3238,8 +3257,10 @@ lifecycle scripts. expectedIntegrity rejects a stale candidate before any owner 
   module_src_tools_package_inspectMissingPackageScriptsAsync_ts --&gt; module_src_features_managed_files_managedFiles_ts
   module_src_tools_package_inspectMissingPackageScriptsAsync_ts --&gt; module_src_tools_package_isPublicPublishingPackage_ts
   module_src_tools_package_inspectMissingPackageScriptsAsync_ts --&gt; module_src_tools_package_readPackageManifestAsync_ts
+  module_src_tools_package_refreshAnkhorageBunResolutionsAsync_ts --&gt; module_src_tools_package_runBunCommandAsync_ts
   module_src_tools_package_syncBunDependencies_ts --&gt; module_src_features_managed_files_managedFiles_ts
   module_src_tools_package_syncBunDependencies_ts --&gt; module_src_tools_package_refreshAnkhorageBunResolutionsAsync_ts
+  module_src_tools_package_syncBunDependencies_ts --&gt; module_src_tools_package_runBunCommandAsync_ts
   module_src_tools_prettier_managed_ts --&gt; module_src_features_managed_files_managedFiles_ts
   module_src_tools_skills_managed_ts --&gt; module_src_features_managed_files_managedFiles_ts
   module_src_tools_skills_managed_ts --&gt; module_src_tools_skills_manifest_ts
@@ -3364,6 +3385,7 @@ lifecycle scripts. expectedIntegrity rejects a stale candidate before any owner 
   module_src_tools_package_readPackageManifestAsync_ts[&quot;src/tools/package/readPackageManifestAsync.ts&quot;]
   module_src_tools_package_refreshAnkhorageBunResolutionsAsync_ts[&quot;src/tools/package/refreshAnkhorageBunResolutionsAsync.ts&quot;]
   module_src_tools_package_resolvePackageCapabilitiesAsync_ts[&quot;src/tools/package/resolvePackageCapabilitiesAsync.ts&quot;]
+  module_src_tools_package_runBunCommandAsync_ts[&quot;src/tools/package/runBunCommandAsync.ts&quot;]
   module_src_tools_package_standaloneTypeScriptScripts_ts[&quot;src/tools/package/standaloneTypeScriptScripts.ts&quot;]
   module_src_tools_package_syncBunDependencies_ts[&quot;src/tools/package/syncBunDependencies.ts&quot;]
   module_src_tools_prettier_formatJsonAsync_ts[&quot;src/tools/prettier/formatJsonAsync.ts&quot;]
@@ -3577,8 +3599,10 @@ lifecycle scripts. expectedIntegrity rejects a stale candidate before any owner 
   module_src_tools_package_inspectMissingPackageScriptsAsync_ts --&gt; module_src_features_managed_files_managedFiles_ts
   module_src_tools_package_inspectMissingPackageScriptsAsync_ts --&gt; module_src_tools_package_isPublicPublishingPackage_ts
   module_src_tools_package_inspectMissingPackageScriptsAsync_ts --&gt; module_src_tools_package_readPackageManifestAsync_ts
+  module_src_tools_package_refreshAnkhorageBunResolutionsAsync_ts --&gt; module_src_tools_package_runBunCommandAsync_ts
   module_src_tools_package_syncBunDependencies_ts --&gt; module_src_features_managed_files_managedFiles_ts
   module_src_tools_package_syncBunDependencies_ts --&gt; module_src_tools_package_refreshAnkhorageBunResolutionsAsync_ts
+  module_src_tools_package_syncBunDependencies_ts --&gt; module_src_tools_package_runBunCommandAsync_ts
   module_src_tools_prettier_managed_ts --&gt; module_src_features_managed_files_managedFiles_ts
   module_src_tools_skills_managed_ts --&gt; module_src_features_managed_files_managedFiles_ts
   module_src_tools_skills_managed_ts --&gt; module_src_tools_skills_manifest_ts
@@ -3705,6 +3729,7 @@ lifecycle scripts. expectedIntegrity rejects a stale candidate before any owner 
   module_src_tools_package_readPackageManifestAsync_ts[&quot;src/tools/package/readPackageManifestAsync.ts&quot;]
   module_src_tools_package_refreshAnkhorageBunResolutionsAsync_ts[&quot;src/tools/package/refreshAnkhorageBunResolutionsAsync.ts&quot;]
   module_src_tools_package_resolvePackageCapabilitiesAsync_ts[&quot;src/tools/package/resolvePackageCapabilitiesAsync.ts&quot;]
+  module_src_tools_package_runBunCommandAsync_ts[&quot;src/tools/package/runBunCommandAsync.ts&quot;]
   module_src_tools_package_standaloneTypeScriptScripts_ts[&quot;src/tools/package/standaloneTypeScriptScripts.ts&quot;]
   module_src_tools_package_syncBunDependencies_ts[&quot;src/tools/package/syncBunDependencies.ts&quot;]
   module_src_tools_prettier_formatJsonAsync_ts[&quot;src/tools/prettier/formatJsonAsync.ts&quot;]
@@ -3885,6 +3910,7 @@ lifecycle scripts. expectedIntegrity rejects a stale candidate before any owner 
   module_src_tools_package_readPackageManifestAsync_ts[&quot;src/tools/package/readPackageManifestAsync.ts&quot;]
   module_src_tools_package_refreshAnkhorageBunResolutionsAsync_ts[&quot;src/tools/package/refreshAnkhorageBunResolutionsAsync.ts&quot;]
   module_src_tools_package_resolvePackageCapabilitiesAsync_ts[&quot;src/tools/package/resolvePackageCapabilitiesAsync.ts&quot;]
+  module_src_tools_package_runBunCommandAsync_ts[&quot;src/tools/package/runBunCommandAsync.ts&quot;]
   module_src_tools_package_standaloneTypeScriptScripts_ts[&quot;src/tools/package/standaloneTypeScriptScripts.ts&quot;]
   module_src_tools_package_syncBunDependencies_ts[&quot;src/tools/package/syncBunDependencies.ts&quot;]
   module_src_tools_prettier_formatJsonAsync_ts[&quot;src/tools/prettier/formatJsonAsync.ts&quot;]
@@ -6025,12 +6051,8 @@ lifecycle scripts. expectedIntegrity rejects a stale candidate before any owner 
       <h2>src/tools/package/refreshAnkhorageBunResolutionsAsync.ts</h2>
       <article class="item" data-search="refreshAnkhorageBunResolutionsAsync src/tools/package/refreshAnkhorageBunResolutionsAsync.ts Refresh every Ankhorage package in a Bun lock within declared ranges without changing manifest ownership.">
     <h3>refreshAnkhorageBunResolutionsAsync</h3>
-    <p class="muted"><code>src/tools/package/refreshAnkhorageBunResolutionsAsync.ts:8:1</code></p>
+    <p class="muted"><code>src/tools/package/refreshAnkhorageBunResolutionsAsync.ts:9:1</code></p>
     <p>Refresh every Ankhorage package in a Bun lock within declared ranges without changing manifest ownership.</p>
-</article><article class="item" data-search="runBunCommandAsync src/tools/package/refreshAnkhorageBunResolutionsAsync.ts Execute one Bun package-manager command with inherited output and exact exit handling.">
-    <h3>runBunCommandAsync</h3>
-    <p class="muted"><code>src/tools/package/refreshAnkhorageBunResolutionsAsync.ts:29:1</code></p>
-    <p>Execute one Bun package-manager command with inherited output and exact exit handling.</p>
 </article>
     </section>
   </section><section id="view-src-tools-package-resolvepackagecapabilitiesasync-ts" class="view" data-view="src/tools/package/resolvePackageCapabilitiesAsync.ts" hidden>
@@ -6062,6 +6084,15 @@ lifecycle scripts. expectedIntegrity rejects a stale candidate before any owner 
     <p>Narrow an unknown error to a Node error carrying an error code.</p>
 </article>
     </section>
+  </section><section id="view-src-tools-package-runbuncommandasync-ts" class="view" data-view="src/tools/package/runBunCommandAsync.ts" hidden>
+    <section class="panel">
+      <h2>src/tools/package/runBunCommandAsync.ts</h2>
+      <article class="item" data-search="runBunCommandAsync src/tools/package/runBunCommandAsync.ts Execute one Bun package-manager command with inherited output and exact exit handling.">
+    <h3>runBunCommandAsync</h3>
+    <p class="muted"><code>src/tools/package/runBunCommandAsync.ts:4:1</code></p>
+    <p>Execute one Bun package-manager command with inherited output and exact exit handling.</p>
+</article>
+    </section>
   </section><section id="view-src-tools-package-standalonetypescriptscripts-ts" class="view" data-view="src/tools/package/standaloneTypeScriptScripts.ts" hidden>
     <section class="panel">
       <h2>src/tools/package/standaloneTypeScriptScripts.ts</h2>
@@ -6085,10 +6116,6 @@ lifecycle scripts. expectedIntegrity rejects a stale candidate before any owner 
 </article><article class="item" data-search="syncBunDependencies src/tools/package/syncBunDependencies.ts ">
     <h3>syncBunDependencies</h3>
     <p class="muted"><code>src/tools/package/syncBunDependencies.ts:15:1</code></p>
-    <p class="empty">No description available.</p>
-</article><article class="item" data-search="runBunInstall src/tools/package/syncBunDependencies.ts ">
-    <h3>runBunInstall</h3>
-    <p class="muted"><code>src/tools/package/syncBunDependencies.ts:26:1</code></p>
     <p class="empty">No description available.</p>
 </article>
     </section>

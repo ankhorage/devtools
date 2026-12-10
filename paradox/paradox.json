@@ -18,7 +18,7 @@
     {
       "id": "npm",
       "label": "npm",
-      "value": "v2.17.3",
+      "value": "v2.17.4",
       "color": "cb3837"
     },
     {
@@ -1186,7 +1186,9 @@
     {
       "path": "src/tools/package/refreshAnkhorageBunResolutionsAsync.ts",
       "isEntrypoint": false,
-      "dependencies": [],
+      "dependencies": [
+        "src/tools/package/runBunCommandAsync.ts"
+      ],
       "exports": [
         "refreshAnkhorageBunResolutionsAsync"
       ]
@@ -1197,6 +1199,14 @@
       "dependencies": [],
       "exports": [
         "resolvePackageCapabilitiesAsync"
+      ]
+    },
+    {
+      "path": "src/tools/package/runBunCommandAsync.ts",
+      "isEntrypoint": false,
+      "dependencies": [],
+      "exports": [
+        "runBunCommandAsync"
       ]
     },
     {
@@ -1213,7 +1223,8 @@
       "isEntrypoint": false,
       "dependencies": [
         "src/features/managed-files/managedFiles.ts",
-        "src/tools/package/refreshAnkhorageBunResolutionsAsync.ts"
+        "src/tools/package/refreshAnkhorageBunResolutionsAsync.ts",
+        "src/tools/package/runBunCommandAsync.ts"
       ],
       "exports": [
         "planBunDependencySync",
@@ -6845,18 +6856,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/tools/package/refreshAnkhorageBunResolutionsAsync.ts",
-        "line": 8,
-        "column": 1
-      }
-    },
-    {
-      "name": "runBunCommandAsync",
-      "description": "Execute one Bun package-manager command with inherited output and exact exit handling.",
-      "see": [],
-      "security": [],
-      "sourceLocation": {
-        "filePath": "src/tools/package/refreshAnkhorageBunResolutionsAsync.ts",
-        "line": 29,
+        "line": 9,
         "column": 1
       }
     },
@@ -6927,6 +6927,17 @@
       }
     },
     {
+      "name": "runBunCommandAsync",
+      "description": "Execute one Bun package-manager command with inherited output and exact exit handling.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/tools/package/runBunCommandAsync.ts",
+        "line": 4,
+        "column": 1
+      }
+    },
+    {
       "name": "applyStandaloneTypeScriptScripts",
       "description": "Add missing executable scripts for an existing standalone TypeScript source layout.",
       "see": [],
@@ -6967,17 +6978,6 @@
       "sourceLocation": {
         "filePath": "src/tools/package/syncBunDependencies.ts",
         "line": 15,
-        "column": 1
-      }
-    },
-    {
-      "name": "runBunInstall",
-      "description": null,
-      "see": [],
-      "security": [],
-      "sourceLocation": {
-        "filePath": "src/tools/package/syncBunDependencies.ts",
-        "line": 26,
         "column": 1
       }
     },
@@ -8564,6 +8564,11 @@
         "sourcePath": "src/tools/package/inspectMissingPackageScriptsAsync.ts"
       },
       {
+        "fromPath": "src/tools/package/refreshAnkhorageBunResolutionsAsync.ts",
+        "toPath": "src/tools/package/runBunCommandAsync.ts",
+        "sourcePath": "src/tools/package/refreshAnkhorageBunResolutionsAsync.ts"
+      },
+      {
         "fromPath": "src/tools/package/syncBunDependencies.ts",
         "toPath": "src/features/managed-files/managedFiles.ts",
         "sourcePath": "src/tools/package/syncBunDependencies.ts"
@@ -8571,6 +8576,11 @@
       {
         "fromPath": "src/tools/package/syncBunDependencies.ts",
         "toPath": "src/tools/package/refreshAnkhorageBunResolutionsAsync.ts",
+        "sourcePath": "src/tools/package/syncBunDependencies.ts"
+      },
+      {
+        "fromPath": "src/tools/package/syncBunDependencies.ts",
+        "toPath": "src/tools/package/runBunCommandAsync.ts",
         "sourcePath": "src/tools/package/syncBunDependencies.ts"
       },
       {
@@ -12104,24 +12114,6 @@
         "sourcePath": "src/tools/package/refreshAnkhorageBunResolutionsAsync.ts"
       },
       {
-        "fromSymbol": "src/tools/package/refreshAnkhorageBunResolutionsAsync.ts",
-        "toSymbol": "spawn",
-        "callExpression": "spawn",
-        "sourcePath": "src/tools/package/refreshAnkhorageBunResolutionsAsync.ts"
-      },
-      {
-        "fromSymbol": "src/tools/package/refreshAnkhorageBunResolutionsAsync.ts",
-        "toSymbol": "resolvePromise",
-        "callExpression": "resolvePromise",
-        "sourcePath": "src/tools/package/refreshAnkhorageBunResolutionsAsync.ts"
-      },
-      {
-        "fromSymbol": "src/tools/package/refreshAnkhorageBunResolutionsAsync.ts",
-        "toSymbol": "rejectPromise",
-        "callExpression": "rejectPromise",
-        "sourcePath": "src/tools/package/refreshAnkhorageBunResolutionsAsync.ts"
-      },
-      {
         "fromSymbol": "resolvePackageCapabilitiesAsync",
         "toSymbol": "resolve",
         "callExpression": "resolve",
@@ -12206,6 +12198,24 @@
         "sourcePath": "src/tools/package/resolvePackageCapabilitiesAsync.ts"
       },
       {
+        "fromSymbol": "src/tools/package/runBunCommandAsync.ts",
+        "toSymbol": "spawn",
+        "callExpression": "spawn",
+        "sourcePath": "src/tools/package/runBunCommandAsync.ts"
+      },
+      {
+        "fromSymbol": "src/tools/package/runBunCommandAsync.ts",
+        "toSymbol": "resolvePromise",
+        "callExpression": "resolvePromise",
+        "sourcePath": "src/tools/package/runBunCommandAsync.ts"
+      },
+      {
+        "fromSymbol": "src/tools/package/runBunCommandAsync.ts",
+        "toSymbol": "rejectPromise",
+        "callExpression": "rejectPromise",
+        "sourcePath": "src/tools/package/runBunCommandAsync.ts"
+      },
+      {
         "fromSymbol": "applyStandaloneTypeScriptScripts",
         "toSymbol": "isRecord",
         "callExpression": "isRecord",
@@ -12249,26 +12259,8 @@
       },
       {
         "fromSymbol": "syncBunDependencies",
-        "toSymbol": "runBunInstall",
-        "callExpression": "runBunInstall",
-        "sourcePath": "src/tools/package/syncBunDependencies.ts"
-      },
-      {
-        "fromSymbol": "src/tools/package/syncBunDependencies.ts",
-        "toSymbol": "spawn",
-        "callExpression": "spawn",
-        "sourcePath": "src/tools/package/syncBunDependencies.ts"
-      },
-      {
-        "fromSymbol": "src/tools/package/syncBunDependencies.ts",
-        "toSymbol": "resolvePromise",
-        "callExpression": "resolvePromise",
-        "sourcePath": "src/tools/package/syncBunDependencies.ts"
-      },
-      {
-        "fromSymbol": "src/tools/package/syncBunDependencies.ts",
-        "toSymbol": "rejectPromise",
-        "callExpression": "rejectPromise",
+        "toSymbol": "runBunCommandAsync",
+        "callExpression": "runBunCommandAsync",
         "sourcePath": "src/tools/package/syncBunDependencies.ts"
       },
       {

@@ -388,14 +388,18 @@ graph TD
   package__ankhorage_devtools -.-> module_src_tools_package_readPackageManifestAsync_ts
   module_src_tools_package_refreshAnkhorageBunResolutionsAsync_ts["src/tools/package/refreshAnkhorageBunResolutionsAsync.ts"]
   package__ankhorage_devtools -.-> module_src_tools_package_refreshAnkhorageBunResolutionsAsync_ts
+  module_src_tools_package_refreshAnkhorageBunResolutionsAsync_ts --> module_src_tools_package_runBunCommandAsync_ts
   module_src_tools_package_resolvePackageCapabilitiesAsync_ts["src/tools/package/resolvePackageCapabilitiesAsync.ts"]
   package__ankhorage_devtools -.-> module_src_tools_package_resolvePackageCapabilitiesAsync_ts
+  module_src_tools_package_runBunCommandAsync_ts["src/tools/package/runBunCommandAsync.ts"]
+  package__ankhorage_devtools -.-> module_src_tools_package_runBunCommandAsync_ts
   module_src_tools_package_standaloneTypeScriptScripts_ts["src/tools/package/standaloneTypeScriptScripts.ts"]
   package__ankhorage_devtools -.-> module_src_tools_package_standaloneTypeScriptScripts_ts
   module_src_tools_package_syncBunDependencies_ts["src/tools/package/syncBunDependencies.ts"]
   package__ankhorage_devtools -.-> module_src_tools_package_syncBunDependencies_ts
   module_src_tools_package_syncBunDependencies_ts --> module_src_features_managed_files_managedFiles_ts
   module_src_tools_package_syncBunDependencies_ts --> module_src_tools_package_refreshAnkhorageBunResolutionsAsync_ts
+  module_src_tools_package_syncBunDependencies_ts --> module_src_tools_package_runBunCommandAsync_ts
   module_src_tools_prettier_formatJsonAsync_ts["src/tools/prettier/formatJsonAsync.ts"]
   package__ankhorage_devtools -.-> module_src_tools_prettier_formatJsonAsync_ts
   module_src_tools_prettier_formatYamlAsync_ts["src/tools/prettier/formatYamlAsync.ts"]
