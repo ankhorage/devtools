@@ -779,7 +779,6 @@ function readStringArray(value: unknown): string[] {
     : [];
 }
 
-
 /*** Run catalog inspection or deterministic artifact generation from the command line. */
 async function main() {
   const [command, inputPath, outputPath] = process.argv.slice(2);

@@ -27,6 +27,8 @@ graph LR
   module_src_cli_commands_structure_build_ts["src/cli/commands/structure/build.ts"]
   module_src_cli_commands_structure_check_ts["src/cli/commands/structure/check.ts"]
   module_src_cli_commands_structure_runStructureGenerationCommandAsync_ts["src/cli/commands/structure/runStructureGenerationCommandAsync.ts"]
+  module_src_cli_createCliProcessContext_ts["src/cli/createCliProcessContext.ts"]
+  module_src_cli_formatCliError_ts["src/cli/formatCliError.ts"]
   module_src_cli_index_ts["src/cli/index.ts"]
   module_src_cli_runChangesetAsync_ts["src/cli/runChangesetAsync.ts"]
   module_src_cli_runExternalTool_ts["src/cli/runExternalTool.ts"]
@@ -121,14 +123,17 @@ graph LR
   module_src_types_public_ts["src/types/public.ts"]
   module_src_types_structure_generation_ts["src/types/structure-generation.ts"]
   module_src_cli_bin_apm_release_ts --> module_src_cli_commands_apm_runApmReleaseCommandAsync_ts
+  module_src_cli_bin_apm_release_ts --> module_src_cli_createCliProcessContext_ts
   module_src_cli_bin_changeset_ts --> module_src_cli_runChangesetAsync_ts
   module_src_cli_bin_ci_impact_ts --> module_src_ci_impact_ts
   module_src_cli_bin_eslint_ts --> module_src_cli_runStandaloneTool_ts
   module_src_cli_bin_knip_ts --> module_src_cli_runStandaloneTool_ts
   module_src_cli_bin_prettier_ts --> module_src_cli_runStandaloneTool_ts
   module_src_cli_bin_repository_ts --> module_src_cli_commands_ts
+  module_src_cli_bin_repository_ts --> module_src_cli_createCliProcessContext_ts
   module_src_cli_bin_repository_ts --> module_src_cli_runRepositoryCommand_ts
   module_src_cli_bin_structure_ts --> module_src_cli_commands_structure_runStructureGenerationCommandAsync_ts
+  module_src_cli_bin_structure_ts --> module_src_cli_createCliProcessContext_ts
   module_src_cli_commands_apm_runApmReleaseCommandAsync_ts --> module_src_features_apm_release_validation_composition_synchronizeApmReleaseDescriptorAsync_ts
   module_src_cli_commands_apm_runApmReleaseCommandAsync_ts --> module_src_features_apm_release_validation_composition_validatePackedApmReleaseAsync_ts
   module_src_cli_commands_apm_runApmReleaseCommandAsync_ts --> module_src_types_apm_release_validation_ts
@@ -174,12 +179,15 @@ graph LR
   module_src_cli_commands_structure_check_ts --> module_src_cli_commands_structure_runStructureGenerationCommandAsync_ts
   module_src_cli_commands_structure_check_ts --> module_src_types_provider_command_ts
   module_src_cli_commands_structure_runStructureGenerationCommandAsync_ts --> module_src_features_structure_descriptor_generation_composition_synchronizeStructureArtifactForDirectoryAsync_ts
+  module_src_cli_createCliProcessContext_ts --> module_src_types_provider_command_ts
   module_src_cli_index_ts --> module_src_capabilities_index_ts
   module_src_cli_index_ts --> module_src_cli_commands_ts
   module_src_cli_index_ts --> module_src_cli_runProviderCommand_ts
   module_src_cli_runChangesetAsync_ts --> module_src_cli_commands_ts
+  module_src_cli_runChangesetAsync_ts --> module_src_cli_formatCliError_ts
   module_src_cli_runChangesetAsync_ts --> module_src_cli_runExternalTool_ts
   module_src_cli_runExternalTool_ts --> module_src_cli_commands_ts
+  module_src_cli_runExternalTool_ts --> module_src_cli_formatCliError_ts
   module_src_cli_runProviderCommand_ts --> module_src_cli_commands_ts
   module_src_cli_runProviderCommand_ts --> module_src_cli_commands_apm_sync_ts
   module_src_cli_runProviderCommand_ts --> module_src_cli_commands_apm_validate_ts
@@ -277,6 +285,7 @@ graph LR
   module_src_tools_agents_index_ts --> module_src_features_managed_files_managedFiles_ts
   module_src_tools_agents_index_ts --> module_src_tools_agents_renderAgentGovernanceProtection_ts
   module_src_tools_agents_index_ts --> module_src_tools_agents_renderRepositorySectionsAsync_ts
+  module_src_tools_agents_index_ts --> module_src_tools_package_readPackageManifestAsync_ts
   module_src_tools_agents_renderRepositorySectionsAsync_ts --> module_src_features_repository_metadata_application_readRepositoryMetadataFactAsync_ts
   module_src_tools_eslint_index_ts --> module_src_tools_eslint_resolveEslintProfile_ts
   module_src_tools_eslint_index_ts --> module_src_tools_eslint_types_ts
@@ -307,6 +316,7 @@ graph LR
   module_src_tools_skills_managed_ts --> module_src_features_managed_files_managedFiles_ts
   module_src_tools_skills_managed_ts --> module_src_tools_skills_manifest_ts
   module_src_tools_skills_managed_ts --> module_src_tools_skills_selection_ts
+  module_src_tools_skills_selection_ts --> module_src_tools_package_readPackageManifestAsync_ts
   module_src_tools_vscode_index_ts --> module_src_features_managed_files_managedFiles_ts
   module_src_tools_vscode_index_ts --> module_src_tools_vscode_renderLaunchConfigAsync_ts
   module_src_tools_workflows_createCiImpactRunnerDefinition_ts --> module_src_features_managed_files_managedFiles_ts

@@ -1,10 +1,9 @@
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { dirname, resolve } from 'node:path';
 
+import { REPOSITORY_RULE_METADATA } from '@ankhorage/rules-repository';
 import { isMissingPathError } from '@ankhorage/utility/node/fs';
 import { isRecord } from '@ankhorage/utility/object';
-
-import { REPOSITORY_RULE_METADATA } from '@ankhorage/rules-repository';
 
 import { resolveApmReleaseCommandAsync } from '../features/apm-release-validation/adapters/outbound/resolveApmReleaseCommandAsync.js';
 import { resolveStructureReleaseCommandAsync } from '../features/structure-descriptor-generation/adapters/outbound/resolveStructureReleaseCommandAsync.js';

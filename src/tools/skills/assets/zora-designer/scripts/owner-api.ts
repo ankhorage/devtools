@@ -737,9 +737,6 @@ function assertRecordArray(
   value.forEach((entry, index) => assertRecord(entry, `${label}[${index}]`));
 }
 
-
-
-
 /*** Run the portable command-line interface when this file is executed directly. */
 async function main() {
   const [command, inputPath] = process.argv.slice(2);

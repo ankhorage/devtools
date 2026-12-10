@@ -81,7 +81,6 @@ async function readDirectories(directory: string) {
     .sort((left, right) => left.name.localeCompare(right.name));
 }
 
-
 if (import.meta.main) {
   const targetDirectory = process.argv[2] ?? process.cwd();
   const result = await generateTemplateCatalog(targetDirectory);

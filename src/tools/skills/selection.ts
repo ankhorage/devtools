@@ -30,7 +30,11 @@ const ZORA_DESIGNER_APP_DEPENDENCIES = new Set([
 export async function selectManagedSkillNames(
   targetDirectory: string,
 ): Promise<readonly ManagedSkillName[]> {
-  const packageManifest = (await readPackageManifestAsync(targetDirectory, 'package.json must contain a JSON object for managed-skill selection.')) ?? {};
+  const packageManifest =
+    (await readPackageManifestAsync(
+      targetDirectory,
+      'package.json must contain a JSON object for managed-skill selection.',
+    )) ?? {};
   return isZoraDesignerContext(packageManifest)
     ? [...BASELINE_SKILL_NAMES, ...PROFILE_SKILL_NAMES]
     : BASELINE_SKILL_NAMES;
@@ -49,7 +53,6 @@ export function isZoraDesignerContext(packageManifest: Readonly<Record<string, u
     [...ZORA_DESIGNER_APP_DEPENDENCIES].some((dependency) => dependencies.has(dependency))
   );
 }
-
 
 /*** Combine all dependency sections that describe the repository's current package context. */
 function collectDependencyNames(packageManifest: Readonly<Record<string, unknown>>): Set<string> {

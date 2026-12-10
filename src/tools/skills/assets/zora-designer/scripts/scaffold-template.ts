@@ -3,12 +3,12 @@
 import { mkdir, readFile, rm, writeFile } from 'node:fs/promises';
 import { dirname, join, relative, resolve, sep } from 'node:path';
 
-import { assertNonEmptyString } from './utils/assertNonEmptyString.ts';
-import { assertRecord } from './utils/assertRecord.ts';
+import { prepareAssetBundle } from './asset-bundle.ts';
 import { generateTemplateCatalog } from './generate-template-catalog.ts';
 import { loadOwnerApis } from './owner-api.ts';
+import { assertNonEmptyString } from './utils/assertNonEmptyString.ts';
+import { assertRecord } from './utils/assertRecord.ts';
 import { pathExistsAsync } from './utils/pathExistsAsync.ts';
-import { prepareAssetBundle } from './asset-bundle.ts';
 import { runSkillCli } from './utils/runSkillCli.ts';
 
 /*** Scaffold one complete portable template and refresh filesystem discovery. */
@@ -126,7 +126,6 @@ function assertInside(parentPath: string, childPath: string): void {
     throw new Error(`Template path escapes its owner directory: ${childPath}`);
   }
 }
-
 
 /*** Run deterministic Templates source scaffolding from one JSON input. */
 async function main() {

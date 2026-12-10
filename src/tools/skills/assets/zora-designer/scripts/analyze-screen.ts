@@ -5,10 +5,10 @@ import { createRequire } from 'node:module';
 import { join, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 
+import { loadOwnerApis } from './owner-api.ts';
 import { assertNonEmptyString } from './utils/assertNonEmptyString.ts';
 import { assertRecord } from './utils/assertRecord.ts';
 import { isRecord } from './utils/isRecord.ts';
-import { loadOwnerApis } from './owner-api.ts';
 import { runSkillCli } from './utils/runSkillCli.ts';
 
 const DEVTOOLS_PACKAGE_NAME = '@ankhorage/devtools';
@@ -288,9 +288,6 @@ function assertStringArray(value: unknown, label: string): asserts value is stri
 function assertOptionalString(value: unknown, label: string): asserts value is string | undefined {
   if (value !== undefined) assertNonEmptyString(value, label);
 }
-
-
-
 
 /*** Run the portable recognition command when executed directly. */
 async function main(): Promise<void> {

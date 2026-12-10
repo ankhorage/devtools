@@ -8,6 +8,10 @@ if (operation !== 'build' && operation !== 'check') {
   console.error('Usage: ankhorage-structure <build|check> [directory]');
   process.exitCode = 1;
 } else {
-  const result = await runStructureGenerationCommandAsync(operation, argv, createCliProcessContext());
+  const result = await runStructureGenerationCommandAsync(
+    operation,
+    argv,
+    createCliProcessContext(),
+  );
   process.exitCode = result.exitCode;
 }

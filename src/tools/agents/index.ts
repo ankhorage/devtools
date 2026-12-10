@@ -27,7 +27,9 @@ export const agentsManagedFiles = [
 
 /*** Render mandatory repository instructions from the target package identity. */
 async function renderAgentsFile(targetDirectory: string): Promise<string> {
-  const manifest = (await readPackageManifestAsync(targetDirectory, 'package.json must contain a JSON object.')) ?? {};
+  const manifest =
+    (await readPackageManifestAsync(targetDirectory, 'package.json must contain a JSON object.')) ??
+    {};
   const packageName = asNonEmptyString(manifest.name) ?? 'Package name not declared';
   const description =
     asNonEmptyString(manifest.description) ?? 'No package description is declared.';
@@ -364,10 +366,6 @@ Never claim failing or unverified mandatory checks have passed.
 Complete the delivery and cleanup process defined above.
 `;
 }
-
-
-
-
 
 const NEXT_AGENTS_BLOCK_PATTERN =
   /<!-- BEGIN:nextjs-agent-rules -->\r?\n[\s\S]*?<!-- END:nextjs-agent-rules -->/u;
