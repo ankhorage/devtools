@@ -548,7 +548,7 @@
     "@ankhorage/projects": "^0.11.3",
     "@ankhorage/repository": "^0.14.8",
     "@ankhorage/rules-repository": "^0.6.2",
-    "@ankhorage/templates": "13.1.2",
+    "@ankhorage/templates": "13.1.3",
     "@ankhorage/utility": "^0.5.5",
     "@changesets/cli": "^3.1.0",
     "@eslint/compat": "^2.1.1",
