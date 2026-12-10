@@ -1,5 +1,13 @@
 # Changelog
 
+## 2.17.3
+
+### Patch Changes
+
+- 056f0b8: Align the application starter's Expo Router version with the SDK 58 platform.
+
+  Stop adding the standard ESLint configuration as a redundant Knip entrypoint; Knip discovers it through its ESLint plugin.
+
 ## 2.17.2
 
 ### Patch Changes
