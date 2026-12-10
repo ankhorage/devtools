@@ -1,5 +1,29 @@
 # Changelog
 
+## 2.17.2
+
+### Patch Changes
+
+- bcdce99: Update Devtools-owned dependencies: `@ankhorage/templates`.
+
+## 2.17.1
+
+### Patch Changes
+
+- cc5e7ea: Update Devtools-owned dependencies: `@ankhorage/templates`.
+
+## 2.17.0
+
+### Minor Changes
+
+- 89f22e2: Reuse directly successful PR validation steps for verified formatting-equivalent TypeScript changes while preserving required checks and full main and release validation.
+
+## 2.16.7
+
+### Patch Changes
+
+- 5a8ba0f: Update Devtools-owned dependencies: `@ankhorage/templates`.
+
 ## 2.16.6
 
 ### Patch Changes

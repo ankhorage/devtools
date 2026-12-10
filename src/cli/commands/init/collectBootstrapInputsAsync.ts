@@ -240,7 +240,7 @@ function isCompleteBootstrapInvocation(values: BootstrapValues): boolean {
     'release-profile',
     'kind',
     'title',
-  ].every((field) => typeof values[field] === 'string');
+  ].every((field) => typeof new Map(Object.entries(values)).get(field) === 'string');
 }
 
 /*** Derive the unscoped repository default from a scoped or unscoped npm package name. */
@@ -275,7 +275,7 @@ async function confirmBootstrapPlanAsync(values: BootstrapValues): Promise<void>
 
 /*** Read a previously collected string without accepting missing interactive identity. */
 function requiredValue(values: BootstrapValues, field: string): string {
-  const value = values[field];
+  const value = new Map(Object.entries(values)).get(field);
   if (typeof value !== 'string' || value.trim() === '') throw new Error(`Supply ${field}.`);
   return value;
 }

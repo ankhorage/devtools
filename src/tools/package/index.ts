@@ -131,7 +131,7 @@ export async function syncPackageManifest(
   }
   await writeFile(
     resolve(targetDirectory, PACKAGE_PATH),
-    serializePackageManifest(updatedManifest),
+    `${JSON.stringify(updatedManifest, null, 2)}\n`,
     'utf8',
   );
   return {
@@ -205,7 +205,9 @@ export function isManagedPackageContractCurrent(
   return (
     hasStandardScripts(scripts) &&
     (typeof scripts['check-types'] !== 'string' || typeof scripts.typecheck === 'string') &&
-    DEVTOOLS_OWNED_DEV_DEPENDENCIES.every((name) => devDependencies[name] === undefined) &&
+    DEVTOOLS_OWNED_DEV_DEPENDENCIES.every(
+      (name) => new Map(Object.entries(devDependencies)).get(name) === undefined,
+    ) &&
     dependencies[REPOSITORY_RULE_METADATA.changesets.packageName] === undefined &&
     devDependencies[REPOSITORY_RULE_METADATA.changesets.packageName] === undefined &&
     hasCurrentChangesetsScripts(scripts, changesetsEnabled) &&
@@ -289,10 +291,8 @@ function hasCurrentDevtoolsDependencyPlacement(
 function removeOwnedDependencies(
   devDependencies: Record<string, unknown>,
 ): Record<string, unknown> {
-  for (const dependencyName of DEVTOOLS_OWNED_DEV_DEPENDENCIES) {
-    delete devDependencies[dependencyName];
-  }
-  return devDependencies;
+  const owned = new Set<string>(DEVTOOLS_OWNED_DEV_DEPENDENCIES);
+  return Object.fromEntries(Object.entries(devDependencies).filter(([name]) => !owned.has(name)));
 }
 
 /*** Preserve an existing dependencies object or omit a newly empty one. */
@@ -309,7 +309,9 @@ function normalizedDependencies(
 function hasStandardScripts(scripts: Record<string, unknown>): boolean {
   return (
     scripts.knip === undefined &&
-    Object.entries(STANDARD_SCRIPTS).every(([name, command]) => scripts[name] === command)
+    Object.entries(STANDARD_SCRIPTS).every(
+      ([name, command]) => new Map(Object.entries(scripts)).get(name) === command,
+    )
   );
 }
 
@@ -321,7 +323,7 @@ function hasCurrentChangesetsScripts(
   return (
     !changesetsEnabled ||
     Object.entries(REPOSITORY_RULE_METADATA.changesets.packageScripts).every(
-      ([name, command]) => scripts[name] === command,
+      ([name, command]) => new Map(Object.entries(scripts)).get(name) === command,
     )
   );
 }
@@ -336,7 +338,7 @@ function isChangesetsEnabled(
     changesetsConfigExists ||
     isPublicPublishingPackage(manifest) ||
     Object.keys(REPOSITORY_RULE_METADATA.changesets.packageScripts).some(
-      (scriptName) => scripts[scriptName] !== undefined,
+      (scriptName) => new Map(Object.entries(scripts)).get(scriptName) !== undefined,
     )
   );
 }
@@ -351,9 +353,6 @@ export async function inspectChangesetsConfigAsync(
     relativePath: '.changeset/config.json',
     state: changesetsConfigExists ? 'current' : 'missing',
   };
-}
-function serializePackageManifest(manifest: Record<string, unknown>): string {
-  return `${JSON.stringify(manifest, null, 2)}\n`;
 }
 function toRecord(value: unknown): Record<string, unknown> {
   return isRecord(value) ? { ...value } : {};

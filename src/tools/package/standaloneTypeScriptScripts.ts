@@ -20,8 +20,9 @@ export function applyStandaloneTypeScriptScripts(
 /*** Check whether a standalone TypeScript package has every required script. */
 export function hasStandaloneTypeScriptScripts(manifest: Record<string, unknown>): boolean {
   const manifestScripts = isRecord(manifest.scripts) ? manifest.scripts : {};
-  return Object.entries(scripts).every(
-    ([name, command]) =>
-      manifestScripts[name] === command || typeof manifestScripts[name] === 'string',
-  );
+  const existing = new Map(Object.entries(manifestScripts));
+  return Object.entries(scripts).every(([name, command]) => {
+    const current = existing.get(name);
+    return current === command || typeof current === 'string';
+  });
 }

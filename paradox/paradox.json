@@ -18,7 +18,7 @@
     {
       "id": "npm",
       "label": "npm",
-      "value": "v2.16.6",
+      "value": "v2.17.2",
       "color": "cb3837"
     },
     {
@@ -645,7 +645,9 @@
       "path": "src/features/ci-impact/ciImpact.ts",
       "isEntrypoint": false,
       "dependencies": [
-        "src/features/ci-impact/ciImpactGitHub.ts"
+        "src/features/ci-impact/ciImpactGitHub.ts",
+        "src/features/ci-impact/hasValidCiImpactSuites.ts",
+        "src/features/ci-impact/resolveCiValidationReuse.ts"
       ],
       "exports": [
         "CiImpactConfiguration",
@@ -670,6 +672,35 @@
       "exports": [
         "writeCiImpactGitHubOutputs",
         "writeCiImpactGitHubSummary"
+      ]
+    },
+    {
+      "path": "src/features/ci-impact/hasValidCiImpactSuites.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/features/ci-impact/ciImpact.ts"
+      ],
+      "exports": [
+        "hasValidCiImpactSuites"
+      ]
+    },
+    {
+      "path": "src/features/ci-impact/isEquivalentCiSource.ts",
+      "isEntrypoint": false,
+      "dependencies": [],
+      "exports": [
+        "isEquivalentCiSource"
+      ]
+    },
+    {
+      "path": "src/features/ci-impact/resolveCiValidationReuse.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/features/ci-impact/ciImpact.ts",
+        "src/features/ci-impact/isEquivalentCiSource.ts"
+      ],
+      "exports": [
+        "resolveCiValidationReuse"
       ]
     },
     {
@@ -1655,7 +1686,7 @@
       "modulePath": "src/tools/knip/index.ts",
       "sourceLocation": {
         "filePath": "src/tools/knip/index.ts",
-        "line": 51,
+        "line": 52,
         "column": 1
       },
       "exportPaths": [
@@ -1693,7 +1724,7 @@
       "modulePath": "src/tools/knip/index.ts",
       "sourceLocation": {
         "filePath": "src/tools/knip/index.ts",
-        "line": 131,
+        "line": 132,
         "column": 1
       },
       "exportPaths": [
@@ -2553,7 +2584,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/cli/commands/init.ts",
-        "line": 279,
+        "line": 280,
         "column": 1
       }
     },
@@ -2564,7 +2595,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/cli/commands/init.ts",
-        "line": 306,
+        "line": 307,
         "column": 1
       }
     },
@@ -2575,7 +2606,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/cli/commands/init.ts",
-        "line": 313,
+        "line": 314,
         "column": 1
       }
     },
@@ -3334,7 +3365,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/cli/runRepositoryCommand.ts",
-        "line": 232,
+        "line": 236,
         "column": 1
       }
     },
@@ -3345,7 +3376,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/cli/runRepositoryCommand.ts",
-        "line": 249,
+        "line": 253,
         "column": 1
       }
     },
@@ -3356,7 +3387,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/cli/runRepositoryCommand.ts",
-        "line": 259,
+        "line": 263,
         "column": 1
       }
     },
@@ -3367,7 +3398,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/cli/runRepositoryCommand.ts",
-        "line": 272,
+        "line": 276,
         "column": 1
       }
     },
@@ -3378,7 +3409,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/cli/runRepositoryCommand.ts",
-        "line": 291,
+        "line": 295,
         "column": 1
       }
     },
@@ -3785,7 +3816,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/ci-impact/ciImpact.ts",
-        "line": 59,
+        "line": 61,
         "column": 1
       }
     },
@@ -3796,7 +3827,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/ci-impact/ciImpact.ts",
-        "line": 92,
+        "line": 94,
         "column": 1
       }
     },
@@ -3807,7 +3838,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/ci-impact/ciImpact.ts",
-        "line": 109,
+        "line": 111,
         "column": 1
       }
     },
@@ -3818,7 +3849,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/ci-impact/ciImpact.ts",
-        "line": 130,
+        "line": 148,
         "column": 1
       }
     },
@@ -3829,7 +3860,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/ci-impact/ciImpact.ts",
-        "line": 177,
+        "line": 191,
         "column": 1
       }
     },
@@ -3840,7 +3871,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/ci-impact/ciImpact.ts",
-        "line": 185,
+        "line": 199,
         "column": 1
       }
     },
@@ -3851,7 +3882,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/ci-impact/ciImpact.ts",
-        "line": 198,
+        "line": 212,
         "column": 1
       }
     },
@@ -3862,18 +3893,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/ci-impact/ciImpact.ts",
-        "line": 212,
-        "column": 1
-      }
-    },
-    {
-      "name": "isSafePattern",
-      "description": "Keep mapping syntax deliberately restricted to exact paths and directory descendants.",
-      "see": [],
-      "security": [],
-      "sourceLocation": {
-        "filePath": "src/features/ci-impact/ciImpact.ts",
-        "line": 222,
+        "line": 226,
         "column": 1
       }
     },
@@ -3884,7 +3904,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/ci-impact/ciImpact.ts",
-        "line": 232,
+        "line": 236,
         "column": 1
       }
     },
@@ -3895,7 +3915,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/ci-impact/ciImpact.ts",
-        "line": 237,
+        "line": 241,
         "column": 1
       }
     },
@@ -3906,7 +3926,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/ci-impact/ciImpact.ts",
-        "line": 261,
+        "line": 265,
         "column": 1
       }
     },
@@ -3917,7 +3937,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/ci-impact/ciImpact.ts",
-        "line": 277,
+        "line": 281,
         "column": 1
       }
     },
@@ -3928,7 +3948,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/ci-impact/ciImpact.ts",
-        "line": 295,
+        "line": 299,
         "column": 1
       }
     },
@@ -3939,7 +3959,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/ci-impact/ciImpact.ts",
-        "line": 311,
+        "line": 315,
         "column": 1
       }
     },
@@ -3950,7 +3970,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/ci-impact/ciImpact.ts",
-        "line": 324,
+        "line": 328,
         "column": 1
       }
     },
@@ -3972,7 +3992,183 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/ci-impact/ciImpactGitHub.ts",
-        "line": 24,
+        "line": 26,
+        "column": 1
+      }
+    },
+    {
+      "name": "hasValidCiImpactSuites",
+      "description": "Validate declared suite ownership against available scripts and restricted path patterns.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/ci-impact/hasValidCiImpactSuites.ts",
+        "line": 4,
+        "column": 1
+      }
+    },
+    {
+      "name": "isSafePattern",
+      "description": "Keep mapping syntax deliberately restricted to exact paths and directory descendants.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/ci-impact/hasValidCiImpactSuites.ts",
+        "line": 21,
+        "column": 1
+      }
+    },
+    {
+      "name": "isEquivalentCiSource",
+      "description": "Accept only equivalent TypeScript syntax and canonical formatter output.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/ci-impact/isEquivalentCiSource.ts",
+        "line": 4,
+        "column": 1
+      }
+    },
+    {
+      "name": "isSupportedSource",
+      "description": "Restrict reuse to regular application and package TypeScript implementation files.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/ci-impact/isEquivalentCiSource.ts",
+        "line": 27,
+        "column": 1
+      }
+    },
+    {
+      "name": "hasSensitiveDirective",
+      "description": "Reject line-sensitive compiler, linter, bundler and documentation directives.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/ci-impact/isEquivalentCiSource.ts",
+        "line": 36,
+        "column": 1
+      }
+    },
+    {
+      "name": "readSyntax",
+      "description": "Parse before printing to distinguish formatting from syntax and ASI changes.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/ci-impact/isEquivalentCiSource.ts",
+        "line": 43,
+        "column": 1
+      }
+    },
+    {
+      "name": "resolveCiValidationReuse",
+      "description": "Reuse only directly successful checks from the preceding equivalent PR validation.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/ci-impact/resolveCiValidationReuse.ts",
+        "line": 10,
+        "column": 1
+      }
+    },
+    {
+      "name": "resolvePreviousValidation",
+      "description": "Bind the current checkout, previous run and actual merge tree before selecting checks.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/ci-impact/resolveCiValidationReuse.ts",
+        "line": 78,
+        "column": 1
+      }
+    },
+    {
+      "name": "readPullRequest",
+      "description": "Require the same-repository PR merge checkout and unchanged workflow authority.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/ci-impact/resolveCiValidationReuse.ts",
+        "line": 115,
+        "column": 1
+      }
+    },
+    {
+      "name": "findPreviousRun",
+      "description": "Choose the immediate preceding run for this PR, never cherry-pick older successful runs.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/ci-impact/resolveCiValidationReuse.ts",
+        "line": 139,
+        "column": 1
+      }
+    },
+    {
+      "name": "readPreviousSteps",
+      "description": "Read the actual attempt's completed validate job rather than its aggregate result.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/ci-impact/resolveCiValidationReuse.ts",
+        "line": 173,
+        "column": 1
+      }
+    },
+    {
+      "name": "hasSuccessfulStep",
+      "description": "Require a unique completed successful step; skipped and missing steps are not evidence.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/ci-impact/resolveCiValidationReuse.ts",
+        "line": 196,
+        "column": 1
+      }
+    },
+    {
+      "name": "verifyEquivalentChanges",
+      "description": "Only permit modified regular files, with no change to paths, modes or other inputs.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/ci-impact/resolveCiValidationReuse.ts",
+        "line": 206,
+        "column": 1
+      }
+    },
+    {
+      "name": "selectReusableChecks",
+      "description": "Retain build whenever another runtime check or a self-hosted tool needs its output.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/ci-impact/resolveCiValidationReuse.ts",
+        "line": 244,
+        "column": 1
+      }
+    },
+    {
+      "name": "git",
+      "description": "Read Git metadata without shell interpolation.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/ci-impact/resolveCiValidationReuse.ts",
+        "line": 279,
+        "column": 1
+      }
+    },
+    {
+      "name": "githubApi",
+      "description": "Use the runner's read-only Actions token and a bounded GitHub CLI request.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/ci-impact/resolveCiValidationReuse.ts",
+        "line": 290,
         "column": 1
       }
     },
@@ -4533,7 +4729,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/repository-metadata/application/readRepositoryMetadataFactAsync.ts",
-        "line": 194,
+        "line": 198,
         "column": 1
       }
     },
@@ -4544,7 +4740,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/repository-metadata/application/readRepositoryMetadataFactAsync.ts",
-        "line": 210,
+        "line": 214,
         "column": 1
       }
     },
@@ -4555,7 +4751,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/repository-metadata/application/readRepositoryMetadataFactAsync.ts",
-        "line": 223,
+        "line": 227,
         "column": 1
       }
     },
@@ -4566,7 +4762,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/repository-metadata/application/readRepositoryMetadataFactAsync.ts",
-        "line": 234,
+        "line": 238,
         "column": 1
       }
     },
@@ -4577,7 +4773,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/repository-metadata/application/readRepositoryMetadataFactAsync.ts",
-        "line": 246,
+        "line": 250,
         "column": 1
       }
     },
@@ -4588,7 +4784,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/repository-metadata/application/readRepositoryMetadataFactAsync.ts",
-        "line": 268,
+        "line": 272,
         "column": 1
       }
     },
@@ -4599,7 +4795,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/repository-metadata/application/readRepositoryMetadataFactAsync.ts",
-        "line": 273,
+        "line": 277,
         "column": 1
       }
     },
@@ -4610,7 +4806,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/repository-metadata/application/readRepositoryMetadataFactAsync.ts",
-        "line": 283,
+        "line": 287,
         "column": 1
       }
     },
@@ -4621,7 +4817,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/repository-metadata/application/readRepositoryMetadataFactAsync.ts",
-        "line": 292,
+        "line": 296,
         "column": 1
       }
     },
@@ -4632,7 +4828,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/repository-metadata/application/readRepositoryMetadataFactAsync.ts",
-        "line": 304,
+        "line": 308,
         "column": 1
       }
     },
@@ -4643,7 +4839,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/repository-metadata/application/readRepositoryMetadataFactAsync.ts",
-        "line": 311,
+        "line": 315,
         "column": 1
       }
     },
@@ -4654,7 +4850,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/repository-metadata/application/readRepositoryMetadataFactAsync.ts",
-        "line": 328,
+        "line": 332,
         "column": 1
       }
     },
@@ -4687,7 +4883,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/repository-metadata/application/runRepositoryMetadataCommandAsync.ts",
-        "line": 97,
+        "line": 98,
         "column": 1
       }
     },
@@ -4698,7 +4894,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/repository-metadata/application/runRepositoryMetadataCommandAsync.ts",
-        "line": 104,
+        "line": 105,
         "column": 1
       }
     },
@@ -4709,7 +4905,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/repository-metadata/application/runRepositoryMetadataCommandAsync.ts",
-        "line": 116,
+        "line": 117,
         "column": 1
       }
     },
@@ -4720,7 +4916,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/repository-metadata/application/runRepositoryMetadataCommandAsync.ts",
-        "line": 121,
+        "line": 122,
         "column": 1
       }
     },
@@ -4731,7 +4927,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/repository-metadata/application/runRepositoryMetadataCommandAsync.ts",
-        "line": 135,
+        "line": 136,
         "column": 1
       }
     },
@@ -4742,7 +4938,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/repository-metadata/application/runRepositoryMetadataCommandAsync.ts",
-        "line": 158,
+        "line": 159,
         "column": 1
       }
     },
@@ -4753,7 +4949,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/repository-metadata/application/runRepositoryMetadataCommandAsync.ts",
-        "line": 172,
+        "line": 173,
         "column": 1
       }
     },
@@ -4764,7 +4960,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/repository-metadata/application/runRepositoryMetadataCommandAsync.ts",
-        "line": 180,
+        "line": 181,
         "column": 1
       }
     },
@@ -4775,7 +4971,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/repository-metadata/application/runRepositoryMetadataCommandAsync.ts",
-        "line": 189,
+        "line": 190,
         "column": 1
       }
     },
@@ -4786,7 +4982,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/repository-metadata/application/runRepositoryMetadataCommandAsync.ts",
-        "line": 205,
+        "line": 206,
         "column": 1
       }
     },
@@ -4797,7 +4993,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/repository-metadata/application/runRepositoryMetadataCommandAsync.ts",
-        "line": 213,
+        "line": 214,
         "column": 1
       }
     },
@@ -6282,7 +6478,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/tools/knip/index.ts",
-        "line": 51,
+        "line": 52,
         "column": 1
       }
     },
@@ -6293,7 +6489,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/tools/knip/index.ts",
-        "line": 79,
+        "line": 80,
         "column": 1
       }
     },
@@ -6304,7 +6500,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/tools/knip/index.ts",
-        "line": 87,
+        "line": 88,
         "column": 1
       }
     },
@@ -6315,7 +6511,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/tools/knip/index.ts",
-        "line": 100,
+        "line": 101,
         "column": 1
       }
     },
@@ -6326,7 +6522,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/tools/knip/index.ts",
-        "line": 109,
+        "line": 110,
         "column": 1
       }
     },
@@ -6337,7 +6533,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/tools/knip/index.ts",
-        "line": 117,
+        "line": 118,
         "column": 1
       }
     },
@@ -6348,7 +6544,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/tools/knip/index.ts",
-        "line": 131,
+        "line": 132,
         "column": 1
       }
     },
@@ -6359,7 +6555,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/tools/knip/index.ts",
-        "line": 155,
+        "line": 154,
         "column": 1
       }
     },
@@ -6502,7 +6698,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/tools/package/index.ts",
-        "line": 217,
+        "line": 219,
         "column": 1
       }
     },
@@ -6513,7 +6709,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/tools/package/index.ts",
-        "line": 237,
+        "line": 239,
         "column": 1
       }
     },
@@ -6524,7 +6720,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/tools/package/index.ts",
-        "line": 248,
+        "line": 250,
         "column": 1
       }
     },
@@ -6535,7 +6731,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/tools/package/index.ts",
-        "line": 258,
+        "line": 260,
         "column": 1
       }
     },
@@ -6546,7 +6742,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/tools/package/index.ts",
-        "line": 267,
+        "line": 269,
         "column": 1
       }
     },
@@ -6557,7 +6753,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/tools/package/index.ts",
-        "line": 277,
+        "line": 279,
         "column": 1
       }
     },
@@ -6568,7 +6764,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/tools/package/index.ts",
-        "line": 289,
+        "line": 291,
         "column": 1
       }
     },
@@ -6601,7 +6797,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/tools/package/index.ts",
-        "line": 317,
+        "line": 319,
         "column": 1
       }
     },
@@ -6612,7 +6808,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/tools/package/index.ts",
-        "line": 330,
+        "line": 332,
         "column": 1
       }
     },
@@ -6623,18 +6819,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/tools/package/index.ts",
-        "line": 345,
-        "column": 1
-      }
-    },
-    {
-      "name": "serializePackageManifest",
-      "description": null,
-      "see": [],
-      "security": [],
-      "sourceLocation": {
-        "filePath": "src/tools/package/index.ts",
-        "line": 355,
+        "line": 347,
         "column": 1
       }
     },
@@ -6645,7 +6830,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/tools/package/index.ts",
-        "line": 358,
+        "line": 357,
         "column": 1
       }
     },
@@ -6656,7 +6841,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/tools/package/index.ts",
-        "line": 362,
+        "line": 361,
         "column": 1
       }
     },
@@ -8226,9 +8411,34 @@
         "sourcePath": "src/features/ci-impact/ciImpact.ts"
       },
       {
+        "fromPath": "src/features/ci-impact/ciImpact.ts",
+        "toPath": "src/features/ci-impact/hasValidCiImpactSuites.ts",
+        "sourcePath": "src/features/ci-impact/ciImpact.ts"
+      },
+      {
+        "fromPath": "src/features/ci-impact/ciImpact.ts",
+        "toPath": "src/features/ci-impact/resolveCiValidationReuse.ts",
+        "sourcePath": "src/features/ci-impact/ciImpact.ts"
+      },
+      {
         "fromPath": "src/features/ci-impact/ciImpactGitHub.ts",
         "toPath": "src/features/ci-impact/ciImpact.ts",
         "sourcePath": "src/features/ci-impact/ciImpactGitHub.ts"
+      },
+      {
+        "fromPath": "src/features/ci-impact/hasValidCiImpactSuites.ts",
+        "toPath": "src/features/ci-impact/ciImpact.ts",
+        "sourcePath": "src/features/ci-impact/hasValidCiImpactSuites.ts"
+      },
+      {
+        "fromPath": "src/features/ci-impact/resolveCiValidationReuse.ts",
+        "toPath": "src/features/ci-impact/ciImpact.ts",
+        "sourcePath": "src/features/ci-impact/resolveCiValidationReuse.ts"
+      },
+      {
+        "fromPath": "src/features/ci-impact/resolveCiValidationReuse.ts",
+        "toPath": "src/features/ci-impact/isEquivalentCiSource.ts",
+        "sourcePath": "src/features/ci-impact/resolveCiValidationReuse.ts"
       },
       {
         "fromPath": "src/features/repository-bootstrap/bootstrapFiles.ts",
@@ -10088,8 +10298,20 @@
       },
       {
         "fromSymbol": "runCiImpact",
+        "toSymbol": "resolveCiValidationReuse",
+        "callExpression": "resolveCiValidationReuse",
+        "sourcePath": "src/features/ci-impact/ciImpact.ts"
+      },
+      {
+        "fromSymbol": "runCiImpact",
         "toSymbol": "writeCiImpactGitHubOutputs",
         "callExpression": "writeCiImpactGitHubOutputs",
+        "sourcePath": "src/features/ci-impact/ciImpact.ts"
+      },
+      {
+        "fromSymbol": "runCiImpact",
+        "toSymbol": "appendFileSync",
+        "callExpression": "appendFileSync",
         "sourcePath": "src/features/ci-impact/ciImpact.ts"
       },
       {
@@ -10114,6 +10336,12 @@
         "fromSymbol": "selectSuites",
         "toSymbol": "suitesForKind",
         "callExpression": "suitesForKind",
+        "sourcePath": "src/features/ci-impact/ciImpact.ts"
+      },
+      {
+        "fromSymbol": "selectSuites",
+        "toSymbol": "hasValidCiImpactSuites",
+        "callExpression": "hasValidCiImpactSuites",
         "sourcePath": "src/features/ci-impact/ciImpact.ts"
       },
       {
@@ -10181,6 +10409,174 @@
         "toSymbol": "appendFileSync",
         "callExpression": "appendFileSync",
         "sourcePath": "src/features/ci-impact/ciImpactGitHub.ts"
+      },
+      {
+        "fromSymbol": "isEquivalentCiSource",
+        "toSymbol": "isSupportedSource",
+        "callExpression": "isSupportedSource",
+        "sourcePath": "src/features/ci-impact/isEquivalentCiSource.ts"
+      },
+      {
+        "fromSymbol": "isEquivalentCiSource",
+        "toSymbol": "hasSensitiveDirective",
+        "callExpression": "hasSensitiveDirective",
+        "sourcePath": "src/features/ci-impact/isEquivalentCiSource.ts"
+      },
+      {
+        "fromSymbol": "isEquivalentCiSource",
+        "toSymbol": "readSyntax",
+        "callExpression": "readSyntax",
+        "sourcePath": "src/features/ci-impact/isEquivalentCiSource.ts"
+      },
+      {
+        "fromSymbol": "isEquivalentCiSource",
+        "toSymbol": "normalize",
+        "callExpression": "normalize",
+        "sourcePath": "src/features/ci-impact/isEquivalentCiSource.ts"
+      },
+      {
+        "fromSymbol": "resolveCiValidationReuse",
+        "toSymbol": "resolvePreviousValidation",
+        "callExpression": "resolvePreviousValidation",
+        "sourcePath": "src/features/ci-impact/resolveCiValidationReuse.ts"
+      },
+      {
+        "fromSymbol": "resolvePreviousValidation",
+        "toSymbol": "readPullRequest",
+        "callExpression": "readPullRequest",
+        "sourcePath": "src/features/ci-impact/resolveCiValidationReuse.ts"
+      },
+      {
+        "fromSymbol": "resolvePreviousValidation",
+        "toSymbol": "findPreviousRun",
+        "callExpression": "findPreviousRun",
+        "sourcePath": "src/features/ci-impact/resolveCiValidationReuse.ts"
+      },
+      {
+        "fromSymbol": "resolvePreviousValidation",
+        "toSymbol": "readPreviousSteps",
+        "callExpression": "readPreviousSteps",
+        "sourcePath": "src/features/ci-impact/resolveCiValidationReuse.ts"
+      },
+      {
+        "fromSymbol": "resolvePreviousValidation",
+        "toSymbol": "git",
+        "callExpression": "git",
+        "sourcePath": "src/features/ci-impact/resolveCiValidationReuse.ts"
+      },
+      {
+        "fromSymbol": "resolvePreviousValidation",
+        "toSymbol": "hasSuccessfulStep",
+        "callExpression": "hasSuccessfulStep",
+        "sourcePath": "src/features/ci-impact/resolveCiValidationReuse.ts"
+      },
+      {
+        "fromSymbol": "resolvePreviousValidation",
+        "toSymbol": "verifyEquivalentChanges",
+        "callExpression": "verifyEquivalentChanges",
+        "sourcePath": "src/features/ci-impact/resolveCiValidationReuse.ts"
+      },
+      {
+        "fromSymbol": "resolvePreviousValidation",
+        "toSymbol": "selectReusableChecks",
+        "callExpression": "selectReusableChecks",
+        "sourcePath": "src/features/ci-impact/resolveCiValidationReuse.ts"
+      },
+      {
+        "fromSymbol": "readPullRequest",
+        "toSymbol": "readFileSync",
+        "callExpression": "readFileSync",
+        "sourcePath": "src/features/ci-impact/resolveCiValidationReuse.ts"
+      },
+      {
+        "fromSymbol": "readPullRequest",
+        "toSymbol": "git",
+        "callExpression": "git",
+        "sourcePath": "src/features/ci-impact/resolveCiValidationReuse.ts"
+      },
+      {
+        "fromSymbol": "findPreviousRun",
+        "toSymbol": "githubApi",
+        "callExpression": "githubApi",
+        "sourcePath": "src/features/ci-impact/resolveCiValidationReuse.ts"
+      },
+      {
+        "fromSymbol": "readPreviousSteps",
+        "toSymbol": "githubApi",
+        "callExpression": "githubApi",
+        "sourcePath": "src/features/ci-impact/resolveCiValidationReuse.ts"
+      },
+      {
+        "fromSymbol": "verifyEquivalentChanges",
+        "toSymbol": "git",
+        "callExpression": "git",
+        "sourcePath": "src/features/ci-impact/resolveCiValidationReuse.ts"
+      },
+      {
+        "fromSymbol": "verifyEquivalentChanges",
+        "toSymbol": "createRequire",
+        "callExpression": "createRequire",
+        "sourcePath": "src/features/ci-impact/resolveCiValidationReuse.ts"
+      },
+      {
+        "fromSymbol": "verifyEquivalentChanges",
+        "toSymbol": "join",
+        "callExpression": "join",
+        "sourcePath": "src/features/ci-impact/resolveCiValidationReuse.ts"
+      },
+      {
+        "fromSymbol": "verifyEquivalentChanges",
+        "toSymbol": "dirname",
+        "callExpression": "dirname",
+        "sourcePath": "src/features/ci-impact/resolveCiValidationReuse.ts"
+      },
+      {
+        "fromSymbol": "verifyEquivalentChanges",
+        "toSymbol": "isEquivalentCiSource",
+        "callExpression": "isEquivalentCiSource",
+        "sourcePath": "src/features/ci-impact/resolveCiValidationReuse.ts"
+      },
+      {
+        "fromSymbol": "src/features/ci-impact/resolveCiValidationReuse.ts",
+        "toSymbol": "execFileSync",
+        "callExpression": "execFileSync",
+        "sourcePath": "src/features/ci-impact/resolveCiValidationReuse.ts"
+      },
+      {
+        "fromSymbol": "src/features/ci-impact/resolveCiValidationReuse.ts",
+        "toSymbol": "hasSuccessfulStep",
+        "callExpression": "hasSuccessfulStep",
+        "sourcePath": "src/features/ci-impact/resolveCiValidationReuse.ts"
+      },
+      {
+        "fromSymbol": "selectReusableChecks",
+        "toSymbol": "readFileSync",
+        "callExpression": "readFileSync",
+        "sourcePath": "src/features/ci-impact/resolveCiValidationReuse.ts"
+      },
+      {
+        "fromSymbol": "selectReusableChecks",
+        "toSymbol": "join",
+        "callExpression": "join",
+        "sourcePath": "src/features/ci-impact/resolveCiValidationReuse.ts"
+      },
+      {
+        "fromSymbol": "selectReusableChecks",
+        "toSymbol": "hasSuccessfulStep",
+        "callExpression": "hasSuccessfulStep",
+        "sourcePath": "src/features/ci-impact/resolveCiValidationReuse.ts"
+      },
+      {
+        "fromSymbol": "git",
+        "toSymbol": "execFileSync",
+        "callExpression": "execFileSync",
+        "sourcePath": "src/features/ci-impact/resolveCiValidationReuse.ts"
+      },
+      {
+        "fromSymbol": "githubApi",
+        "toSymbol": "execFileSync",
+        "callExpression": "execFileSync",
+        "sourcePath": "src/features/ci-impact/resolveCiValidationReuse.ts"
       },
       {
         "fromSymbol": "resolveManagedTargetDirectory",
@@ -11524,12 +11920,6 @@
         "fromSymbol": "syncPackageManifest",
         "toSymbol": "writeFile",
         "callExpression": "writeFile",
-        "sourcePath": "src/tools/package/index.ts"
-      },
-      {
-        "fromSymbol": "syncPackageManifest",
-        "toSymbol": "serializePackageManifest",
-        "callExpression": "serializePackageManifest",
         "sourcePath": "src/tools/package/index.ts"
       },
       {
