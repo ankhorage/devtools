@@ -1,5 +1,11 @@
 # Changelog
 
+## 2.17.6
+
+### Patch Changes
+
+- 1a3ff14: Update Devtools-owned dependencies: `@ankhorage/projects`.
+
 ## 2.17.5
 
 ### Patch Changes
