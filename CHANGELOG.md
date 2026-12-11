@@ -1,5 +1,11 @@
 # Changelog
 
+## 2.17.10
+
+### Patch Changes
+
+- 247f237: Update Devtools-owned dependencies: `@ankhorage/projects`.
+
 ## 2.17.9
 
 ### Patch Changes
