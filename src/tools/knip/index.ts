@@ -39,7 +39,8 @@ export interface DevtoolsKnipMonorepoConfigOptions {
 
 const DEFAULT_MONOREPO_WORKSPACE_GLOBS = ['packages/*', 'apps/*'] as const;
 const MANAGED_EXAMPLES_ESLINT_CONFIG = 'eslint.examples.config.mjs';
-const MANAGED_SKILL_SCRIPT_GLOB = '.agents/skills/*/scripts/*.ts';
+const MANAGED_ESLINT_CONFIG = 'eslint.config.mjs';
+const MANAGED_SKILL_SCRIPT_GLOB = '.agents/skills/*/scripts/**/*.ts';
 const MANAGED_TOOL_ENTRYPOINTS = [
   '.prettierrc.js',
   'eslint.local.config.mjs',
@@ -79,8 +80,33 @@ export function createKnipConfig(options: DevtoolsKnipConfigOptions = {}): KnipC
 function getManagedToolEntrypoints(): string[] {
   return [
     ...MANAGED_TOOL_ENTRYPOINTS.filter((entry) => existsSync(entry)),
+    ...(existsSync(MANAGED_ESLINT_CONFIG) && !hasKnipEslintPluginEnabler()
+      ? [MANAGED_ESLINT_CONFIG]
+      : []),
     ...(hasCanonicalWorkerEntrypoint() ? ['src/worker/index.ts'] : []),
   ];
+}
+
+/***
+ * Report whether the package declares an ESLint dependency that enables Knip's ESLint plugin.
+ * Repositories that receive ESLint only through Devtools lack one, so Knip would not otherwise
+ * discover their managed `eslint.config.mjs`.
+ */
+function hasKnipEslintPluginEnabler(): boolean {
+  if (!existsSync('package.json')) return false;
+  const packageJson = JSON.parse(readFileSync('package.json', 'utf8')) as Record<
+    'dependencies' | 'devDependencies' | 'peerDependencies' | 'optionalDependencies',
+    Record<string, unknown> | undefined
+  >;
+  return [
+    packageJson.dependencies,
+    packageJson.devDependencies,
+    packageJson.peerDependencies,
+    packageJson.optionalDependencies,
+  ].some(
+    (dependencies) =>
+      dependencies !== undefined && ('eslint' in dependencies || '@eslint/js' in dependencies),
+  );
 }
 
 /*** Report whether the package Worker build executes the canonical Worker entrypoint. */
@@ -113,17 +139,23 @@ function hasExamplesIndexEntry(): boolean {
   );
 }
 
-/*** Report whether a managed skill contains a TypeScript script. */
+/*** Report whether a managed skill contains a TypeScript script, including nested script directories. */
 function hasManagedSkillScripts(): boolean {
   const skillsDirectory = '.agents/skills';
   if (!existsSync(skillsDirectory)) return false;
   return readdirSync(skillsDirectory, { withFileTypes: true }).some(
     (skill) =>
-      skill.isDirectory() &&
-      existsSync(join(skillsDirectory, skill.name, 'scripts')) &&
-      readdirSync(join(skillsDirectory, skill.name, 'scripts'), { withFileTypes: true }).some(
-        (script) => script.isFile() && script.name.endsWith('.ts'),
-      ),
+      skill.isDirectory() && containsTypeScriptFile(join(skillsDirectory, skill.name, 'scripts')),
+  );
+}
+
+/*** Report whether a directory tree contains a TypeScript file. */
+function containsTypeScriptFile(directory: string): boolean {
+  if (!existsSync(directory)) return false;
+  return readdirSync(directory, { withFileTypes: true }).some((entry) =>
+    entry.isDirectory()
+      ? containsTypeScriptFile(join(directory, entry.name))
+      : entry.isFile() && entry.name.endsWith('.ts'),
   );
 }
 
