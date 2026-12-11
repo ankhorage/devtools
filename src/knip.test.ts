@@ -15,17 +15,17 @@ it('ignores managed skill scripts only when matching files exist', () => {
   try {
     process.chdir(target);
     expect(createKnipConfig()).toEqual({});
-    expect(createKnipConfig({ ignoreFiles: ['.agents/skills/*/scripts/*.ts'] })).toEqual({
-      ignoreFiles: ['.agents/skills/*/scripts/*.ts'],
+    expect(createKnipConfig({ ignoreFiles: ['.agents/skills/*/scripts/**/*.ts'] })).toEqual({
+      ignoreFiles: ['.agents/skills/*/scripts/**/*.ts'],
     });
 
     mkdirSync(scriptsDirectory, { recursive: true });
     expect(createKnipConfig()).toEqual({});
 
     writeFileSync(join(scriptsDirectory, 'sync.ts'), 'export {};\n');
-    expect(createKnipConfig()).toEqual({ ignoreFiles: ['.agents/skills/*/scripts/*.ts'] });
-    expect(createKnipConfig({ ignoreFiles: ['.agents/skills/*/scripts/*.ts'] })).toEqual({
-      ignoreFiles: ['.agents/skills/*/scripts/*.ts'],
+    expect(createKnipConfig()).toEqual({ ignoreFiles: ['.agents/skills/*/scripts/**/*.ts'] });
+    expect(createKnipConfig({ ignoreFiles: ['.agents/skills/*/scripts/**/*.ts'] })).toEqual({
+      ignoreFiles: ['.agents/skills/*/scripts/**/*.ts'],
     });
   } finally {
     process.chdir(originalDirectory);
@@ -35,23 +35,31 @@ it('ignores managed skill scripts only when matching files exist', () => {
 
 describe('createKnipConfig', () => {
   it('uses explicit repo-specific config when provided', () => {
-    expect(
-      createKnipConfig({
+    const target = mkdtempSync(join(tmpdir(), 'devtools-knip-'));
+    const originalDirectory = process.cwd();
+    try {
+      process.chdir(target);
+      expect(
+        createKnipConfig({
+          entry: ['scripts/release.ts'],
+          project: ['scripts/**/*.ts'],
+          ignore: ['fixtures/**'],
+          ignoreBinaries: ['eslint', 'prettier'],
+          ignoreDependencies: ['optional-package'],
+          ignoreFiles: ['examples/package/prettier.config.cjs'],
+        }),
+      ).toEqual({
         entry: ['scripts/release.ts'],
         project: ['scripts/**/*.ts'],
         ignore: ['fixtures/**'],
         ignoreBinaries: ['eslint', 'prettier'],
         ignoreDependencies: ['optional-package'],
         ignoreFiles: ['examples/package/prettier.config.cjs'],
-      }),
-    ).toEqual({
-      entry: ['scripts/release.ts'],
-      project: ['scripts/**/*.ts'],
-      ignore: ['fixtures/**'],
-      ignoreBinaries: ['eslint', 'prettier'],
-      ignoreDependencies: ['optional-package'],
-      ignoreFiles: ['examples/package/prettier.config.cjs'],
-    });
+      });
+    } finally {
+      process.chdir(originalDirectory);
+      rmSync(target, { recursive: true, force: true });
+    }
   });
 
   it('ignores only the Devtools-managed examples ESLint config', () => {
@@ -77,7 +85,7 @@ describe('createKnipConfig', () => {
   });
 });
 
-it('registers managed-tool and Worker entrypoints without duplicating ESLint discovery', () => {
+it('registers managed-tool and Worker entrypoints', () => {
   const target = mkdtempSync(join(tmpdir(), 'devtools-knip-'));
   const current = process.cwd();
 
@@ -105,11 +113,57 @@ it('registers managed-tool and Worker entrypoints without duplicating ESLint dis
         '.prettierrc.js',
         'eslint.local.config.mjs',
         'prettier.local.config.js',
+        'eslint.config.mjs',
         'src/worker/index.ts',
       ],
     });
   } finally {
     process.chdir(current);
+    rmSync(target, { recursive: true, force: true });
+  }
+});
+
+it('ignores nested managed skill scripts only when a TypeScript file exists in the tree', () => {
+  const target = mkdtempSync(join(tmpdir(), 'devtools-knip-'));
+  const originalDirectory = process.cwd();
+  const utilsDirectory = join(target, '.agents', 'skills', 'example', 'scripts', 'utils');
+  try {
+    process.chdir(target);
+    mkdirSync(utilsDirectory, { recursive: true });
+    writeFileSync(join(utilsDirectory, 'notes.md'), '');
+    expect(createKnipConfig()).toEqual({});
+
+    writeFileSync(join(utilsDirectory, 'isRecord.ts'), 'export {};\n');
+    expect(createKnipConfig()).toEqual({ ignoreFiles: ['.agents/skills/*/scripts/**/*.ts'] });
+    expect(createKnipMonorepoConfig()).toMatchObject({
+      ignoreFiles: ['.agents/skills/*/scripts/**/*.ts'],
+    });
+  } finally {
+    process.chdir(originalDirectory);
+    rmSync(target, { recursive: true, force: true });
+  }
+});
+
+it('registers the ESLint config only when present and not plugin-discovered, and does not ignore project files outside managed scripts', () => {
+  const target = mkdtempSync(join(tmpdir(), 'devtools-knip-'));
+  const originalDirectory = process.cwd();
+  try {
+    process.chdir(target);
+    mkdirSync(join(target, 'src'), { recursive: true });
+    writeFileSync(join(target, 'src', 'unused.ts'), 'export {};\n');
+    expect(createKnipConfig()).toEqual({});
+
+    writeFileSync(join(target, 'eslint.config.mjs'), 'export default [];\n');
+    expect(createKnipConfig()).toEqual({ entry: ['eslint.config.mjs'] });
+
+    // Knip's ESLint plugin discovers the config itself once ESLint is declared.
+    writeFileSync(
+      join(target, 'package.json'),
+      JSON.stringify({ devDependencies: { eslint: '^10.0.0' } }),
+    );
+    expect(createKnipConfig()).toEqual({});
+  } finally {
+    process.chdir(originalDirectory);
     rmSync(target, { recursive: true, force: true });
   }
 });
@@ -217,7 +271,7 @@ describe('createKnipMonorepoConfig', () => {
       mkdirSync(scriptsDirectory, { recursive: true });
       writeFileSync(join(scriptsDirectory, 'sync.ts'), 'export {};\n');
       expect(createKnipMonorepoConfig()).toEqual({
-        ignoreFiles: ['.agents/skills/*/scripts/*.ts'],
+        ignoreFiles: ['.agents/skills/*/scripts/**/*.ts'],
         workspaces: { '.': {}, 'packages/*': {}, 'apps/*': {} },
       });
     } finally {
