@@ -18,7 +18,7 @@
     {
       "id": "npm",
       "label": "npm",
-      "value": "v2.17.7",
+      "value": "v2.17.8",
       "color": "cb3837"
     },
     {
@@ -1723,7 +1723,7 @@
       "modulePath": "src/tools/knip/index.ts",
       "sourceLocation": {
         "filePath": "src/tools/knip/index.ts",
-        "line": 51,
+        "line": 52,
         "column": 1
       },
       "exportPaths": [
@@ -1761,7 +1761,7 @@
       "modulePath": "src/tools/knip/index.ts",
       "sourceLocation": {
         "filePath": "src/tools/knip/index.ts",
-        "line": 131,
+        "line": 163,
         "column": 1
       },
       "exportPaths": [
@@ -6416,7 +6416,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/tools/knip/index.ts",
-        "line": 51,
+        "line": 52,
         "column": 1
       }
     },
@@ -6427,7 +6427,18 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/tools/knip/index.ts",
-        "line": 79,
+        "line": 80,
+        "column": 1
+      }
+    },
+    {
+      "name": "hasKnipEslintPluginEnabler",
+      "description": "Report whether the package declares an ESLint dependency that enables Knip's ESLint plugin.\nRepositories that receive ESLint only through Devtools lack one, so Knip would not otherwise\ndiscover their managed `eslint.config.mjs`.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/tools/knip/index.ts",
+        "line": 95,
         "column": 1
       }
     },
@@ -6438,7 +6449,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/tools/knip/index.ts",
-        "line": 87,
+        "line": 113,
         "column": 1
       }
     },
@@ -6449,7 +6460,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/tools/knip/index.ts",
-        "line": 100,
+        "line": 126,
         "column": 1
       }
     },
@@ -6460,18 +6471,29 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/tools/knip/index.ts",
-        "line": 109,
+        "line": 135,
         "column": 1
       }
     },
     {
       "name": "hasManagedSkillScripts",
-      "description": "Report whether a managed skill contains a TypeScript script.",
+      "description": "Report whether a managed skill contains a TypeScript script, including nested script directories.",
       "see": [],
       "security": [],
       "sourceLocation": {
         "filePath": "src/tools/knip/index.ts",
-        "line": 117,
+        "line": 143,
+        "column": 1
+      }
+    },
+    {
+      "name": "containsTypeScriptFile",
+      "description": "Report whether a directory tree contains a TypeScript file.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/tools/knip/index.ts",
+        "line": 153,
         "column": 1
       }
     },
@@ -6482,7 +6504,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/tools/knip/index.ts",
-        "line": 131,
+        "line": 163,
         "column": 1
       }
     },
@@ -6493,7 +6515,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/tools/knip/index.ts",
-        "line": 153,
+        "line": 185,
         "column": 1
       }
     },
@@ -11635,8 +11657,32 @@
       },
       {
         "fromSymbol": "getManagedToolEntrypoints",
+        "toSymbol": "existsSync",
+        "callExpression": "existsSync",
+        "sourcePath": "src/tools/knip/index.ts"
+      },
+      {
+        "fromSymbol": "getManagedToolEntrypoints",
+        "toSymbol": "hasKnipEslintPluginEnabler",
+        "callExpression": "hasKnipEslintPluginEnabler",
+        "sourcePath": "src/tools/knip/index.ts"
+      },
+      {
+        "fromSymbol": "getManagedToolEntrypoints",
         "toSymbol": "hasCanonicalWorkerEntrypoint",
         "callExpression": "hasCanonicalWorkerEntrypoint",
+        "sourcePath": "src/tools/knip/index.ts"
+      },
+      {
+        "fromSymbol": "hasKnipEslintPluginEnabler",
+        "toSymbol": "existsSync",
+        "callExpression": "existsSync",
+        "sourcePath": "src/tools/knip/index.ts"
+      },
+      {
+        "fromSymbol": "hasKnipEslintPluginEnabler",
+        "toSymbol": "readFileSync",
+        "callExpression": "readFileSync",
         "sourcePath": "src/tools/knip/index.ts"
       },
       {
@@ -11683,6 +11729,18 @@
       },
       {
         "fromSymbol": "src/tools/knip/index.ts",
+        "toSymbol": "containsTypeScriptFile",
+        "callExpression": "containsTypeScriptFile",
+        "sourcePath": "src/tools/knip/index.ts"
+      },
+      {
+        "fromSymbol": "containsTypeScriptFile",
+        "toSymbol": "existsSync",
+        "callExpression": "existsSync",
+        "sourcePath": "src/tools/knip/index.ts"
+      },
+      {
+        "fromSymbol": "containsTypeScriptFile",
         "toSymbol": "readdirSync",
         "callExpression": "readdirSync",
         "sourcePath": "src/tools/knip/index.ts"

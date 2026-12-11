@@ -1,5 +1,11 @@
 # Changelog
 
+## 2.17.8
+
+### Patch Changes
+
+- a713e84: Ignore nested managed skill scripts and register the managed `eslint.config.mjs` as a Knip entrypoint in `createKnipConfig`.
+
 ## 2.17.7
 
 ### Patch Changes
