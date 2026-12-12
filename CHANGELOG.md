@@ -1,5 +1,11 @@
 # Changelog
 
+## 2.17.11
+
+### Patch Changes
+
+- fbc5fa4: Update Devtools-owned dependencies: `@changesets/cli`, `eslint`.
+
 ## 2.17.10
 
 ### Patch Changes
