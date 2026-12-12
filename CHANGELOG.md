@@ -1,5 +1,11 @@
 # Changelog
 
+## 2.18.2
+
+### Patch Changes
+
+- b93ba93: Update Devtools-owned dependencies: `@ankhorage/contracts`, `@ankhorage/rules-repository`.
+
 ## 2.18.1
 
 ### Patch Changes
