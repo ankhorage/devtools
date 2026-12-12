@@ -1,5 +1,11 @@
 # Changelog
 
+## 2.18.0
+
+### Minor Changes
+
+- 7c6e1e3: Consume the Contracts build-target `compilation` field. Omitted or `emit` keeps the existing generated target configurations; `source` requires a declared builder and generates non-emitting ESNext/Bundler configurations that exclude test files.
+
 ## 2.17.13
 
 ### Patch Changes

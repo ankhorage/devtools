@@ -18,7 +18,7 @@
     {
       "id": "npm",
       "label": "npm",
-      "value": "v2.17.13",
+      "value": "v2.18.0",
       "color": "cb3837"
     },
     {
@@ -3677,7 +3677,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/build-targets/application/resolveBuildTargetManagedFilesAsync.ts",
-        "line": 26,
+        "line": 36,
         "column": 1
       }
     },
@@ -3688,7 +3688,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/build-targets/application/resolveBuildTargetManagedFilesAsync.ts",
-        "line": 44,
+        "line": 54,
         "column": 1
       }
     },
@@ -3699,7 +3699,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/build-targets/application/resolveBuildTargetManagedFilesAsync.ts",
-        "line": 83,
+        "line": 93,
         "column": 1
       }
     },
@@ -3710,7 +3710,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/build-targets/application/resolveBuildTargetManagedFilesAsync.ts",
-        "line": 109,
+        "line": 120,
         "column": 1
       }
     },
@@ -3721,7 +3721,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/build-targets/application/resolveBuildTargetManagedFilesAsync.ts",
-        "line": 133,
+        "line": 144,
         "column": 1
       }
     },
@@ -3732,7 +3732,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/build-targets/application/resolveBuildTargetManagedFilesAsync.ts",
-        "line": 149,
+        "line": 160,
         "column": 1
       }
     },
@@ -3743,7 +3743,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/build-targets/application/resolveBuildTargetManagedFilesAsync.ts",
-        "line": 167,
+        "line": 178,
         "column": 1
       }
     },
@@ -3754,7 +3754,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/build-targets/application/resolveBuildTargetManagedFilesAsync.ts",
-        "line": 180,
+        "line": 191,
         "column": 1
       }
     },
@@ -3765,7 +3765,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/build-targets/application/resolveBuildTargetManagedFilesAsync.ts",
-        "line": 201,
+        "line": 212,
         "column": 1
       }
     },
@@ -3776,7 +3776,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/build-targets/application/resolveBuildTargetManagedFilesAsync.ts",
-        "line": 208,
+        "line": 219,
         "column": 1
       }
     },
@@ -3787,7 +3787,18 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/build-targets/application/resolveBuildTargetManagedFilesAsync.ts",
-        "line": 220,
+        "line": 231,
+        "column": 1
+      }
+    },
+    {
+      "name": "assertTargetCompilation",
+      "description": "Reject `source` profiles that declare no builder to own emission; unsupported values never survive metadata parsing.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/build-targets/application/resolveBuildTargetManagedFilesAsync.ts",
+        "line": 245,
         "column": 1
       }
     },
@@ -3798,7 +3809,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/build-targets/application/resolveBuildTargetManagedFilesAsync.ts",
-        "line": 234,
+        "line": 252,
         "column": 1
       }
     },
@@ -3809,7 +3820,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/build-targets/application/resolveBuildTargetManagedFilesAsync.ts",
-        "line": 248,
+        "line": 266,
         "column": 1
       }
     },
@@ -3820,7 +3831,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/build-targets/application/resolveBuildTargetManagedFilesAsync.ts",
-        "line": 262,
+        "line": 280,
         "column": 1
       }
     },
@@ -3831,7 +3842,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/build-targets/application/resolveBuildTargetManagedFilesAsync.ts",
-        "line": 280,
+        "line": 298,
         "column": 1
       }
     },
@@ -4634,7 +4645,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/repository-metadata/application/readRepositoryMetadataFactAsync.ts",
-        "line": 26,
+        "line": 27,
         "column": 1
       }
     },
@@ -4645,7 +4656,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/repository-metadata/application/readRepositoryMetadataFactAsync.ts",
-        "line": 47,
+        "line": 48,
         "column": 1
       }
     },
@@ -4656,7 +4667,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/repository-metadata/application/readRepositoryMetadataFactAsync.ts",
-        "line": 71,
+        "line": 72,
         "column": 1
       }
     },
@@ -4667,7 +4678,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/repository-metadata/application/readRepositoryMetadataFactAsync.ts",
-        "line": 80,
+        "line": 81,
         "column": 1
       }
     },
@@ -4678,7 +4689,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/repository-metadata/application/readRepositoryMetadataFactAsync.ts",
-        "line": 95,
+        "line": 96,
         "column": 1
       }
     },
@@ -4689,7 +4700,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/repository-metadata/application/readRepositoryMetadataFactAsync.ts",
-        "line": 109,
+        "line": 110,
         "column": 1
       }
     },
@@ -4700,7 +4711,18 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/repository-metadata/application/readRepositoryMetadataFactAsync.ts",
-        "line": 124,
+        "line": 125,
+        "column": 1
+      }
+    },
+    {
+      "name": "isBuildTargetCompilation",
+      "description": "Accept only the compilation profiles published by the Contracts package.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/repository-metadata/application/readRepositoryMetadataFactAsync.ts",
+        "line": 156,
         "column": 1
       }
     },
@@ -4711,7 +4733,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/repository-metadata/application/readRepositoryMetadataFactAsync.ts",
-        "line": 152,
+        "line": 163,
         "column": 1
       }
     },
@@ -4722,7 +4744,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/repository-metadata/application/readRepositoryMetadataFactAsync.ts",
-        "line": 169,
+        "line": 180,
         "column": 1
       }
     },
@@ -4733,7 +4755,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/repository-metadata/application/readRepositoryMetadataFactAsync.ts",
-        "line": 176,
+        "line": 187,
         "column": 1
       }
     },
@@ -4744,7 +4766,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/repository-metadata/application/readRepositoryMetadataFactAsync.ts",
-        "line": 186,
+        "line": 197,
         "column": 1
       }
     },
@@ -4755,7 +4777,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/repository-metadata/application/readRepositoryMetadataFactAsync.ts",
-        "line": 198,
+        "line": 209,
         "column": 1
       }
     },
@@ -4766,7 +4788,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/repository-metadata/application/readRepositoryMetadataFactAsync.ts",
-        "line": 214,
+        "line": 225,
         "column": 1
       }
     },
@@ -4777,7 +4799,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/repository-metadata/application/readRepositoryMetadataFactAsync.ts",
-        "line": 227,
+        "line": 238,
         "column": 1
       }
     },
@@ -4788,7 +4810,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/repository-metadata/application/readRepositoryMetadataFactAsync.ts",
-        "line": 238,
+        "line": 249,
         "column": 1
       }
     },
@@ -4799,7 +4821,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/repository-metadata/application/readRepositoryMetadataFactAsync.ts",
-        "line": 250,
+        "line": 261,
         "column": 1
       }
     },
@@ -4810,7 +4832,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/repository-metadata/application/readRepositoryMetadataFactAsync.ts",
-        "line": 272,
+        "line": 283,
         "column": 1
       }
     },
@@ -4821,7 +4843,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/repository-metadata/application/readRepositoryMetadataFactAsync.ts",
-        "line": 277,
+        "line": 288,
         "column": 1
       }
     },
@@ -4832,7 +4854,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/repository-metadata/application/readRepositoryMetadataFactAsync.ts",
-        "line": 287,
+        "line": 298,
         "column": 1
       }
     },
@@ -4843,7 +4865,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/repository-metadata/application/readRepositoryMetadataFactAsync.ts",
-        "line": 296,
+        "line": 307,
         "column": 1
       }
     },
@@ -4854,7 +4876,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/repository-metadata/application/readRepositoryMetadataFactAsync.ts",
-        "line": 308,
+        "line": 319,
         "column": 1
       }
     },
@@ -4865,7 +4887,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/repository-metadata/application/readRepositoryMetadataFactAsync.ts",
-        "line": 315,
+        "line": 326,
         "column": 1
       }
     },
@@ -4876,7 +4898,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/repository-metadata/application/readRepositoryMetadataFactAsync.ts",
-        "line": 332,
+        "line": 343,
         "column": 1
       }
     },
@@ -13871,6 +13893,12 @@
       },
       {
         "fromSymbol": "resolveTypeScriptTargetAsync",
+        "toSymbol": "assertTargetCompilation",
+        "callExpression": "assertTargetCompilation",
+        "sourcePath": "src/features/build-targets/application/resolveBuildTargetManagedFilesAsync.ts"
+      },
+      {
+        "fromSymbol": "resolveTypeScriptTargetAsync",
         "toSymbol": "assertSourceEntriesExistAsync",
         "callExpression": "assertSourceEntriesExistAsync",
         "sourcePath": "src/features/build-targets/application/resolveBuildTargetManagedFilesAsync.ts"
@@ -14149,6 +14177,12 @@
         "fromSymbol": "parseBuildTarget",
         "toSymbol": "parseBuildTargetBuilder",
         "callExpression": "parseBuildTargetBuilder",
+        "sourcePath": "src/features/repository-metadata/application/readRepositoryMetadataFactAsync.ts"
+      },
+      {
+        "fromSymbol": "parseBuildTarget",
+        "toSymbol": "isBuildTargetCompilation",
+        "callExpression": "isBuildTargetCompilation",
         "sourcePath": "src/features/repository-metadata/application/readRepositoryMetadataFactAsync.ts"
       },
       {
