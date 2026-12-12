@@ -58,11 +58,16 @@ function parseOptionalTargetFields(
   };
 }
 
-/*** Decode the repository-relative reference to the repository-owned source compiler configuration. */
+/*** Decode the repository-relative reference to the repository-owned source compiler configuration; unsupported members are rejected like the canonical metadata decoder. */
 function parseBuildTargetSourceCompiler(
   value: unknown,
 ): RepositoryMetadataBuildTargetSourceCompiler | undefined {
-  if (!isRecord(value) || typeof value.config !== 'string' || value.config.length === 0) {
+  if (
+    !isRecord(value) ||
+    Object.keys(value).some((key) => key !== 'config') ||
+    typeof value.config !== 'string' ||
+    value.config.length === 0
+  ) {
     return undefined;
   }
   return { config: value.config };
