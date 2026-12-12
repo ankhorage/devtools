@@ -1,0 +1,138 @@
+import { mkdir, mkdtemp, rm, writeFile } from 'node:fs/promises';
+import { join } from 'node:path';
+
+import { afterEach, expect, test } from 'bun:test';
+
+import { resolveBuildTargetManagedFilesAsync } from './resolveBuildTargetManagedFilesAsync.js';
+
+const temporaryDirectories: string[] = [];
+
+afterEach(async () => {
+  await Promise.all(
+    temporaryDirectories.splice(0).map((path) => rm(path, { force: true, recursive: true })),
+  );
+});
+
+const nativeTarget = {
+  language: 'typescript',
+  framework: 'react-native',
+  platforms: ['ios', 'android', 'web'],
+  entry: '.',
+  outDir: 'dist',
+  sources: { entries: ['src/index.ts'] },
+  builder: { script: 'build' },
+};
+
+const webTarget = {
+  language: 'typescript',
+  framework: 'react',
+  platforms: ['web'],
+  entry: './web',
+  outDir: 'web-dist',
+  sources: { entries: ['src/web.ts'] },
+  builder: { script: 'build:web-components' },
+};
+
+test('keeps emit configs unchanged when compilation is omitted or emit', async () => {
+  const omitted = await resolveBuildTargetManagedFilesAsync(
+    await createTargetAsync({ native: nativeTarget, web: webTarget }),
+  );
+  const explicit = await resolveBuildTargetManagedFilesAsync(
+    await createTargetAsync({
+      native: { ...nativeTarget, compilation: 'emit' },
+      web: { ...webTarget, compilation: 'emit' },
+    }),
+  );
+
+  const render = (definitions: typeof omitted) =>
+    definitions.map(({ contents, relativePath }) => ({ contents, relativePath }));
+  expect(render(explicit)).toEqual(render(omitted));
+  for (const definition of omitted.filter((entry) => entry.relativePath !== 'tsconfig.base.json')) {
+    expect(definition.contents).not.toContain('noEmit');
+    expect(definition.contents).not.toContain('moduleResolution');
+    expect(definition.contents).not.toContain('.test.ts');
+  }
+});
+
+test('generates non-emitting bundler source configs for source compilation', async () => {
+  const target = await createTargetAsync({
+    native: { ...nativeTarget, compilation: 'source' },
+    web: { ...webTarget, compilation: 'source' },
+  });
+  const definitions = await resolveBuildTargetManagedFilesAsync(target);
+  const contentsOf = (path: string) =>
+    definitions.find((definition) => definition.relativePath === path)?.contents ?? '';
+
+  for (const path of ['tsconfig.native.json', 'tsconfig.web.json']) {
+    expect(contentsOf(path)).toContain('"module": "ESNext"');
+    expect(contentsOf(path)).toContain('"moduleResolution": "Bundler"');
+    expect(contentsOf(path)).toContain('"noEmit": true');
+    expect(contentsOf(path)).toContain('"**/*.test.ts"');
+    expect(contentsOf(path)).toContain('"**/*.test.tsx"');
+  }
+  expect(contentsOf('tsconfig.base.json')).toContain('"module": "NodeNext"');
+  expect(contentsOf('tsconfig.base.json')).toContain('"moduleResolution": "NodeNext"');
+});
+
+test('rejects source compilation without a declared builder', async () => {
+  const { builder: _builder, ...nativeWithoutBuilder } = nativeTarget;
+  const target = await createTargetAsync({
+    native: { ...nativeWithoutBuilder, compilation: 'source' },
+  });
+
+  await expectFailureAsync(
+    resolveBuildTargetManagedFilesAsync(target),
+    'Build target . requires a builder for source compilation.',
+  );
+});
+
+test('rejects unsupported compilation values as invalid metadata', async () => {
+  const target = await createTargetAsync({ native: { ...nativeTarget, compilation: 'watch' } });
+
+  await expectFailureAsync(
+    resolveBuildTargetManagedFilesAsync(target),
+    'Invalid repository metadata at src/metadata/repository.json.',
+  );
+});
+
+/*** Assert that a promise fails with an expected user-facing message. */
+async function expectFailureAsync(operation: Promise<unknown>, message: string): Promise<void> {
+  try {
+    await operation;
+  } catch (error) {
+    expect(error).toHaveProperty('message', expect.stringContaining(message));
+    return;
+  }
+  throw new Error(`Expected operation to fail with: ${message}`);
+}
+
+/*** Create a repository fixture declaring the given build targets and their builder scripts. */
+async function createTargetAsync(targets: Record<string, unknown>): Promise<string> {
+  const target = await mkdtemp('/tmp/devtools-build-compilation-');
+  temporaryDirectories.push(target);
+  await mkdir(join(target, 'src/metadata'), { recursive: true });
+  await writeFile(join(target, 'src/index.ts'), 'export {};\n');
+  await writeFile(join(target, 'src/web.ts'), 'export {};\n');
+  await writeFile(
+    join(target, 'package.json'),
+    JSON.stringify({
+      exports: {
+        '.': { import: './dist/index.js', types: './dist/index.d.ts' },
+        './web': { import: './web-dist/index.js', types: './web-dist/index.d.ts' },
+      },
+      scripts: { build: 'bun build.ts', 'build:web-components': 'bun build-web.ts' },
+    }),
+  );
+  await writeFile(
+    join(target, 'src/metadata/repository.json'),
+    JSON.stringify({
+      schemaVersion: 1,
+      kind: 'library',
+      title: 'Fixture',
+      summary: 'Fixture metadata.',
+      purpose: 'Verify target synchronization.',
+      build: { targets },
+    }),
+  );
+  return target;
+}

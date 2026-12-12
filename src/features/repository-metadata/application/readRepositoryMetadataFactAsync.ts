@@ -8,6 +8,7 @@ import type {
   RepositoryMetadataBuild,
   RepositoryMetadataBuildTarget,
   RepositoryMetadataBuildTargetBuilder,
+  RepositoryMetadataBuildTargetCompilation,
   RepositoryMetadataBuildTargetSources,
   RepositoryMetadataConstraints,
   RepositoryMetadataKind,
@@ -130,10 +131,12 @@ function parseBuildTarget(value: unknown): RepositoryMetadataBuildTarget | undef
   const builderValue = readOwnProperty<unknown>(value, 'builder');
   const sources = parseBuildTargetSources(sourceValue);
   const builder = parseBuildTargetBuilder(builderValue);
+  const compilationValue = readOwnProperty<unknown>(value, 'compilation');
   if (
     platforms === undefined ||
     (sourceValue !== undefined && sources === undefined) ||
-    (builderValue !== undefined && builder === undefined)
+    (builderValue !== undefined && builder === undefined) ||
+    (compilationValue !== undefined && !isBuildTargetCompilation(compilationValue))
   ) {
     return undefined;
   }
@@ -145,7 +148,15 @@ function parseBuildTarget(value: unknown): RepositoryMetadataBuildTarget | undef
     outDir: value.outDir,
     ...(sources === undefined ? {} : { sources }),
     ...(builder === undefined ? {} : { builder }),
+    ...(compilationValue === undefined ? {} : { compilation: compilationValue }),
   };
+}
+
+/*** Accept only the compilation profiles published by the Contracts package. */
+function isBuildTargetCompilation(
+  value: unknown,
+): value is RepositoryMetadataBuildTargetCompilation {
+  return value === 'emit' || value === 'source';
 }
 
 /*** Decode explicit compiler inputs without inferring them from public package exports. */
