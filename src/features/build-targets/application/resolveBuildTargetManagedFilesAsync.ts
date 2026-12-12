@@ -10,6 +10,16 @@ import { readRepositoryMetadataFactAsync } from '../../repository-metadata/appli
 
 const OWNERSHIP_MARKER = '// Managed by @ankhorage/devtools.\n';
 
+/** Compiler options of the `source` profile: the declared builder owns emission. */
+const SOURCE_PROFILE_COMPILER_OPTIONS = {
+  module: 'ESNext',
+  moduleResolution: 'Bundler',
+  noEmit: true,
+} as const;
+
+/** Test inputs that the `source` profile keeps out of authored-source checks. */
+const SOURCE_PROFILE_TEST_EXCLUSIONS = ['**/*.test.ts', '**/*.test.tsx'] as const;
+
 interface ResolvedTypeScriptTarget {
   readonly configPath: 'tsconfig.native.json' | 'tsconfig.web.json';
   readonly jsx: 'react-jsx' | 'react-native';
@@ -101,6 +111,7 @@ async function resolveTypeScriptTargetAsync(
   assertTargetPublicOutput(manifest, target);
   const sources = readTargetSources(target);
   assertTargetBuilderScript(manifest, target);
+  assertTargetCompilation(target);
   await assertSourceEntriesExistAsync(targetDirectory, sources.entries);
   return { configPath: expected.configPath, jsx: expected.jsx, sources, target };
 }
@@ -230,6 +241,13 @@ function assertTargetBuilderScript(
   }
 }
 
+/*** Reject `source` profiles that declare no builder to own emission; unsupported values never survive metadata parsing. */
+function assertTargetCompilation(target: RepositoryMetadataBuildTarget): void {
+  if (target.compilation === 'source' && target.builder === undefined) {
+    throw new Error(`Build target ${target.entry} requires a builder for source compilation.`);
+  }
+}
+
 /*** Verify explicit source entries exist without interpreting public package export conditions. */
 async function assertSourceEntriesExistAsync(
   targetDirectory: string,
@@ -278,11 +296,20 @@ async function renderBaseConfigAsync(): Promise<string> {
 
 /*** Render one target-specific output configuration while leaving repository builders in control. */
 async function renderTargetConfigAsync(target: ResolvedTypeScriptTarget): Promise<string> {
+  const isSourceProfile = target.target.compilation === 'source';
   return `${OWNERSHIP_MARKER}${await formatJsonAsync(
     JSON.stringify({
       extends: './tsconfig.base.json',
-      compilerOptions: { jsx: target.jsx, outDir: target.target.outDir },
-      exclude: ['node_modules', target.target.outDir],
+      compilerOptions: {
+        jsx: target.jsx,
+        outDir: target.target.outDir,
+        ...(isSourceProfile ? SOURCE_PROFILE_COMPILER_OPTIONS : {}),
+      },
+      exclude: [
+        'node_modules',
+        target.target.outDir,
+        ...(isSourceProfile ? SOURCE_PROFILE_TEST_EXCLUSIONS : []),
+      ],
       ...(target.sources.entries.length === 0 ? {} : { files: target.sources.entries }),
       ...(target.sources.include.length === 0 ? {} : { include: target.sources.include }),
     }),
