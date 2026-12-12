@@ -10,13 +10,6 @@ import { readRepositoryMetadataFactAsync } from '../../repository-metadata/appli
 
 const OWNERSHIP_MARKER = '// Managed by @ankhorage/devtools.\n';
 
-/** Source-only profile for builder-owned targets: bundler resolution, no emitted artifacts. */
-const BUILDER_SOURCE_COMPILER_OPTIONS = {
-  module: 'ESNext',
-  moduleResolution: 'Bundler',
-  noEmit: true,
-} as const;
-
 interface ResolvedTypeScriptTarget {
   readonly configPath: 'tsconfig.native.json' | 'tsconfig.web.json';
   readonly jsx: 'react-jsx' | 'react-native';
@@ -283,17 +276,13 @@ async function renderBaseConfigAsync(): Promise<string> {
   )}`;
 }
 
-/*** Render one target-specific configuration. Targets without a repository-owned builder are emitted by TypeScript itself, so strict NodeNext remains their artifact contract; a declared builder owns emission and artifact normalization, so the configuration only governs framework source compilation. */
+/*** Render one target-specific output configuration while leaving repository builders in control. */
 async function renderTargetConfigAsync(target: ResolvedTypeScriptTarget): Promise<string> {
   return `${OWNERSHIP_MARKER}${await formatJsonAsync(
     JSON.stringify({
       extends: './tsconfig.base.json',
-      compilerOptions: {
-        jsx: target.jsx,
-        outDir: target.target.outDir,
-        ...(target.target.builder === undefined ? {} : BUILDER_SOURCE_COMPILER_OPTIONS),
-      },
-      exclude: ['node_modules', target.target.outDir, '**/*.test.ts', '**/*.test.tsx'],
+      compilerOptions: { jsx: target.jsx, outDir: target.target.outDir },
+      exclude: ['node_modules', target.target.outDir],
       ...(target.sources.entries.length === 0 ? {} : { files: target.sources.entries }),
       ...(target.sources.include.length === 0 ? {} : { include: target.sources.include }),
     }),

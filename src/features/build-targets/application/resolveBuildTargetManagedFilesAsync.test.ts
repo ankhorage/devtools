@@ -152,36 +152,6 @@ test('accepts the ZORA web artifact shape and custom Bun builder through explici
   expect(webDefinition?.contents).not.toContain('"files"');
 });
 
-test('compiles builder-owned targets as bundler source projects without emitting artifacts', async () => {
-  const target = await createTargetAsync();
-  const definitions = await resolveBuildTargetManagedFilesAsync(target);
-  const contentsOf = (path: string) =>
-    definitions.find((definition) => definition.relativePath === path)?.contents ?? '';
-
-  for (const path of ['tsconfig.native.json', 'tsconfig.web.json']) {
-    expect(contentsOf(path)).toContain('"module": "ESNext"');
-    expect(contentsOf(path)).toContain('"moduleResolution": "Bundler"');
-    expect(contentsOf(path)).toContain('"noEmit": true');
-    expect(contentsOf(path)).toContain('"**/*.test.ts"');
-  }
-  expect(contentsOf('tsconfig.base.json')).toContain('"module": "NodeNext"');
-  expect(contentsOf('tsconfig.base.json')).toContain('"moduleResolution": "NodeNext"');
-  expect(contentsOf('tsconfig.base.json')).toContain('"skipLibCheck": false');
-});
-
-test('keeps strict NodeNext emission for targets without a repository-owned builder', async () => {
-  const { builder: _native, ...nativeWithoutBuilder } = nativeTarget;
-  const target = await createTargetAsync({ build: { targets: { native: nativeWithoutBuilder } } });
-  const definitions = await resolveBuildTargetManagedFilesAsync(target);
-  const native =
-    definitions.find((definition) => definition.relativePath === 'tsconfig.native.json')
-      ?.contents ?? '';
-
-  expect(native).not.toContain('moduleResolution');
-  expect(native).not.toContain('noEmit');
-  expect(native).toContain('"extends": "./tsconfig.base.json"');
-});
-
 test('removes only marked target configs after targets are removed', async () => {
   const target = await createTargetAsync();
   await syncManagedFiles(target, await resolveBuildTargetManagedFilesAsync(target), {
