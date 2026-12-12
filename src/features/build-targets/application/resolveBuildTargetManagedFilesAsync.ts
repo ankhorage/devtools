@@ -7,6 +7,7 @@ import { isRecord, readOwnProperty } from '@ankhorage/utility/object';
 import { formatJsonAsync } from '../../../tools/prettier/formatJsonAsync.js';
 import type { ManagedFileDefinition } from '../../managed-files/managedFiles.js';
 import { readRepositoryMetadataFactAsync } from '../../repository-metadata/application/readRepositoryMetadataFactAsync.js';
+import { assertSourceCompilerConfigAsync, renderExtends } from './sourceCompiler.js';
 
 const OWNERSHIP_MARKER = '// Managed by @ankhorage/devtools.\n';
 
@@ -112,6 +113,7 @@ async function resolveTypeScriptTargetAsync(
   const sources = readTargetSources(target);
   assertTargetBuilderScript(manifest, target);
   assertTargetCompilation(target);
+  await assertSourceCompilerConfigAsync(targetDirectory, target);
   await assertSourceEntriesExistAsync(targetDirectory, sources.entries);
   return { configPath: expected.configPath, jsx: expected.jsx, sources, target };
 }
@@ -299,7 +301,7 @@ async function renderTargetConfigAsync(target: ResolvedTypeScriptTarget): Promis
   const isSourceProfile = target.target.compilation === 'source';
   return `${OWNERSHIP_MARKER}${await formatJsonAsync(
     JSON.stringify({
-      extends: './tsconfig.base.json',
+      extends: renderExtends(target.target),
       compilerOptions: {
         jsx: target.jsx,
         outDir: target.target.outDir,
