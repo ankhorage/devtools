@@ -10,6 +10,12 @@ import {
 import { agentsManagedFiles } from './index.js';
 
 const temporaryDirectories: string[] = [];
+const WORKSPACE_LIFECYCLE_INSTRUCTIONS = [
+  'authorized repository changes inside it are permitted.',
+  'Deliver through the available authorized remote mechanism.',
+  'agent-owned temporary Git checkouts and worktrees using',
+  'platform-managed workspace, or rely on a fixed filesystem path.',
+] as const;
 
 afterEach(async () => {
   await Promise.all(
@@ -95,7 +101,6 @@ test('managed AGENTS.md includes scope, safety, testing, delivery and release ru
   const target = await createTarget({ name: '@ankhorage/example' });
   await syncManagedFiles(target, agentsManagedFiles, { dryRun: false });
   const contents = await readFile(join(target, 'AGENTS.md'), 'utf8');
-
   const requiredInstructions = [
     'Feature implementation is the default task mode.',
     'Agents are consumers of governance policy, not its owners.',
@@ -118,6 +123,7 @@ test('managed AGENTS.md includes scope, safety, testing, delivery and release ru
     'Leave the requested reviewers list empty; report review readiness in the handoff.',
     'Verify the exact remote HEAD SHA.',
     'If remote persistence is technically impossible, preserve local work',
+    ...WORKSPACE_LIFECYCLE_INSTRUCTIONS,
     'Read-only reviews report findings without creating commits.',
     'Never claim failing or unverified mandatory checks have passed.',
     'The release workflow regenerates documentation after the version bump.',
@@ -134,8 +140,13 @@ test('managed AGENTS.md includes scope, safety, testing, delivery and release ru
   expect(contents).not.toContain('and other quality checks');
   expect(contents).not.toContain('All security findings (P0–P3) are hard blockers.');
   expect(contents).not.toContain('Existing tests of all types may be executed');
+  expect(contents).not.toContain('system `/tmp` path');
   expect(contents.match(/## GitHub task lifecycle and delivery/gu)).toHaveLength(1);
+});
 
+test('managed AGENTS.md synchronizes idempotently', async () => {
+  const target = await createTarget({ name: '@ankhorage/example' });
+  await syncManagedFiles(target, agentsManagedFiles, { dryRun: false });
   expect(await syncManagedFiles(target, agentsManagedFiles, { dryRun: false })).toEqual([
     { relativePath: 'AGENTS.md', action: 'unchanged' },
     { relativePath: 'CLAUDE.md', action: 'unchanged' },
