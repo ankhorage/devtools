@@ -311,6 +311,24 @@ The base profile enforces the shared TypeScript policy plus:
 
 The React profile adds React and React Hooks correctness rules. The React Native profile composes the React profile and adds the selected React Native style rules.
 
+### Opt-in immutability
+
+The default configuration does not add functional-programming immutability errors. A repository can opt into mutation and reassignment enforcement with `immutability`. The policy applies `functional/immutable-data` and `functional/no-let` to TypeScript. It applies `functional/no-let` plus native direct-write and standard array, Map, and Set mutator checks to non-type-aware JavaScript; the plugin requires TypeScript services to classify JavaScript mutating method calls, so the native checks retain that protection without parser failures. TypeScript already keeps its canonical `@typescript-eslint/prefer-readonly` rule; `functional/readonly-type` is intentionally excluded because it only selects a readonly syntax style rather than enforcing immutable data.
+
+Without `files`, the policy covers every configured TypeScript and JavaScript source glob:
+
+```js
+export default createConfig({
+  files: ['src/**/*.{ts,tsx}'],
+  immutability: {},
+  javascriptFiles: ['src/**/*.{js,jsx}'],
+  project: ['./tsconfig.json'],
+  tsconfigRootDir: import.meta.dirname,
+});
+```
+
+Use `immutability.files` to apply the policy only to mutation-free domain or application paths. Keep provider adapters, UI/framework boundaries, and verified performance-critical mutation outside that list; this leaves every other canonical ESLint rule in force.
+
 ### Managed ESLint setup and local overrides
 
 `ankh devtools eslint sync` centrally owns `eslint.config.mjs` and creates `eslint.local.config.mjs` once. Synchronization owns `eslint.examples.config.mjs` only while the root `examples/` tree contains repository-owned `.ts` or `.tsx` source. Declaration files and standard ignored trees such as `node_modules`, `dist`, and `build` do not make the wrapper applicable; JSON-only or otherwise non-TypeScript examples do not receive it, and synchronization removes the managed wrapper when the last applicable source disappears.

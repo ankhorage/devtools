@@ -23,6 +23,7 @@ import js from '@eslint/js';
 import nextPlugin from '@next/eslint-plugin-next';
 import type { Linter } from 'eslint';
 import prettierConfig from 'eslint-config-prettier';
+import functionalPlugin from 'eslint-plugin-functional';
 import importPlugin from 'eslint-plugin-import';
 import prettierPlugin from 'eslint-plugin-prettier';
 import reactPlugin from 'eslint-plugin-react';
@@ -45,6 +46,25 @@ import type {
 // Compatibility wrappers must retain identity across overlapping flat configurations.
 const compatibleReactHooksPlugin = fixupPluginRules({ rules: reactHooksPlugin.rules });
 const compatibleReactNativePlugin = fixupPluginRules(reactNativePlugin);
+const javascriptImmutabilityRules: NonNullable<FlatConfigItem['rules']> = {
+  'functional/no-let': 'error',
+  'no-restricted-syntax': [
+    'error',
+    {
+      message: 'Mutating an existing object or array is not allowed.',
+      selector: 'AssignmentExpression[left.type="MemberExpression"]',
+    },
+    {
+      message: 'Mutating an existing object or array is not allowed.',
+      selector: 'UpdateExpression[argument.type="MemberExpression"]',
+    },
+    {
+      message: 'Mutating array, Map, or Set data is not allowed.',
+      selector:
+        'CallExpression[callee.type="MemberExpression"][callee.property.name=/^(?:add|clear|copyWithin|delete|fill|pop|push|reverse|set|shift|sort|splice|unshift)$/]',
+    },
+  ],
+};
 
 export const defaultIgnores = [
   '**/ios/**',
@@ -74,6 +94,7 @@ interface NormalizedConfigOptions {
   readonly additionalIgnores: string[];
   readonly allowDefaultProject: string[];
   readonly files: string[];
+  readonly immutabilityFiles: string[];
   readonly includePrettier: boolean;
   readonly javascriptFiles: string[];
   readonly overrides: FlatConfigItem[];
@@ -93,6 +114,7 @@ export function createConfig(options: DevtoolsConfigOptions): Linter.Config[] {
     createTypeScriptBaseConfig(normalized),
     ...createJavaScriptConfigs(normalized),
     ...createProfileConfigs(profile, [...normalized.files, ...normalized.javascriptFiles]),
+    ...createImmutabilityConfigs(normalized),
     ...createEslintSortingConfigs(normalized.files, normalized.javascriptFiles),
     ...normalized.overrides,
     ...(normalized.includePrettier ? [prettierConfig] : []),
@@ -105,12 +127,43 @@ function normalizeOptions(options: DevtoolsConfigOptions): NormalizedConfigOptio
     allowDefaultProject: options.allowDefaultProject ?? [],
     files: options.files,
     includePrettier: options.includePrettier ?? true,
+    immutabilityFiles:
+      options.immutability === undefined
+        ? []
+        : (options.immutability.files ?? [...options.files, ...(options.javascriptFiles ?? [])]),
     javascriptFiles: options.javascriptFiles ?? [],
     overrides: [...(options.overrides ?? [])],
     project: options.project,
     restrictedImports: [...(options.restrictedImports ?? [])],
     tsconfigRootDir: options.tsconfigRootDir,
   };
+}
+
+/** Apply opt-in mutation and reassignment rules without changing the default configuration. */
+function createImmutabilityConfigs(options: NormalizedConfigOptions): FlatConfigItem[] {
+  if (options.immutabilityFiles.length === 0) return [];
+
+  return [
+    {
+      files: options.immutabilityFiles,
+      ignores: options.javascriptFiles,
+      plugins: { functional: functionalPlugin },
+      rules: {
+        'functional/immutable-data': 'error',
+        'functional/no-let': 'error',
+      },
+    },
+    ...(options.javascriptFiles.length === 0
+      ? []
+      : [
+          {
+            files: options.immutabilityFiles,
+            ignores: options.files,
+            plugins: { functional: functionalPlugin },
+            rules: javascriptImmutabilityRules,
+          },
+        ]),
+  ];
 }
 
 function createTypeCheckedConfigs(options: NormalizedConfigOptions): FlatConfigItem[] {
@@ -283,6 +336,7 @@ export type {
   DevtoolsConfigOptions,
   DevtoolsEslintProfile,
   FlatConfigItem,
+  ImmutabilityPolicy,
   ResolvedDevtoolsEslintProfile,
   RestrictedImport,
 } from './types.js';

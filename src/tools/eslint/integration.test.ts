@@ -16,9 +16,15 @@ interface LintWorkspace {
   lint(code: string, fileName: string, fix?: boolean): Promise<LintResult>;
 }
 
-async function createLintWorkspace(
-  profile: DevtoolsEslintProfile = 'base',
-): Promise<LintWorkspace> {
+interface LintWorkspaceOptions {
+  readonly immutability?: boolean | { readonly files?: string[] };
+  readonly profile?: DevtoolsEslintProfile;
+}
+
+async function createLintWorkspace({
+  immutability,
+  profile = 'base',
+}: LintWorkspaceOptions = {}): Promise<LintWorkspace> {
   const root = await mkdtemp(path.join(tmpdir(), 'ankhorage-eslint-'));
   await writeFile(
     path.join(root, 'tsconfig.json'),
@@ -41,6 +47,10 @@ async function createLintWorkspace(
       fix,
       overrideConfig: createConfig({
         files: ['**/*.{ts,tsx}'],
+        ...(immutability === undefined || immutability === false
+          ? {}
+          : { immutability: immutability === true ? {} : immutability }),
+        javascriptFiles: ['**/*.{js,jsx}'],
         profile,
         project: ['./tsconfig.json'],
         tsconfigRootDir: root,
@@ -79,21 +89,89 @@ it('executes import sorting through the composed shared config', async () => {
 it('preserves base import sorting in React profiles', async () => {
   const source = "import { z } from 'z';\nimport { a } from 'a';\n\nvoid a;\nvoid z;\n";
   for (const profile of ['next', 'react', 'react-native'] as const) {
-    const workspace = await createLintWorkspace(profile);
+    const workspace = await createLintWorkspace({ profile });
     const result = await workspace.lint(source, `${profile}.ts`);
     expect(ruleIds(result)).toContain('perfectionist/sort-imports');
   }
 });
 
+it('keeps immutability enforcement out of default TypeScript and JavaScript profiles', async () => {
+  const workspace = await createLintWorkspace();
+  const source =
+    'let values = [1];\nvalues.push(2);\nvalues = [...values, 3];\nexport { values };\n';
+
+  const typescript = await workspace.lint(source, 'default.ts');
+  const javascript = await workspace.lint(source, 'default.js');
+
+  expect(ruleIds(typescript)).not.toContain('functional/immutable-data');
+  expect(ruleIds(typescript)).not.toContain('functional/no-let');
+  expect(ruleIds(javascript)).not.toContain('functional/immutable-data');
+  expect(ruleIds(javascript)).not.toContain('functional/no-let');
+});
+
+it('reports mutation and reassignment while accepting immutable TypeScript updates', async () => {
+  const mutableWorkspace = await createLintWorkspace({ immutability: true });
+  const mutable = await mutableWorkspace.lint(
+    'let values = { count: 1 };\nvalues.count = 2;\nvalues = { ...values, count: 3 };\nexport { values };\n',
+    'immutable.ts',
+  );
+  const immutableWorkspace = await createLintWorkspace({ immutability: true });
+  const immutable = await immutableWorkspace.lint(
+    'const values = { count: 1 };\nexport const updated = { ...values, count: 2 };\n',
+    'immutable-update.ts',
+  );
+
+  expect(ruleIds(mutable)).toContain('functional/immutable-data');
+  expect(ruleIds(mutable)).toContain('functional/no-let');
+  expect(ruleIds(immutable)).not.toContain('functional/immutable-data');
+  expect(ruleIds(immutable)).not.toContain('functional/no-let');
+});
+
+it('reports mutation and reassignment while accepting immutable JavaScript updates', async () => {
+  const mutableWorkspace = await createLintWorkspace({ immutability: true });
+  const mutable = await mutableWorkspace.lint(
+    'let values = [1];\nvalues.push(2);\nvalues = [...values, 3];\nexport { values };\n',
+    'immutable.js',
+  );
+  const immutableWorkspace = await createLintWorkspace({ immutability: true });
+  const immutable = await immutableWorkspace.lint(
+    'const values = [1];\nexport const updated = [...values, 2];\n',
+    'immutable-update.js',
+  );
+
+  expect(ruleIds(mutable)).toContain('no-restricted-syntax');
+  expect(ruleIds(mutable)).toContain('functional/no-let');
+  expect(ruleIds(immutable)).not.toContain('no-restricted-syntax');
+  expect(ruleIds(immutable)).not.toContain('functional/no-let');
+});
+
+it('limits the opt-in policy to explicitly selected mutation-free boundaries', async () => {
+  const policyWorkspace = await createLintWorkspace({
+    immutability: { files: ['src/policy/**/*.{ts,tsx,js,jsx}'] },
+  });
+  const source = 'let values = [1];\nvalues.push(2);\nexport { values };\n';
+
+  const policy = await policyWorkspace.lint(source, 'src/policy/value.ts');
+  const adapterWorkspace = await createLintWorkspace({
+    immutability: { files: ['src/policy/**/*.{ts,tsx,js,jsx}'] },
+  });
+  const adapter = await adapterWorkspace.lint(source, 'src/adapters/value.ts');
+
+  expect(ruleIds(policy)).toContain('functional/immutable-data');
+  expect(ruleIds(policy)).toContain('functional/no-let');
+  expect(ruleIds(adapter)).not.toContain('functional/immutable-data');
+  expect(ruleIds(adapter)).not.toContain('functional/no-let');
+});
+
 it('executes profile-specific React and React Native rules', async () => {
-  const react = await createLintWorkspace('react');
+  const react = await createLintWorkspace({ profile: 'react' });
   const reactResult = await react.lint(
     "const html = '<b>x</b>';\nexport const view = <div dangerouslySetInnerHTML={{ __html: html }} />;\n",
     'react.tsx',
   );
   expect(ruleIds(reactResult)).toContain('react/no-danger');
 
-  const native = await createLintWorkspace('react-native');
+  const native = await createLintWorkspace({ profile: 'react-native' });
   const nativeResult = await native.lint(
     'export const view = <View style={{ flex: 1 }} />;\n',
     'native.tsx',
@@ -102,7 +180,7 @@ it('executes profile-specific React and React Native rules', async () => {
 });
 
 it('executes Next.js Core Web Vitals rules without duplicate plugins', async () => {
-  const workspace = await createLintWorkspace('next');
+  const workspace = await createLintWorkspace({ profile: 'next' });
   const result = await workspace.lint(
     'export const view = <img src="/hero.png" alt="Hero" />;\n',
     'next.tsx',

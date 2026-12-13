@@ -573,6 +573,7 @@
     "@next/eslint-plugin-next": "^16.5.1",
     "eslint": "^10.17.0",
     "eslint-config-prettier": "^10.2.0",
+    "eslint-plugin-functional": "^10.0.1",
     "eslint-plugin-import": "^2.32.0",
     "eslint-plugin-jsonc": "^3.4.2",
     "eslint-plugin-perfectionist": "^5.14.0",
