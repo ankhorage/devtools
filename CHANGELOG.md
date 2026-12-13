@@ -1,5 +1,17 @@
 # Changelog
 
+## 2.19.0
+
+### Minor Changes
+
+- 04cbf23: Reference the repository-owned `sourceCompiler.config` from generated `source` target TypeScript configurations, layered after the strict NodeNext base.
+
+## 2.18.10
+
+### Patch Changes
+
+- 8c47719: Update Devtools-owned dependencies: `@ankhorage/templates`.
+
 ## 2.18.9
 
 ### Patch Changes

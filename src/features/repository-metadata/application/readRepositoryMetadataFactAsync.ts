@@ -6,15 +6,14 @@ import type {
   RepositoryMetadata,
   RepositoryMetadataArchitecture,
   RepositoryMetadataBuild,
-  RepositoryMetadataBuildTarget,
-  RepositoryMetadataBuildTargetBuilder,
-  RepositoryMetadataBuildTargetCompilation,
-  RepositoryMetadataBuildTargetSources,
   RepositoryMetadataConstraints,
   RepositoryMetadataKind,
 } from '@ankhorage/contracts/metadata';
 import { REPOSITORY_RULE_METADATA } from '@ankhorage/rules-repository';
-import { isRecord, readOwnProperty } from '@ankhorage/utility/object';
+import { isRecord } from '@ankhorage/utility/object';
+
+import { parseBuildTarget } from './parseBuildTarget.js';
+import { readStringArray } from './readStringArray.js';
 
 export interface RepositoryMetadataFact {
   readonly document: RepositoryMetadata | undefined;
@@ -121,68 +120,6 @@ function optionalBuildField(value: unknown): Partial<Pick<RepositoryMetadata, 'b
   };
 }
 
-/*** Decode one portable build target without introducing a Devtools-local contract. */
-function parseBuildTarget(value: unknown): RepositoryMetadataBuildTarget | undefined {
-  if (!isRecord(value) || !hasStringFields(value, ['language', 'framework', 'entry', 'outDir'])) {
-    return undefined;
-  }
-  const platforms = readStringArray(value.platforms);
-  const sourceValue = readOwnProperty<unknown>(value, 'sources');
-  const builderValue = readOwnProperty<unknown>(value, 'builder');
-  const sources = parseBuildTargetSources(sourceValue);
-  const builder = parseBuildTargetBuilder(builderValue);
-  const compilationValue = readOwnProperty<unknown>(value, 'compilation');
-  if (
-    platforms === undefined ||
-    (sourceValue !== undefined && sources === undefined) ||
-    (builderValue !== undefined && builder === undefined) ||
-    (compilationValue !== undefined && !isBuildTargetCompilation(compilationValue))
-  ) {
-    return undefined;
-  }
-  return {
-    entry: value.entry,
-    framework: value.framework,
-    language: value.language,
-    outDir: value.outDir,
-    platforms,
-    ...(sources === undefined ? {} : { sources }),
-    ...(builder === undefined ? {} : { builder }),
-    ...(compilationValue === undefined ? {} : { compilation: compilationValue }),
-  };
-}
-
-/*** Accept only the compilation profiles published by the Contracts package. */
-function isBuildTargetCompilation(
-  value: unknown,
-): value is RepositoryMetadataBuildTargetCompilation {
-  return value === 'emit' || value === 'source';
-}
-
-/*** Decode explicit compiler inputs without inferring them from public package exports. */
-function parseBuildTargetSources(value: unknown): RepositoryMetadataBuildTargetSources | undefined {
-  if (!isRecord(value)) return undefined;
-  const entries = value.entries === undefined ? undefined : readStringArray(value.entries);
-  const include = value.include === undefined ? undefined : readStringArray(value.include);
-  if (
-    (value.entries !== undefined && entries === undefined) ||
-    (value.include !== undefined && include === undefined)
-  ) {
-    return undefined;
-  }
-  return {
-    ...(entries === undefined ? {} : { entries }),
-    ...(include === undefined ? {} : { include }),
-  };
-}
-
-/*** Decode an optional package script key without carrying executable command text in metadata. */
-function parseBuildTargetBuilder(value: unknown): RepositoryMetadataBuildTargetBuilder | undefined {
-  return isRecord(value) && typeof value.script === 'string' && value.script.length > 0
-    ? { script: value.script }
-    : undefined;
-}
-
 /*** Check the published Contract's optional build declaration exactly rather than dropping it. */
 function hasValidBuild(value: unknown): value is RepositoryMetadataBuild | undefined {
   return (
@@ -191,18 +128,6 @@ function hasValidBuild(value: unknown): value is RepositoryMetadataBuild | undef
       isRecord(value.targets) &&
       Object.values(value.targets).every((target) => parseBuildTarget(target) !== undefined))
   );
-}
-
-/*** Check required string-valued target fields. */
-function hasStringFields(
-  value: Record<string, unknown>,
-  fields: readonly string[],
-): value is Record<string, string> {
-  const entries = new Map(Object.entries(value));
-  return fields.every((field) => {
-    const text = entries.get(field);
-    return typeof text === 'string' && text.length > 0;
-  });
 }
 
 /*** Read optional authored text collections from a previously validated document. */
@@ -313,13 +238,6 @@ function hasValidConstraints(value: unknown): boolean {
       hasOptionalStringArray(value.security) &&
       hasOptionalStringArray(value.limitations))
   );
-}
-
-/*** Read one Contract-compatible string-array shape from authored JSON. */
-function readStringArray(value: unknown): readonly string[] | undefined {
-  return Array.isArray(value) && value.every((entry) => typeof entry === 'string')
-    ? value
-    : undefined;
 }
 
 /*** Recognize the portable Contract's closed metadata-kind vocabulary. */

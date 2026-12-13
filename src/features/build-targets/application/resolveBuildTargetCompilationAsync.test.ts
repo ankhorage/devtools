@@ -95,6 +95,63 @@ test('rejects unsupported compilation values as invalid metadata', async () => {
   );
 });
 
+test('references the repository-owned source compiler config after the strict base', async () => {
+  const target = await createTargetAsync({
+    web: {
+      ...webTarget,
+      compilation: 'source',
+      sourceCompiler: { config: 'tsconfig.source.json' },
+    },
+  });
+  await writeFile(join(target, 'tsconfig.source.json'), '{}\n');
+  const definitions = await resolveBuildTargetManagedFilesAsync(target);
+  const web =
+    definitions.find((definition) => definition.relativePath === 'tsconfig.web.json')?.contents ??
+    '';
+
+  expect(web).toContain('"./tsconfig.base.json"');
+  expect(web).toContain('"./tsconfig.source.json"');
+  expect(web.indexOf('tsconfig.base.json')).toBeLessThan(web.indexOf('tsconfig.source.json'));
+  const base = definitions.find((definition) => definition.relativePath === 'tsconfig.base.json');
+  expect(base?.contents).toContain('"skipLibCheck": false');
+  expect(base?.contents).toContain('"moduleResolution": "NodeNext"');
+});
+
+test('rejects a source compiler without source compilation', async () => {
+  const target = await createTargetAsync({
+    web: { ...webTarget, sourceCompiler: { config: 'tsconfig.source.json' } },
+  });
+
+  await expectFailureAsync(
+    resolveBuildTargetManagedFilesAsync(target),
+    'declares a source compiler but does not use source compilation',
+  );
+});
+
+test('rejects missing, managed, or malformed source compiler configs', async () => {
+  const source = { ...webTarget, compilation: 'source' };
+  await expectFailureAsync(
+    resolveBuildTargetManagedFilesAsync(
+      await createTargetAsync({ web: { ...source, sourceCompiler: { config: 'missing.json' } } }),
+    ),
+    'missing source compiler config: missing.json',
+  );
+  await expectFailureAsync(
+    resolveBuildTargetManagedFilesAsync(
+      await createTargetAsync({
+        web: { ...source, sourceCompiler: { config: 'tsconfig.web.json' } },
+      }),
+    ),
+    'invalid source compiler config: tsconfig.web.json',
+  );
+  await expectFailureAsync(
+    resolveBuildTargetManagedFilesAsync(
+      await createTargetAsync({ web: { ...source, sourceCompiler: { config: 3 } } }),
+    ),
+    'Invalid repository metadata at src/metadata/repository.json.',
+  );
+});
+
 /*** Assert that a promise fails with an expected user-facing message. */
 async function expectFailureAsync(operation: Promise<unknown>, message: string): Promise<void> {
   try {

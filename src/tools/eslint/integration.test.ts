@@ -126,7 +126,7 @@ it('sorts source members without crossing explicit semantic boundaries', async (
     '',
     'declare const key: string;',
     '',
-    'const value = { zebra: 1, alpha: 2, run() {} };',
+    'const value = { zebra: 1, alpha: 2 };',
     'const ordered = {',
     '  zebra: "first",',
     '  zebra: "override",',
@@ -156,13 +156,20 @@ it('sorts source members without crossing explicit semantic boundaries', async (
   expect(output.indexOf('[key]: "computed"')).toBeLessThan(output.indexOf('alpha: "last"'));
 });
 
-it('preserves adjacent object-property evaluation order without formatting partitions', async () => {
+it('does not reorder a property access that can execute a getter', async () => {
   const workspace = await createLintWorkspace();
   const source = [
-    'declare function trace(value: string): string;',
+    'const accessed: string[] = [];',
+    'const source = {',
+    '  get zebra() {',
+    '    accessed.push("zebra");',
+    '    return "zebra";',
+    '  },',
+    '};',
     '',
-    'const value = { zebra: trace("zebra"), alpha: trace("alpha") };',
+    'const value = { zebra: source.zebra, alpha: "alpha" };',
     '',
+    'void accessed;',
     'void value;',
     '',
   ].join('\n');
@@ -171,9 +178,7 @@ it('preserves adjacent object-property evaluation order without formatting parti
   const output = fixed.output ?? source;
 
   expect(ruleIds(result)).not.toContain('perfectionist/sort-objects');
-  expect(output.indexOf('zebra: trace("zebra")')).toBeLessThan(
-    output.indexOf('alpha: trace("alpha")'),
-  );
+  expect(output.indexOf('zebra: source.zebra')).toBeLessThan(output.indexOf('alpha: "alpha"'));
 });
 
 it('sorts only known-safe JSON paths and supports JSONC tsconfig files', async () => {

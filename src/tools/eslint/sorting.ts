@@ -101,7 +101,7 @@ function createSourceSortingConfig(files: readonly string[]): FlatConfigItem {
       'perfectionist/sort-named-exports': ['error', naturalAscending],
       'perfectionist/sort-named-imports': ['error', naturalAscending],
       'perfectionist/sort-object-types': ['error', objectTypeOrder],
-      'perfectionist/sort-objects': ['error', ...unsafeObjectOrders, objectOrder],
+      'perfectionist/sort-objects': ['error', safeObjectOrder, unsortedObjectOrder],
       'perfectionist/sort-union-types': ['error', naturalAscending],
     },
   };
@@ -184,7 +184,7 @@ const importOrder = {
   sortSideEffects: false,
 } as const;
 
-const objectOrder = {
+const safeObjectOrder = {
   ...naturalAscending,
   groups: ['property', 'method'],
   partitionByComment: true,
@@ -192,26 +192,15 @@ const objectOrder = {
   partitionByNewLine: true,
   useConfigurationIf: {
     declarationMatchesPattern: '^[A-Za-z_$][\\w$]*$',
+    matchesAstSelector:
+      'ObjectExpression:not(:has(Property[value.type!="Literal"])):not(:has(Property[computed=true])):not(:has(SpreadElement))',
     objectType: 'non-destructured',
   },
 } as const;
 
-const unsafeObjectOrders = [
-  'CallExpression',
-  'NewExpression',
-  'AssignmentExpression',
-  'AwaitExpression',
-  'UpdateExpression',
-  'YieldExpression',
-  'TaggedTemplateExpression',
-].map((expressionType) => ({
-  ...objectOrder,
+const unsortedObjectOrder = {
   type: 'unsorted' as const,
-  useConfigurationIf: {
-    ...objectOrder.useConfigurationIf,
-    matchesAstSelector: `ObjectExpression:has(${expressionType})`,
-  },
-}));
+};
 
 const objectTypeOrder = {
   ...naturalAscending,

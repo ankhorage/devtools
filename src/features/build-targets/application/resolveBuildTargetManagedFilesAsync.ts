@@ -8,7 +8,9 @@ import { formatJsonAsync } from '../../../tools/prettier/formatJsonAsync.js';
 import type { ManagedFileDefinition } from '../../managed-files/managedFiles.js';
 import { readRepositoryMetadataFactAsync } from '../../repository-metadata/application/readRepositoryMetadataFactAsync.js';
 
+import { assertSourceCompilerConfigAsync } from './assertSourceCompilerConfigAsync.js';
 import { managedTypeScriptConfigPaths } from './managedTypeScriptConfigPaths.js';
+import { renderExtends } from './renderExtends.js';
 
 const OWNERSHIP_MARKER = '// Managed by @ankhorage/devtools.\n';
 
@@ -25,6 +27,7 @@ const SOURCE_PROFILE_TEST_EXCLUSIONS = ['**/*.test.ts', '**/*.test.tsx'] as cons
 interface ResolvedTypeScriptTarget {
   readonly configPath: TargetTypeScriptConfigPath;
   readonly jsx: 'react-jsx' | 'react-native';
+  readonly sourceCompilerExtends: readonly string[] | string;
   readonly sources: ResolvedSourceInputs;
   readonly target: RepositoryMetadataBuildTarget;
 }
@@ -119,8 +122,16 @@ async function resolveTypeScriptTargetAsync(
   const sources = readTargetSources(target);
   assertTargetBuilderScript(manifest, target);
   assertTargetCompilation(target);
+  const sourceCompilerConfig = await assertSourceCompilerConfigAsync(targetDirectory, target);
+  const sourceCompilerExtends = renderExtends(sourceCompilerConfig);
   await assertSourceEntriesExistAsync(targetDirectory, sources.entries);
-  return { configPath: expected.configPath, jsx: expected.jsx, sources, target };
+  return {
+    configPath: expected.configPath,
+    jsx: expected.jsx,
+    sourceCompilerExtends,
+    sources,
+    target,
+  };
 }
 
 /*** Return only target definitions that are active or provably managed from an earlier sync. */
@@ -307,6 +318,7 @@ async function renderTargetConfigAsync(target: ResolvedTypeScriptTarget): Promis
   const isSourceProfile = target.target.compilation === 'source';
   return `${OWNERSHIP_MARKER}${await formatJsonAsync(
     JSON.stringify({
+      extends: target.sourceCompilerExtends,
       compilerOptions: {
         jsx: target.jsx,
         outDir: target.target.outDir,
@@ -317,7 +329,6 @@ async function renderTargetConfigAsync(target: ResolvedTypeScriptTarget): Promis
         target.target.outDir,
         ...(isSourceProfile ? SOURCE_PROFILE_TEST_EXCLUSIONS : []),
       ],
-      extends: './tsconfig.base.json',
       ...(target.sources.entries.length === 0 ? {} : { files: target.sources.entries }),
       ...(target.sources.include.length === 0 ? {} : { include: target.sources.include }),
     }),
