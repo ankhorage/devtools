@@ -573,7 +573,7 @@
   },
   "devDependencies": {
     "@ankhorage/ankh": "^0.13.10",
-    "@ankhorage/doctor": "0.15.38",
+    "@ankhorage/doctor": "0.15.39",
     "@ankhorage/paradox": "^0.7.5",
     "@techstark/opencv-js": "^5.0.0-release.1",
     "@types/bun": "^1.4.5",
