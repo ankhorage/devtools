@@ -1,5 +1,11 @@
 # Changelog
 
+## 2.18.7
+
+### Patch Changes
+
+- 15592eb: Make managed workspace isolation, delivery, and cleanup policy safe for local and managed cloud execution.
+
 ## 2.18.6
 
 ### Patch Changes
