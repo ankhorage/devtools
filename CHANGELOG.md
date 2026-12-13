@@ -1,5 +1,11 @@
 # Changelog
 
+## 2.19.4
+
+### Patch Changes
+
+- bea1616: Enforce managed-file ownership through the canonical repository status preflight.
+
 ## 2.19.3
 
 ### Patch Changes

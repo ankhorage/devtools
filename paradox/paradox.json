@@ -18,7 +18,7 @@
     {
       "id": "npm",
       "label": "npm",
-      "value": "v2.19.3",
+      "value": "v2.19.4",
       "color": "cb3837"
     },
     {
@@ -3456,13 +3456,46 @@
       }
     },
     {
+      "name": "isRepositoryOwnedScriptStatus",
+      "description": "Identify package-script diagnostics that status reports but cannot synchronize.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/cli/runRepositoryCommand.ts",
+        "line": 255,
+        "column": 1
+      }
+    },
+    {
+      "name": "formatManagedDrift",
+      "description": "Explain how to reconcile one managed artifact without treating repository-owned files as managed.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/cli/runRepositoryCommand.ts",
+        "line": 260,
+        "column": 1
+      }
+    },
+    {
+      "name": "formatMissingRepositoryOwnedScript",
+      "description": "Explain how to add a required script without misrepresenting it as generated content.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/cli/runRepositoryCommand.ts",
+        "line": 268,
+        "column": 1
+      }
+    },
+    {
       "name": "writeSyncOutput",
       "description": null,
       "see": [],
       "security": [],
       "sourceLocation": {
         "filePath": "src/cli/runRepositoryCommand.ts",
-        "line": 254,
+        "line": 275,
         "column": 1
       }
     },
@@ -3473,7 +3506,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/cli/runRepositoryCommand.ts",
-        "line": 264,
+        "line": 285,
         "column": 1
       }
     },
@@ -3484,7 +3517,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/cli/runRepositoryCommand.ts",
-        "line": 277,
+        "line": 298,
         "column": 1
       }
     },
@@ -3495,7 +3528,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/cli/runRepositoryCommand.ts",
-        "line": 296,
+        "line": 317,
         "column": 1
       }
     },
@@ -9856,6 +9889,24 @@
         "fromSymbol": "writeStatusOutput",
         "toSymbol": "writeStdout",
         "callExpression": "context.writeStdout",
+        "sourcePath": "src/cli/runRepositoryCommand.ts"
+      },
+      {
+        "fromSymbol": "writeStatusOutput",
+        "toSymbol": "isRepositoryOwnedScriptStatus",
+        "callExpression": "isRepositoryOwnedScriptStatus",
+        "sourcePath": "src/cli/runRepositoryCommand.ts"
+      },
+      {
+        "fromSymbol": "writeStatusOutput",
+        "toSymbol": "formatMissingRepositoryOwnedScript",
+        "callExpression": "formatMissingRepositoryOwnedScript",
+        "sourcePath": "src/cli/runRepositoryCommand.ts"
+      },
+      {
+        "fromSymbol": "writeStatusOutput",
+        "toSymbol": "formatManagedDrift",
+        "callExpression": "formatManagedDrift",
         "sourcePath": "src/cli/runRepositoryCommand.ts"
       },
       {
