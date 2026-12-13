@@ -1,5 +1,11 @@
 # Changelog
 
+## 2.18.8
+
+### Patch Changes
+
+- 4d7b8b0: Update Devtools-owned dependencies: `@ankhorage/contracts`.
+
 ## 2.18.7
 
 ### Patch Changes
