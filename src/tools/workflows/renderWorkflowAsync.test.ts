@@ -8,7 +8,9 @@ import {
   syncManagedFiles,
 } from '../../features/managed-files/managedFiles.js';
 import { formatYamlAsync } from '../prettier/formatYamlAsync.js';
+
 import { createCiImpactRunnerDefinition } from './createCiImpactRunnerDefinition.js';
+
 import { workflowManagedFiles } from './index.js';
 
 const temporaryDirectories: string[] = [];
@@ -24,8 +26,8 @@ test('synchronizes CI and release as shared-Prettier-stable YAML', async () => {
   const definitions = workflowManagedFiles.slice(0, 2);
 
   expect(await syncManagedFiles(target, definitions, { dryRun: false })).toEqual([
-    { relativePath: '.github/workflows/ci.yml', action: 'created' },
-    { relativePath: '.github/workflows/release.yml', action: 'created' },
+    { action: 'created', relativePath: '.github/workflows/ci.yml' },
+    { action: 'created', relativePath: '.github/workflows/release.yml' },
   ]);
 
   for (const definition of definitions) {
@@ -38,8 +40,8 @@ test('synchronizes CI and release as shared-Prettier-stable YAML', async () => {
     { relativePath: '.github/workflows/release.yml', state: 'current' },
   ]);
   expect(await syncManagedFiles(target, definitions, { dryRun: false })).toEqual([
-    { relativePath: '.github/workflows/ci.yml', action: 'unchanged' },
-    { relativePath: '.github/workflows/release.yml', action: 'unchanged' },
+    { action: 'unchanged', relativePath: '.github/workflows/ci.yml' },
+    { action: 'unchanged', relativePath: '.github/workflows/release.yml' },
   ]);
 });
 
@@ -99,8 +101,8 @@ test('synchronizes the managed impact runner only with its CI workflow', async (
   const definitions = [ciWorkflow, runner];
 
   expect(await syncManagedFiles(target, definitions, { dryRun: false })).toEqual([
-    { relativePath: '.github/workflows/ci.yml', action: 'created' },
-    { relativePath: '.github/scripts/ci-impact.ts', action: 'created' },
+    { action: 'created', relativePath: '.github/workflows/ci.yml' },
+    { action: 'created', relativePath: '.github/scripts/ci-impact.ts' },
   ]);
   expect(await readFile(join(target, runner.relativePath), 'utf8')).toContain(
     "import { runCiImpact } from '@ankhorage/devtools/ci-impact';",
@@ -110,22 +112,22 @@ test('synchronizes the managed impact runner only with its CI workflow', async (
     { relativePath: '.github/scripts/ci-impact.ts', state: 'current' },
   ]);
   expect(await syncManagedFiles(target, definitions, { dryRun: false })).toEqual([
-    { relativePath: '.github/workflows/ci.yml', action: 'unchanged' },
-    { relativePath: '.github/scripts/ci-impact.ts', action: 'unchanged' },
+    { action: 'unchanged', relativePath: '.github/workflows/ci.yml' },
+    { action: 'unchanged', relativePath: '.github/scripts/ci-impact.ts' },
   ]);
 
   await writeFile(join(target, runner.relativePath), 'outdated runner\n');
   expect(await syncManagedFiles(target, definitions, { dryRun: false })).toEqual([
-    { relativePath: '.github/workflows/ci.yml', action: 'unchanged' },
-    { relativePath: '.github/scripts/ci-impact.ts', action: 'updated' },
+    { action: 'unchanged', relativePath: '.github/workflows/ci.yml' },
+    { action: 'updated', relativePath: '.github/scripts/ci-impact.ts' },
   ]);
 
   const removedRunner = createCiImpactRunnerDefinition(ciWithoutImpact);
   expect(
     await syncManagedFiles(target, [ciWithoutImpact, removedRunner], { dryRun: false }),
   ).toEqual([
-    { relativePath: '.github/workflows/ci.yml', action: 'updated' },
-    { relativePath: '.github/scripts/ci-impact.ts', action: 'removed' },
+    { action: 'updated', relativePath: '.github/workflows/ci.yml' },
+    { action: 'removed', relativePath: '.github/scripts/ci-impact.ts' },
   ]);
   expect(await Bun.file(join(target, runner.relativePath)).exists()).toBe(false);
 });

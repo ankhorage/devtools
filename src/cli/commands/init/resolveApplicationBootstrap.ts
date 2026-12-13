@@ -14,7 +14,7 @@ export type BootstrapProjectType = 'application' | 'package';
 
 /*** Resolve the technical project type from `--project-type`; defaults to `application` when omitted, independent of repository kind. */
 export function resolveBootstrapProjectType(
-  values: Record<string, string | boolean | undefined>,
+  values: Record<string, boolean | string | undefined>,
 ): BootstrapProjectType {
   const explicit = stringValue(values['project-type']);
   if (explicit === undefined) return 'application';
@@ -25,7 +25,7 @@ export function resolveBootstrapProjectType(
 
 /*** Resolve the released Universal Expo routes through their owner materializers. */
 export function resolveApplicationBootstrap(
-  values: Record<string, string | boolean | undefined>,
+  values: Record<string, boolean | string | undefined>,
   fresh: boolean,
 ): ApplicationBootstrapInput | undefined {
   if (!fresh || resolveBootstrapProjectType(values) !== 'application') return undefined;
@@ -50,12 +50,12 @@ export function resolveApplicationBootstrap(
 }
 
 /*** Retain only string-valued command inputs at text-only boundaries. */
-function stringValue(value: string | boolean | undefined): string | undefined {
+function stringValue(value: boolean | string | undefined): string | undefined {
   return typeof value === 'string' ? value : undefined;
 }
 
 /*** Require a non-empty application identity before owner materialization. */
-function requiredApplicationString(value: string | boolean | undefined, option: string): string {
+function requiredApplicationString(value: boolean | string | undefined, option: string): string {
   if (typeof value !== 'string' || value.trim() === '')
     throw new Error(`Supply ${option} for a new package.`);
   return value;

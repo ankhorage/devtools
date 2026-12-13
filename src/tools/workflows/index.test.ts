@@ -1,15 +1,18 @@
 import { mkdir, mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 
-import { REPOSITORY_RULE_METADATA } from '@ankhorage/rules-repository';
 import { afterEach, describe, expect, test } from 'bun:test';
+
+import { REPOSITORY_RULE_METADATA } from '@ankhorage/rules-repository';
 
 import {
   inspectManagedFiles,
   syncManagedFiles,
 } from '../../features/managed-files/managedFiles.js';
-import { workflowManagedFiles } from './index.js';
+
 import { readCurrentDoctorVersion } from './readCurrentDoctorVersion.js';
+
+import { workflowManagedFiles } from './index.js';
 
 const temporaryDirectories: string[] = [];
 
@@ -279,23 +282,23 @@ test('preserves a valid Renovate-managed digest across status, dry-run, and sync
     { relativePath: definition.relativePath, state: 'outdated' },
   ]);
   expect(await syncManagedFiles(target, [definition], { dryRun: true })).toEqual([
-    { relativePath: definition.relativePath, action: 'would-update' },
+    { action: 'would-update', relativePath: definition.relativePath },
   ]);
   expect(await readFile(workflowPath, 'utf8')).toBe(outdated);
   expect(await syncManagedFiles(target, [definition], { dryRun: false })).toEqual([
-    { relativePath: definition.relativePath, action: 'updated' },
+    { action: 'updated', relativePath: definition.relativePath },
   ]);
   expect(await readFile(workflowPath, 'utf8')).toBe(preserved);
   expect(await syncManagedFiles(target, [definition], { dryRun: false })).toEqual([
-    { relativePath: definition.relativePath, action: 'unchanged' },
+    { action: 'unchanged', relativePath: definition.relativePath },
   ]);
   await writeFile(workflowPath, legacy);
   expect(await syncManagedFiles(target, [definition], { dryRun: false })).toEqual([
-    { relativePath: definition.relativePath, action: 'updated' },
+    { action: 'updated', relativePath: definition.relativePath },
   ]);
   expect(await readFile(workflowPath, 'utf8')).toBe(bootstrap);
   expect(await syncManagedFiles(target, [definition], { dryRun: false })).toEqual([
-    { relativePath: definition.relativePath, action: 'unchanged' },
+    { action: 'unchanged', relativePath: definition.relativePath },
   ]);
 });
 

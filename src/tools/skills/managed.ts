@@ -7,6 +7,7 @@ import type {
   ManagedFileSyncAction,
   ManagedFileSyncResult,
 } from '../../features/managed-files/managedFiles.js';
+
 import {
   assertManagedSkillPath,
   createManifestContents,
@@ -45,7 +46,7 @@ export async function syncManagedSkills(
     if (!options.dryRun) {
       await applySkillAction(targetDirectory, status, action, plan);
     }
-    results.push({ relativePath: status.relativePath, action });
+    results.push({ action, relativePath: status.relativePath });
   }
 
   return results;

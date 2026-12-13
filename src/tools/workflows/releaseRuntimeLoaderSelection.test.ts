@@ -16,10 +16,10 @@ test('packed runtime loader selection retains explicit CommonJS and dual-conditi
     selectPackedRuntimeLoaders({ import: './dist/index.js', require: './dist/index.cjs' }),
   ).toEqual(['import', 'require']);
   const platformTarget = {
-    'react-native': './src/index.ts',
     browser: './src/index.ts',
-    import: './dist/index.js',
     default: './dist/index.js',
+    import: './dist/index.js',
+    'react-native': './src/index.ts',
   };
   expect(selectPackedRuntimeLoaders(platformTarget, true)).toEqual(['react-native']);
   expect(selectPackedRuntimeLoaders(platformTarget, false)).toEqual(['import']);

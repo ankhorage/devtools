@@ -11,11 +11,11 @@ test('selects zora-designer for its owning repositories', () => {
 test('selects zora-designer for generated-app authoring dependencies', () => {
   expect(
     isZoraDesignerContext({
-      name: 'customer-app',
       dependencies: {
         '@ankhorage/runtime': '^8.0.0',
         '@ankhorage/zora': '^4.0.0',
       },
+      name: 'customer-app',
     }),
   ).toBe(true);
 });
@@ -29,8 +29,8 @@ test('keeps both baseline rule skills available to Contracts repositories', () =
 test('does not select zora-designer for unrelated packages or a lone component dependency', () => {
   expect(
     isZoraDesignerContext({
-      name: 'component-preview',
       devDependencies: { '@ankhorage/zora': '^4.0.0' },
+      name: 'component-preview',
     }),
   ).toBe(false);
   expect([...BASELINE_SKILL_NAMES, ...PROFILE_SKILL_NAMES]).toEqual([

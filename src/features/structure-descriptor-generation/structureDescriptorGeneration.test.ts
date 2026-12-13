@@ -153,8 +153,8 @@ async function createFixtureProject(): Promise<string> {
     JSON.stringify(
       {
         name: '@example/owner',
-        version: '1.0.0',
         types: './index.d.ts',
+        version: '1.0.0',
       },
       null,
       2,
@@ -170,11 +170,11 @@ async function createFixtureProject(): Promise<string> {
     JSON.stringify(
       {
         compilerOptions: {
-          target: 'ESNext',
           module: 'NodeNext',
           moduleResolution: 'NodeNext',
-          strict: true,
           skipLibCheck: true,
+          strict: true,
+          target: 'ESNext',
         },
         include: ['src/**/*.ts'],
       },
@@ -191,17 +191,17 @@ async function writePackageJson(target: string, source: string): Promise<void> {
     join(target, 'package.json'),
     JSON.stringify(
       {
-        name: '@ankhorage/structure-fixture',
-        version: '1.2.3',
-        type: 'module',
         ankh: {
           structure: {
             output: 'src/generated/structure.ts',
             roots: {
-              app: { source, export: 'AppRoot' },
+              app: { export: 'AppRoot', source },
             },
           },
         },
+        name: '@ankhorage/structure-fixture',
+        type: 'module',
+        version: '1.2.3',
       },
       null,
       2,

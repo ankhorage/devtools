@@ -9,9 +9,6 @@ const supportedParadoxConfigFiles = [
 
 export const bootstrapFiles = [
   {
-    relativePath: 'paradox.config.json',
-    mode: 'create-only',
-    isApplicable: shouldInitializeParadoxConfigAsync,
     contents: `{
   "$schema": "https://unpkg.com/@ankhorage/paradox@0.7.0/schema/paradox.config.schema.json",
   "mode": "write",
@@ -20,15 +17,16 @@ export const bootstrapFiles = [
   }
 }
 `,
+    isApplicable: shouldInitializeParadoxConfigAsync,
+    mode: 'create-only',
+    relativePath: 'paradox.config.json',
   },
   {
-    relativePath: 'src/index.ts',
-    mode: 'create-only',
     contents: 'export {};\n',
+    mode: 'create-only',
+    relativePath: 'src/index.ts',
   },
   {
-    relativePath: 'src/index.test.ts',
-    mode: 'create-only',
     contents: `import { expect, test } from 'bun:test';
 
 import * as entrypoint from './index.js';
@@ -37,10 +35,10 @@ test('loads the package entrypoint', () => {
   expect(entrypoint).toBeDefined();
 });
 `,
+    mode: 'create-only',
+    relativePath: 'src/index.test.ts',
   },
   {
-    relativePath: 'tsconfig.json',
-    mode: 'create-only',
     contents: `{
   "compilerOptions": {
     "target": "ES2022",
@@ -54,10 +52,10 @@ test('loads the package entrypoint', () => {
   "include": ["src/**/*.ts"]
 }
 `,
+    mode: 'create-only',
+    relativePath: 'tsconfig.json',
   },
   {
-    relativePath: 'tsconfig.build.json',
-    mode: 'create-only',
     contents: `{
   "extends": "./tsconfig.json",
   "compilerOptions": {
@@ -69,11 +67,13 @@ test('loads the package entrypoint', () => {
   "exclude": ["**/*.test.ts", "**/*.spec.ts"]
 }
 `,
+    mode: 'create-only',
+    relativePath: 'tsconfig.build.json',
   },
   {
-    relativePath: 'CHANGELOG.md',
-    mode: 'create-only',
     contents: '# Changelog\n',
+    mode: 'create-only',
+    relativePath: 'CHANGELOG.md',
   },
 ] as const satisfies readonly ManagedFileDefinition[];
 

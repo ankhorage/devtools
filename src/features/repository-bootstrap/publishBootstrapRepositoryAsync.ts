@@ -17,6 +17,7 @@ import { inspectManagedSkills } from '../../tools/skills/managed.js';
 import { vscodeManagedFiles } from '../../tools/vscode/index.js';
 import { releaseWorkflowForBootstrap } from '../../tools/workflows/index.js';
 import { resolveBuildTargetManagedFilesAsync } from '../build-targets/application/resolveBuildTargetManagedFilesAsync.js';
+
 import { bootstrapFiles } from './bootstrapFiles.js';
 
 const GENERATED_BOOTSTRAP_ARTIFACTS = [
@@ -38,12 +39,12 @@ interface PublishBootstrapRepositoryInput {
   readonly baseBranch: string;
   readonly dryRun: boolean;
   readonly manifest: Record<string, unknown>;
-  readonly ownerGeneratedFiles?: readonly string[];
   readonly publishInitialGit: boolean;
   readonly reconcileGitHub: boolean;
   readonly repository: string | undefined;
   readonly target: string;
   readonly visibility: 'private' | 'public' | undefined;
+  readonly ownerGeneratedFiles?: readonly string[];
 }
 
 /*** Natively publish exact validated bootstrap artifacts after an opt-in GitHub reconciliation. */
@@ -71,19 +72,19 @@ export async function publishBootstrapRepositoryAsync(
   const paths = await listInitialPublicationPathsAsync(input.target, input.ownerGeneratedFiles);
   const publish = dependencies.publishInitialGitRepositoryAsync ?? publishInitialGitRepositoryAsync;
   await publish({
-    owner: repository.owner,
-    name: repository.name,
-    projectPath: input.target,
     branch: input.baseBranch,
     commitMessage: 'chore: initialize repository',
+    name: repository.name,
+    owner: repository.owner,
     paths,
+    projectPath: input.target,
   });
 }
 
 /*** Validate all requested GitHub mutations before invoking either GitHub operation. */
 function assertPublicationAuthorization(
   input: PublishBootstrapRepositoryInput,
-): { readonly name: string; readonly owner: string } | undefined {
+): undefined | { readonly name: string; readonly owner: string } {
   if (!input.reconcileGitHub) {
     if (input.publishInitialGit) {
       throw new Error('--publish-initial-git requires --reconcile-github.');
@@ -103,14 +104,14 @@ function assertPublicationAuthorization(
 /*** Resolve one optional explicit GitHub target without inventing repository identity. */
 function resolveRepository(
   input: PublishBootstrapRepositoryInput,
-): { readonly name: string; readonly owner: string } | undefined {
+): undefined | { readonly name: string; readonly owner: string } {
   const repository = input.repository ?? repositoryName(input.manifest.repository);
   if (repository === undefined) return undefined;
   const match = /^([^/]+)\/([^/]+)$/u.exec(repository);
   if (match === null) {
     throw new Error('Expected --repository in the form owner/name for GitHub reconciliation.');
   }
-  return { owner: match[1], name: match[2] };
+  return { name: match[2], owner: match[1] };
 }
 
 /*** Resolve the GitHub repository identity only from the standard authored manifest URL. */

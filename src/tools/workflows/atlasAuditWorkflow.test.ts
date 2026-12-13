@@ -1,8 +1,9 @@
 import { mkdir, mkdtemp, rm, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 
-import { REPOSITORY_RULE_METADATA } from '@ankhorage/rules-repository';
 import { afterEach, expect, test } from 'bun:test';
+
+import { REPOSITORY_RULE_METADATA } from '@ankhorage/rules-repository';
 
 const temporaryDirectories: string[] = [];
 
@@ -42,7 +43,7 @@ async function writeFixtureFilesAsync(sourceDirectory: string): Promise<void> {
     ),
     writeFile(
       join(sourceDirectory, 'packages/a/package.json'),
-      `${JSON.stringify({ name: '@fixture/a', version: '1.0.0', dependencies: { '@fixture/b': '1.0.0' } })}\n`,
+      `${JSON.stringify({ dependencies: { '@fixture/b': '1.0.0' }, name: '@fixture/a', version: '1.0.0' })}\n`,
     ),
     writeFile(
       join(sourceDirectory, 'packages/a/index.ts'),
@@ -50,7 +51,7 @@ async function writeFixtureFilesAsync(sourceDirectory: string): Promise<void> {
     ),
     writeFile(
       join(sourceDirectory, 'packages/b/package.json'),
-      `${JSON.stringify({ name: '@fixture/b', version: '1.0.0', dependencies: { '@fixture/a': '1.0.0' } })}\n`,
+      `${JSON.stringify({ dependencies: { '@fixture/a': '1.0.0' }, name: '@fixture/b', version: '1.0.0' })}\n`,
     ),
     writeFile(
       join(sourceDirectory, 'packages/b/index.ts'),

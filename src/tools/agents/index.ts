@@ -7,6 +7,7 @@ import { asNonEmptyString } from '@ankhorage/utility/value';
 
 import type { ManagedFileDefinition } from '../../features/managed-files/managedFiles.js';
 import { readPackageManifestAsync } from '../package/readPackageManifestAsync.js';
+
 import { renderAgentGovernanceProtection } from './renderAgentGovernanceProtection.js';
 import { renderRepositorySectionsAsync } from './renderRepositorySectionsAsync.js';
 

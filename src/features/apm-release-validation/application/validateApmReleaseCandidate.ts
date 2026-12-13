@@ -47,8 +47,8 @@ export function validateApmReleaseCandidate(
     return {
       ...identity,
       applicable: false,
-      valid: integrityBlockers.length === 0,
       blockers: integrityBlockers,
+      valid: integrityBlockers.length === 0,
     };
   }
   const metadataValidation = validatePackageUpdateMetadata(metadata);
@@ -76,11 +76,11 @@ function extensionBlockers(
 ): readonly string[] {
   if (descriptor.extension === undefined) return [];
   const artifact: ApmExtensionArtifactIdentity = {
-    role: 'target',
-    packageName: descriptor.owner.name,
-    version: descriptor.owner.version,
-    integrity: candidate.integrity,
     descriptorDigest: createHash('sha256').update(candidate.descriptorSource).digest('hex'),
+    integrity: candidate.integrity,
+    packageName: descriptor.owner.name,
+    role: 'target',
+    version: descriptor.owner.version,
   };
   if (!isBoundExtension(artifact, candidate.extension)) {
     return messages(validateUpdateExtensionBinding(artifact, candidate.extension));
@@ -98,10 +98,10 @@ function isBoundExtension(
 
 /*** Preserve structured candidate identity and canonical blocker reasons. */
 function result(
-  identity: Pick<ApmReleaseValidationResult, 'packageName' | 'packageVersion' | 'integrity'>,
+  identity: Pick<ApmReleaseValidationResult, 'integrity' | 'packageName' | 'packageVersion'>,
   blockers: readonly string[],
 ): ApmReleaseValidationResult {
-  return { ...identity, applicable: true, valid: blockers.length === 0, blockers };
+  return { ...identity, applicable: true, blockers, valid: blockers.length === 0 };
 }
 
 /*** Render the protocol's own diagnostics without reinterpreting their semantics. */

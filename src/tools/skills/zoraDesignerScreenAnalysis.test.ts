@@ -5,6 +5,7 @@ import { afterEach, expect, it } from 'bun:test';
 import sharp from 'sharp';
 
 import { readCurrentDevtoolsVersion } from '../package/index.js';
+
 import { inspectOwnerRequirements } from './assets/zora-designer/scripts/owner-api.ts';
 import { syncManagedSkills } from './managed.js';
 import {
@@ -193,10 +194,10 @@ async function createScreenImage(target: string): Promise<string> {
   const imagePath = join(target, 'screen.png');
   await sharp({
     create: {
-      width: 120,
-      height: 160,
+      background: { alpha: 1, b: 255, g: 255, r: 255 },
       channels: 4,
-      background: { r: 255, g: 255, b: 255, alpha: 1 },
+      height: 160,
+      width: 120,
     },
   })
     .png()
@@ -223,10 +224,10 @@ async function writeFixturePackage(
   const packageDirectory = join(target, 'node_modules', packageName);
   await mkdir(packageDirectory, { recursive: true });
   await writeJson(join(packageDirectory, 'package.json'), {
-    name: packageName,
-    version,
-    type: 'module',
     exports,
+    name: packageName,
+    type: 'module',
+    version,
   });
   if (indexSource !== '') await writeFile(join(packageDirectory, 'index.js'), indexSource);
 }
@@ -239,15 +240,15 @@ async function runScript(
   const process = Bun.spawn({
     cmd: ['bun', ANALYZE_SCREEN_SCRIPT, ...arguments_],
     cwd,
-    stdout: 'pipe',
     stderr: 'pipe',
+    stdout: 'pipe',
   });
   const [stdout, stderr, exitCode] = await Promise.all([
     new Response(process.stdout).text(),
     new Response(process.stderr).text(),
     process.exited,
   ]);
-  return { exitCode, stdout, stderr };
+  return { exitCode, stderr, stdout };
 }
 
 /*** Write deterministic JSON input for one portable skill invocation. */

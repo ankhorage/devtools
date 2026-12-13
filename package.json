@@ -2,19 +2,85 @@
   "name": "@ankhorage/devtools",
   "version": "2.19.0",
   "description": "Shared tooling, repository automation, and agent standards for Ankhorage TypeScript projects",
+  "keywords": [
+    "ankhorage",
+    "developer-tools",
+    "eslint",
+    "github-actions",
+    "knip",
+    "prettier",
+    "repository-sync",
+    "typescript",
+    "vscode"
+  ],
   "license": "MIT",
   "homepage": "https://github.com/ankhorage/devtools#readme",
-  "bugs": {
-    "url": "https://github.com/ankhorage/devtools/issues"
-  },
   "repository": {
     "type": "git",
     "url": "git+https://github.com/ankhorage/devtools.git"
   },
+  "bugs": {
+    "url": "https://github.com/ankhorage/devtools/issues"
+  },
   "type": "module",
+  "packageManager": "bun@1.4.5",
   "publishConfig": {
     "access": "public"
   },
+  "ankhorage": {
+    "renovateSyncProtocol": 2
+  },
+  "exports": {
+    "./cli": {
+      "types": "./dist/cli/index.d.ts",
+      "import": "./dist/cli/index.js"
+    },
+    "./eslint": {
+      "types": "./dist/tools/eslint/index.d.ts",
+      "import": "./dist/tools/eslint/index.js"
+    },
+    "./knip": {
+      "types": "./dist/tools/knip/index.d.ts",
+      "import": "./dist/tools/knip/index.js"
+    },
+    "./prettier": {
+      "import": "./dist/tools/prettier/index.cjs",
+      "require": "./dist/tools/prettier/index.cjs",
+      "default": "./dist/tools/prettier/index.cjs"
+    },
+    "./apm-release": {
+      "types": "./dist/apmRelease.d.ts",
+      "import": "./dist/apmRelease.js"
+    },
+    "./types": {
+      "types": "./dist/types/public.d.ts",
+      "import": "./dist/types/public.js"
+    },
+    "./capabilities": {
+      "types": "./dist/capabilities/index.d.ts",
+      "import": "./dist/capabilities/index.js"
+    },
+    "./ci-impact": {
+      "types": "./dist/ci-impact.d.ts",
+      "import": "./dist/ci-impact.js"
+    }
+  },
+  "bin": {
+    "ankhorage-changeset": "./dist/cli/bin/changeset.js",
+    "ankhorage-ci-impact": "./dist/cli/bin/ci-impact.js",
+    "ankhorage-eslint": "./dist/cli/bin/eslint.js",
+    "ankhorage-knip": "./dist/cli/bin/knip.js",
+    "ankhorage-prettier": "./dist/cli/bin/prettier.js",
+    "ankhorage-apm-release": "./dist/cli/bin/apm-release.js",
+    "ankhorage-structure": "./dist/cli/bin/structure.js",
+    "ankhorage-repository": "./dist/cli/bin/repository.js"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE",
+    "examples"
+  ],
   "ankh": {
     "category": "devtools",
     "provider": "./dist/cli/index.js",
@@ -456,88 +522,23 @@
       }
     ]
   },
-  "ankhorage": {
-    "renovateSyncProtocol": 2
-  },
-  "keywords": [
-    "ankhorage",
-    "developer-tools",
-    "eslint",
-    "github-actions",
-    "knip",
-    "prettier",
-    "repository-sync",
-    "typescript",
-    "vscode"
-  ],
-  "bin": {
-    "ankhorage-changeset": "./dist/cli/bin/changeset.js",
-    "ankhorage-ci-impact": "./dist/cli/bin/ci-impact.js",
-    "ankhorage-eslint": "./dist/cli/bin/eslint.js",
-    "ankhorage-knip": "./dist/cli/bin/knip.js",
-    "ankhorage-prettier": "./dist/cli/bin/prettier.js",
-    "ankhorage-apm-release": "./dist/cli/bin/apm-release.js",
-    "ankhorage-structure": "./dist/cli/bin/structure.js",
-    "ankhorage-repository": "./dist/cli/bin/repository.js"
-  },
-  "exports": {
-    "./cli": {
-      "types": "./dist/cli/index.d.ts",
-      "import": "./dist/cli/index.js"
-    },
-    "./eslint": {
-      "types": "./dist/tools/eslint/index.d.ts",
-      "import": "./dist/tools/eslint/index.js"
-    },
-    "./knip": {
-      "types": "./dist/tools/knip/index.d.ts",
-      "import": "./dist/tools/knip/index.js"
-    },
-    "./prettier": {
-      "import": "./dist/tools/prettier/index.cjs",
-      "require": "./dist/tools/prettier/index.cjs",
-      "default": "./dist/tools/prettier/index.cjs"
-    },
-    "./apm-release": {
-      "types": "./dist/apmRelease.d.ts",
-      "import": "./dist/apmRelease.js"
-    },
-    "./types": {
-      "types": "./dist/types/public.d.ts",
-      "import": "./dist/types/public.js"
-    },
-    "./capabilities": {
-      "types": "./dist/capabilities/index.d.ts",
-      "import": "./dist/capabilities/index.js"
-    },
-    "./ci-impact": {
-      "types": "./dist/ci-impact.d.ts",
-      "import": "./dist/ci-impact.js"
-    }
-  },
-  "files": [
-    "dist",
-    "README.md",
-    "LICENSE",
-    "examples"
-  ],
   "scripts": {
     "build": "rm -rf dist tsconfig.tsbuildinfo && tsc && mkdir -p dist/tools/prettier dist/tools/workflows/files dist/tools/vscode dist/tools/skills && cp src/tools/prettier/index.cjs dist/tools/prettier/index.cjs && cp -R src/tools/workflows/files/. dist/tools/workflows/files/ && cp -R src/tools/vscode/files dist/tools/vscode/files && cp -R src/tools/skills/assets dist/tools/skills/assets",
-    "typecheck": "bun run check-types",
+    "changeset": "bun src/cli/bin/changeset.ts",
+    "changeset:status": "bun src/cli/bin/changeset.ts status --since=origin/main",
+    "check-types": "bun x tsc --noEmit -p tsconfig.test.json",
+    "docs": "paradox && bun run docs:check",
+    "docs:check": "bun scripts/check-docs.ts",
     "doctor": "ankhorage-doctor validate .",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
     "knip:check": "knip",
     "lint": "eslint .",
     "lint:fix": "eslint . --fix --max-warnings=0",
-    "format": "prettier --write .",
-    "format:check": "prettier --check .",
-    "docs": "paradox && bun run docs:check",
-    "docs:check": "bun scripts/check-docs.ts",
     "test": "bun test",
-    "changeset": "bun src/cli/bin/changeset.ts",
-    "changeset:status": "bun src/cli/bin/changeset.ts status --since=origin/main",
-    "version-packages": "bun src/cli/bin/changeset.ts version",
-    "check-types": "bun x tsc --noEmit -p tsconfig.test.json",
-    "test:standalone": "bun test src/tools/agents/index.test.ts src/features/managed-files/managedFiles.test.ts"
+    "test:standalone": "bun test src/tools/agents/index.test.ts src/features/managed-files/managedFiles.test.ts",
+    "typecheck": "bun run check-types",
+    "version-packages": "bun src/cli/bin/changeset.ts version"
   },
   "dependencies": {
     "@ankhorage/apm": "^0.8.15",
@@ -557,13 +558,15 @@
     "eslint": "^10.17.0",
     "eslint-config-prettier": "^10.2.0",
     "eslint-plugin-import": "^2.32.0",
+    "eslint-plugin-jsonc": "^3.4.2",
+    "eslint-plugin-perfectionist": "^5.14.0",
     "eslint-plugin-prettier": "^5.5.7",
     "eslint-plugin-react": "^7.37.5",
     "eslint-plugin-react-hooks": "^7.1.1",
     "eslint-plugin-react-native": "^5.0.0",
     "eslint-plugin-security": "^4.2.1",
-    "eslint-plugin-simple-import-sort": "^14.0.0",
     "eslint-plugin-unused-imports": "^4.4.1",
+    "jsonc-eslint-parser": "^3.3.2",
     "knip": "^6.55.0",
     "prettier": "^3.10.2",
     "prompts": "^2.4.2",
@@ -580,6 +583,5 @@
     "@types/node": "^26.6.12",
     "@types/prompts": "^2.4.9",
     "sharp": "^0.35.6"
-  },
-  "packageManager": "bun@1.4.5"
+  }
 }

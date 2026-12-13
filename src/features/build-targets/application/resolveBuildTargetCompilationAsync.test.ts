@@ -14,23 +14,23 @@ afterEach(async () => {
 });
 
 const nativeTarget = {
-  language: 'typescript',
-  framework: 'react-native',
-  platforms: ['ios', 'android', 'web'],
-  entry: '.',
-  outDir: 'dist',
-  sources: { entries: ['src/index.ts'] },
   builder: { script: 'build' },
+  entry: '.',
+  framework: 'react-native',
+  language: 'typescript',
+  outDir: 'dist',
+  platforms: ['ios', 'android', 'web'],
+  sources: { entries: ['src/index.ts'] },
 };
 
 const webTarget = {
-  language: 'typescript',
-  framework: 'react',
-  platforms: ['web'],
-  entry: './web',
-  outDir: 'web-dist',
-  sources: { entries: ['src/web.ts'] },
   builder: { script: 'build:web-components' },
+  entry: './web',
+  framework: 'react',
+  language: 'typescript',
+  outDir: 'web-dist',
+  platforms: ['web'],
+  sources: { entries: ['src/web.ts'] },
 };
 
 test('keeps emit configs unchanged when compilation is omitted or emit', async () => {
@@ -183,12 +183,12 @@ async function createTargetAsync(targets: Record<string, unknown>): Promise<stri
   await writeFile(
     join(target, 'src/metadata/repository.json'),
     JSON.stringify({
-      schemaVersion: 1,
-      kind: 'library',
-      title: 'Fixture',
-      summary: 'Fixture metadata.',
-      purpose: 'Verify target synchronization.',
       build: { targets },
+      kind: 'library',
+      purpose: 'Verify target synchronization.',
+      schemaVersion: 1,
+      summary: 'Fixture metadata.',
+      title: 'Fixture',
     }),
   );
   return target;

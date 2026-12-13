@@ -7,6 +7,7 @@ import {
   inspectManagedFiles,
   syncManagedFiles,
 } from '../../features/managed-files/managedFiles.js';
+
 import { gitignoreManagedFiles } from './index.js';
 
 const temporaryDirectories: string[] = [];
@@ -29,16 +30,16 @@ test('removes documentation directory ignore rules while preserving repository-o
     { relativePath: '.gitignore', state: 'outdated' },
   ]);
   expect(await syncManagedFiles(target, gitignoreManagedFiles, { dryRun: true })).toEqual([
-    { relativePath: '.gitignore', action: 'would-update' },
+    { action: 'would-update', relativePath: '.gitignore' },
   ]);
   expect(await syncManagedFiles(target, gitignoreManagedFiles, { dryRun: false })).toEqual([
-    { relativePath: '.gitignore', action: 'updated' },
+    { action: 'updated', relativePath: '.gitignore' },
   ]);
   expect(await readFile(gitignorePath, 'utf8')).toBe(
     ['node_modules/', '/paradox', '!docs/keep.md', 'custom/', ''].join('\n'),
   );
   expect(await syncManagedFiles(target, gitignoreManagedFiles, { dryRun: false })).toEqual([
-    { relativePath: '.gitignore', action: 'unchanged' },
+    { action: 'unchanged', relativePath: '.gitignore' },
   ]);
 });
 
@@ -49,11 +50,11 @@ test('creates the minimal gitignore without mutating a dry run', async () => {
     { relativePath: '.gitignore', state: 'missing' },
   ]);
   expect(await syncManagedFiles(target, gitignoreManagedFiles, { dryRun: true })).toEqual([
-    { relativePath: '.gitignore', action: 'would-create' },
+    { action: 'would-create', relativePath: '.gitignore' },
   ]);
   expect(await Bun.file(join(target, '.gitignore')).exists()).toBe(false);
   expect(await syncManagedFiles(target, gitignoreManagedFiles, { dryRun: false })).toEqual([
-    { relativePath: '.gitignore', action: 'created' },
+    { action: 'created', relativePath: '.gitignore' },
   ]);
   expect(await readFile(join(target, '.gitignore'), 'utf8')).toBe('node_modules\ndist\n');
 });

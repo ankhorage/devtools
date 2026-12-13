@@ -23,8 +23,8 @@ export async function runStructureGenerationCommandAsync(
 
 interface StructureGenerationCommandContext {
   readonly cwd: string;
-  readonly writeStdout: (text: string) => void;
   readonly writeStderr: (text: string) => void;
+  readonly writeStdout: (text: string) => void;
 }
 
 /*** Resolve the optional target directory and reject unsupported flags/extra operands. */

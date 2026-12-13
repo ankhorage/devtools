@@ -63,12 +63,12 @@ test.each([
     assetName: 'plugin.zip',
     assetPath: 'dist/plugin.zip',
     buildCommand: ['node', '-e', 'process.exit(0)'],
+    [field]: value,
     kind: 'github-artifact',
     requiredChecks: ['validate'],
     requiredWorkflow: '.github/workflows/ci.yml',
     verifyCommand: ['node', '-e', 'process.exit(0)'],
     versionCommand: ['node', '-e', 'console.log("1.0.0")'],
-    [field]: value,
   });
 
   expect(readGitHubArtifactReleaseDescriptorAsync(directory)).rejects.toThrow();

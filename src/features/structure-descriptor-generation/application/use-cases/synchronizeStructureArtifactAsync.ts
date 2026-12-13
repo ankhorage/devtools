@@ -25,7 +25,7 @@ export async function synchronizeStructureArtifactAsync(
     applicable: true,
     changed: operation === 'build' && !matches,
     current: matches,
-    outputPath: packageConfig.config.output,
     fingerprint: artifact.fingerprint,
+    outputPath: packageConfig.config.output,
   };
 }

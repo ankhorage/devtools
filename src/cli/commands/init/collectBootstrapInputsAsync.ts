@@ -1,10 +1,12 @@
 import { basename } from 'node:path';
 
-import { planStarterInfrastructure } from '@ankhorage/infra';
 import prompts from 'prompts';
+
+import { planStarterInfrastructure } from '@ankhorage/infra';
 
 import { repositoryMetadataKinds } from '../../../constants/repositoryMetadataKinds.js';
 import { planApplicationInfrastructure } from '../../../features/repository-bootstrap/materializeApplicationStarterAsync.js';
+
 import {
   askAsync,
   askMissingTextAsync,
@@ -142,8 +144,8 @@ async function collectApplicationStarterAsync(values: BootstrapValues): Promise<
   if (selection === undefined) return framework;
   const configuration = await askAsync(
     {
-      type: 'text',
       message: `Configuration JSON for ${selection.id}`,
+      type: 'text',
       validate: (answer: string) =>
         answer.trim() !== '' || 'Infrastructure configuration is required.',
     },
@@ -157,7 +159,7 @@ async function collectApplicationStarterAsync(values: BootstrapValues): Promise<
 
 /*** Select an explicit infrastructure capability and provider from the released planner catalog. */
 async function selectInfrastructureProviderAsync(): Promise<
-  { readonly capability: string; readonly id: string; readonly packageName: string } | undefined
+  undefined | { readonly capability: string; readonly id: string; readonly packageName: string }
 > {
   const plan = planStarterInfrastructure();
   const capability = await selectOptionAsync(
@@ -223,8 +225,8 @@ async function collectReleasePlanAsync(values: BootstrapValues): Promise<Bootstr
   const mode = await selectOptionAsync('Repository initialization', repositoryModes, 'local');
   return {
     ...visible,
-    'reconcile-github': mode === 'adopt' || mode === 'publish',
     'publish-initial-git': mode === 'publish',
+    'reconcile-github': mode === 'adopt' || mode === 'publish',
   };
 }
 
@@ -267,7 +269,7 @@ async function confirmBootstrapPlanAsync(values: BootstrapValues): Promise<void>
     `\nPlan\n  package: ${values.name}\n  repository: ${values.repository}\n  project type: ${resolveBootstrapProjectType(values)}\n  repository kind: ${values.kind}\n  application target: ${values['application-target'] ?? 'n/a'}\n  UI framework: ${values['ui-framework'] ?? 'n/a'}\n  infrastructure: ${values['infrastructure-config'] === undefined ? 'none' : 'configured'}\n  license: ${values.license}\n  npm: ${values['release-profile']}\n  GitHub: ${values['github-visibility']}\n  initialize: ${values['publish-initial-git'] === true ? 'publish' : values['reconcile-github'] === true ? 'adopt/create' : 'local only'}\n\n`,
   );
   const confirmed = await prompts(
-    { type: 'confirm', name: 'value', message: 'Create this project?', initial: false },
+    { initial: false, message: 'Create this project?', name: 'value', type: 'confirm' },
     { onCancel: cancelBootstrap },
   );
   if (confirmed.value !== true) throw new Error('Bootstrap cancelled.');

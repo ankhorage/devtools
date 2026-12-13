@@ -29,8 +29,8 @@ function selectExpoToolchain(manifest: {
     writeFileSync(join(directory, 'package.json'), JSON.stringify(manifest));
     const result = Bun.spawnSync(['node', '-e', code], {
       cwd: directory,
-      stdout: 'pipe',
       stderr: 'pipe',
+      stdout: 'pipe',
     });
     return {
       code: result.exitCode,
@@ -67,8 +67,8 @@ function selectReactNativeVerificationDependencies(version: string): {
     );
     const result = Bun.spawnSync(['node', '-e', code], {
       cwd: directory,
-      stdout: 'pipe',
       stderr: 'pipe',
+      stdout: 'pipe',
     });
     return {
       code: result.exitCode,
@@ -107,8 +107,8 @@ function selectOptionalPlatformPeerDependencies(manifest: {
     const result = Bun.spawnSync(['node', '-e', code], {
       cwd: directory,
       env: { ...process.env, PACKAGE_NAME: '@example/packed' },
-      stdout: 'pipe',
       stderr: 'pipe',
+      stdout: 'pipe',
     });
     return {
       code: result.exitCode,

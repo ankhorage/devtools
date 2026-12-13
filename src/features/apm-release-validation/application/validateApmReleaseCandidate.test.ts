@@ -1,8 +1,9 @@
 import { createHash } from 'node:crypto';
 
+import { expect, test } from 'bun:test';
+
 import { resolveMigrationPath } from '@ankhorage/apm';
 import type { ApmUpdateDescriptor } from '@ankhorage/apm/types';
-import { expect, test } from 'bun:test';
 
 import { validateApmReleaseCandidate } from '../../../apmRelease.js';
 import { candidate, descriptor, projectionDescriptor } from '../apmRelease.fixtures.test.js';
@@ -10,19 +11,19 @@ import { candidate, descriptor, projectionDescriptor } from '../apmRelease.fixtu
 test('missing metadata is inapplicable, not an assertion of migration safety', () => {
   expect(
     validateApmReleaseCandidate({
-      packageJson: {},
       descriptor: undefined,
       descriptorSource: '',
       integrity: 'sha512-fixture',
+      packageJson: {},
     }),
-  ).toMatchObject({ applicable: false, valid: true, blockers: [] });
+  ).toMatchObject({ applicable: false, blockers: [], valid: true });
 });
 
 test('accepts explicit no-migration history without executable code', () => {
   expect(validateApmReleaseCandidate(candidate(descriptor()))).toMatchObject({
     applicable: true,
-    valid: true,
     blockers: [],
+    valid: true,
   });
 });
 
@@ -31,7 +32,7 @@ test('canonical APM resolves supported skipped versions and blocks unsupported o
   for (const sourceVersion of ['1.0.0', '1.2.0', '1.8.0']) {
     expect(
       resolveMigrationPath({ descriptor: current, sourceVersion, targetVersion: '2.0.0' }),
-    ).toMatchObject({ supported: true, noMigrationRequired: true });
+    ).toMatchObject({ noMigrationRequired: true, supported: true });
   }
   expect(
     resolveMigrationPath({ descriptor: current, sourceVersion: '0.5.0', targetVersion: '2.0.0' })
@@ -63,10 +64,10 @@ test('rejects missing handlers and changed descriptor digest without unsafe coer
     undefined,
     {},
     {
-      protocolVersion: 1,
       descriptorDigest: valueDigest(value.descriptorSource),
       migrations: [],
       projections: [],
+      protocolVersion: 1,
     },
   ]) {
     expect(validateApmReleaseCandidate({ ...value, extension }).valid).toBe(false);
@@ -98,17 +99,17 @@ test('validates required migration handlers and refuses changed historical check
   const source = migrationDescriptor();
   const value = candidate(source);
   const extension = {
-    protocolVersion: 1,
     descriptorDigest: valueDigest(value.descriptorSource),
     migrations: [
       {
         id: 'fixture-migration',
-        planAsync: () => Promise.resolve({}),
         executeAsync: () => Promise.resolve({}),
+        planAsync: () => Promise.resolve({}),
         verifyAsync: () => Promise.resolve({}),
       },
     ],
     projections: [],
+    protocolVersion: 1,
   };
   expect(validateApmReleaseCandidate({ ...value, extension }).valid).toBe(true);
   const previous = {
@@ -140,7 +141,7 @@ test('canonical validation rejects duplicate migrations and unresolved prerequis
     ...source,
     migrations: source.migrations.map((migration) => ({
       ...migration,
-      prerequisites: [{ owner: 'missing-owner', migrationId: 'missing' }],
+      prerequisites: [{ migrationId: 'missing', owner: 'missing-owner' }],
     })),
   };
   expect(
@@ -154,25 +155,25 @@ test('canonical validation rejects duplicate migrations and unresolved prerequis
 function migrationDescriptor(): ApmUpdateDescriptor {
   return {
     ...descriptor(),
+    extension: { export: './apm' },
     history: {
       ...descriptor().history,
-      supported: [{ sourceRange: '>=1.0.0 <2.0.0', mode: 'automatic' }],
+      supported: [{ mode: 'automatic', sourceRange: '>=1.0.0 <2.0.0' }],
     },
     migrations: [
       {
-        id: 'fixture-migration',
+        affectedScopes: [{ kind: 'file', path: 'fixture.json' }],
         checksum: 'candidate-checksum',
         from: { packageRange: '>=1.0.0 <2.0.0' },
-        to: { packageVersion: '2.0.0' },
-        phase: 'post-install',
+        id: 'fixture-migration',
         implementation: { artifact: 'target' },
+        phase: 'post-install',
         prerequisites: [],
-        affectedScopes: [{ kind: 'file', path: 'fixture.json' }],
-        sideEffects: ['project-files'],
-        verification: [{ kind: 'extension', description: 'Verify fixture state.' }],
         recovery: { idempotent: true, restartable: true, reversible: false },
+        sideEffects: ['project-files'],
+        to: { packageVersion: '2.0.0' },
+        verification: [{ description: 'Verify fixture state.', kind: 'extension' }],
       },
     ],
-    extension: { export: './apm' },
   };
 }

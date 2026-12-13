@@ -40,14 +40,14 @@ const REQUIRED_PRETTIER_IGNORE_ENTRIES = [
 /*** Defines the Prettier files and ignore policy managed for consuming repositories. */
 export const prettierManagedFiles = [
   {
+    mode: 'create-only',
     relativePath: 'prettier.local.config.js',
     render: renderInitialLocalConfig,
-    mode: 'create-only',
   },
   {
+    canReplace: isSharedOnlyConfig,
     relativePath: '.prettierrc.js',
     render: renderPrettierConfig,
-    canReplace: isSharedOnlyConfig,
   },
   {
     relativePath: '.prettierignore',
@@ -113,7 +113,7 @@ function isRecord(value: unknown): value is Record<string, unknown> {
 
 /*** Identifies Prettier wrappers that contain no repository-owned configuration. */
 function isSharedOnlyConfig(value: string): boolean {
-  return [ESM_CONFIG, COMMONJS_CONFIG, LEGACY_ESM_CONFIG, LEGACY_COMMONJS_CONFIG].includes(value);
+  return [COMMONJS_CONFIG, ESM_CONFIG, LEGACY_COMMONJS_CONFIG, LEGACY_ESM_CONFIG].includes(value);
 }
 
 /*** Narrows an unknown error to a Node error carrying an error code. */

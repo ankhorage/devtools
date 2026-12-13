@@ -125,8 +125,8 @@ test('publishes only the explicit validated bootstrap allowlist', async () => {
       visibility: 'public',
     },
     {
-      reconcileGitHubRepositoryAsync: reconcileInitialRepositoryAsync,
       publishInitialGitRepositoryAsync: createPublisher((input) => (request = input)),
+      reconcileGitHubRepositoryAsync: reconcileInitialRepositoryAsync,
     },
   );
 

@@ -7,6 +7,7 @@ import {
   inspectManagedFiles,
   syncManagedFiles,
 } from '../../features/managed-files/managedFiles.js';
+
 import { prettierManagedFiles } from './managed.js';
 
 const temporaryDirectories: string[] = [];

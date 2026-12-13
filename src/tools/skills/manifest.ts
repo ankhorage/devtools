@@ -13,8 +13,8 @@ interface ManagedSkillManifestEntry {
 
 export interface ManagedSkillsManifest {
   readonly schemaVersion: 1;
-  readonly sourceDevtoolsVersion: string;
   readonly skills: Readonly<Record<string, ManagedSkillManifestEntry>>;
+  readonly sourceDevtoolsVersion: string;
 }
 
 export function createManifestContents(
@@ -37,8 +37,8 @@ export function createManifestContents(
 
   const manifest: ManagedSkillsManifest = {
     schemaVersion: MANIFEST_SCHEMA_VERSION,
-    sourceDevtoolsVersion: devtoolsVersion,
     skills,
+    sourceDevtoolsVersion: devtoolsVersion,
   };
   return `${JSON.stringify(manifest, null, 2)}\n`;
 }
@@ -106,8 +106,8 @@ function parseManagedSkillsManifest(value: unknown): ManagedSkillsManifest {
 
   return {
     schemaVersion: MANIFEST_SCHEMA_VERSION,
-    sourceDevtoolsVersion: value.sourceDevtoolsVersion,
     skills: Object.fromEntries(skillEntries),
+    sourceDevtoolsVersion: value.sourceDevtoolsVersion,
   };
 }
 

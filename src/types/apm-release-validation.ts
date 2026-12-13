@@ -2,10 +2,10 @@ import type { ApmUpdateDescriptor } from '@ankhorage/apm/types';
 
 /*** Packed bytes and loaded owner evidence supplied to the canonical APM validators. */
 export interface ApmPackedReleaseCandidate {
-  readonly packageJson: Readonly<Record<string, unknown>>;
   readonly descriptor: unknown;
   readonly descriptorSource: string;
   readonly integrity: string;
+  readonly packageJson: Readonly<Record<string, unknown>>;
   readonly extension?: unknown;
 }
 
@@ -21,18 +21,18 @@ export interface ApmReleaseValidationOptions {
 /*** Evidence for one exact packed release; inapplicable never means migration-safe. */
 export interface ApmReleaseValidationResult {
   readonly applicable: boolean;
+  readonly blockers: readonly string[];
   readonly valid: boolean;
+  readonly artifactPath?: string;
+  readonly integrity?: string;
   readonly packageName?: string;
   readonly packageVersion?: string;
-  readonly integrity?: string;
-  readonly artifactPath?: string;
-  readonly blockers: readonly string[];
 }
 
 /*** Filesystem capabilities required by descriptor synchronization, independent of transport. */
 export interface ApmReleaseDescriptorPort {
-  readonly readPackageAsync: () => Promise<Readonly<Record<string, unknown>>>;
   readonly readDescriptorAsync: (subpath: string) => Promise<Readonly<Record<string, unknown>>>;
+  readonly readPackageAsync: () => Promise<Readonly<Record<string, unknown>>>;
   readonly writeDescriptorAsync: (
     subpath: string,
     descriptor: Readonly<Record<string, unknown>>,

@@ -19,11 +19,11 @@ import { EXAMPLES_ESLINT_OWNERSHIP_MARKER } from '../../constants/eslint.js';
 
 export interface DevtoolsKnipWorkspaceConfigOptions {
   readonly entry?: string[];
-  readonly project?: string[];
   readonly ignore?: string[];
   readonly ignoreBinaries?: string[];
-  readonly ignoreDependencies?: (string | RegExp)[];
+  readonly ignoreDependencies?: (RegExp | string)[];
   readonly ignoreFiles?: string[];
+  readonly project?: string[];
 }
 
 export interface DevtoolsKnipConfigOptions extends DevtoolsKnipWorkspaceConfigOptions {
@@ -95,7 +95,7 @@ function getManagedToolEntrypoints(): string[] {
 function hasKnipEslintPluginEnabler(): boolean {
   if (!existsSync('package.json')) return false;
   const packageJson = JSON.parse(readFileSync('package.json', 'utf8')) as Record<
-    'dependencies' | 'devDependencies' | 'peerDependencies' | 'optionalDependencies',
+    'dependencies' | 'devDependencies' | 'optionalDependencies' | 'peerDependencies',
     Record<string, unknown> | undefined
   >;
   return [

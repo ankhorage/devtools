@@ -5,6 +5,7 @@ import { afterEach, expect, test } from 'bun:test';
 import { ESLint } from 'eslint';
 
 import { syncManagedFiles } from '../../features/managed-files/managedFiles.js';
+
 import { eslintManagedFiles } from './managed.js';
 
 const targets: string[] = [];
@@ -12,7 +13,7 @@ const INVALID_EXAMPLE = 'export const value: any = 1;\nPromise.resolve(1);\n';
 
 afterEach(async () => {
   await Promise.all(
-    targets.splice(0).map((target) => rm(target, { recursive: true, force: true })),
+    targets.splice(0).map((target) => rm(target, { force: true, recursive: true })),
   );
 });
 
@@ -114,10 +115,10 @@ test('requires explicit override adoption and preserves local rules across subse
   const config: unknown = await eslint.calculateConfigForFile('examples/basic-usage/main.tsx');
   expect(config).toMatchObject({
     rules: {
-      'react-native/no-inline-styles': [0],
-      'max-lines-per-function': [2, { max: 600 }],
-      'max-lines': [2, { max: 728 }],
       complexity: [2, { max: 31 }],
+      'max-lines': [2, { max: 728 }],
+      'max-lines-per-function': [2, { max: 600 }],
+      'react-native/no-inline-styles': [0],
     },
   });
 });

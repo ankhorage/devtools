@@ -18,35 +18,35 @@ export async function probePackedApmExtensionAsync(
   if (input.options.allowOwnerCode !== true) {
     return {
       applicable: true,
-      valid: false,
-      integrity: input.candidate.integrity,
       blockers: [
         'release.owner-code-consent: Executable owner validation requires --allow-owner-code.',
       ],
+      integrity: input.candidate.integrity,
+      valid: false,
     };
   }
   const { probePath, resultPath } = await prepareProbeAsync(input);
   try {
     await execFileAsync(process.execPath, [probePath], {
       cwd: input.packageRoot,
-      timeout: 30_000,
-      maxBuffer: 1024 * 1024,
       env: {
+        HOME: input.packageRoot,
         PATH: process.env.PATH,
         SYSTEMROOT: process.env.SYSTEMROOT,
-        HOME: input.packageRoot,
         TMPDIR: input.packageRoot,
       },
+      maxBuffer: 1024 * 1024,
+      timeout: 30_000,
     });
     return await readProbeResultAsync(input.candidate, resultPath);
   } catch {
     return {
       applicable: true,
-      valid: false,
-      integrity: input.candidate.integrity,
       blockers: [
         'release.extension-load: Packed public export failed to load or validate in the owner probe.',
       ],
+      integrity: input.candidate.integrity,
+      valid: false,
     };
   }
 }
@@ -96,19 +96,19 @@ async function readProbeResultAsync(
   }
   return {
     applicable: true,
-    valid: result.valid,
+    blockers: result.blockers,
     integrity: candidate.integrity,
     packageName: String(candidate.packageJson.name),
     packageVersion: String(candidate.packageJson.version),
-    blockers: result.blockers,
+    valid: result.valid,
   };
 }
 
 interface ProbeInput {
   readonly candidate: ApmPackedReleaseCandidate;
-  readonly packageRoot: string;
   readonly dependencyRoot: string;
-  readonly subpath: string;
   readonly options: ApmReleaseValidationOptions;
+  readonly packageRoot: string;
+  readonly subpath: string;
 }
 const execFileAsync = promisify(execFile);

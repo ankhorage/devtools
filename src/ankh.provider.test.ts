@@ -52,8 +52,8 @@ function testCanonicalCommandSurface(): void {
   );
   expect(provider.commands).toEqual(
     commands.map((command) => ({
-      path: [...command.path],
       capability: command.capability,
+      path: [...command.path],
       summary: command.summary,
     })),
   );

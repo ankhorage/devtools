@@ -2,8 +2,9 @@ import { mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 
-import { REPOSITORY_RULE_METADATA } from '@ankhorage/rules-repository';
 import { afterEach, describe, expect, test } from 'bun:test';
+
+import { REPOSITORY_RULE_METADATA } from '@ankhorage/rules-repository';
 
 import { synchronizeRenovateOwnerAsync } from './synchronizeRenovateOwnerAsync.js';
 
@@ -32,11 +33,11 @@ describe('Devtools Renovate owner synchronization', () => {
     const first = await readManagedContents(target);
 
     expect(JSON.parse(first.packageJson)).toMatchObject({
-      packageManager: REPOSITORY_RULE_METADATA.runtime.bun.packageManager,
       devDependencies: {
         '@types/bun': REPOSITORY_RULE_METADATA.runtime.bun.typesRange,
         typescript: '^5.9.3',
       },
+      packageManager: REPOSITORY_RULE_METADATA.runtime.bun.packageManager,
     });
     expect(first.ci).toContain(`bun-version: '${REPOSITORY_RULE_METADATA.runtime.bun.version}'`);
     expect(first.ci).toContain('node ./dist/cli/bin/apm-release.js validate . --allow-owner-code');
@@ -104,9 +105,9 @@ async function createTarget(): Promise<string> {
     join(target, 'package.json'),
     `${JSON.stringify(
       {
+        devDependencies: { '@types/bun': '^0.0.0', typescript: '^5.9.3' },
         name: '@ankhorage/devtools',
         packageManager: 'bun@0.0.0',
-        devDependencies: { '@types/bun': '^0.0.0', typescript: '^5.9.3' },
       },
       null,
       2,

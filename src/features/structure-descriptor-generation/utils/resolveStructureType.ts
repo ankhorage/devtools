@@ -1,7 +1,9 @@
-import type { StructureDescriptor, StructureLiteralValue } from '@ankhorage/contracts/structure';
 import ts from 'typescript';
 
+import type { StructureDescriptor, StructureLiteralValue } from '@ankhorage/contracts/structure';
+
 import type { StructureCompilerContext } from '../../../types/structure-generation.js';
+
 import {
   resolveSemanticStructureWrapper,
   resolveSemanticStructureWrapperNode,
@@ -82,7 +84,7 @@ function resolveTypeBody(type: ts.Type, context: StructureCompilerContext): Stru
 }
 
 /*** Resolve JSON-safe scalar primitives. */
-function resolvePrimitive(type: ts.Type, checker: ts.TypeChecker): StructureDescriptor | null {
+function resolvePrimitive(type: ts.Type, checker: ts.TypeChecker): null | StructureDescriptor {
   if ((type.flags & ts.TypeFlags.String) !== 0) return { kind: 'scalar', type: 'string' };
   if (isOpenStringIntersection(type, checker)) return { kind: 'scalar', type: 'string' };
   if ((type.flags & ts.TypeFlags.Number) !== 0) return { kind: 'scalar', type: 'number' };
@@ -161,7 +163,7 @@ function isDefinedLiteral(
 }
 
 /*** Resolve a homogeneous Array/ReadonlyArray element type while rejecting tuples. */
-function resolveArrayItem(type: ts.Type, checker: ts.TypeChecker): ts.Type | null {
+function resolveArrayItem(type: ts.Type, checker: ts.TypeChecker): null | ts.Type {
   if (checker.isTupleType(type)) {
     throw new Error('Tuple types are not supported by structural descriptor generation.');
   }
@@ -240,7 +242,7 @@ function hasDeclaredTypeNode(
 function resolveUnionDiscriminator(
   variants: readonly ts.Type[],
   checker: ts.TypeChecker,
-): string | null {
+): null | string {
   const [first] = variants;
   const candidates = first
     .getProperties()
@@ -261,7 +263,7 @@ function resolveDiscriminatorValue(
   type: ts.Type,
   name: string,
   checker: ts.TypeChecker,
-): string | number | null {
+): null | number | string {
   const property = type.getProperty(name);
   if (!property) return null;
   const declaration = property.valueDeclaration ?? property.declarations?.at(0);
@@ -273,7 +275,7 @@ function resolveDiscriminatorValue(
 }
 
 /*** Return the meaningful alias/interface symbol for reference identity. */
-function resolveNamedSymbol(type: ts.Type): ts.Symbol | null {
+function resolveNamedSymbol(type: ts.Type): null | ts.Symbol {
   const symbol = type.aliasSymbol ?? type.getSymbol();
   if (!symbol) return null;
 

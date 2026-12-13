@@ -6,22 +6,22 @@ type DevtoolsManagedScope =
 type DevtoolsManagedOperation = 'status' | 'sync';
 
 interface DevtoolsCommandBase {
-  readonly path: readonly [string, ...string[]];
   readonly capability: Capability['id'];
+  readonly path: readonly [string, ...string[]];
   readonly summary: string;
 }
 
 export interface DevtoolsExternalCommandDefinition extends DevtoolsCommandBase {
-  readonly kind: 'external';
-  readonly toolName: DevtoolsToolName;
-  readonly packageName: '@changesets/cli' | 'eslint' | 'knip' | 'prettier';
   readonly binName: 'changeset' | 'eslint' | 'knip' | 'prettier';
+  readonly kind: 'external';
+  readonly packageName: '@changesets/cli' | 'eslint' | 'knip' | 'prettier';
+  readonly toolName: DevtoolsToolName;
 }
 
 export interface DevtoolsRepositoryCommandDefinition extends DevtoolsCommandBase {
   readonly kind: 'repository';
-  readonly scope: DevtoolsManagedScope;
   readonly operation: DevtoolsManagedOperation;
+  readonly scope: DevtoolsManagedScope;
 }
 
 interface DevtoolsApmReleaseCommandDefinition extends DevtoolsCommandBase {
@@ -40,54 +40,54 @@ interface DevtoolsMetadataCommandDefinition extends DevtoolsCommandBase {
 }
 
 export type DevtoolsCommandDefinition =
-  | DevtoolsExternalCommandDefinition
-  | DevtoolsRepositoryCommandDefinition
   | DevtoolsApmReleaseCommandDefinition
-  | DevtoolsStructureCommandDefinition
+  | (DevtoolsCommandBase & { readonly kind: 'init' })
+  | DevtoolsExternalCommandDefinition
   | DevtoolsMetadataCommandDefinition
-  | (DevtoolsCommandBase & { readonly kind: 'init' });
+  | DevtoolsRepositoryCommandDefinition
+  | DevtoolsStructureCommandDefinition;
 
 const DEVTOOLS_COMMANDS = [
   {
+    capability: 'devtools.apm.sync',
     kind: 'apm-release',
     operation: 'sync',
     path: ['apm', 'sync'],
-    capability: 'devtools.apm.sync',
     summary: 'Bind owner metadata to the Changesets release version.',
   },
   {
+    capability: 'devtools.apm.validate',
     kind: 'apm-release',
     operation: 'validate',
     path: ['apm', 'validate'],
-    capability: 'devtools.apm.validate',
     summary: 'Validate the exact packed APM release artifact.',
   },
   {
+    capability: 'devtools.structure.build',
     kind: 'structure',
     operation: 'build',
     path: ['structure', 'build'],
-    capability: 'devtools.structure.build',
     summary: 'Generate deterministic structural descriptor evidence.',
   },
   {
+    capability: 'devtools.structure.check',
     kind: 'structure',
     operation: 'check',
     path: ['structure', 'check'],
-    capability: 'devtools.structure.check',
     summary: 'Verify structural descriptor evidence is current.',
   },
   {
+    capability: 'devtools.metadata.init',
     kind: 'metadata',
     operation: 'init',
     path: ['metadata', 'init'],
-    capability: 'devtools.metadata.init',
     summary: 'Create only missing repository metadata templates.',
   },
   {
+    capability: 'devtools.metadata.status',
     kind: 'metadata',
     operation: 'status',
     path: ['metadata', 'status'],
-    capability: 'devtools.metadata.status',
     summary: 'Report advisory authored repository metadata status.',
   },
   externalCommand(
@@ -107,9 +107,9 @@ const DEVTOOLS_COMMANDS = [
   ),
   externalCommand('knip', 'devtools.knip', 'Run the shared Knip toolchain.', 'knip', 'knip'),
   {
+    capability: 'devtools.init',
     kind: 'init',
     path: ['init'],
-    capability: 'devtools.init',
     summary: 'Initialize a standalone public TypeScript package.',
   },
   repositoryCommand(
@@ -276,13 +276,13 @@ function externalCommand(
   binName: DevtoolsExternalCommandDefinition['binName'],
 ): DevtoolsExternalCommandDefinition {
   return {
-    kind: 'external',
-    toolName,
-    path: [toolName],
-    capability,
-    summary,
-    packageName,
     binName,
+    capability,
+    kind: 'external',
+    packageName,
+    path: [toolName],
+    summary,
+    toolName,
   };
 }
 
@@ -293,5 +293,5 @@ function repositoryCommand(
   scope: DevtoolsManagedScope,
   operation: DevtoolsManagedOperation,
 ): DevtoolsRepositoryCommandDefinition {
-  return { kind: 'repository', path, capability, summary, scope, operation };
+  return { capability, kind: 'repository', operation, path, scope, summary };
 }

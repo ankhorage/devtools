@@ -4,6 +4,7 @@ import { join } from 'node:path';
 import { afterEach, expect, test } from 'bun:test';
 
 import { syncPackageManifest } from '../tools/package/index.js';
+
 import { findDevtoolsCommandByPath } from './commands.js';
 import { runRepositoryCommand } from './runRepositoryCommand.js';
 
@@ -44,7 +45,7 @@ function createContext(target: string) {
   return {
     cwd: target,
     syncDependencies: () =>
-      Promise.resolve({ relativePath: 'bun.lock', action: 'unchanged' as const }),
+      Promise.resolve({ action: 'unchanged' as const, relativePath: 'bun.lock' }),
     writeStderr: () => undefined,
     writeStdout: () => undefined,
   };

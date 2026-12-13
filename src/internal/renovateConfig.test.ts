@@ -26,8 +26,8 @@ describe('Renovate configuration', () => {
 });
 
 interface RenovateConfig {
-  customManagers?: unknown[];
   packageRules: RenovatePackageRule[];
+  customManagers?: unknown[];
 }
 
 interface RenovatePackageRule {

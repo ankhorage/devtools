@@ -28,50 +28,50 @@ export function resolveCiValidationReuse(
   }
 }
 
-type Check = 'build' | 'unit' | 'e2e' | 'smoke' | 'typecheck';
+type Check = 'build' | 'e2e' | 'smoke' | 'typecheck' | 'unit';
 interface ValidationReuse {
   readonly checks: readonly Check[];
   readonly reason: string;
 }
 type Environment = Readonly<Record<string, string | undefined>>;
 interface PullRequest {
-  readonly number: number;
+  readonly base: { readonly sha: string };
   readonly head: {
-    readonly sha: string;
     readonly ref: string;
     readonly repo: { readonly full_name: string };
+    readonly sha: string;
   };
-  readonly base: { readonly sha: string };
+  readonly number: number;
 }
 interface WorkflowRun {
-  readonly id: number;
-  readonly run_number: number;
-  readonly run_attempt: number;
+  readonly conclusion: null | string;
+  readonly head_repository: null | { readonly full_name: string };
   readonly head_sha: string;
-  readonly status: string;
-  readonly conclusion: string | null;
-  readonly head_repository: { readonly full_name: string } | null;
+  readonly id: number;
   readonly pull_requests: readonly { readonly number: number }[];
+  readonly run_attempt: number;
+  readonly run_number: number;
+  readonly status: string;
 }
 interface WorkflowStep {
+  readonly conclusion: null | string;
   readonly name: string;
   readonly status: string;
-  readonly conclusion: string | null;
 }
 interface WorkflowJob {
+  readonly conclusion: null | string;
   readonly name: string;
   readonly status: string;
-  readonly conclusion: string | null;
   readonly steps: readonly WorkflowStep[];
 }
 
 const SHA = /^[a-f0-9]{40}$/u;
 const STEP_NAMES = {
   build: 'Run build',
-  unit: 'Run unit tests',
   e2e: 'Run E2E tests',
   smoke: 'Run Smoke tests',
   typecheck: 'Run typecheck',
+  unit: 'Run unit tests',
 } as const;
 
 /*** Bind the current checkout, previous run and actual merge tree before selecting checks. */
@@ -158,7 +158,7 @@ function findPreviousRun(
     .at(0);
   if (
     run?.status !== 'completed' ||
-    !['success', 'failure'].includes(run.conclusion ?? '') ||
+    !['failure', 'success'].includes(run.conclusion ?? '') ||
     !Number.isSafeInteger(run.id) ||
     !Number.isSafeInteger(run.run_attempt) ||
     !SHA.test(run.head_sha) ||
@@ -185,7 +185,7 @@ function readPreviousSteps(repository: string, run: WorkflowRun): readonly Workf
   if (
     jobs.length !== 1 ||
     job?.status !== 'completed' ||
-    !['success', 'failure'].includes(job.conclusion ?? '')
+    !['failure', 'success'].includes(job.conclusion ?? '')
   ) {
     throw new Error('No completed validation job');
   }
@@ -227,11 +227,11 @@ function verifyEquivalentChanges(cwd: string, tree: string): void {
       !isEquivalentCiSource(path, previous, current, (source) =>
         execFileSync('node', [formatter, '--stdin-filepath', path], {
           cwd,
-          input: source,
           encoding: 'utf8',
-          timeout: 15_000,
+          input: source,
           maxBuffer: 8 * 1024 * 1024,
           stdio: ['pipe', 'pipe', 'ignore'],
+          timeout: 15_000,
         }),
       )
     ) {
@@ -257,9 +257,9 @@ function selectReusableChecks(
     .filter(([, name]) => hasSuccessfulStep(steps, name))
     .map(([check]) => check);
   const manifest = JSON.parse(readFileSync(join(cwd, 'package.json'), 'utf8')) as {
+    readonly ankh?: { readonly apm?: unknown };
     readonly name?: string;
     readonly scripts?: Record<string, string>;
-    readonly ankh?: { readonly apm?: unknown };
   };
   const needsBuild =
     ['@ankhorage/devtools', '@ankhorage/doctor'].includes(manifest.name ?? '') ||
@@ -280,9 +280,9 @@ function git(cwd: string, args: readonly string[]): string {
   return execFileSync('git', args, {
     cwd,
     encoding: 'utf8',
-    timeout: 15_000,
     maxBuffer: 8 * 1024 * 1024,
     stdio: ['ignore', 'pipe', 'ignore'],
+    timeout: 15_000,
   });
 }
 
@@ -291,9 +291,9 @@ function githubApi<T>(endpoint: string): T {
   return JSON.parse(
     execFileSync('gh', ['api', endpoint], {
       encoding: 'utf8',
-      timeout: 15_000,
       maxBuffer: 8 * 1024 * 1024,
       stdio: ['ignore', 'pipe', 'ignore'],
+      timeout: 15_000,
     }),
   ) as T;
 }

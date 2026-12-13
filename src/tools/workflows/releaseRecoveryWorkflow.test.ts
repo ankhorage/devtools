@@ -256,7 +256,7 @@ function expectPublishedRecoveryDetectionFailure(
   } catch (error) {
     if (!(error instanceof Error)) throw error;
 
-    const commandError = error as Error & { stdout?: string; stderr?: string };
+    const commandError = error as Error & { stderr?: string; stdout?: string };
     expect(`${commandError.stdout ?? ''}${commandError.stderr ?? ''}`).toContain(
       'Release tag mismatch',
     );
@@ -272,7 +272,7 @@ function expectRecoveryFailure(directory: string, outputPath: string, script: st
   } catch (error) {
     if (!(error instanceof Error)) throw error;
 
-    const commandError = error as Error & { stdout?: string; stderr?: string };
+    const commandError = error as Error & { stderr?: string; stdout?: string };
     expect(`${commandError.stdout ?? ''}${commandError.stderr ?? ''}`).toContain(
       'Release recovery requires a clean worktree',
     );

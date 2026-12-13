@@ -5,14 +5,14 @@ export function createCiImpactRunnerDefinition(
   ciWorkflow: ManagedFileDefinition,
 ): ManagedFileDefinition {
   return {
-    relativePath: CI_IMPACT_RUNNER_PATH,
-    sourceUrl: new URL('./files/ci-impact.ts', import.meta.url),
     isApplicable: async (targetDirectory) => {
       if (ciWorkflow.render === undefined) {
         throw new Error('The managed CI workflow must be rendered to determine CI impact support.');
       }
       return hasCiImpactWorkflowSteps(await ciWorkflow.render(targetDirectory));
     },
+    relativePath: CI_IMPACT_RUNNER_PATH,
+    sourceUrl: new URL('./files/ci-impact.ts', import.meta.url),
   };
 }
 

@@ -7,7 +7,7 @@ import { renderBootstrapLicense } from '../../../features/repository-bootstrap/r
 
 /*** Construct the authored package manifest for a selected fresh-project starter. */
 export function createBootstrapManifest(
-  values: Record<string, string | boolean | undefined>,
+  values: Record<string, boolean | string | undefined>,
   projectType: 'application' | 'package',
   releaseProfile: 'none' | 'npm',
 ): Record<string, unknown> {
@@ -70,7 +70,7 @@ async function readExplicitBootstrapLicenseAsync(
 
 /*** Require a non-empty explicit CLI value for fresh project identity. */
 export function requiredBootstrapString(
-  value: string | boolean | undefined,
+  value: boolean | string | undefined,
   option: string,
 ): string {
   if (typeof value !== 'string' || value.trim() === '')

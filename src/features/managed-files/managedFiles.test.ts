@@ -28,7 +28,7 @@ describe('managed file synchronization', () => {
       { relativePath: '.managed/example.txt', state: 'missing' },
     ]);
     expect(await syncManagedFiles(fixture.target, fixture.definitions, { dryRun: false })).toEqual([
-      { relativePath: '.managed/example.txt', action: 'created' },
+      { action: 'created', relativePath: '.managed/example.txt' },
     ]);
     expect(await readFile(join(fixture.target, '.managed/example.txt'), 'utf8')).toBe(
       'canonical\n',
@@ -37,10 +37,10 @@ describe('managed file synchronization', () => {
 
     await writeFile(join(fixture.target, '.managed/example.txt'), 'outdated\n');
     expect(await syncManagedFiles(fixture.target, fixture.definitions, { dryRun: false })).toEqual([
-      { relativePath: '.managed/example.txt', action: 'updated' },
+      { action: 'updated', relativePath: '.managed/example.txt' },
     ]);
     expect(await syncManagedFiles(fixture.target, fixture.definitions, { dryRun: false })).toEqual([
-      { relativePath: '.managed/example.txt', action: 'unchanged' },
+      { action: 'unchanged', relativePath: '.managed/example.txt' },
     ]);
   });
 
@@ -48,7 +48,7 @@ describe('managed file synchronization', () => {
     const fixture = await createFixture();
 
     expect(await syncManagedFiles(fixture.target, fixture.definitions, { dryRun: true })).toEqual([
-      { relativePath: '.managed/example.txt', action: 'would-create' },
+      { action: 'would-create', relativePath: '.managed/example.txt' },
     ]);
     expect(await inspectManagedFiles(fixture.target, fixture.definitions)).toEqual([
       { relativePath: '.managed/example.txt', state: 'missing' },
@@ -87,7 +87,7 @@ test('managed symbolic links are created, inspected, and repaired deterministica
     { relativePath: 'AGENT-ALIAS.md', state: 'missing' },
   ]);
   expect(await syncManagedFiles(fixture.target, definitions, { dryRun: false })).toEqual([
-    { relativePath: 'AGENT-ALIAS.md', action: 'created' },
+    { action: 'created', relativePath: 'AGENT-ALIAS.md' },
   ]);
   expect((await lstat(join(fixture.target, 'AGENT-ALIAS.md'))).isSymbolicLink()).toBe(true);
   expect(await readlink(join(fixture.target, 'AGENT-ALIAS.md'))).toBe('AGENTS.md');
@@ -98,14 +98,14 @@ test('managed symbolic links are created, inspected, and repaired deterministica
     { relativePath: 'AGENT-ALIAS.md', state: 'outdated' },
   ]);
   expect(await syncManagedFiles(fixture.target, definitions, { dryRun: true })).toEqual([
-    { relativePath: 'AGENT-ALIAS.md', action: 'would-update' },
+    { action: 'would-update', relativePath: 'AGENT-ALIAS.md' },
   ]);
   expect(await syncManagedFiles(fixture.target, definitions, { dryRun: false })).toEqual([
-    { relativePath: 'AGENT-ALIAS.md', action: 'updated' },
+    { action: 'updated', relativePath: 'AGENT-ALIAS.md' },
   ]);
   expect(await readlink(join(fixture.target, 'AGENT-ALIAS.md'))).toBe('AGENTS.md');
   expect(await syncManagedFiles(fixture.target, definitions, { dryRun: false })).toEqual([
-    { relativePath: 'AGENT-ALIAS.md', action: 'unchanged' },
+    { action: 'unchanged', relativePath: 'AGENT-ALIAS.md' },
   ]);
 });
 
@@ -122,7 +122,7 @@ test('create-only managed files preserve repository-owned edits', async () => {
     { relativePath: '.managed/example.txt', state: 'current' },
   ]);
   expect(await syncManagedFiles(fixture.target, definitions, { dryRun: false })).toEqual([
-    { relativePath: '.managed/example.txt', action: 'unchanged' },
+    { action: 'unchanged', relativePath: '.managed/example.txt' },
   ]);
   expect(await readFile(join(fixture.target, '.managed/example.txt'), 'utf8')).toBe('custom\n');
 });
@@ -157,18 +157,18 @@ test('conditionally managed files exist only while their repository trait applie
     { relativePath: '.managed/example.txt', state: 'obsolete' },
   ]);
   expect(await syncManagedFiles(fixture.target, definitions, { dryRun: true })).toEqual([
-    { relativePath: '.managed/example.txt', action: 'would-remove' },
+    { action: 'would-remove', relativePath: '.managed/example.txt' },
   ]);
   expect(await syncManagedFiles(fixture.target, definitions, { dryRun: false })).toEqual([
-    { relativePath: '.managed/example.txt', action: 'removed' },
+    { action: 'removed', relativePath: '.managed/example.txt' },
   ]);
   expect(await Bun.file(join(fixture.target, '.managed/example.txt')).exists()).toBe(false);
   expect(await inspectManagedFiles(fixture.target, definitions)).toEqual([]);
 });
 
 async function createFixture(): Promise<{
-  readonly target: string;
   readonly definitions: readonly ManagedFileDefinition[];
+  readonly target: string;
 }> {
   const root = await mkdtemp('/tmp/devtools-managed-files-');
   temporaryDirectories.push(root);
@@ -179,12 +179,12 @@ async function createFixture(): Promise<{
   await writeFile(join(target, '.keep'), '');
 
   return {
-    target,
     definitions: [
       {
         relativePath: '.managed/example.txt',
         sourceUrl: pathToFileURL(canonical),
       },
     ],
+    target,
   };
 }

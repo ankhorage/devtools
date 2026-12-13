@@ -8,6 +8,7 @@ import {
   inspectManagedFiles,
   syncManagedFiles,
 } from '../../features/managed-files/managedFiles.js';
+
 import { vscodeManagedFiles } from './index.js';
 
 const targets: string[] = [];
@@ -24,24 +25,24 @@ test('synchronizes the universal Bun launch configuration', async () => {
   const launch = join(target, '.vscode/launch.json');
 
   expect(await syncManagedFiles(target, vscodeManagedFiles, { dryRun: true })).toContainEqual({
-    relativePath: '.vscode/launch.json',
     action: 'would-create',
+    relativePath: '.vscode/launch.json',
   });
   expect(await Bun.file(launch).exists()).toBe(false);
   await syncManagedFiles(target, vscodeManagedFiles, { dryRun: false });
   const contents = await readFile(launch, 'utf8');
   expect(JSON.parse(contents)).toEqual({
-    version: '0.2.0',
     configurations: [
       {
-        name: 'Debug Active File with Bun',
-        type: 'bun',
-        request: 'launch',
-        program: '${file}',
         cwd: '${workspaceFolder}',
+        name: 'Debug Active File with Bun',
+        program: '${file}',
+        request: 'launch',
         runtime: 'bun',
+        type: 'bun',
       },
     ],
+    version: '0.2.0',
   });
   expect(await readFile(join(target, '.vscode/settings.json'), 'utf8')).toContain(
     '"bun.debugTerminal.enabled": true',
@@ -59,8 +60,8 @@ test('synchronizes the universal Bun launch configuration', async () => {
     state: 'outdated',
   });
   expect(await syncManagedFiles(target, vscodeManagedFiles, { dryRun: true })).toContainEqual({
-    relativePath: '.vscode/launch.json',
     action: 'would-update',
+    relativePath: '.vscode/launch.json',
   });
   await syncManagedFiles(target, vscodeManagedFiles, { dryRun: false });
   expect(await readFile(launch, 'utf8')).toBe(contents);

@@ -1,8 +1,9 @@
 import { mkdir, mkdtemp, rm } from 'node:fs/promises';
 import { join } from 'node:path';
 
-import { REPOSITORY_RULE_METADATA } from '@ankhorage/rules-repository';
 import { afterEach, describe, expect, test } from 'bun:test';
+
+import { REPOSITORY_RULE_METADATA } from '@ankhorage/rules-repository';
 
 import { resolveAtlasAuditPolicyAsync } from './resolveAtlasAuditPolicyAsync.js';
 

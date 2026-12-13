@@ -40,6 +40,6 @@ test('packs managed assets at canonical paths when TypeScript already emitted wo
     expect(existsSync(join(directory, 'dist/tools/workflows/files/ci-impact.js'))).toBe(true);
     expect(existsSync(join(directory, 'dist/tools/workflows/files/files'))).toBe(false);
   } finally {
-    rmSync(directory, { recursive: true, force: true });
+    rmSync(directory, { force: true, recursive: true });
   }
 });

@@ -22,7 +22,6 @@ import { fixupPluginRules } from '@eslint/compat';
 import js from '@eslint/js';
 import nextPlugin from '@next/eslint-plugin-next';
 import type { Linter } from 'eslint';
-import { defineConfig } from 'eslint/config';
 import prettierConfig from 'eslint-config-prettier';
 import importPlugin from 'eslint-plugin-import';
 import prettierPlugin from 'eslint-plugin-prettier';
@@ -30,11 +29,12 @@ import reactPlugin from 'eslint-plugin-react';
 import reactHooksPlugin from 'eslint-plugin-react-hooks';
 import reactNativePlugin from 'eslint-plugin-react-native';
 import securityPlugin from 'eslint-plugin-security';
-import simpleImportSort from 'eslint-plugin-simple-import-sort';
 import unusedImports from 'eslint-plugin-unused-imports';
+import { defineConfig } from 'eslint/config';
 import tseslint from 'typescript-eslint';
 
 import { resolveEslintProfile } from './resolveEslintProfile.js';
+import { createEslintSortingConfigs } from './sorting.js';
 import type {
   DevtoolsConfigOptions,
   FlatConfigItem,
@@ -52,8 +52,11 @@ export const defaultIgnores = [
   '**/dist/**',
   '**/build/**',
   '**/.expo/**',
+  '**/.agents/**',
   '**/.next/**',
   '**/node_modules/**',
+  '**/package-lock.json',
+  '**/paradox/**',
   '**/*.d.ts',
   '**/templates/**',
   '**/files/**',
@@ -61,22 +64,22 @@ export const defaultIgnores = [
 
 export const defaultRestrictedImports = [
   {
-    name: 'react-native-reanimated-dnd',
     message:
       "Forbidden in Ankhorage packages. Use '@ankhorage/react-native-reanimated-dnd-web' directly.",
+    name: 'react-native-reanimated-dnd',
   },
 ] as const satisfies readonly RestrictedImport[];
 
 interface NormalizedConfigOptions {
-  readonly tsconfigRootDir: string;
-  readonly project: string[];
-  readonly files: string[];
-  readonly javascriptFiles: string[];
-  readonly allowDefaultProject: string[];
   readonly additionalIgnores: string[];
-  readonly restrictedImports: RestrictedImport[];
-  readonly overrides: FlatConfigItem[];
+  readonly allowDefaultProject: string[];
+  readonly files: string[];
   readonly includePrettier: boolean;
+  readonly javascriptFiles: string[];
+  readonly overrides: FlatConfigItem[];
+  readonly project: string[];
+  readonly restrictedImports: RestrictedImport[];
+  readonly tsconfigRootDir: string;
 }
 
 export function createConfig(options: DevtoolsConfigOptions): Linter.Config[] {
@@ -90,6 +93,7 @@ export function createConfig(options: DevtoolsConfigOptions): Linter.Config[] {
     createTypeScriptBaseConfig(normalized),
     ...createJavaScriptConfigs(normalized),
     ...createProfileConfigs(profile, [...normalized.files, ...normalized.javascriptFiles]),
+    ...createEslintSortingConfigs(normalized.files, normalized.javascriptFiles),
     ...normalized.overrides,
     ...(normalized.includePrettier ? [prettierConfig] : []),
   );
@@ -97,15 +101,15 @@ export function createConfig(options: DevtoolsConfigOptions): Linter.Config[] {
 
 function normalizeOptions(options: DevtoolsConfigOptions): NormalizedConfigOptions {
   return {
-    tsconfigRootDir: options.tsconfigRootDir,
-    project: options.project,
-    files: options.files,
-    javascriptFiles: options.javascriptFiles ?? [],
-    allowDefaultProject: options.allowDefaultProject ?? [],
     additionalIgnores: options.additionalIgnores ?? [],
-    restrictedImports: [...(options.restrictedImports ?? [])],
-    overrides: [...(options.overrides ?? [])],
+    allowDefaultProject: options.allowDefaultProject ?? [],
+    files: options.files,
     includePrettier: options.includePrettier ?? true,
+    javascriptFiles: options.javascriptFiles ?? [],
+    overrides: [...(options.overrides ?? [])],
+    project: options.project,
+    restrictedImports: [...(options.restrictedImports ?? [])],
+    tsconfigRootDir: options.tsconfigRootDir,
   };
 }
 
@@ -123,17 +127,16 @@ function createTypeScriptBaseConfig(options: NormalizedConfigOptions): FlatConfi
     languageOptions: {
       parser: tseslint.parser,
       parserOptions: {
-        project: options.project,
-        tsconfigRootDir: options.tsconfigRootDir,
         allowDefaultProject: options.allowDefaultProject,
         ecmaFeatures: { jsx: true },
+        project: options.project,
+        tsconfigRootDir: options.tsconfigRootDir,
       },
     },
     plugins: {
       import: importPlugin,
       prettier: prettierPlugin,
       security: securityPlugin,
-      'simple-import-sort': simpleImportSort,
       'unused-imports': unusedImports,
     },
     rules: {
@@ -155,7 +158,6 @@ function createJavaScriptConfigs(options: NormalizedConfigOptions): FlatConfigIt
         import: importPlugin,
         prettier: prettierPlugin,
         security: securityPlugin,
-        'simple-import-sort': simpleImportSort,
         'unused-imports': unusedImports,
       },
       rules: {
@@ -169,55 +171,53 @@ function createJavaScriptConfigs(options: NormalizedConfigOptions): FlatConfigIt
 
 function createTypeScriptRules(): NonNullable<FlatConfigItem['rules']> {
   return {
-    'no-unused-vars': 'off',
-    '@typescript-eslint/no-non-null-assertion': 'error',
-    '@typescript-eslint/prefer-readonly': 'error',
-    '@typescript-eslint/prefer-optional-chain': 'error',
-    '@typescript-eslint/prefer-as-const': 'error',
-    '@typescript-eslint/no-unnecessary-type-arguments': 'error',
-    '@typescript-eslint/no-unnecessary-condition': 'error',
-    '@typescript-eslint/no-unnecessary-type-constraint': 'error',
-    '@typescript-eslint/consistent-type-imports': ['error', { prefer: 'type-imports' }],
     '@typescript-eslint/consistent-type-definitions': ['error', 'interface'],
-    '@typescript-eslint/prefer-nullish-coalescing': 'error',
-    '@typescript-eslint/prefer-destructuring': 'error',
-    '@typescript-eslint/no-unused-vars': 'off',
+    '@typescript-eslint/consistent-type-imports': ['error', { prefer: 'type-imports' }],
     '@typescript-eslint/no-explicit-any': 'error',
+    '@typescript-eslint/no-non-null-assertion': 'error',
+    '@typescript-eslint/no-unnecessary-condition': 'error',
+    '@typescript-eslint/no-unnecessary-type-arguments': 'error',
+    '@typescript-eslint/no-unnecessary-type-constraint': 'error',
+    '@typescript-eslint/no-unused-vars': 'off',
+    '@typescript-eslint/prefer-as-const': 'error',
+    '@typescript-eslint/prefer-destructuring': 'error',
+    '@typescript-eslint/prefer-nullish-coalescing': 'error',
+    '@typescript-eslint/prefer-optional-chain': 'error',
+    '@typescript-eslint/prefer-readonly': 'error',
+    'no-unused-vars': 'off',
   };
 }
 
 function createImportRules(options: NormalizedConfigOptions): NonNullable<FlatConfigItem['rules']> {
   return {
+    'import/order': 'off',
+    'no-console': 'off',
     'no-restricted-imports': [
       'error',
       { paths: [...defaultRestrictedImports, ...options.restrictedImports] },
     ],
     'prefer-destructuring': 'off',
-    'simple-import-sort/imports': 'error',
-    'simple-import-sort/exports': 'error',
+    'prettier/prettier': 'error',
     'unused-imports/no-unused-imports': 'error',
     'unused-imports/no-unused-vars': [
       'error',
-      { vars: 'all', varsIgnorePattern: '^_', args: 'after-used', argsIgnorePattern: '^_' },
+      { args: 'after-used', argsIgnorePattern: '^_', vars: 'all', varsIgnorePattern: '^_' },
     ],
-    'import/order': 'off',
-    'prettier/prettier': 'error',
-    'no-console': 'off',
   };
 }
 
 function createQualityRules(): NonNullable<FlatConfigItem['rules']> {
   return {
-    'max-lines-per-function': ['error', { max: 50, skipBlankLines: true, skipComments: true }],
-    'max-lines': ['error', { max: 300, skipBlankLines: true, skipComments: true }],
     complexity: ['error', { max: 15, variant: 'modified' }],
+    'max-lines': ['error', { max: 300, skipBlankLines: true, skipComments: true }],
+    'max-lines-per-function': ['error', { max: 50, skipBlankLines: true, skipComments: true }],
   };
 }
 
 function createSecurityRules(): NonNullable<FlatConfigItem['rules']> {
   return {
-    'security/detect-object-injection': 'warn',
     'security/detect-non-literal-require': 'error',
+    'security/detect-object-injection': 'warn',
   };
 }
 
@@ -240,18 +240,18 @@ function createReactConfig(files: string[]): FlatConfigItem {
       react: reactPlugin,
       'react-hooks': compatibleReactHooksPlugin,
     },
-    settings: { react: { version: 'detect' } },
     rules: {
-      'react/no-danger': 'error',
-      'react-hooks/rules-of-hooks': 'error',
       'react-hooks/exhaustive-deps': 'error',
       'react-hooks/immutability': 'error',
       'react-hooks/purity': 'error',
       'react-hooks/refs': 'error',
+      'react-hooks/rules-of-hooks': 'error',
       'react-hooks/set-state-in-effect': 'error',
       'react-hooks/set-state-in-render': 'error',
       'react-hooks/static-components': 'error',
+      'react/no-danger': 'error',
     },
+    settings: { react: { version: 'detect' } },
   };
 }
 
@@ -273,8 +273,8 @@ function createReactNativeConfig(files: string[]): FlatConfigItem {
     plugins: { 'react-native': compatibleReactNativePlugin },
     rules: {
       'react-native/no-inline-styles': 'warn',
-      'react-native/no-unused-styles': 'error',
       'react-native/no-single-element-style-arrays': 'error',
+      'react-native/no-unused-styles': 'error',
     },
   };
 }

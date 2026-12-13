@@ -42,13 +42,13 @@ function hasSensitiveDirective(source: string): boolean {
 /*** Parse before printing to distinguish formatting from syntax and ASI changes. */
 function readSyntax(path: string, source: string): string | undefined {
   const result = ts.transpileModule(source, {
+    compilerOptions: {
+      jsx: ts.JsxEmit.Preserve,
+      module: ts.ModuleKind.ESNext,
+      target: ts.ScriptTarget.ESNext,
+    },
     fileName: path,
     reportDiagnostics: true,
-    compilerOptions: {
-      target: ts.ScriptTarget.ESNext,
-      module: ts.ModuleKind.ESNext,
-      jsx: ts.JsxEmit.Preserve,
-    },
   });
   if (
     result.diagnostics?.some((diagnostic) => diagnostic.category === ts.DiagnosticCategory.Error)

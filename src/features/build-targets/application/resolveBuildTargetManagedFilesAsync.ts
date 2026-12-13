@@ -7,7 +7,9 @@ import { isRecord, readOwnProperty } from '@ankhorage/utility/object';
 import { formatJsonAsync } from '../../../tools/prettier/formatJsonAsync.js';
 import type { ManagedFileDefinition } from '../../managed-files/managedFiles.js';
 import { readRepositoryMetadataFactAsync } from '../../repository-metadata/application/readRepositoryMetadataFactAsync.js';
+
 import { assertSourceCompilerConfigAsync } from './assertSourceCompilerConfigAsync.js';
+import { managedTypeScriptConfigPaths } from './managedTypeScriptConfigPaths.js';
 import { renderExtends } from './renderExtends.js';
 
 const OWNERSHIP_MARKER = '// Managed by @ankhorage/devtools.\n';
@@ -23,12 +25,17 @@ const SOURCE_PROFILE_COMPILER_OPTIONS = {
 const SOURCE_PROFILE_TEST_EXCLUSIONS = ['**/*.test.ts', '**/*.test.tsx'] as const;
 
 interface ResolvedTypeScriptTarget {
-  readonly configPath: 'tsconfig.native.json' | 'tsconfig.web.json';
+  readonly configPath: TargetTypeScriptConfigPath;
   readonly jsx: 'react-jsx' | 'react-native';
-  readonly sourceCompilerExtends: string | readonly string[];
+  readonly sourceCompilerExtends: readonly string[] | string;
   readonly sources: ResolvedSourceInputs;
   readonly target: RepositoryMetadataBuildTarget;
 }
+
+type TargetTypeScriptConfigPath = (typeof managedTypeScriptConfigPaths)[Exclude<
+  keyof typeof managedTypeScriptConfigPaths,
+  'base'
+>];
 
 interface ResolvedSourceInputs {
   readonly entries: readonly string[];
@@ -73,7 +80,7 @@ async function resolveTypeScriptTargetInventoryAsync(
       ? []
       : [
           resolveTypeScriptTargetAsync(targetDirectory, manifest, native, {
-            configPath: 'tsconfig.native.json',
+            configPath: managedTypeScriptConfigPaths.native,
             expectedFramework: 'react-native',
             jsx: 'react-native',
             requiredPlatforms: ['ios', 'android', 'web'],
@@ -83,7 +90,7 @@ async function resolveTypeScriptTargetInventoryAsync(
       ? []
       : [
           resolveTypeScriptTargetAsync(targetDirectory, manifest, web, {
-            configPath: 'tsconfig.web.json',
+            configPath: managedTypeScriptConfigPaths.web,
             expectedFramework: 'react',
             jsx: 'react-jsx',
             requiredPlatforms: ['web'],
@@ -138,12 +145,13 @@ async function resolveManagedTargetDefinitionsAsync(
     inventory.length > 0,
   );
   const targetDefinitions = await Promise.all(
-    (['tsconfig.native.json', 'tsconfig.web.json'] as const).map(async (relativePath) =>
-      resolveTargetConfigDefinitionAsync(
-        targetDirectory,
-        relativePath,
-        byConfigPath.get(relativePath),
-      ),
+    [managedTypeScriptConfigPaths.native, managedTypeScriptConfigPaths.web].map(
+      async (relativePath) =>
+        resolveTargetConfigDefinitionAsync(
+          targetDirectory,
+          relativePath,
+          byConfigPath.get(relativePath),
+        ),
     ),
   );
   return [baseDefinition, ...targetDefinitions].filter(
@@ -156,14 +164,14 @@ async function resolveBaseConfigDefinitionAsync(
   targetDirectory: string,
   isActive: boolean,
 ): Promise<ManagedFileDefinition | undefined> {
-  const relativePath = 'tsconfig.base.json';
+  const relativePath = managedTypeScriptConfigPaths.base;
   if (!isActive && !(await hasOwnershipMarkerAsync(targetDirectory, relativePath)))
     return undefined;
   return {
-    relativePath,
     contents: await renderBaseConfigAsync(),
     isApplicable: () => isActive,
     ownershipMarker: OWNERSHIP_MARKER,
+    relativePath,
   };
 }
 
@@ -177,11 +185,11 @@ async function resolveTargetConfigDefinitionAsync(
     return undefined;
   }
   return {
-    relativePath,
     contents:
       target === undefined ? `${OWNERSHIP_MARKER}{}\n` : await renderTargetConfigAsync(target),
     isApplicable: () => target !== undefined,
     ownershipMarker: OWNERSHIP_MARKER,
+    relativePath,
   };
 }
 

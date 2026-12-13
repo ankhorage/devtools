@@ -1,4 +1,5 @@
 import type { ManagedFileDefinition } from '../../features/managed-files/managedFiles.js';
+
 import { renderLaunchConfigAsync } from './renderLaunchConfigAsync.js';
 
 export const vscodeManagedFiles = [

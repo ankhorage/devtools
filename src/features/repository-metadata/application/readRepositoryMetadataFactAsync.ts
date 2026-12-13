@@ -58,11 +58,11 @@ function parseRepositoryMetadata(text: string): RepositoryMetadata | undefined {
     return undefined;
   }
   return {
-    schemaVersion: 1,
     kind: parsed.kind,
-    title: parsed.title,
-    summary: parsed.summary,
     purpose: parsed.purpose,
+    schemaVersion: 1,
+    summary: parsed.summary,
+    title: parsed.title,
     ...optionalMetadataFields(parsed),
   };
 }

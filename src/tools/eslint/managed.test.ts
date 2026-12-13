@@ -8,6 +8,7 @@ import {
   inspectManagedFiles,
   syncManagedFiles,
 } from '../../features/managed-files/managedFiles.js';
+
 import { eslintManagedFiles } from './managed.js';
 
 const temporaryDirectories: string[] = [];
@@ -38,8 +39,8 @@ test('synchronizes the examples config only while a root TypeScript example exis
 
   await rm(join(target, 'examples'), { recursive: true });
   expect(await syncManagedFiles(target, eslintManagedFiles, { dryRun: true })).toContainEqual({
-    relativePath: 'eslint.examples.config.mjs',
     action: 'would-remove',
+    relativePath: 'eslint.examples.config.mjs',
   });
   expect(await Bun.file(join(target, 'eslint.examples.config.mjs')).exists()).toBe(true);
 
@@ -63,8 +64,8 @@ test('includes Next.js application TypeScript and JavaScript source roots in the
     expect(config).toContain(`'${directory}/**/*.{js,mjs,cjs}'`);
   }
   expect(await syncManagedFiles(target, eslintManagedFiles, { dryRun: false })).toContainEqual({
-    relativePath: 'eslint.config.mjs',
     action: 'unchanged',
+    relativePath: 'eslint.config.mjs',
   });
 });
 
@@ -116,8 +117,8 @@ test('renders a Prettier-stable managed ESLint config', async () => {
     }),
   ).toBe(config);
   expect(await syncManagedFiles(target, eslintManagedFiles, { dryRun: false })).toContainEqual({
-    relativePath: 'eslint.config.mjs',
     action: 'unchanged',
+    relativePath: 'eslint.config.mjs',
   });
 });
 

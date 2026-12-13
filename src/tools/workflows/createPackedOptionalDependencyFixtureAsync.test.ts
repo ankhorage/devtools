@@ -6,7 +6,7 @@ type RuntimeSafety = 'safe' | 'unsafe';
 
 interface PackedOptionalDependencyFixtureInput {
   readonly defaultImport?: boolean;
-  readonly import?: RuntimeSafety | 'missing';
+  readonly import?: 'missing' | RuntimeSafety;
   readonly isolatedProviderSubpath?: boolean;
   readonly mandatoryDependency?: boolean;
   readonly platformOnly?: boolean;
@@ -127,7 +127,7 @@ function createExports(input: PackedOptionalDependencyFixtureInput): Record<stri
 
 /*** Write the source used by one ESM or CommonJS root condition. */
 function sourceForRuntime(
-  runtime: RuntimeSafety | 'missing' | undefined,
+  runtime: 'missing' | RuntimeSafety | undefined,
   moduleKind: 'cjs' | 'esm',
   mandatoryDependency: boolean | undefined,
   reactNativeFlowImport: boolean | undefined,

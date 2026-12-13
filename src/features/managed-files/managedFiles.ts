@@ -6,21 +6,21 @@ type ManagedFileRenderer = (targetDirectory: string) => Promise<string> | string
 
 export interface ManagedFileDefinition {
   readonly relativePath: string;
-  readonly sourceUrl?: URL;
   readonly contents?: string;
-  readonly render?: ManagedFileRenderer;
-  readonly symlinkTarget?: string;
   readonly mode?: ManagedFileMode;
-  readonly isApplicable?: (targetDirectory: string) => Promise<boolean> | boolean;
   readonly ownershipMarker?: string;
+  readonly render?: ManagedFileRenderer;
+  readonly sourceUrl?: URL;
+  readonly symlinkTarget?: string;
   readonly canReplace?: (existing: string) => boolean;
+  readonly isApplicable?: (targetDirectory: string) => boolean | Promise<boolean>;
 }
 
 type ManagedFileState = 'current' | 'missing' | 'obsolete' | 'outdated';
 export type ManagedFileSyncAction =
-  | 'unchanged'
   | 'created'
   | 'removed'
+  | 'unchanged'
   | 'updated'
   | 'would-create'
   | 'would-remove'
@@ -32,8 +32,8 @@ export interface ManagedFileStatus {
 }
 
 export interface ManagedFileSyncResult {
-  readonly relativePath: string;
   readonly action: ManagedFileSyncAction;
+  readonly relativePath: string;
 }
 
 /*** Resolve and validate the repository directory targeted by a managed-files operation. */
@@ -188,7 +188,7 @@ async function syncManagedFileAsync(
   options: { readonly dryRun: boolean },
 ): Promise<ManagedFileSyncResult> {
   if (status.state === 'current') {
-    return { relativePath: status.relativePath, action: 'unchanged' };
+    return { action: 'unchanged', relativePath: status.relativePath };
   }
 
   const definition = definitionsByPath.get(status.relativePath);
@@ -201,15 +201,15 @@ async function syncManagedFileAsync(
       await rm(resolve(targetDirectory, definition.relativePath), { force: true, recursive: true });
     }
     return {
-      relativePath: status.relativePath,
       action: options.dryRun ? 'would-remove' : 'removed',
+      relativePath: status.relativePath,
     };
   }
 
   if (options.dryRun) {
     return {
-      relativePath: status.relativePath,
       action: status.state === 'missing' ? 'would-create' : 'would-update',
+      relativePath: status.relativePath,
     };
   }
 
@@ -227,10 +227,10 @@ async function syncManagedFileAsync(
     canonicalContents,
     createOnly,
   );
-  if (!written) return { relativePath: status.relativePath, action: 'unchanged' };
+  if (!written) return { action: 'unchanged', relativePath: status.relativePath };
   return {
-    relativePath: status.relativePath,
     action: status.state === 'missing' ? 'created' : 'updated',
+    relativePath: status.relativePath,
   };
 }
 

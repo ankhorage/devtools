@@ -134,11 +134,11 @@ function context(target: string, output: string[]) {
 
 const validMetadata = `${JSON.stringify(
   {
-    schemaVersion: 1,
     kind: 'tooling',
-    title: 'Fixture',
-    summary: 'Provides deterministic test tooling.',
     purpose: 'Verify repository metadata authoring behavior.',
+    schemaVersion: 1,
+    summary: 'Provides deterministic test tooling.',
+    title: 'Fixture',
   },
   null,
   2,

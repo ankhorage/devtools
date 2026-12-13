@@ -1,6 +1,6 @@
 import prompts, { type PromptObject } from 'prompts';
 
-export type BootstrapValues = Record<string, string | boolean | undefined>;
+export type BootstrapValues = Record<string, boolean | string | undefined>;
 export interface Choice<Value extends string> {
   readonly title: string;
   readonly value: Value;
@@ -16,7 +16,7 @@ export async function askMissingTextAsync(
 ): Promise<BootstrapValues> {
   if (typeof new Map(Object.entries(values)).get(field) === 'string') return values;
   const answer = await askAsync(
-    { type: 'text', message, initial, ...(options.validate ? { validate: options.validate } : {}) },
+    { initial, message, type: 'text', ...(options.validate ? { validate: options.validate } : {}) },
     initial,
   );
   return { ...values, [field]: answer.trim() };
@@ -43,13 +43,13 @@ export async function selectOptionAsync(
   if (choices.length === 1) return choices[0].value;
   const answer = await askAsync(
     {
-      type: 'select',
-      message,
       choices: [...choices],
       initial: Math.max(
         0,
         choices.findIndex(({ value }) => value === defaultValue),
       ),
+      message,
+      type: 'select',
     },
     defaultValue,
   );

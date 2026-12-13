@@ -7,6 +7,7 @@ import {
   inspectManagedFiles,
   syncManagedFiles,
 } from '../../features/managed-files/managedFiles.js';
+
 import { workflowManagedFiles } from './index.js';
 
 const temporaryDirectories: string[] = [];
@@ -40,13 +41,13 @@ test('bootstraps app repository dependency automation without package release wo
   await writeFile(join(target, 'renovate.json5'), repositoryOwnedRenovateConfig);
 
   const preservation = await syncManagedFiles(target, workflowManagedFiles, { dryRun: false });
-  expect(preservation).toContainEqual({ relativePath: 'renovate.json5', action: 'unchanged' });
+  expect(preservation).toContainEqual({ action: 'unchanged', relativePath: 'renovate.json5' });
   expect(await readFile(join(target, 'renovate.json5'), 'utf8')).toBe(
     repositoryOwnedRenovateConfig,
   );
 
   const secondSync = await syncManagedFiles(target, workflowManagedFiles, { dryRun: false });
-  expect(secondSync).toContainEqual({ relativePath: 'renovate.json5', action: 'unchanged' });
+  expect(secondSync).toContainEqual({ action: 'unchanged', relativePath: 'renovate.json5' });
 });
 
 test('manages the package release workflow only for Changesets repositories', async () => {

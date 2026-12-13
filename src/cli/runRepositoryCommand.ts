@@ -31,6 +31,7 @@ import { vscodeManagedFiles } from '../tools/vscode/index.js';
 import { releaseWorkflowForBootstrap, workflowManagedFiles } from '../tools/workflows/index.js';
 import { synchronizeReleaseTokenPermissionsAsync } from '../tools/workflows/synchronizeReleaseTokenPermissionsAsync.js';
 import type { DevtoolsRepositoryCommandContext } from '../types/provider-command.js';
+
 import type { DevtoolsRepositoryCommandDefinition } from './commands.js';
 
 export interface DevtoolsRepositoryCommandResult {
@@ -110,9 +111,9 @@ async function runReleaseTokenPermissionsOnly(
   context: DevtoolsRepositoryCommandContext,
 ): Promise<DevtoolsRepositoryCommandResult> {
   const result = await synchronizeReleaseTokenPermissionsAsync({
-    targetDirectory,
-    operation: command.operation,
     dryRun: parsed.dryRun,
+    operation: command.operation,
+    targetDirectory,
   });
   if ('state' in result) {
     writeStatusOutput([result], context);

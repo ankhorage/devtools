@@ -24,6 +24,7 @@ import type {
   ManagedFileSyncResult,
 } from '../../features/managed-files/managedFiles.js';
 import { applyBunRuntimePolicy } from '../../policy/applyBunRuntimePolicy.js';
+
 import { assertToolchainVersions } from './assertToolchainVersions.js';
 import { isCompatibleDevtoolsRange } from './isCompatibleDevtoolsRange.js';
 import { isPublicPublishingPackage } from './isPublicPublishingPackage.js';
@@ -33,15 +34,13 @@ import {
   applyStandaloneTypeScriptScripts,
   hasStandaloneTypeScriptScripts,
 } from './standaloneTypeScriptScripts.js';
-
 const PACKAGE_PATH = 'package.json';
-
 const STANDARD_SCRIPTS = {
-  lint: 'ankhorage-eslint . --max-warnings=0',
-  'lint:fix': 'ankhorage-eslint . --fix --max-warnings=0',
   format: 'ankhorage-prettier --write .',
   'format:check': 'ankhorage-prettier --check .',
   'knip:check': 'ankhorage-knip',
+  lint: 'ankhorage-eslint . --max-warnings=0',
+  'lint:fix': 'ankhorage-eslint . --fix --max-warnings=0',
 } as const;
 
 const DEVTOOLS_OWNED_DEV_DEPENDENCIES = [
@@ -49,13 +48,15 @@ const DEVTOOLS_OWNED_DEV_DEPENDENCIES = [
   'eslint',
   'eslint-config-prettier',
   'eslint-plugin-import',
+  'eslint-plugin-jsonc',
+  'eslint-plugin-perfectionist',
   'eslint-plugin-prettier',
   'eslint-plugin-react',
   'eslint-plugin-react-hooks',
   'eslint-plugin-react-native',
   'eslint-plugin-security',
-  'eslint-plugin-simple-import-sort',
   'eslint-plugin-unused-imports',
+  'jsonc-eslint-parser',
   'knip',
   'prettier',
   'typescript-eslint',
@@ -107,13 +108,13 @@ export async function syncPackageManifest(
       targetDirectory,
     ))
   ) {
-    return { relativePath: PACKAGE_PATH, action: 'unchanged' };
+    return { action: 'unchanged', relativePath: PACKAGE_PATH };
   }
 
   if (options.dryRun) {
     return {
-      relativePath: PACKAGE_PATH,
       action: snapshot.exists ? 'would-update' : 'would-create',
+      relativePath: PACKAGE_PATH,
     };
   }
 
@@ -135,8 +136,8 @@ export async function syncPackageManifest(
     'utf8',
   );
   return {
-    relativePath: PACKAGE_PATH,
     action: snapshot.exists ? 'updated' : 'created',
+    relativePath: PACKAGE_PATH,
   };
 }
 
@@ -160,7 +161,11 @@ export function applyManagedPackageContract(
   if (changesetsEnabled) {
     Object.assign(scripts, REPOSITORY_RULE_METADATA.changesets.packageScripts);
   }
-  const devDependencies = removeOwnedDependencies(toRecord(manifest.devDependencies));
+  const devDependencies = Object.fromEntries(
+    Object.entries(toRecord(manifest.devDependencies)).filter(
+      ([name]) => !new Set<string>(DEVTOOLS_OWNED_DEV_DEPENDENCIES).has(name),
+    ),
+  );
   const dependencies = toRecord(manifest.dependencies);
   delete dependencies[REPOSITORY_RULE_METADATA.changesets.packageName];
   delete devDependencies[REPOSITORY_RULE_METADATA.changesets.packageName];
@@ -170,8 +175,8 @@ export function applyManagedPackageContract(
   return applyBunRuntimePolicy({
     ...manifest,
     ...normalizedDependencies(manifest, dependencies),
-    scripts,
     devDependencies,
+    scripts,
   });
 }
 
@@ -287,14 +292,6 @@ function hasCurrentDevtoolsDependencyPlacement(
   );
 }
 
-/*** Remove direct development dependencies owned by the Devtools package. */
-function removeOwnedDependencies(
-  devDependencies: Record<string, unknown>,
-): Record<string, unknown> {
-  const owned = new Set<string>(DEVTOOLS_OWNED_DEV_DEPENDENCIES);
-  return Object.fromEntries(Object.entries(devDependencies).filter(([name]) => !owned.has(name)));
-}
-
 /*** Preserve an existing dependencies object or omit a newly empty one. */
 function normalizedDependencies(
   manifest: Record<string, unknown>,
@@ -347,7 +344,7 @@ function isChangesetsEnabled(
 export async function inspectChangesetsConfigAsync(
   targetDirectory: string,
 ): Promise<ManagedFileStatus | undefined> {
-  const { manifest, changesetsConfigExists } = await readPackageManifest(targetDirectory);
+  const { changesetsConfigExists, manifest } = await readPackageManifest(targetDirectory);
   if (!isChangesetsEnabled(manifest, changesetsConfigExists)) return undefined;
   return {
     relativePath: '.changeset/config.json',

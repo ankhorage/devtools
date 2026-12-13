@@ -27,7 +27,7 @@ test('direct sync completes sparse TypeScript packages without replacing authore
   const context = {
     cwd: target,
     syncDependencies: () =>
-      Promise.resolve({ relativePath: 'bun.lock', action: 'created' as const }),
+      Promise.resolve({ action: 'created' as const, relativePath: 'bun.lock' }),
     writeStderr: (text: string) => output.push(text),
     writeStdout: (text: string) => output.push(text),
   };
@@ -57,7 +57,7 @@ test('does not add bootstrap TypeScript configs to a repository with an authored
   const context = {
     cwd: target,
     syncDependencies: () =>
-      Promise.resolve({ relativePath: 'bun.lock', action: 'created' as const }),
+      Promise.resolve({ action: 'created' as const, relativePath: 'bun.lock' }),
     writeStderr: (text: string) => output.push(text),
     writeStdout: (text: string) => output.push(text),
   };
@@ -83,7 +83,7 @@ test('preserves supported Paradox configuration and authored documentation durin
   const context = {
     cwd: target,
     syncDependencies: () =>
-      Promise.resolve({ relativePath: 'bun.lock', action: 'created' as const }),
+      Promise.resolve({ action: 'created' as const, relativePath: 'bun.lock' }),
     writeStderr: (text: string) => output.push(text),
     writeStdout: (text: string) => output.push(text),
   };
