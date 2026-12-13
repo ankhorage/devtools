@@ -32,6 +32,41 @@ test('merges standard scripts and the shared devtools dependency', () => {
   expect(readNestedValue(updated, 'scripts', 'changeset')).toBeUndefined();
 });
 
+test('orders rendered scripts by the canonical package JSON policy', () => {
+  const updated = applyManagedPackageContract(
+    {
+      name: 'fixture',
+      scripts: {
+        test: 'bun test',
+        'test:2': 'bun test two',
+        'test:10': 'bun test ten',
+      },
+    },
+    '2.3.4',
+    true,
+  );
+
+  const scripts = readNestedRecord(updated, 'scripts');
+  expect(Object.keys(scripts)).toEqual([
+    'changeset',
+    'changeset:status',
+    'format',
+    'format:check',
+    'knip:check',
+    'lint',
+    'lint:fix',
+    'test',
+    'test:2',
+    'test:10',
+    'version-packages',
+  ]);
+  expect(scripts).toMatchObject({
+    'test:10': 'bun test ten',
+    'test:2': 'bun test two',
+    test: 'bun test',
+  });
+});
+
 test('centralizes Changesets for repositories with config or release scripts', () => {
   const fixtures = [
     {
