@@ -2,11 +2,11 @@
  * Compose the explicit source and JSON sorting policy owned by Devtools ESLint.
  *
  * Perfectionist applies only the listed source rules with natural ascending order. Imports retain
- * side-effect boundaries and keep conditional module data outside the sorter. JSON sorting is
- * deliberately path-scoped: package metadata maps, TypeScript configuration objects, and locale
- * dictionaries are deterministic, while exports, imports, lockfiles, generated artifacts, and
- * other potentially ordered JSON data are left unchanged. Consumers can add an owner-authorized
- * narrow exception through their trailing `eslint.local.config.mjs` entry.
+ * side-effect boundaries and preserve explicit object partitions. JSON sorting is deliberately
+ * path-scoped: package metadata maps, TypeScript configuration objects, and locale dictionaries
+ * are deterministic, while exports, imports, lockfiles, generated artifacts, and other
+ * potentially ordered JSON data are left unchanged. Consumers can add an owner-authorized narrow
+ * exception through their trailing `eslint.local.config.mjs` entry.
  */
 import jsonc from 'eslint-plugin-jsonc';
 import perfectionist from 'eslint-plugin-perfectionist';
@@ -135,6 +135,7 @@ function createPackageJsonSortingConfig(): FlatConfigItem {
 function createTsconfigSortingConfig(): FlatConfigItem {
   return {
     files: TSCONFIG_FILES,
+    languageOptions: { parser: jsoncParser, parserOptions: { jsonSyntax: 'JSONC' } },
     rules: {
       'jsonc/sort-keys': [
         'error',
@@ -175,6 +176,9 @@ const importOrder = {
 const objectOrder = {
   ...naturalAscending,
   groups: ['property', 'method'],
+  partitionByComment: true,
+  partitionByComputedKey: true,
+  partitionByNewLine: true,
   useConfigurationIf: { declarationMatchesPattern: '^[A-Za-z_$][\\w$]*$' },
 } as const;
 

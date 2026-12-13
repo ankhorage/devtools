@@ -117,17 +117,29 @@ it('keeps export sorting active', async () => {
   expect(ruleIds(result)).toContain('perfectionist/sort-exports');
 });
 
-it('sorts source members without moving side-effect imports', async () => {
+it('sorts source members without crossing explicit semantic boundaries', async () => {
   const workspace = await createLintWorkspace();
   const source = [
     "import './setup.js';",
     "import { z } from 'z';",
     "import { a } from 'a';",
     '',
+    'declare const key: string;',
+    'declare function trace(value: string): string;',
+    '',
     'const value = { zebra: 1, alpha: 2, run() {} };',
+    'const ordered = {',
+    '  zebra: trace("first"),',
+    '  zebra: trace("override"),',
+    '',
+    '  [key]: trace("computed"),',
+    '',
+    '  alpha: trace("last"),',
+    '};',
     'type Shape = { zebra: string; alpha?: string; run(): void; optionalRun?(): void };',
     '',
     'void a;',
+    'void ordered;',
     'void value;',
     'void z;',
     '',
@@ -140,9 +152,18 @@ it('sorts source members without moving side-effect imports', async () => {
   expect(output.indexOf('alpha: 2')).toBeLessThan(output.indexOf('zebra: 1'));
   expect(output.indexOf('zebra: string')).toBeLessThan(output.indexOf('alpha?: string'));
   expect(output.indexOf('run(): void')).toBeLessThan(output.indexOf('optionalRun?(): void'));
+  expect(output.indexOf('zebra: trace("first")')).toBeLessThan(
+    output.indexOf('zebra: trace("override")'),
+  );
+  expect(output.indexOf('zebra: trace("override")')).toBeLessThan(
+    output.indexOf('[key]: trace("computed")'),
+  );
+  expect(output.indexOf('[key]: trace("computed")')).toBeLessThan(
+    output.indexOf('alpha: trace("last")'),
+  );
 });
 
-it('sorts only known-safe JSON paths and excludes managed output', async () => {
+it('sorts only known-safe JSON paths, supports JSONC tsconfig files, and excludes managed output', async () => {
   const workspace = await createLintWorkspace();
   const packageResult = await workspace.lint(
     [
@@ -165,7 +186,7 @@ it('sorts only known-safe JSON paths and excludes managed output', async () => {
 
   const tsconfigResult = await workspace.lint(
     '{\n  // JSONC remains supported.\n  "compilerOptions": { "zebra": true, "alpha": true, "paths": { "zebra": ["zebra"], "alpha": ["alpha"] } }\n}\n',
-    'tsconfig.jsonc',
+    'tsconfig.json',
     true,
   );
   const tsconfigOutput = tsconfigResult.output ?? '';
@@ -182,6 +203,13 @@ it('sorts only known-safe JSON paths and excludes managed output', async () => {
     true,
   );
   expect(generatedResult.output).toBeUndefined();
+
+  const managedResult = await workspace.lint(
+    '{"zebra":true,"alpha":true}',
+    '.agents/skills/policy.json',
+    true,
+  );
+  expect(managedResult.output).toBeUndefined();
 });
 
 it('keeps the central TypeScript, unused-import, formatting, and restricted-import rules active', async () => {
