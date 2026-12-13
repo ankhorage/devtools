@@ -88,6 +88,16 @@ test('runs the managed ownership preflight through the current Devtools source o
   expect(ci).toContain('bun ./node_modules/.bin/ankh devtools status .');
 });
 
+test('rejects pull-request edits to release-generated documentation', async () => {
+  const target = await createWorkflowTarget();
+  const ci = await workflowManagedFiles[0].render?.(target);
+
+  expect(ci).toContain('      - name: Reject release-generated documentation edits');
+  expect(ci).toContain("if: github.event_name == 'pull_request'");
+  expect(ci).toContain('git diff --name-only "$base_sha" "$head_sha" -- README.md paradox');
+  expect(ci).toContain('Release-generated documentation must be changed by the release workflow');
+});
+
 test('cancels superseded PR runs without replacing main-push runs', async () => {
   const target = await createWorkflowTarget();
   const ci = await workflowManagedFiles[0].render?.(target);
