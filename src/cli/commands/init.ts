@@ -23,6 +23,7 @@ import { readPackageManifestAsync } from '../../tools/package/readPackageManifes
 import type { DevtoolsRepositoryCommandContext } from '../../types/provider-command.js';
 import { findDevtoolsCommandByPath } from '../commands.js';
 import { runRepositoryCommand } from '../runRepositoryCommand.js';
+
 import { applyFreshBootstrapDefaults } from './init/applyFreshBootstrapDefaults.js';
 import { collectBootstrapInputsAsync } from './init/collectBootstrapInputsAsync.js';
 import {
@@ -45,9 +46,9 @@ interface BootstrapArguments {
   readonly licenseText: string | undefined;
   readonly manifest: Record<string, unknown>;
   readonly metadata: readonly string[];
-  readonly releaseProfile: BootstrapReleaseProfile | undefined;
-  readonly reconcileGitHub: boolean;
   readonly publishInitialGit: boolean;
+  readonly reconcileGitHub: boolean;
+  readonly releaseProfile: BootstrapReleaseProfile | undefined;
   readonly repository: string | undefined;
   readonly target: string;
   readonly visibility: 'private' | 'public' | undefined;
@@ -59,24 +60,24 @@ interface InitDependencies {
   readonly runRepositoryMetadataCommandAsync?: typeof runRepositoryMetadataCommandAsync;
 }
 const bootstrapOptions = {
-  'base-branch': { type: 'string' },
   'application-target': { type: 'string' },
+  'base-branch': { type: 'string' },
   'copyright-owner': { type: 'string' },
-  'dry-run': { type: 'boolean' },
-  help: { type: 'boolean', short: 'h' },
-  'license-file': { type: 'string' },
-  'github-visibility': { type: 'string' },
-  'infrastructure-config': { type: 'string' },
   description: { type: 'string' },
+  'dry-run': { type: 'boolean' },
+  'github-visibility': { type: 'string' },
+  help: { short: 'h', type: 'boolean' },
   homepage: { type: 'string' },
-  kind: { type: 'string' },
+  'infrastructure-config': { type: 'string' },
   keywords: { type: 'string' },
-  'project-type': { type: 'string' },
+  kind: { type: 'string' },
   license: { type: 'string' },
+  'license-file': { type: 'string' },
   name: { type: 'string' },
+  'project-type': { type: 'string' },
+  'publish-initial-git': { type: 'boolean' },
   purpose: { type: 'string' },
   'reconcile-github': { type: 'boolean' },
-  'publish-initial-git': { type: 'boolean' },
   'release-profile': { type: 'string' },
   repository: { type: 'string' },
   summary: { type: 'string' },
@@ -174,7 +175,7 @@ function resolveInitOperations(dependencies: InitDependencies) {
 
 /*** Construct the immutable bootstrap plan after every fresh-project invariant is validated. */
 async function createBootstrapArgumentsAsync(
-  input: Record<string, string | boolean | undefined>,
+  input: Record<string, boolean | string | undefined>,
   target: string,
   existing: Record<string, unknown> | undefined,
 ): Promise<BootstrapArguments> {
@@ -187,6 +188,7 @@ async function createBootstrapArgumentsAsync(
     requiredBootstrapString(collected.purpose, '--purpose');
   }
   return {
+    application,
     baseBranch: stringValue(collected['base-branch']) ?? 'main',
     dryRun: collected['dry-run'] === true,
     licenseText: await readBootstrapLicenseInputsAsync(
@@ -195,7 +197,6 @@ async function createBootstrapArgumentsAsync(
       stringValue(collected['license-file']),
       stringValue(collected['copyright-owner']),
     ),
-    application,
     manifest:
       existing === undefined
         ? createBootstrapManifest(
@@ -205,12 +206,12 @@ async function createBootstrapArgumentsAsync(
           )
         : {},
     metadata: metadataArguments(collected),
+    publishInitialGit: collected['publish-initial-git'] === true,
+    reconcileGitHub: collected['reconcile-github'] === true,
     releaseProfile: resolveOptionalReleaseProfile(
       stringValue(collected['release-profile']),
       existing === undefined,
     ),
-    reconcileGitHub: collected['reconcile-github'] === true,
-    publishInitialGit: collected['publish-initial-git'] === true,
     repository: stringValue(collected.repository),
     target,
     visibility: parseGitHubVisibility(stringValue(collected['github-visibility'])),
@@ -218,7 +219,7 @@ async function createBootstrapArgumentsAsync(
 }
 /*** Parse the documented init options without applying any bootstrap behavior. */
 function parseBootstrapOptions(argv: readonly string[]) {
-  return parseArgs({ args: [...argv], allowPositionals: true, options: bootstrapOptions });
+  return parseArgs({ allowPositionals: true, args: [...argv], options: bootstrapOptions });
 }
 
 /*** Parse explicit non-interactive identity inputs before creating project files. */
@@ -226,7 +227,7 @@ async function parseBootstrapArgumentsAsync(
   argv: readonly string[],
   cwd: string,
 ): Promise<BootstrapArguments> {
-  const { values, positionals } = parseBootstrapOptions(argv);
+  const { positionals, values } = parseBootstrapOptions(argv);
   if (positionals.length > 1) throw new Error('Only one target path may be provided.');
   const target = await resolveManagedTargetDirectory(cwd, positionals[0]);
   const existing = await readPackageManifestAsync(target);
@@ -252,7 +253,7 @@ function applicationManifest(
 }
 
 /*** Retain only string-valued command inputs at text-only boundaries. */
-function stringValue(value: string | boolean | undefined): string | undefined {
+function stringValue(value: boolean | string | undefined): string | undefined {
   return typeof value === 'string' ? value : undefined;
 }
 /*** Require a release profile for fresh packages while preserving existing release choices by default. */
@@ -266,13 +267,13 @@ function resolveOptionalReleaseProfile(
 
 /*** Forward explicit authored metadata to the canonical metadata initializer. */
 function metadataArguments(
-  values: Record<string, string | boolean | undefined>,
+  values: Record<string, boolean | string | undefined>,
 ): readonly string[] {
   return Object.entries({
     '--kind': values.kind,
-    '--title': values.title,
-    '--summary': values.summary,
     '--purpose': values.purpose,
+    '--summary': values.summary,
+    '--title': values.title,
   }).flatMap(([flag, value]) => (typeof value === 'string' ? [flag, value] : []));
 }
 
@@ -289,7 +290,7 @@ async function initializeFilesAsync(
         : []
       : [
           ...(input.application === undefined ? bootstrapFiles : []),
-          { relativePath: 'LICENSE', mode: 'create-only' as const, contents: input.licenseText },
+          { contents: input.licenseText, mode: 'create-only' as const, relativePath: 'LICENSE' },
         ];
   const results = await syncManagedFiles(target, files, { dryRun: input.dryRun });
   const changesets = await initializeBootstrapChangesetsAsync(
@@ -298,7 +299,7 @@ async function initializeFilesAsync(
     input.dryRun,
     input.releaseProfile === 'npm',
   );
-  for (const { relativePath, action } of [...results, ...changesets]) {
+  for (const { action, relativePath } of [...results, ...changesets]) {
     context.writeStdout(`${relativePath} ${action.replace('would-', 'would ')}\n`);
   }
 }

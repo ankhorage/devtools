@@ -1,9 +1,9 @@
 export function createThemeConfig(): Record<string, unknown> {
   return {
+    dark: { harmony: 'complementary', primaryColor: '#2563EB' },
     id: 'evidence-theme',
+    light: { harmony: 'complementary', primaryColor: '#2563EB' },
     name: 'Evidence Theme',
-    light: { primaryColor: '#2563EB', harmony: 'complementary' },
-    dark: { primaryColor: '#2563EB', harmony: 'complementary' },
   };
 }
 

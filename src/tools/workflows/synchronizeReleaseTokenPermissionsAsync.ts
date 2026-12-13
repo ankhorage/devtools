@@ -6,11 +6,11 @@ import { parseAllDocuments } from 'yaml';
 type ReleaseTokenPermissionOperation = 'status' | 'sync';
 
 type ReleaseTokenPermissionOperationResult =
-  | { readonly relativePath: string; readonly state: 'current' | 'outdated' }
   | {
-      readonly relativePath: string;
       readonly action: 'unchanged' | 'updated' | 'would-update';
-    };
+      readonly relativePath: string;
+    }
+  | { readonly relativePath: string; readonly state: 'current' | 'outdated' };
 
 interface WorkflowStep {
   readonly contents: string;
@@ -31,9 +31,9 @@ const ROLLOUT_TOKEN_NAME = 'Create the scoped rollout token';
 
 /*** Validate and selectively synchronize only the two scoped release-token workflow permissions. */
 export async function synchronizeReleaseTokenPermissionsAsync(input: {
-  readonly targetDirectory: string;
-  readonly operation: ReleaseTokenPermissionOperation;
   readonly dryRun: boolean;
+  readonly operation: ReleaseTokenPermissionOperation;
+  readonly targetDirectory: string;
 }): Promise<ReleaseTokenPermissionOperationResult> {
   const workflowPath = join(input.targetDirectory, RELEASE_WORKFLOW_PATH);
   const workflow = await readFile(workflowPath, 'utf8');
@@ -43,11 +43,11 @@ export async function synchronizeReleaseTokenPermissionsAsync(input: {
   if (input.operation === 'status') {
     return { relativePath: RELEASE_WORKFLOW_PATH, state: changed ? 'outdated' : 'current' };
   }
-  if (!changed) return { relativePath: RELEASE_WORKFLOW_PATH, action: 'unchanged' };
-  if (input.dryRun) return { relativePath: RELEASE_WORKFLOW_PATH, action: 'would-update' };
+  if (!changed) return { action: 'unchanged', relativePath: RELEASE_WORKFLOW_PATH };
+  if (input.dryRun) return { action: 'would-update', relativePath: RELEASE_WORKFLOW_PATH };
 
   await writeFile(workflowPath, updatedWorkflow, 'utf8');
-  return { relativePath: RELEASE_WORKFLOW_PATH, action: 'updated' };
+  return { action: 'updated', relativePath: RELEASE_WORKFLOW_PATH };
 }
 
 /*** Recognize the canonical GitHub Actions token topology before changing a permission line. */
@@ -86,7 +86,7 @@ function assertUnixLineEndings(workflow: string): void {
 }
 
 /*** Locate exactly one top-level GitHub Actions job without accepting a duplicate job definition. */
-function getJob(workflow: string, jobName: 'release' | 'finalize'): WorkflowJob {
+function getJob(workflow: string, jobName: 'finalize' | 'release'): WorkflowJob {
   const jobsIndex = workflow.indexOf('\njobs:\n');
   if (jobsIndex === -1 || workflow.slice(jobsIndex + 1).includes('\njobs:\n')) {
     throw new Error('Release workflow must contain exactly one top-level jobs mapping.');

@@ -85,19 +85,19 @@ export async function scaffoldTemplate(input: unknown) {
   await generateTemplateCatalog(targetDirectory, owners.contracts.APP_CATEGORIES);
 
   return {
-    targetDirectory,
-    templateDirectory: relative(targetDirectory, templateDirectory),
+    assetDirectories: [
+      relative(targetDirectory, screensDirectory),
+      relative(targetDirectory, imagesDirectory),
+      relative(targetDirectory, svgDirectory),
+    ],
     createdFiles: [
       relative(targetDirectory, join(templateDirectory, 'createAppManifest.ts')),
       ...assetFiles.map((file) =>
         relative(targetDirectory, join(templateDirectory, file.targetPath)),
       ),
     ],
-    assetDirectories: [
-      relative(targetDirectory, screensDirectory),
-      relative(targetDirectory, imagesDirectory),
-      relative(targetDirectory, svgDirectory),
-    ],
+    targetDirectory,
+    templateDirectory: relative(targetDirectory, templateDirectory),
   };
 }
 

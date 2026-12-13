@@ -17,10 +17,10 @@ test('supports repository dry-run without materializing managed files', async ()
       cwd: target,
       syncDependencies: () => {
         dependencySyncs += 1;
-        return Promise.resolve({ relativePath: 'bun.lock', action: 'created' });
+        return Promise.resolve({ action: 'created', relativePath: 'bun.lock' });
       },
-      writeStdout: (text) => stdout.push(text),
       writeStderr: () => undefined,
+      writeStdout: (text) => stdout.push(text),
     });
 
     expect(result.exitCode).toBe(0);
@@ -30,7 +30,7 @@ test('supports repository dry-run without materializing managed files', async ()
     expect(await Bun.file(`${target}/.github/workflows/ci.yml`).exists()).toBe(false);
     expect(dependencySyncs).toBe(0);
   } finally {
-    await rm(target, { recursive: true, force: true });
+    await rm(target, { force: true, recursive: true });
   }
 });
 

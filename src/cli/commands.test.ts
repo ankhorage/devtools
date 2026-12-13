@@ -47,9 +47,9 @@ describe('devtools command table', () => {
 
   it('resolves single- and multi-segment command paths', () => {
     expect(getDevtoolsToolCommand('changeset')).toMatchObject({
+      binName: 'changeset',
       capability: 'devtools.changeset',
       packageName: '@changesets/cli',
-      binName: 'changeset',
     });
     expect(getDevtoolsToolCommand('lint').capability).toBe('devtools.lint');
     expect(findDevtoolsCommandByPath(['init'])?.capability).toBe('devtools.init');

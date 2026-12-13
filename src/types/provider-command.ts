@@ -4,9 +4,9 @@ import type { ManagedFileSyncResult } from '../features/managed-files/managedFil
 export interface DevtoolsRepositoryCommandContext {
   readonly cwd: string;
   readonly bootstrap?: boolean;
-  readonly syncDependencies?: (targetDirectory: string) => Promise<ManagedFileSyncResult>;
-  writeStdout(text: string): void;
   writeStderr(text: string): void;
+  writeStdout(text: string): void;
+  readonly syncDependencies?: (targetDirectory: string) => Promise<ManagedFileSyncResult>;
 }
 
 /*** Shared process context for all Devtools provider command adapters. */

@@ -31,7 +31,7 @@ test('plans and initializes only missing Changesets files', async () => {
     expect(await readFile(config, 'utf8')).toBe('{"baseBranch":"custom"}\n');
     expect(await readFile(pending, 'utf8')).toBe('Authored release notes.\n');
   } finally {
-    await rm(target, { recursive: true, force: true });
+    await rm(target, { force: true, recursive: true });
   }
 });
 

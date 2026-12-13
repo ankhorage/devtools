@@ -4,6 +4,7 @@ import { join } from 'node:path';
 import { afterEach, expect, test } from 'bun:test';
 
 import { inspectManagedFiles, syncManagedFiles } from '../../managed-files/managedFiles.js';
+
 import { resolveBuildTargetManagedFilesAsync } from './resolveBuildTargetManagedFilesAsync.js';
 
 const temporaryDirectories: string[] = [];
@@ -86,8 +87,8 @@ test('rejects targets whose public export omits their declared artifact output',
   const target = await createTargetAsync();
   await writePackageAsync(target, {
     '.': {
-      'react-native': './dist/index.js',
       import: './dist/index.js',
+      'react-native': './dist/index.js',
       types: './dist/index.d.ts',
     },
     './web': {
@@ -166,9 +167,9 @@ test('removes only marked target configs after targets are removed', async () =>
     { relativePath: 'tsconfig.web.json', state: 'obsolete' },
   ]);
   expect(await syncManagedFiles(target, definitions, { dryRun: false })).toEqual([
-    { relativePath: 'tsconfig.base.json', action: 'removed' },
-    { relativePath: 'tsconfig.native.json', action: 'removed' },
-    { relativePath: 'tsconfig.web.json', action: 'removed' },
+    { action: 'removed', relativePath: 'tsconfig.base.json' },
+    { action: 'removed', relativePath: 'tsconfig.native.json' },
+    { action: 'removed', relativePath: 'tsconfig.web.json' },
   ]);
 });
 
@@ -194,23 +195,23 @@ async function expectFailureAsync(operation: Promise<unknown>, message: string):
 }
 
 const nativeTarget = {
-  language: 'typescript',
-  framework: 'react-native',
-  platforms: ['ios', 'android', 'web'],
-  entry: '.',
-  outDir: 'dist',
-  sources: { entries: ['src/index.ts'] },
   builder: { script: 'build' },
+  entry: '.',
+  framework: 'react-native',
+  language: 'typescript',
+  outDir: 'dist',
+  platforms: ['ios', 'android', 'web'],
+  sources: { entries: ['src/index.ts'] },
 };
 
 const webTarget = {
-  language: 'typescript',
-  framework: 'react',
-  platforms: ['web'],
-  entry: './web',
-  outDir: 'web-dist',
-  sources: { entries: ['src/web.ts'] },
   builder: { script: 'build:web-components' },
+  entry: './web',
+  framework: 'react',
+  language: 'typescript',
+  outDir: 'web-dist',
+  platforms: ['web'],
+  sources: { entries: ['src/web.ts'] },
 };
 
 const zoraWebTarget = {
@@ -238,8 +239,8 @@ async function createTargetAsync(
 
 const defaultExports = {
   '.': {
-    'react-native': './dist/index.js',
     import: './dist/index.js',
+    'react-native': './dist/index.js',
     types: './dist/index.d.ts',
   },
   './web': {
@@ -256,19 +257,19 @@ const defaultScripts = {
 
 const surfaceExports = {
   '.': {
-    'react-native': './dist/index.js',
     browser: './dist/index.js',
-    types: './dist/index.d.ts',
-    import: './dist/index.js',
     default: './dist/index.js',
+    import: './dist/index.js',
+    'react-native': './dist/index.js',
+    types: './dist/index.d.ts',
   },
 };
 
 const zoraExports = {
   './web/*': {
-    types: './web-dist/components/*/index.d.ts',
-    import: './web-dist/components/*/index.js',
     default: './web-dist/components/*/index.js',
+    import: './web-dist/components/*/index.js',
+    types: './web-dist/components/*/index.d.ts',
   },
 };
 
@@ -291,6 +292,6 @@ async function writeMetadataAsync(
 ): Promise<void> {
   await writeFile(
     join(target, 'src/metadata/repository.json'),
-    `${JSON.stringify({ schemaVersion: 1, kind: 'library', title: 'Fixture', summary: 'Fixture metadata.', purpose: 'Verify target synchronization.', ...metadata }, null, 2)}\n`,
+    `${JSON.stringify({ kind: 'library', purpose: 'Verify target synchronization.', schemaVersion: 1, summary: 'Fixture metadata.', title: 'Fixture', ...metadata }, null, 2)}\n`,
   );
 }

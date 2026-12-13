@@ -19,8 +19,8 @@ interface DevtoolsRunnerOptions {
 }
 
 interface ResolvedExecutionTarget {
-  readonly command: string;
   readonly args: readonly string[];
+  readonly command: string;
   readonly shell: boolean;
 }
 
@@ -28,7 +28,7 @@ interface SpawnedProcess {
   on(event: 'error', listener: (error: Error) => void): SpawnedProcess;
   on(
     event: 'exit',
-    listener: (code: number | null, signal: NodeJS.Signals | null) => void,
+    listener: (code: null | number, signal: NodeJS.Signals | null) => void,
   ): SpawnedProcess;
 }
 
@@ -44,18 +44,18 @@ type SpawnProcess = (
 ) => SpawnedProcess;
 
 interface DevtoolsRunnerDependencies {
+  readonly spawnProcess: SpawnProcess;
   readonly logError: (message: string) => void;
   readonly resolveExecutionTarget: (
     command: DevtoolsExternalCommandDefinition,
   ) => Promise<ResolvedExecutionTarget>;
-  readonly spawnProcess: SpawnProcess;
 }
 
 const defaultRunnerDependencies: DevtoolsRunnerDependencies = {
+  resolveExecutionTarget,
   logError: (message) => {
     console.error(message);
   },
-  resolveExecutionTarget,
   spawnProcess: (command, args, options) => spawn(command, args, options),
 };
 
@@ -131,15 +131,15 @@ async function resolveExecutionTarget(
   const binPath = await readPackageBinPath(command.packageName, command.binName);
   if (await shouldExecuteWithNode(binPath)) {
     return {
-      command: process.execPath,
       args: [binPath],
+      command: process.execPath,
       shell: false,
     };
   }
 
   return {
-    command: binPath,
     args: [],
+    command: binPath,
     shell: process.platform === 'win32',
   };
 }

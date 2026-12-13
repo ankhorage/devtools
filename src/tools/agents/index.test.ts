@@ -7,6 +7,7 @@ import {
   inspectManagedFiles,
   syncManagedFiles,
 } from '../../features/managed-files/managedFiles.js';
+
 import { agentsManagedFiles } from './index.js';
 
 const temporaryDirectories: string[] = [];
@@ -19,14 +20,14 @@ afterEach(async () => {
 
 test('managed AGENTS.md renders scope-frozen policy with repository identity', async () => {
   const target = await createTarget({
-    name: '@ankhorage/example',
     description: 'Example package.',
+    name: '@ankhorage/example',
   });
 
   expect(await syncManagedFiles(target, agentsManagedFiles, { dryRun: false })).toEqual([
-    { relativePath: 'AGENTS.md', action: 'created' },
-    { relativePath: 'CLAUDE.md', action: 'created' },
-    { relativePath: 'GEMINI.md', action: 'created' },
+    { action: 'created', relativePath: 'AGENTS.md' },
+    { action: 'created', relativePath: 'CLAUDE.md' },
+    { action: 'created', relativePath: 'GEMINI.md' },
   ]);
   const contents = await readFile(join(target, 'AGENTS.md'), 'utf8');
   expect(contents).toContain('Package: `@ankhorage/example`');
@@ -53,21 +54,21 @@ test('managed AGENTS.md renders scope-frozen policy with repository identity', a
 });
 
 test('managed AGENTS.md preserves Next.js-owned instructions idempotently', async () => {
-  const target = await createTarget({ name: 'next-fixture', dependencies: { next: '16.4.6' } });
+  const target = await createTarget({ dependencies: { next: '16.4.6' }, name: 'next-fixture' });
   const nextBlock = `<!-- BEGIN:nextjs-agent-rules -->\n\n## Next.js guidance\n\n<!-- END:nextjs-agent-rules -->`;
   await writeFile(join(target, 'AGENTS.md'), `${nextBlock}\n`);
 
   await syncManagedFiles(target, agentsManagedFiles, { dryRun: false });
   expect(await readFile(join(target, 'AGENTS.md'), 'utf8')).toContain(nextBlock);
   expect(await syncManagedFiles(target, agentsManagedFiles, { dryRun: false })).toEqual([
-    { relativePath: 'AGENTS.md', action: 'unchanged' },
-    { relativePath: 'CLAUDE.md', action: 'unchanged' },
-    { relativePath: 'GEMINI.md', action: 'unchanged' },
+    { action: 'unchanged', relativePath: 'AGENTS.md' },
+    { action: 'unchanged', relativePath: 'CLAUDE.md' },
+    { action: 'unchanged', relativePath: 'GEMINI.md' },
   ]);
 });
 
 test('managed AGENTS.md preserves CRLF Next.js instructions through sync and status', async () => {
-  const target = await createTarget({ name: 'next-fixture', dependencies: { next: '16.4.6' } });
+  const target = await createTarget({ dependencies: { next: '16.4.6' }, name: 'next-fixture' });
   const nextBlock = [
     '<!-- BEGIN:nextjs-agent-rules -->',
     '',
@@ -85,9 +86,9 @@ test('managed AGENTS.md preserves CRLF Next.js instructions through sync and sta
     { relativePath: 'GEMINI.md', state: 'current' },
   ]);
   expect(await syncManagedFiles(target, agentsManagedFiles, { dryRun: false })).toEqual([
-    { relativePath: 'AGENTS.md', action: 'unchanged' },
-    { relativePath: 'CLAUDE.md', action: 'unchanged' },
-    { relativePath: 'GEMINI.md', action: 'unchanged' },
+    { action: 'unchanged', relativePath: 'AGENTS.md' },
+    { action: 'unchanged', relativePath: 'CLAUDE.md' },
+    { action: 'unchanged', relativePath: 'GEMINI.md' },
   ]);
 });
 
@@ -137,9 +138,9 @@ test('managed AGENTS.md includes scope, safety, testing, delivery and release ru
   expect(contents.match(/## GitHub task lifecycle and delivery/gu)).toHaveLength(1);
 
   expect(await syncManagedFiles(target, agentsManagedFiles, { dryRun: false })).toEqual([
-    { relativePath: 'AGENTS.md', action: 'unchanged' },
-    { relativePath: 'CLAUDE.md', action: 'unchanged' },
-    { relativePath: 'GEMINI.md', action: 'unchanged' },
+    { action: 'unchanged', relativePath: 'AGENTS.md' },
+    { action: 'unchanged', relativePath: 'CLAUDE.md' },
+    { action: 'unchanged', relativePath: 'GEMINI.md' },
   ]);
 });
 
@@ -171,20 +172,20 @@ test('managed AGENTS.md renders the declared typecheck command', async () => {
 
 test('managed AGENTS.md renders validated source metadata without consulting README content', async () => {
   const target = await createTarget({
-    name: '@ankhorage/example',
     description: 'Generic manifest description.',
+    name: '@ankhorage/example',
   });
   await writeRepositoryMetadata(target, 'source', {
     ...validMetadata,
-    title: 'Example `tool`',
-    summary: 'Coordinates *trusted* <tasks>.',
+    architecture: {
+      invariants: ['Never execute repository-owned code.'],
+      role: 'Tooling edge over authored metadata.',
+    },
     audience: ['Maintainers [and] integrators.'],
     boundaries: ['Does not own _deployment_.'],
     responsibilities: ['Render canonical agent guidance.'],
-    architecture: {
-      role: 'Tooling edge over authored metadata.',
-      invariants: ['Never execute repository-owned code.'],
-    },
+    summary: 'Coordinates *trusted* <tasks>.',
+    title: 'Example `tool`',
   });
   await writeFile(join(target, 'README.md'), 'README content must not become agent guidance.\n');
 
@@ -201,9 +202,9 @@ test('managed AGENTS.md renders validated source metadata without consulting REA
   expect(contents).not.toContain('Generic manifest description.');
   expect(contents).not.toContain('README content must not become agent guidance.');
   expect(await syncManagedFiles(target, agentsManagedFiles, { dryRun: false })).toEqual([
-    { relativePath: 'AGENTS.md', action: 'unchanged' },
-    { relativePath: 'CLAUDE.md', action: 'unchanged' },
-    { relativePath: 'GEMINI.md', action: 'unchanged' },
+    { action: 'unchanged', relativePath: 'AGENTS.md' },
+    { action: 'unchanged', relativePath: 'CLAUDE.md' },
+    { action: 'unchanged', relativePath: 'GEMINI.md' },
   ]);
 });
 
@@ -223,8 +224,8 @@ test('managed AGENTS.md supports the canonical non-source metadata profile', asy
 
 test('managed AGENTS.md rejects invalid present metadata instead of using the fallback', async () => {
   const target = await createTarget({
-    name: '@ankhorage/example',
     description: 'Fallback must not hide invalid metadata.',
+    name: '@ankhorage/example',
   });
   await mkdir(join(target, 'src/metadata'), { recursive: true });
   await writeFile(
@@ -256,12 +257,12 @@ test('managed AGENTS.md updates package identity and handles missing identity tr
 
   await writeFile(
     join(target, 'package.json'),
-    `${JSON.stringify({ name: '@ankhorage/new', description: 'New description.' }, null, 2)}\n`,
+    `${JSON.stringify({ description: 'New description.', name: '@ankhorage/new' }, null, 2)}\n`,
   );
   expect(await syncManagedFiles(target, agentsManagedFiles, { dryRun: true })).toEqual([
-    { relativePath: 'AGENTS.md', action: 'would-update' },
-    { relativePath: 'CLAUDE.md', action: 'unchanged' },
-    { relativePath: 'GEMINI.md', action: 'unchanged' },
+    { action: 'would-update', relativePath: 'AGENTS.md' },
+    { action: 'unchanged', relativePath: 'CLAUDE.md' },
+    { action: 'unchanged', relativePath: 'GEMINI.md' },
   ]);
 });
 
@@ -283,9 +284,9 @@ async function writeRepositoryMetadata(
 }
 
 const validMetadata = {
-  schemaVersion: 1,
   kind: 'tooling',
-  title: 'Example tooling',
-  summary: 'Coordinates repository automation.',
   purpose: 'Provide deterministic managed agent guidance.',
+  schemaVersion: 1,
+  summary: 'Coordinates repository automation.',
+  title: 'Example tooling',
 };

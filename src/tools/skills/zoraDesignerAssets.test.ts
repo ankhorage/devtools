@@ -8,7 +8,7 @@ import { createAssetFixture, IMAGE_PNG } from './assetTestFixture.js';
 
 const roots: string[] = [];
 afterEach(async () => {
-  await Promise.all(roots.splice(0).map((root) => rm(root, { recursive: true, force: true })));
+  await Promise.all(roots.splice(0).map((root) => rm(root, { force: true, recursive: true })));
 });
 
 /*** Prepare one isolated bundle for observable asset-promotion tests. */
@@ -31,7 +31,7 @@ test('prepares identical reusable image bytes and separate screen evidence for p
 });
 
 test('rejects missing files before template output can be created', async () => {
-  const { root, bundlePath, manifest } = await fixture();
+  const { bundlePath, manifest, root } = await fixture();
   await rm(join(root, 'assets/images/cover.png'));
   await rejects(prepareAssetBundle(bundlePath, manifest));
 });
@@ -46,14 +46,14 @@ test('rejects dangling image references and unused icon assets', async () => {
 });
 
 test('rejects absent inventory entries for registered bundled images', async () => {
-  const { bundlePath, bundle, manifest } = await fixture();
+  const { bundle, bundlePath, manifest } = await fixture();
   bundle.assets.pop();
   await writeFile(bundlePath, JSON.stringify(bundle));
   await rejects(prepareAssetBundle(bundlePath, manifest), /Bundled media/u);
 });
 
 test('rejects screen evidence, traversal and duplicate destinations as runtime assets', async () => {
-  const { bundlePath, bundle } = await fixture();
+  const { bundle, bundlePath } = await fixture();
   for (const target of [
     'assets/screens/cover.png',
     'assets/images/../cover.png',
@@ -70,7 +70,7 @@ test('rejects screen evidence, traversal and duplicate destinations as runtime a
 });
 
 test('rejects raster data masquerading as vector artwork and mismatched image bytes', async () => {
-  const { root, bundlePath } = await fixture();
+  const { bundlePath, root } = await fixture();
   await writeFile(
     join(root, 'assets/images/svg/book.svg'),
     '<svg viewBox="0 0 24 24"><image href="data:image/png;base64,AAAA"/></svg>',
@@ -82,7 +82,7 @@ test('rejects raster data masquerading as vector artwork and mismatched image by
 });
 
 test('rejects a source symlink that leaves the bundle', async () => {
-  const { root, bundlePath } = await fixture();
+  const { bundlePath, root } = await fixture();
   const outside = await mkdtemp('/tmp/designer-outside-test-');
   roots.push(outside);
   await writeFile(join(outside, 'image.png'), IMAGE_PNG);

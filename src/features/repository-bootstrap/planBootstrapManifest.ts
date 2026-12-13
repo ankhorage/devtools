@@ -3,11 +3,11 @@ import { isRecord, readOwnProperty } from '@ankhorage/utility/object';
 
 const defaults = {
   build: 'tsc -p tsconfig.build.json',
-  doctor: 'bunx @ankhorage/doctor@0.15.29 validate . --enforce-repository-metadata',
-  typecheck: 'tsc --noEmit -p tsconfig.json',
-  test: 'bun test',
   docs: 'paradox',
+  doctor: 'bunx @ankhorage/doctor@0.15.29 validate . --enforce-repository-metadata',
   status: 'ankhorage-repository package status',
+  test: 'bun test',
+  typecheck: 'tsc --noEmit -p tsconfig.json',
 } as const;
 const applicationDefaults = {
   build: 'expo export --platform web',
@@ -43,8 +43,8 @@ export function planBootstrapManifest(
     type: policy.packageType.value,
     ...(scripts.build === undefined
       ? {
+          exports: { '.': { default: './dist/index.js', types: './dist/index.d.ts' } },
           files: ['dist'],
-          exports: { '.': { types: './dist/index.d.ts', default: './dist/index.js' } },
         }
       : {}),
     ...authored,
@@ -59,11 +59,11 @@ export function planBootstrapManifest(
 
   return {
     ...planned,
-    scripts: { ...defaultBootstrapScripts(authored), ...scripts },
     devDependencies: {
       ...missingToolchain(toolchain, dependencies, devDependencies),
       ...devDependencies,
     },
+    scripts: { ...defaultBootstrapScripts(authored), ...scripts },
   };
 }
 
@@ -76,7 +76,7 @@ function missingToolchain(
   return Object.fromEntries(
     Object.entries(toolchain).filter(
       ([name]) =>
-        ['typescript', '@types/node', '@ankhorage/paradox'].includes(name) &&
+        ['@ankhorage/paradox', '@types/node', 'typescript'].includes(name) &&
         readOwnProperty(dependencies, name) === undefined &&
         readOwnProperty(devDependencies, name) === undefined,
     ),
@@ -93,17 +93,17 @@ function planPrivateManifest(
   return {
     type: REPOSITORY_RULE_METADATA.publicPackage.packageType.value,
     ...manifest,
-    scripts: { ...defaultBootstrapScripts(manifest), ...scripts },
     devDependencies: {
       ...Object.fromEntries(
         Object.entries(toolchain).filter(([name]) =>
           applicationManifest(manifest)
-            ? ['typescript', '@types/node'].includes(name)
-            : ['typescript', '@types/node', '@ankhorage/paradox'].includes(name),
+            ? ['@types/node', 'typescript'].includes(name)
+            : ['@ankhorage/paradox', '@types/node', 'typescript'].includes(name),
         ),
       ),
       ...devDependencies,
     },
+    scripts: { ...defaultBootstrapScripts(manifest), ...scripts },
   };
 }
 

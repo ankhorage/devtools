@@ -10,14 +10,14 @@ type GateMode =
   | 'billing-blocked'
   | 'cancelled'
   | 'failed'
-  | 'incomplete-pagination'
-  | 'invalid-response'
-  | 'missing'
-  | 'neutral'
   | 'foreign-workflow'
+  | 'incomplete-pagination'
   | 'incomplete-workflow-pagination'
+  | 'invalid-response'
   | 'invalid-workflow-response'
+  | 'missing'
   | 'missing-workflow-provenance'
+  | 'neutral'
   | 'pending'
   | 'pending-success'
   | 'pr-ci-billing-blocked'
@@ -34,15 +34,15 @@ export interface ArtifactReleaseLifecycleFixture {
   readonly bin: string;
   readonly directories: readonly string[];
   readonly directory: string;
-  readonly finalizeEnvironment: (extra?: {
-    readonly mode?: ReleaseAssetMode;
-  }) => Record<string, string>;
-  readonly gateEnvironment: (extra?: { readonly mode?: GateMode }) => Record<string, string>;
   readonly output: string;
   readonly releaseSha: string;
   readonly remoteAssets: string;
   readonly runnerTemp: string;
   readonly state: string;
+  readonly finalizeEnvironment: (extra?: {
+    readonly mode?: ReleaseAssetMode;
+  }) => Record<string, string>;
+  readonly gateEnvironment: (extra?: { readonly mode?: GateMode }) => Record<string, string>;
 }
 
 /*** Create a GitHub Actions filesystem fixture with a stateful GitHub CLI boundary. */
@@ -146,19 +146,19 @@ function createFixture(
     directories: [paths.directory, paths.runnerTemp, paths.remoteAssets, paths.remote, paths.bin],
     finalizeEnvironment: (extra = {}) => ({
       ASSET_NAME: 'plugin.zip',
-      GITHUB_REPOSITORY: 'fixture/repository',
       GH_FIXTURE_ASSETS: paths.remoteAssets,
       GH_FIXTURE_MODE: extra.mode ?? '',
       GH_FIXTURE_STATE: paths.state,
+      GITHUB_REPOSITORY: 'fixture/repository',
       PATH: `${paths.bin}:${process.env.PATH}`,
       RELEASE_SHA: releaseSha,
       RELEASE_VERSION: '1.2.0',
     }),
     gateEnvironment: (extra = {}) => ({
-      GITHUB_REPOSITORY: 'fixture/repository',
       GH_FIXTURE_GATE_ATTEMPTS: join(paths.runnerTemp, 'gate-attempts'),
       GH_FIXTURE_GATE_MODE: extra.mode ?? 'success',
       GH_FIXTURE_RELEASE_SHA: releaseSha,
+      GITHUB_REPOSITORY: 'fixture/repository',
       PATH: `${paths.bin}:${process.env.PATH}`,
       RELEASE_SHA:
         extra.mode === 'wrong-release-commit'

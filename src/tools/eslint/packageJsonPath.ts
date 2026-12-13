@@ -3,7 +3,7 @@ import { dirname, resolve } from 'node:path';
 
 import type { DevtoolsConfigOptions } from './types.js';
 
-export function resolveProjectPackageJsonPath(options: DevtoolsConfigOptions): string | null {
+export function resolveProjectPackageJsonPath(options: DevtoolsConfigOptions): null | string {
   if (options.packageJsonPath !== undefined) {
     return resolve(options.tsconfigRootDir, options.packageJsonPath);
   }

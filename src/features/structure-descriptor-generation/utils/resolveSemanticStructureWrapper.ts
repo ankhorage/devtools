@@ -1,14 +1,16 @@
-import type { StructureDescriptor } from '@ankhorage/contracts/structure';
 import ts from 'typescript';
 
+import type { StructureDescriptor } from '@ankhorage/contracts/structure';
+
 import type { StructureCompilerContext } from '../../../types/structure-generation.js';
+
 import { resolveStructureSymbolPackage } from './resolveStructureSymbolPackage.js';
 
 type ResolveType = (type: ts.Type) => StructureDescriptor;
 
 interface WrapperMatch {
-  readonly name: string;
   readonly arguments: readonly ts.Type[];
+  readonly name: string;
 }
 
 interface EntityRegistryIdentity {
@@ -20,7 +22,7 @@ export function resolveSemanticStructureWrapper(
   type: ts.Type,
   context: StructureCompilerContext,
   resolveType: ResolveType,
-): StructureDescriptor | null {
+): null | StructureDescriptor {
   const match = resolveWrapperMatch(type, context, new Set());
   return match ? buildWrapperDescriptor(match.name, match.arguments, context, resolveType) : null;
 }
@@ -30,7 +32,7 @@ export function resolveSemanticStructureWrapperNode(
   node: ts.TypeNode,
   context: StructureCompilerContext,
   resolveType: ResolveType,
-): StructureDescriptor | null {
+): null | StructureDescriptor {
   const match = resolveWrapperNodeMatch(node, context, new Set());
   return match ? buildWrapperDescriptor(match.name, match.arguments, context, resolveType) : null;
 }
@@ -40,7 +42,7 @@ function resolveWrapperNodeMatch(
   node: ts.TypeNode,
   context: StructureCompilerContext,
   visited: ReadonlySet<ts.Symbol>,
-): WrapperMatch | null {
+): null | WrapperMatch {
   if (!ts.isTypeReferenceNode(node)) return null;
 
   const rawSymbol = context.checker.getSymbolAtLocation(node.typeName);
@@ -49,9 +51,9 @@ function resolveWrapperNodeMatch(
   const canonicalName = resolveCanonicalWrapperName(rawSymbol, context);
   if (canonicalName) {
     return {
-      name: canonicalName,
       arguments:
         node.typeArguments?.map((argument) => context.checker.getTypeFromTypeNode(argument)) ?? [],
+      name: canonicalName,
     };
   }
 
@@ -70,7 +72,7 @@ function resolveWrapperMatch(
   type: ts.Type,
   context: StructureCompilerContext,
   visited: ReadonlySet<ts.Symbol>,
-): WrapperMatch | null {
+): null | WrapperMatch {
   const direct = resolveDirectWrapper(type, context);
   if (direct) return direct;
 
@@ -95,17 +97,17 @@ function resolveWrapperMatch(
 function resolveWrapperFromReferenceNode(
   reference: ts.TypeReferenceNode,
   context: StructureCompilerContext,
-): WrapperMatch | null {
+): null | WrapperMatch {
   const rawSymbol = context.checker.getSymbolAtLocation(reference.typeName);
   if (!rawSymbol) return null;
 
   const name = resolveCanonicalWrapperName(rawSymbol, context);
   if (!name) return null;
   return {
-    name,
     arguments:
       reference.typeArguments?.map((argument) => context.checker.getTypeFromTypeNode(argument)) ??
       [],
+    name,
   };
 }
 
@@ -113,7 +115,7 @@ function resolveWrapperFromReferenceNode(
 function resolveCanonicalWrapperName(
   rawSymbol: ts.Symbol,
   context: StructureCompilerContext,
-): string | null {
+): null | string {
   const importedName = resolveStructureImportName(rawSymbol);
   if (importedName && WRAPPER_NAMES.has(importedName)) return importedName;
 
@@ -125,7 +127,7 @@ function resolveCanonicalWrapperName(
 }
 
 /*** Recognize a named type imported from the exact Contracts structure owner subpath. */
-function resolveStructureImportName(symbol: ts.Symbol): string | null {
+function resolveStructureImportName(symbol: ts.Symbol): null | string {
   for (const declaration of symbol.declarations ?? []) {
     if (!ts.isImportSpecifier(declaration)) continue;
     const importDeclaration = declaration.parent.parent.parent;
@@ -161,12 +163,12 @@ function resolveAliasedSymbol(
 function resolveDirectWrapper(
   type: ts.Type,
   context: StructureCompilerContext,
-): WrapperMatch | null {
+): null | WrapperMatch {
   const rawSymbol = type.aliasSymbol;
   if (!rawSymbol) return null;
 
   const name = resolveCanonicalWrapperName(rawSymbol, context);
-  return name ? { name, arguments: type.aliasTypeArguments ?? [] } : null;
+  return name ? { arguments: type.aliasTypeArguments ?? [], name } : null;
 }
 
 /*** Convert one canonical wrapper instantiation to its portable descriptor kind. */
@@ -189,16 +191,16 @@ function buildWrapperDescriptor(
 
   if (name === 'ValueMap') {
     return {
-      kind: 'value-map',
       key: resolveType(key),
+      kind: 'value-map',
       value: resolveType(value),
     };
   }
 
   const identity = arguments_.at(2);
   return {
-    kind: 'entity-registry',
     key: resolveType(key),
+    kind: 'entity-registry',
     value: resolveType(value),
     ...resolveIdentityField(identity),
   };

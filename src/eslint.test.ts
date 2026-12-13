@@ -4,9 +4,9 @@ import { createConfig, defaultRestrictedImports } from './tools/eslint/index.js'
 
 describe('createConfig sanity check', () => {
   const baseOptions = {
-    tsconfigRootDir: '/root',
-    project: ['./tsconfig.json'],
     files: ['src/**/*.ts'],
+    project: ['./tsconfig.json'],
+    tsconfigRootDir: '/root',
   };
 
   it('should return a non-empty config array', () => {
@@ -43,9 +43,9 @@ describe('createConfig sanity check', () => {
   it('allows the owning Studio DnD package and rejects only the upstream package', () => {
     expect(defaultRestrictedImports).toEqual([
       {
-        name: 'react-native-reanimated-dnd',
         message:
           "Forbidden in Ankhorage packages. Use '@ankhorage/react-native-reanimated-dnd-web' directly.",
+        name: 'react-native-reanimated-dnd',
       },
     ]);
 

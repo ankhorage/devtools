@@ -4,6 +4,7 @@ import { join } from 'node:path';
 import { afterEach, describe, expect, it } from 'bun:test';
 
 import { readCurrentDevtoolsVersion } from '../package/index.js';
+
 import { inspectManagedSkills, syncManagedSkills } from './managed.js';
 
 const devtoolsVersion = readCurrentDevtoolsVersion();
@@ -32,12 +33,12 @@ describe('managed repository skill synchronization', () => {
 
     const results = await syncManagedSkills(target, devtoolsVersion, { dryRun: false });
     expect(results).toContainEqual({
-      relativePath: '.agents/skills/ankhorage-coding-rules/stale.txt',
       action: 'removed',
+      relativePath: '.agents/skills/ankhorage-coding-rules/stale.txt',
     });
     expect(results).toContainEqual({
-      relativePath: '.agents/skills/ankhorage-project-structure/stale.txt',
       action: 'removed',
+      relativePath: '.agents/skills/ankhorage-project-structure/stale.txt',
     });
     expect(await readFile(join(customSkill, 'SKILL.md'), 'utf8')).toBe('keep me\n');
     expect(await Bun.file(join(codingRulesSkill, 'stale.txt')).exists()).toBe(false);
@@ -75,13 +76,13 @@ describe('managed legacy skill retirement', () => {
     await writeFile(join(legacyRoot, 'agents/openai.yaml'), 'old vendor configuration\n');
     await writeFile(join(legacyRoot, 'local.txt'), 'unowned file\n');
     const oldFiles = {
-      '.agents/skills/hexagonal-architecture/SKILL.md': `sha256:${'0'.repeat(64)}`,
       '.agents/skills/hexagonal-architecture/agents/openai.yaml': `sha256:${'0'.repeat(64)}`,
+      '.agents/skills/hexagonal-architecture/SKILL.md': `sha256:${'0'.repeat(64)}`,
     };
     const previousManifest = {
       schemaVersion: 1,
-      sourceDevtoolsVersion: 'previous',
       skills: { 'hexagonal-architecture': { files: oldFiles } },
+      sourceDevtoolsVersion: 'previous',
     };
     await writeFile(
       join(target, '.agents/.devtools-manifest.json'),
@@ -90,12 +91,12 @@ describe('managed legacy skill retirement', () => {
 
     const results = await syncManagedSkills(target, devtoolsVersion, { dryRun: false });
     expect(results).toContainEqual({
-      relativePath: '.agents/skills/hexagonal-architecture/SKILL.md',
       action: 'removed',
+      relativePath: '.agents/skills/hexagonal-architecture/SKILL.md',
     });
     expect(results).toContainEqual({
-      relativePath: '.agents/skills/hexagonal-architecture/agents/openai.yaml',
       action: 'removed',
+      relativePath: '.agents/skills/hexagonal-architecture/agents/openai.yaml',
     });
     expect(await Bun.file(join(legacyRoot, 'local.txt')).exists()).toBe(true);
     const referencePath = join(
@@ -157,8 +158,8 @@ describe('managed repository skill ownership', () => {
       await readFile(join(target, '.agents/.devtools-manifest.json'), 'utf8'),
     ) as {
       schemaVersion: number;
-      sourceDevtoolsVersion: string;
       skills: Record<string, { files: Record<string, string> }>;
+      sourceDevtoolsVersion: string;
     };
     expect(manifest.schemaVersion).toBe(1);
     expect(manifest.sourceDevtoolsVersion).toBe(devtoolsVersion);
@@ -226,8 +227,8 @@ describe('managed profile-specific skill ownership', () => {
     );
     const results = await syncManagedSkills(target, devtoolsVersion, { dryRun: false });
     expect(results).toContainEqual({
-      relativePath: '.agents/skills/zora-designer/SKILL.md',
       action: 'removed',
+      relativePath: '.agents/skills/zora-designer/SKILL.md',
     });
     expect(await Bun.file(skillRoot).exists()).toBe(false);
   });
@@ -241,8 +242,8 @@ describe('managed repository skill safety', () => {
       join(unsafeTarget, '.agents/.devtools-manifest.json'),
       JSON.stringify({
         schemaVersion: 1,
-        sourceDevtoolsVersion: devtoolsVersion,
         skills: { removed: { files: { '../outside': `sha256:${'0'.repeat(64)}` } } },
+        sourceDevtoolsVersion: devtoolsVersion,
       }),
     );
     await expectFailure(unsafeTarget, 'Unsafe managed path');

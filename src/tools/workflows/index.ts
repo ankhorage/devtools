@@ -7,6 +7,7 @@ import { resolveApmReleaseCommandAsync } from '../../features/apm-release-valida
 import type { ManagedFileDefinition } from '../../features/managed-files/managedFiles.js';
 import { resolveStructureReleaseCommandAsync } from '../../features/structure-descriptor-generation/adapters/outbound/resolveStructureReleaseCommandAsync.js';
 import { resolveAtlasAuditPolicyAsync } from '../../policy/resolveAtlasAuditPolicyAsync.js';
+
 import { createCiImpactRunnerDefinition } from './createCiImpactRunnerDefinition.js';
 import { readCurrentDoctorVersion } from './readCurrentDoctorVersion.js';
 import {
@@ -43,11 +44,11 @@ function createWorkflowDefinition(relativePath: string, sourcePath: string): Man
     render: async (targetDirectory) =>
       await renderWorkflowAsync(sourceUrl, {
         apmReleaseCommand: await resolveApmReleaseCommandAsync(targetDirectory),
-        structureReleaseCommand: await resolveStructureReleaseCommandAsync(targetDirectory),
+        atlasAudit: await resolveAtlasAuditPolicyAsync(targetDirectory),
         bunVersion: REPOSITORY_RULE_METADATA.runtime.bun.version,
         doctorVersion: readCurrentDoctorVersion(),
         nodeVersion: REPOSITORY_RULE_METADATA.runtime.node.setupVersion,
-        atlasAudit: await resolveAtlasAuditPolicyAsync(targetDirectory),
+        structureReleaseCommand: await resolveStructureReleaseCommandAsync(targetDirectory),
       }),
   };
 }
@@ -55,10 +56,10 @@ function createWorkflowDefinition(relativePath: string, sourcePath: string): Man
 /*** Render the legacy npm lane unchanged unless a repository explicitly opts into artifact-only release. */
 function createReleaseWorkflowDefinition(): ManagedFileDefinition {
   return {
-    relativePath: '.github/workflows/release.yml',
     isApplicable: async (targetDirectory) =>
       (await hasGitHubArtifactReleaseDescriptorAsync(targetDirectory)) ||
       (await hasChangesetsConfigAsync(targetDirectory)),
+    relativePath: '.github/workflows/release.yml',
     render: async (targetDirectory) => {
       const artifactRelease = await readGitHubArtifactReleaseDescriptorAsync(targetDirectory);
       return await renderWorkflowAsync(
@@ -68,11 +69,11 @@ function createReleaseWorkflowDefinition(): ManagedFileDefinition {
         ),
         {
           apmReleaseCommand: await resolveApmReleaseCommandAsync(targetDirectory),
-          structureReleaseCommand: await resolveStructureReleaseCommandAsync(targetDirectory),
+          atlasAudit: await resolveAtlasAuditPolicyAsync(targetDirectory),
           bunVersion: REPOSITORY_RULE_METADATA.runtime.bun.version,
           doctorVersion: readCurrentDoctorVersion(),
           nodeVersion: REPOSITORY_RULE_METADATA.runtime.node.setupVersion,
-          atlasAudit: await resolveAtlasAuditPolicyAsync(targetDirectory),
+          structureReleaseCommand: await resolveStructureReleaseCommandAsync(targetDirectory),
         },
       );
     },
@@ -98,10 +99,10 @@ function createRenovateWorkflowDefinition(): ManagedFileDefinition {
     render: async (targetDirectory) =>
       await renderRenovateWorkflowAsync(sourceUrl, targetDirectory, {
         apmReleaseCommand: await resolveApmReleaseCommandAsync(targetDirectory),
-        structureReleaseCommand: await resolveStructureReleaseCommandAsync(targetDirectory),
         bunVersion: REPOSITORY_RULE_METADATA.runtime.bun.version,
         doctorVersion: readCurrentDoctorVersion(),
         nodeVersion: REPOSITORY_RULE_METADATA.runtime.node.setupVersion,
+        structureReleaseCommand: await resolveStructureReleaseCommandAsync(targetDirectory),
       }),
   };
 }

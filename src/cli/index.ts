@@ -38,6 +38,7 @@ import { readFileSync } from 'node:fs';
 import type { AnkhRuntimeCommandProvider } from '@ankhorage/ankh';
 
 import { CAPABILITIES } from '../capabilities/index.js';
+
 import { getDevtoolsCommands } from './commands.js';
 import { runProviderCommand } from './runProviderCommand.js';
 
@@ -45,21 +46,21 @@ const packageVersion = readPackageVersion();
 const commands = getDevtoolsCommands();
 
 const provider = {
-  id: '@ankhorage/devtools',
-  category: 'devtools',
-  version: packageVersion,
   capabilities: CAPABILITIES,
+  category: 'devtools',
   commands: commands.map((command) => ({
-    path: [...command.path],
     capability: command.capability,
+    path: [...command.path],
     summary: command.summary,
   })),
   handlers: commands.map((command) => ({
-    path: [...command.path],
     handler: async (request) => {
       return await runProviderCommand(command, request.argv, request.context);
     },
+    path: [...command.path],
   })),
+  id: '@ankhorage/devtools',
+  version: packageVersion,
 } satisfies AnkhRuntimeCommandProvider;
 
 export default provider;

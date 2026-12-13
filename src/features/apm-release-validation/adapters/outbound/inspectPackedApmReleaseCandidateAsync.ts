@@ -16,6 +16,7 @@ import type {
 } from '../../../../types/apm-release-validation.js';
 import { validateApmReleaseCandidate } from '../../application/validateApmReleaseCandidate.js';
 import { readApmReleaseMetadata } from '../../utils/readApmReleaseMetadata.js';
+
 import { probePackedApmExtensionAsync } from './probePackedApmExtensionAsync.js';
 import { readApmReleaseManifestAsync } from './readApmReleaseManifestAsync.js';
 
@@ -40,7 +41,7 @@ export async function inspectPackedApmReleaseCandidateAsync(
     await copyFile(archive, artifactPath, constants.COPYFILE_EXCL);
     return { ...result, artifactPath };
   } finally {
-    await rm(temporaryRoot, { recursive: true, force: true });
+    await rm(temporaryRoot, { force: true, recursive: true });
   }
 }
 
@@ -78,7 +79,7 @@ async function readPackedCandidateAsync(
   const packageJson = await readApmReleaseManifestAsync(resolve(packageRoot, 'package.json'));
   const discovery = validatePackageUpdateMetadata(readApmReleaseMetadata(packageJson));
   if (!discovery.valid || discovery.metadata === undefined) {
-    return { packageJson, integrity, descriptor: undefined, descriptorSource: '' };
+    return { descriptor: undefined, descriptorSource: '', integrity, packageJson };
   }
   const descriptorPath = await realpath(
     resolvePathWithinRoot(packageRoot, discovery.metadata.descriptor),
@@ -86,7 +87,7 @@ async function readPackedCandidateAsync(
   resolvePathWithinRoot(packageRoot, relative(packageRoot, descriptorPath));
   const descriptorSource = await readFile(descriptorPath, 'utf8');
   const descriptor: unknown = JSON.parse(descriptorSource);
-  return { packageJson, descriptor, descriptorSource, integrity };
+  return { descriptor, descriptorSource, integrity, packageJson };
 }
 
 /*** Require valid static evidence before optionally loading the exact packed owner extension. */
@@ -105,13 +106,13 @@ async function validatePackedCandidateAsync(
   return extension !== undefined && validation.valid && onlyExtensionMissing
     ? probePackedApmExtensionAsync({
         candidate,
-        packageRoot,
         dependencyRoot: resolve(root, 'node_modules'),
-        subpath: extension.export,
         options,
+        packageRoot,
+        subpath: extension.export,
       })
     : staticResult;
 }
 
 const execFileAsync = promisify(execFile);
-const PROCESS_LIMITS = { timeout: 60_000, maxBuffer: 4 * 1024 * 1024 } as const;
+const PROCESS_LIMITS = { maxBuffer: 4 * 1024 * 1024, timeout: 60_000 } as const;

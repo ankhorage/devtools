@@ -2,6 +2,7 @@ import { expect, test } from 'bun:test';
 import prompts from 'prompts';
 
 import { repositoryMetadataKinds } from '../../../constants/repositoryMetadataKinds.js';
+
 import { collectBootstrapInputsAsync } from './collectBootstrapInputsAsync.js';
 import { resolveBootstrapProjectType } from './resolveApplicationBootstrap.js';
 
@@ -86,7 +87,7 @@ test('asks application questions, skips the single target menu, and preserves ex
   ]);
 
   const collected = await collectBootstrapInputsAsync(
-    { 'ui-framework': 'zora', title: 'Explicit title' },
+    { title: 'Explicit title', 'ui-framework': 'zora' },
     '/tmp/shop',
     true,
   );
@@ -220,7 +221,7 @@ test('keeps an explicit project type and defaults the kind from it', async () =>
   ]);
 
   const collected = await collectBootstrapInputsAsync(
-    { 'project-type': 'package', kind: 'website' },
+    { kind: 'website', 'project-type': 'package' },
     '/tmp/tool',
     true,
   );
@@ -230,10 +231,10 @@ test('keeps an explicit project type and defaults the kind from it', async () =>
 });
 
 test('resolves the project type from its own argument, defaulting to application regardless of repository kind', () => {
-  expect(resolveBootstrapProjectType({ 'project-type': 'package', kind: 'application' })).toBe(
+  expect(resolveBootstrapProjectType({ kind: 'application', 'project-type': 'package' })).toBe(
     'package',
   );
-  expect(resolveBootstrapProjectType({ 'project-type': 'application', kind: 'library' })).toBe(
+  expect(resolveBootstrapProjectType({ kind: 'library', 'project-type': 'application' })).toBe(
     'application',
   );
   expect(resolveBootstrapProjectType({ kind: 'application' })).toBe('application');

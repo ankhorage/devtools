@@ -60,9 +60,9 @@ async function loadCapabilityCatalogAsync(
   try {
     const build = await Bun.build({
       entrypoints: [sourcePath],
-      outdir: buildDirectory,
-      naming: 'catalog.[ext]',
       format: 'esm',
+      naming: 'catalog.[ext]',
+      outdir: buildDirectory,
       sourcemap: 'none',
       target: 'bun',
     });

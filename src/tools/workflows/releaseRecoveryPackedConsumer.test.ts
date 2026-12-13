@@ -5,6 +5,7 @@ import { join } from 'node:path';
 import { afterEach, expect, test } from 'bun:test';
 
 import { createPackedDevtoolsConsumerAsync } from './createPackedDevtoolsConsumerAsync.test.js';
+
 import { workflowManagedFiles } from './index.js';
 
 const temporaryDirectories: string[] = [];
@@ -148,7 +149,7 @@ function expectDetectionFailure(directory: string, outputPath: string, script: s
     runDetection(directory, outputPath, script);
   } catch (error) {
     if (error instanceof Error) {
-      const commandError = error as Error & { stdout?: string; stderr?: string };
+      const commandError = error as Error & { stderr?: string; stdout?: string };
       expect(`${commandError.stdout ?? ''}${commandError.stderr ?? ''}`).toContain(
         'Release tag mismatch',
       );
@@ -169,7 +170,7 @@ function expectRecoveryFailure(directory: string, outputPath: string, script: st
     });
   } catch (error) {
     if (error instanceof Error) {
-      const commandError = error as Error & { stdout?: string; stderr?: string };
+      const commandError = error as Error & { stderr?: string; stdout?: string };
       expect(`${commandError.stdout ?? ''}${commandError.stderr ?? ''}`).toContain(
         'Release recovery requires a clean worktree',
       );

@@ -7,8 +7,8 @@ export function applyBunRuntimePolicy(manifest: Record<string, unknown>): Record
 
   return {
     ...manifest,
-    packageManager: REPOSITORY_RULE_METADATA.runtime.bun.packageManager,
     devDependencies,
+    packageManager: REPOSITORY_RULE_METADATA.runtime.bun.packageManager,
   };
 }
 

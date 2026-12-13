@@ -10,8 +10,8 @@ export function getKnipManagedFiles(standaloneBootstrap = false): readonly Manag
 }`;
   return [
     {
-      relativePath: 'knip.config.ts',
       mode: 'create-only',
+      relativePath: 'knip.config.ts',
       render: async (targetDirectory) =>
         renderKnipConfig(
           standaloneBootstrap,

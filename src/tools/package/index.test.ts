@@ -1,29 +1,30 @@
-import { REPOSITORY_RULE_METADATA } from '@ankhorage/rules-repository';
 import { expect, test } from 'bun:test';
+
+import { REPOSITORY_RULE_METADATA } from '@ankhorage/rules-repository';
 
 import { applyManagedPackageContract, isManagedPackageContractCurrent } from './index.js';
 
 test('merges standard scripts and the shared devtools dependency', () => {
   const updated = applyManagedPackageContract(
     {
+      devDependencies: { eslint: '^10.0.0', typescript: '^5.9.3' },
       name: 'fixture',
       scripts: { test: 'bun test' },
-      devDependencies: { eslint: '^10.0.0', typescript: '^5.9.3' },
     },
     '2.3.4',
   );
 
   expect(updated).toMatchObject({
-    packageManager: REPOSITORY_RULE_METADATA.runtime.bun.packageManager,
-    scripts: {
-      test: 'bun test',
-      lint: 'ankhorage-eslint . --max-warnings=0',
-      'knip:check': 'ankhorage-knip',
-    },
     devDependencies: {
-      typescript: '^5.9.3',
       '@ankhorage/devtools': '^2.3.4',
       '@types/bun': REPOSITORY_RULE_METADATA.runtime.bun.typesRange,
+      typescript: '^5.9.3',
+    },
+    packageManager: REPOSITORY_RULE_METADATA.runtime.bun.packageManager,
+    scripts: {
+      'knip:check': 'ankhorage-knip',
+      lint: 'ankhorage-eslint . --max-warnings=0',
+      test: 'bun test',
     },
   });
   expect(readNestedValue(updated, 'devDependencies', 'eslint')).toBeUndefined();
@@ -34,19 +35,19 @@ test('merges standard scripts and the shared devtools dependency', () => {
 test('centralizes Changesets for repositories with config or release scripts', () => {
   const fixtures = [
     {
-      manifest: {
-        name: 'configured-fixture',
-        dependencies: { '@changesets/cli': '^2.30.0' },
-      },
       changesetsConfigExists: true,
+      manifest: {
+        dependencies: { '@changesets/cli': '^2.30.0' },
+        name: 'configured-fixture',
+      },
     },
     {
+      changesetsConfigExists: false,
       manifest: {
+        devDependencies: { '@changesets/cli': '^2.31.0' },
         name: 'scripted-fixture',
         scripts: { 'version-packages': 'changeset version' },
-        devDependencies: { '@changesets/cli': '^2.31.0' },
       },
-      changesetsConfigExists: false,
     },
   ] as const;
 
@@ -75,16 +76,16 @@ test('bootstraps release scripts for an explicitly public package', () => {
     {
       name: 'fixture',
       publishConfig: { access: 'public' },
-      scripts: { 'check-types': 'tsc --noEmit', build: 'custom-build' },
+      scripts: { build: 'custom-build', 'check-types': 'tsc --noEmit' },
     },
     '2.3.4',
   );
   expect(updated).toMatchObject({
     scripts: {
       ...REPOSITORY_RULE_METADATA.changesets.packageScripts,
+      build: 'custom-build',
       'check-types': 'tsc --noEmit',
       typecheck: 'bun run check-types',
-      build: 'custom-build',
     },
   });
   expect(readNestedValue(updated, 'devDependencies', '@changesets/cli')).toBeUndefined();
@@ -149,7 +150,6 @@ test('removes the obsolete knip script that conflicts with the installed binary'
 test('moves devtools to devDependencies for ankh', () => {
   const updated = applyManagedPackageContract(
     {
-      name: '@ankhorage/ankh',
       dependencies: {
         '@ankhorage/devtools': '^1.2.1',
         yaml: '^2.8.1',
@@ -159,20 +159,21 @@ test('moves devtools to devDependencies for ankh', () => {
         eslint: '^10.0.0',
         typescript: '^5.9.3',
       },
+      name: '@ankhorage/ankh',
     },
     '2.3.4',
   );
 
   expect(updated).toMatchObject({
-    packageManager: REPOSITORY_RULE_METADATA.runtime.bun.packageManager,
     dependencies: {
       yaml: '^2.8.1',
     },
     devDependencies: {
-      typescript: '^5.9.3',
       '@ankhorage/devtools': '^2.3.4',
       '@types/bun': REPOSITORY_RULE_METADATA.runtime.bun.typesRange,
+      typescript: '^5.9.3',
     },
+    packageManager: REPOSITORY_RULE_METADATA.runtime.bun.packageManager,
   });
   expect(readNestedValue(updated, 'dependencies', '@ankhorage/devtools')).toBeUndefined();
   expect(readNestedValue(updated, 'devDependencies', 'eslint')).toBeUndefined();
@@ -220,18 +221,18 @@ test('detects managed package drift without caring about unrelated fields', () =
 
 test('applies only the Bun policy to devtools itself', () => {
   const manifest = {
-    name: '@ankhorage/devtools',
     dependencies: { eslint: '^10.2.0' },
+    name: '@ankhorage/devtools',
     scripts: { lint: 'eslint .' },
   };
   const updated = applyManagedPackageContract(manifest, '2.3.4');
 
   expect(updated).toMatchObject({
+    dependencies: { eslint: '^10.2.0' },
+    devDependencies: { '@types/bun': REPOSITORY_RULE_METADATA.runtime.bun.typesRange },
     name: '@ankhorage/devtools',
     packageManager: REPOSITORY_RULE_METADATA.runtime.bun.packageManager,
-    dependencies: { eslint: '^10.2.0' },
     scripts: { lint: 'eslint .' },
-    devDependencies: { '@types/bun': REPOSITORY_RULE_METADATA.runtime.bun.typesRange },
   });
   expect(isManagedPackageContractCurrent(updated, '2.3.4')).toBe(true);
 });

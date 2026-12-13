@@ -1,18 +1,20 @@
 import { readFile, realpath, writeFile } from 'node:fs/promises';
 import { relative, resolve } from 'node:path';
 
-import { resolvePathWithinRoot } from '@ankhorage/utility/node/path';
 import { format } from 'prettier';
 
+import { resolvePathWithinRoot } from '@ankhorage/utility/node/path';
+
 import type { ApmReleaseDescriptorPort } from '../../../../types/apm-release-validation.js';
+
 import { readApmReleaseManifestAsync } from './readApmReleaseManifestAsync.js';
 
 /*** Supply bounded owner-document reads and idempotent writes for release synchronization. */
 export function createApmReleaseDescriptorPort(targetDirectory: string): ApmReleaseDescriptorPort {
   return {
-    readPackageAsync: () => readApmReleaseManifestAsync(resolve(targetDirectory, 'package.json')),
     readDescriptorAsync: async (subpath) =>
       readApmReleaseManifestAsync(await descriptorPathAsync(targetDirectory, subpath)),
+    readPackageAsync: () => readApmReleaseManifestAsync(resolve(targetDirectory, 'package.json')),
     writeDescriptorAsync: async (subpath, descriptor) => {
       const path = await descriptorPathAsync(targetDirectory, subpath);
       const before = await readFile(path, 'utf8');

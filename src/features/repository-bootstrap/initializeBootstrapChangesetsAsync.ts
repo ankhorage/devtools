@@ -10,13 +10,13 @@ export async function initializeBootstrapChangesetsAsync(
   if (!enabled) return [];
   const config = {
     $schema: 'https://unpkg.com/@changesets/config@4.0.1/schema.json',
-    baseBranch,
     access: 'public',
-    format: 'auto',
+    baseBranch,
     changelog: '@changesets/cli/changelog',
     commit: false,
-    ignore: [],
     fixed: [],
+    format: 'auto',
+    ignore: [],
     linked: [],
     updateInternalDependencies: 'patch',
   };
@@ -28,13 +28,13 @@ export async function initializeBootstrapChangesetsAsync(
     targetDirectory,
     [
       {
-        relativePath: '.changeset/config.json',
-        mode: 'create-only',
         contents: `${JSON.stringify(config, null, 2)}\n`,
+        mode: 'create-only',
+        relativePath: '.changeset/config.json',
       },
       {
-        relativePath: '.changeset/README.md',
         mode: 'create-only',
+        relativePath: '.changeset/README.md',
         sourceUrl: readme,
       },
     ],

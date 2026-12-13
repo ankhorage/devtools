@@ -53,49 +53,49 @@ describe('zora-designer owner API orchestration', () => {
     const target = await createOwnerFixture();
     const inputPath = join(target, 'design-input.json');
     await writeJson(inputPath, {
+      authoringState: 'release',
       category: 'business_productivity',
       name: 'Evidence Board',
-      slug: 'evidence-board',
-      theme: { recipes: { components: { Card: { variant: 'outlined' } } } },
       navigator: {
-        type: 'stack',
         initialRouteName: 'index',
         routes: [{ name: 'index', screenId: 'home' }],
-      },
-      screens: {
-        home: { id: 'home', name: 'Home', root: { id: 'home-root', type: 'View', children: [] } },
+        type: 'stack',
       },
       regions: [
         {
-          id: 'title',
-          screenId: 'home',
-          requestedCapability: 'Screen heading',
           component: 'Text',
-          props: { text: 'Evidence Board' },
           evidenceId: 'image-1:title',
+          id: 'title',
+          props: { text: 'Evidence Board' },
+          requestedCapability: 'Screen heading',
+          screenId: 'home',
         },
         {
-          id: 'unsupported-map',
-          screenId: 'home',
-          requestedCapability: 'Interactive evidence map',
           evidenceId: 'image-1:map',
+          id: 'unsupported-map',
           ownerIssueUrl: 'https://github.com/ankhorage/zora/issues/999',
+          requestedCapability: 'Interactive evidence map',
+          screenId: 'home',
         },
       ],
-      authoringState: 'release',
+      screens: {
+        home: { id: 'home', name: 'Home', root: { children: [], id: 'home-root', type: 'View' } },
+      },
+      slug: 'evidence-board',
+      theme: { recipes: { components: { Card: { variant: 'outlined' } } } },
     });
 
     const result = await runScript(OWNER_SCRIPT, ['compose', inputPath], target);
     expect(result.exitCode).toBe(0);
     const output = JSON.parse(result.stdout) as {
       applicationGate: string;
-      requestedAuthoringState: string;
+      capabilityGaps: { requestedCapability: string }[];
       composition: {
         authoringState: string;
         manifest: { screens: Record<string, { root: ScreenNode }> };
       };
-      capabilityGaps: { requestedCapability: string }[];
-      computedTheme: { light: { surfaceTheme: object }; dark: { surfaceTheme: object } };
+      computedTheme: { dark: { surfaceTheme: object }; light: { surfaceTheme: object } };
+      requestedAuthoringState: string;
     };
     const children = output.composition.manifest.screens.home.root.children ?? [];
     expect(children.map((node) => node.type)).toEqual(['Text', 'Box']);
@@ -131,8 +131,8 @@ describe('zora-designer owner repository discovery', () => {
       appCategories: string[];
       categoryPresets: Record<string, { category: string; density: string }>;
       events: { component: string; description: string; eventType: string; label: string }[];
-      harmonyIds: string[];
       harmonies: { description: string; id: string; label: string }[];
+      harmonyIds: string[];
       navigatorTypes: string[];
       tonePairs: { id: string; mode: string }[];
     };
@@ -143,8 +143,8 @@ describe('zora-designer owner repository discovery', () => {
     });
     expect(output.harmonyIds).toEqual(['monochromatic', 'complementary']);
     expect(output.harmonies).toEqual([
-      { id: 'monochromatic', label: 'Monochromatic', description: 'One hue.' },
-      { id: 'complementary', label: 'Complementary', description: 'Opposing hues.' },
+      { description: 'One hue.', id: 'monochromatic', label: 'Monochromatic' },
+      { description: 'Opposing hues.', id: 'complementary', label: 'Complementary' },
     ]);
     expect(output.tonePairs).toEqual([
       { id: 'jewel-on-neutral-light', mode: 'light' },
@@ -153,19 +153,19 @@ describe('zora-designer owner repository discovery', () => {
     expect(output.navigatorTypes).toEqual(['stack', 'tabs', 'drawer']);
     expect(output.events).toContainEqual({
       component: 'Text',
+      description: 'Text was pressed.',
       eventType: 'text.press',
       label: 'Press',
-      description: 'Text was pressed.',
     });
   });
 
   it('uses the current package public export when the target is the owner repository', async () => {
     const target = await createOwnerFixture();
     await writeJson(join(target, 'package.json'), {
-      name: '@ankhorage/templates',
-      version: OWNER_RELEASES.templates.minimumVersion,
-      type: 'module',
       exports: { '.': './index.js', './package.json': './package.json' },
+      name: '@ankhorage/templates',
+      type: 'module',
+      version: OWNER_RELEASES.templates.minimumVersion,
     });
     await writeFile(join(target, 'index.js'), TEMPLATES_FIXTURE_SOURCE);
 
@@ -187,15 +187,7 @@ describe('zora-designer evidence and artifact calculation', () => {
       createEvidence('image-2', 'image', 'medium', 0.67, 'Second ordered screen image.'),
     ];
     await writeJson(inputPath, {
-      status: 'audited',
-      source: {
-        mode: 'audit',
-        inputs: ['https://example.test', 'screen-1.png', 'screen-2.png'],
-        evidence,
-      },
-      userNotes: 'Preserve this note exactly.',
       auditInput: {
-        evidence,
         criteria: {
           R01: {
             'purpose-and-primary-task': assessedCriterion('pass', ['image-1']),
@@ -204,38 +196,46 @@ describe('zora-designer evidence and artifact calculation', () => {
             'normal-and-large-text': assessedCriterion('major', ['image-1', 'image-2']),
           },
         },
+        evidence,
+        findings: [
+          {
+            confidence: 'medium',
+            criterionId: 'normal-and-large-text',
+            evidence: 'Muted body text is visibly weak in both ordered images.',
+            evidenceIds: ['image-1', 'image-2'],
+            evidenceLevel: 'observed',
+            expected: 'Body text must meet measured contrast requirements.',
+            fix: 'Correct the shared muted text token in the owning theme pipeline.',
+            id: 'ZD-R06-001',
+            impact: 'Readers may be unable to distinguish essential content.',
+            location: 'screen-1/body-copy',
+            relatedRules: ['R17'],
+            rootCause: 'muted-text-token',
+            rule: 'R06',
+            severity: 'major',
+            verification: 'Measure the computed pair in both modes and recapture both screens.',
+          },
+        ],
         releaseGates: {
           RG07: {
             criteria: {
               'owner-diagnostics-pass': {
                 applicable: true,
-                status: 'fail',
                 evidenceIds: ['url-runtime'],
                 reason: 'The captured owner diagnostic blocks runtime application.',
+                status: 'fail',
               },
             },
           },
         },
-        findings: [
-          {
-            id: 'ZD-R06-001',
-            rule: 'R06',
-            criterionId: 'normal-and-large-text',
-            severity: 'major',
-            location: 'screen-1/body-copy',
-            evidence: 'Muted body text is visibly weak in both ordered images.',
-            evidenceIds: ['image-1', 'image-2'],
-            evidenceLevel: 'observed',
-            expected: 'Body text must meet measured contrast requirements.',
-            impact: 'Readers may be unable to distinguish essential content.',
-            rootCause: 'muted-text-token',
-            relatedRules: ['R17'],
-            fix: 'Correct the shared muted text token in the owning theme pipeline.',
-            verification: 'Measure the computed pair in both modes and recapture both screens.',
-            confidence: 'medium',
-          },
-        ],
       },
+      source: {
+        evidence,
+        inputs: ['https://example.test', 'screen-1.png', 'screen-2.png'],
+        mode: 'audit',
+      },
+      status: 'audited',
+      userNotes: 'Preserve this note exactly.',
     });
 
     expect((await runScript(AUDIT_SCRIPT, ['audit', inputPath, outputA], target)).exitCode).toBe(0);
@@ -256,10 +256,10 @@ describe('zora-designer Templates scaffolding', () => {
   it('validates a ready manifest and writes one portable template plus generated discovery', async () => {
     const target = await createOwnerFixture();
     await writeJson(join(target, 'package.json'), {
-      name: '@ankhorage/templates',
-      version: OWNER_RELEASES.templates.minimumVersion,
-      type: 'module',
       exports: { '.': './index.js', './package.json': './package.json' },
+      name: '@ankhorage/templates',
+      type: 'module',
+      version: OWNER_RELEASES.templates.minimumVersion,
     });
     await writeFile(join(target, 'index.js'), TEMPLATES_FIXTURE_SOURCE);
     const categoryDirectory = join(target, 'src/templates/categories/business-productivity');
@@ -271,11 +271,11 @@ describe('zora-designer Templates scaffolding', () => {
     const scaffoldInput = join(target, 'scaffold-input.json');
     const assets = await createAssetFixture(target);
     await writeJson(scaffoldInput, {
-      targetDirectory: target,
       assetBundlePath: 'design-assets.json',
       category: 'business_productivity',
-      slug: 'evidence-board',
       manifest: { ...createFixtureManifest(createThemeConfig()), ...assets.manifest },
+      slug: 'evidence-board',
+      targetDirectory: target,
     });
 
     const result = await runScript(SCAFFOLD_SCRIPT, [scaffoldInput], target);
@@ -297,9 +297,9 @@ describe('zora-designer Templates scaffolding', () => {
 });
 
 interface ScreenNode {
-  children?: ScreenNode[];
   id: string;
   type: string;
+  children?: ScreenNode[];
 }
 
 /*** Create one temporary package root for portable script tests. */
@@ -340,9 +340,9 @@ async function createOwnerFixture(
     TEMPLATES_FIXTURE_SOURCE,
   );
   await writeFixturePackage(target, '@ankhorage/zora', OWNER_RELEASES.zora.minimumVersion, {
-    './theme': './theme.js',
     './metadata': './metadata.js',
     './package.json': './package.json',
+    './theme': './theme.js',
   });
   const zoraDirectory = join(target, 'node_modules/@ankhorage/zora');
   await writeFile(join(zoraDirectory, 'theme.js'), ZORA_THEME_FIXTURE_SOURCE);
@@ -367,10 +367,10 @@ async function writeFixturePackage(
   const packageDirectory = join(target, 'node_modules', packageName);
   await mkdir(packageDirectory, { recursive: true });
   await writeJson(join(packageDirectory, 'package.json'), {
-    name: packageName,
-    version,
-    type: 'module',
     exports,
+    name: packageName,
+    type: 'module',
+    version,
   });
   if (indexSource !== '') await writeFile(join(packageDirectory, 'index.js'), indexSource);
 }
@@ -384,15 +384,15 @@ async function runScript(
   const process = Bun.spawn({
     cmd: ['bun', script, ...arguments_],
     cwd,
-    stdout: 'pipe',
     stderr: 'pipe',
+    stdout: 'pipe',
   });
   const [stdout, stderr, exitCode] = await Promise.all([
     new Response(process.stdout).text(),
     new Response(process.stderr).text(),
     process.exited,
   ]);
-  return { exitCode, stdout, stderr };
+  return { exitCode, stderr, stdout };
 }
 
 /*** Write deterministic JSON test input. */
@@ -409,15 +409,15 @@ function createEvidence(
   observation: string,
 ): Record<string, unknown> {
   return {
-    id,
-    kind,
-    location: id,
-    observation,
-    evidenceLevel: kind === 'url' ? 'measured' : 'observed',
     confidence,
     confidenceFactor,
-    reproduction: `Open ${id}`,
+    evidenceLevel: kind === 'url' ? 'measured' : 'observed',
+    id,
+    kind,
     limitations: kind === 'url' ? [] : ['Invisible behavior is not assessable.'],
+    location: id,
+    observation,
+    reproduction: `Open ${id}`,
   };
 }
 
@@ -425,10 +425,10 @@ function createEvidence(
 function assessedCriterion(status: string, evidenceIds: string[]): Record<string, unknown> {
   return {
     applicable: true,
-    status,
-    evidenceIds,
     essentialEvidenceIds: evidenceIds,
+    evidenceIds,
     reason: 'Supported by the referenced evidence.',
+    status,
   };
 }
 

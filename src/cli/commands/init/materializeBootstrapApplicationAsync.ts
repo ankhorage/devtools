@@ -1,5 +1,6 @@
 import { materializeApplicationStarterAsync } from '../../../features/repository-bootstrap/materializeApplicationStarterAsync.js';
 import { readPackageManifestAsync } from '../../../tools/package/readPackageManifestAsync.js';
+
 import type { ApplicationBootstrapInput } from './resolveApplicationBootstrap.js';
 
 /*** Materialize a selected application only for non-dry-run fresh-project invocations. */

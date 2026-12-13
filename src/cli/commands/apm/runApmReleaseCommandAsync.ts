@@ -11,7 +11,7 @@ export async function runApmReleaseCommandAsync(
   context: CommandContext,
 ): Promise<{ readonly exitCode: number }> {
   try {
-    const { target, options } = parseArguments(operation, argv, context.cwd);
+    const { options, target } = parseArguments(operation, argv, context.cwd);
     if (operation === 'sync') {
       context.writeStdout(
         `${JSON.stringify({ changed: await synchronizeApmReleaseDescriptorAsync(target) })}\n`,
@@ -31,8 +31,8 @@ export async function runApmReleaseCommandAsync(
 
 interface CommandContext {
   readonly cwd: string;
-  readonly writeStdout: (text: string) => void;
   readonly writeStderr: (text: string) => void;
+  readonly writeStdout: (text: string) => void;
 }
 
 /*** Separate release argument validation from execution; reject duplicates and incomplete flags. */
@@ -40,7 +40,7 @@ function parseArguments(
   operation: 'sync' | 'validate',
   argv: readonly string[],
   cwd: string,
-): { readonly target: string; readonly options: ApmReleaseValidationOptions } {
+): { readonly options: ApmReleaseValidationOptions; readonly target: string } {
   if (operation === 'sync' && argv.some((value) => value.startsWith('--')))
     throw new Error('APM sync does not accept validation options.');
   const artifactIndex = optionIndex(argv, '--artifact');
@@ -56,12 +56,12 @@ function parseArguments(
   const artifact = artifactIndex < 0 ? undefined : argv.at(artifactIndex + 1);
   const integrity = integrityIndex < 0 ? undefined : argv.at(integrityIndex + 1);
   return {
-    target: resolve(cwd, remaining.at(0) ?? '.'),
     options: {
       allowOwnerCode: argv.includes('--allow-owner-code'),
       ...(artifact === undefined ? {} : { artifactPath: resolve(cwd, artifact) }),
       ...(integrity === undefined ? {} : { expectedIntegrity: integrity }),
     },
+    target: resolve(cwd, remaining.at(0) ?? '.'),
   };
 }
 

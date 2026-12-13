@@ -26,44 +26,44 @@ function testPackageEntrypoints(): void {
   });
   expect(packageJson.exports).toEqual({
     './apm-release': {
-      types: './dist/apmRelease.d.ts',
       import: './dist/apmRelease.js',
-    },
-    './types': {
-      types: './dist/types/public.d.ts',
-      import: './dist/types/public.js',
-    },
-    './cli': {
-      types: './dist/cli/index.d.ts',
-      import: './dist/cli/index.js',
-    },
-    './eslint': {
-      types: './dist/tools/eslint/index.d.ts',
-      import: './dist/tools/eslint/index.js',
-    },
-    './knip': {
-      types: './dist/tools/knip/index.d.ts',
-      import: './dist/tools/knip/index.js',
-    },
-    './prettier': {
-      import: './dist/tools/prettier/index.cjs',
-      require: './dist/tools/prettier/index.cjs',
-      default: './dist/tools/prettier/index.cjs',
+      types: './dist/apmRelease.d.ts',
     },
     './capabilities': {
-      types: './dist/capabilities/index.d.ts',
       import: './dist/capabilities/index.js',
+      types: './dist/capabilities/index.d.ts',
     },
     './ci-impact': {
-      types: './dist/ci-impact.d.ts',
       import: './dist/ci-impact.js',
+      types: './dist/ci-impact.d.ts',
+    },
+    './cli': {
+      import: './dist/cli/index.js',
+      types: './dist/cli/index.d.ts',
+    },
+    './eslint': {
+      import: './dist/tools/eslint/index.js',
+      types: './dist/tools/eslint/index.d.ts',
+    },
+    './knip': {
+      import: './dist/tools/knip/index.js',
+      types: './dist/tools/knip/index.d.ts',
+    },
+    './prettier': {
+      default: './dist/tools/prettier/index.cjs',
+      import: './dist/tools/prettier/index.cjs',
+      require: './dist/tools/prettier/index.cjs',
+    },
+    './types': {
+      import: './dist/types/public.js',
+      types: './dist/types/public.d.ts',
     },
   });
 }
 
 function testManagedPackageMetadata(): void {
   const packageJson = readPackageMetadata();
-  const { scripts, dependencies } = packageJson;
+  const { dependencies, scripts } = packageJson;
   if (!isRecord(scripts)) throw new Error('package.json scripts must be an object.');
   if (!isRecord(dependencies)) throw new Error('package.json dependencies must be an object.');
 

@@ -9,6 +9,7 @@ import type {
   StructureGenerationRoot,
   StructureGenerationWorkspacePort,
 } from '../../../../types/structure-generation.js';
+
 import { generateStructureArtifactFromTypescriptAsync } from './generateStructureArtifactFromTypescriptAsync.js';
 
 /*** Create the bounded filesystem/compiler adapter used by structure build and check commands. */
@@ -16,10 +17,10 @@ export function createStructureGenerationWorkspacePort(
   targetDirectory: string,
 ): StructureGenerationWorkspacePort {
   return {
-    readPackageAsync: async () => readStructurePackageAsync(targetDirectory),
     generateArtifactAsync: (packageConfig) =>
       Promise.resolve(generateStructureArtifactFromTypescriptAsync(targetDirectory, packageConfig)),
     readOutputAsync: async (relativePath) => readOptionalFileAsync(targetDirectory, relativePath),
+    readPackageAsync: async () => readStructurePackageAsync(targetDirectory),
     writeOutputAsync: async (relativePath, source) =>
       writeGeneratedFileAsync(targetDirectory, relativePath, source),
   };
@@ -28,7 +29,7 @@ export function createStructureGenerationWorkspacePort(
 /*** Read and validate the package-owned structure generation declaration. */
 async function readStructurePackageAsync(
   targetDirectory: string,
-): Promise<StructureGenerationPackage | null> {
+): Promise<null | StructureGenerationPackage> {
   const packagePath = resolve(targetDirectory, 'package.json');
   const raw = JSON.parse(await readFile(packagePath, 'utf8')) as unknown;
   if (!isRecord(raw)) throw new Error('package.json must contain one JSON object.');
@@ -41,7 +42,7 @@ async function readStructurePackageAsync(
     throw new Error('package.json needs a package version.');
   }
   if (!isRecord(ankh) || ankh.structure === undefined) return null;
-  return { name, version, config: parseStructureConfig(ankh.structure, targetDirectory) };
+  return { config: parseStructureConfig(ankh.structure, targetDirectory), name, version };
 }
 
 /*** Parse explicit structure roots and one generated output path without accepting path escapes. */
@@ -75,8 +76,8 @@ function parseRoot(name: string, value: unknown, targetDirectory: string): Struc
   }
 
   return {
-    source: validateRelativePath(value.source, targetDirectory, `structure root ${name}`),
     export: value.export,
+    source: validateRelativePath(value.source, targetDirectory, `structure root ${name}`),
   };
 }
 
@@ -95,7 +96,7 @@ function validateRelativePath(value: string, targetDirectory: string, label: str
 async function readOptionalFileAsync(
   targetDirectory: string,
   relativePath: string,
-): Promise<string | null> {
+): Promise<null | string> {
   try {
     return await readFile(resolve(targetDirectory, relativePath), 'utf8');
   } catch (error) {

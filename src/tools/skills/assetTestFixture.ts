@@ -11,17 +11,17 @@ export const IMAGE_PNG = Buffer.from(
 /*** Create manifest configuration shared by the asset scaffolding fixture. */
 export function createFixtureManifest(theme: Record<string, unknown>): Record<string, unknown> {
   return {
-    metadata: {
-      name: 'Evidence Board',
-      slug: 'evidence-board',
-      version: '1.0.0',
-      category: 'business_productivity',
-      themeId: 'evidence-theme',
-    },
-    themes: { 'evidence-theme': theme },
     activeThemeId: 'evidence-theme',
     infra: { modules: {} },
+    metadata: {
+      category: 'business_productivity',
+      name: 'Evidence Board',
+      slug: 'evidence-board',
+      themeId: 'evidence-theme',
+      version: '1.0.0',
+    },
     settings: { localization: { defaultLocale: 'en', locales: ['en'] } },
+    themes: { 'evidence-theme': theme },
   };
 }
 
@@ -45,23 +45,23 @@ export async function createAssetFixture(root: string) {
         assets.map((asset) => [
           asset.mediaId,
           {
+            contentType: asset.contentType,
             id: asset.mediaId,
             kind: 'image',
             source: { kind: 'bundled', path: asset.targetPath },
-            contentType: asset.contentType,
           },
         ]),
       ),
     },
     navigator: {
+      routes: [{ icon: { source: { mediaId: 'book' } }, name: 'home', screenId: 'home' }],
       type: 'stack',
-      routes: [{ name: 'home', screenId: 'home', icon: { source: { mediaId: 'book' } } }],
     },
     screens: {
       home: {
         id: 'home',
         name: 'Home',
-        root: { id: 'cover-image', type: 'Image', props: { source: { mediaId: 'cover' } } },
+        root: { id: 'cover-image', props: { source: { mediaId: 'cover' } }, type: 'Image' },
       },
     },
   };
@@ -72,19 +72,19 @@ export async function createAssetFixture(root: string) {
 function createAssetEntries() {
   return [
     {
+      contentType: 'image/svg+xml',
       mediaId: 'book',
       role: 'icon',
       sourcePath: 'assets/images/svg/book.svg',
       targetPath: 'assets/images/svg/book.svg',
-      contentType: 'image/svg+xml',
       usages: ['/navigator/routes/0/icon/source'],
     },
     {
+      contentType: 'image/png',
       mediaId: 'cover',
       role: 'image',
       sourcePath: 'assets/images/cover.png',
       targetPath: 'assets/images/cover.png',
-      contentType: 'image/png',
       usages: ['/screens/home/root/props/source'],
     },
   ];

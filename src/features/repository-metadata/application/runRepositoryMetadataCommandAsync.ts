@@ -6,6 +6,7 @@ import { evaluateRepositoryMetadataPreflight } from '@ankhorage/rules-repository
 import { isRecord } from '@ankhorage/utility/object';
 
 import type { DevtoolsRepositoryCommandContext } from '../../../types/provider-command.js';
+
 import { readRepositoryMetadataFactAsync } from './readRepositoryMetadataFactAsync.js';
 
 /*** Initialize or inspect authored repository metadata without turning it into an enforcement gate. */
@@ -143,11 +144,11 @@ async function metadataTemplateAsync(
   const manifest = await readManifestAsync(targetDirectory);
   const kind = input.kind ?? 'tooling';
   const contents = {
-    schemaVersion: 1 as const,
     kind,
-    title: input.title ?? (typeof manifest.name === 'string' ? manifest.name : ''),
-    summary: input.summary ?? '',
     purpose: input.purpose ?? '',
+    schemaVersion: 1 as const,
+    summary: input.summary ?? '',
+    title: input.title ?? (typeof manifest.name === 'string' ? manifest.name : ''),
   };
   return {
     contents,

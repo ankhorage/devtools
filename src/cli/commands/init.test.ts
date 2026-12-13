@@ -1,8 +1,9 @@
 import { mkdir, mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 
-import { isRecord } from '@ankhorage/utility/object';
 import { afterEach, expect, test } from 'bun:test';
+
+import { isRecord } from '@ankhorage/utility/object';
 
 import { init } from './init.js';
 

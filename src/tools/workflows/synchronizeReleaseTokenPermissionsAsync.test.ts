@@ -21,27 +21,27 @@ test('selectively repairs the actual Studio release topology without changing ow
 
   expect(
     await synchronizeReleaseTokenPermissionsAsync({
-      targetDirectory: target,
-      operation: 'status',
       dryRun: false,
+      operation: 'status',
+      targetDirectory: target,
     }),
   ).toEqual({ relativePath: '.github/workflows/release.yml', state: 'outdated' });
   expect(
     await synchronizeReleaseTokenPermissionsAsync({
-      targetDirectory: target,
-      operation: 'sync',
       dryRun: true,
+      operation: 'sync',
+      targetDirectory: target,
     }),
-  ).toEqual({ relativePath: '.github/workflows/release.yml', action: 'would-update' });
+  ).toEqual({ action: 'would-update', relativePath: '.github/workflows/release.yml' });
   expect(await readReleaseWorkflowAsync(target)).toBe(original);
 
   expect(
     await synchronizeReleaseTokenPermissionsAsync({
-      targetDirectory: target,
-      operation: 'sync',
       dryRun: false,
+      operation: 'sync',
+      targetDirectory: target,
     }),
-  ).toEqual({ relativePath: '.github/workflows/release.yml', action: 'updated' });
+  ).toEqual({ action: 'updated', relativePath: '.github/workflows/release.yml' });
   const synchronized = await readReleaseWorkflowAsync(target);
 
   expect(synchronized).toBe(
@@ -62,11 +62,11 @@ test('selectively repairs the actual Studio release topology without changing ow
   );
   expect(
     await synchronizeReleaseTokenPermissionsAsync({
-      targetDirectory: target,
-      operation: 'sync',
       dryRun: false,
+      operation: 'sync',
+      targetDirectory: target,
     }),
-  ).toEqual({ relativePath: '.github/workflows/release.yml', action: 'unchanged' });
+  ).toEqual({ action: 'unchanged', relativePath: '.github/workflows/release.yml' });
 });
 
 test('rejects ambiguous, duplicate, and broadened token definitions before writing', async () => {
@@ -78,9 +78,9 @@ test('rejects ambiguous, duplicate, and broadened token definitions before writi
       ['sync', false],
     ] as const) {
       const failure = await synchronizeReleaseTokenPermissionsAsync({
-        targetDirectory: target,
-        operation,
         dryRun,
+        operation,
+        targetDirectory: target,
       }).then(
         () => undefined,
         (error: unknown) => error,

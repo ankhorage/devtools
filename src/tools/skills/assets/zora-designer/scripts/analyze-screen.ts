@@ -36,8 +36,8 @@ interface AnalyzeScreenInput {
   readonly screen: {
     readonly id: string;
     readonly name: string;
-    readonly title?: string;
     readonly description?: string;
+    readonly title?: string;
   };
   readonly minConfidence?: number;
   readonly ocr?: {
@@ -67,8 +67,8 @@ export async function analyzeScreenAsync(
     const analysis = await runtime.api.analyzeScreenImageAsync(
       resolve(targetDirectory, parsedInput.image),
       {
-        screen: parsedInput.screen,
         components,
+        screen: parsedInput.screen,
         ...(unresolvedComponentName ? { unresolvedComponentName } : {}),
         ...(parsedInput.minConfidence === undefined
           ? {}
@@ -78,9 +78,9 @@ export async function analyzeScreenAsync(
     );
     assertRecord(analysis, 'Utility screen analysis result');
     return {
-      owners: { ...owners.versions, utility: runtime.utilityVersion },
       componentCount: components.length,
       componentNames: components.map((component) => String(component.name)).sort(),
+      owners: { ...owners.versions, utility: runtime.utilityVersion },
       ...(unresolvedComponentName ? { unresolvedComponentName } : {}),
       ...analysis,
     };
@@ -272,7 +272,7 @@ function assertUtilityImageApi(value: unknown): asserts value is UtilityImageApi
 
 /*** Require one current ZORA component category. */
 function assertComponentCategory(value: unknown, label: string): void {
-  if (!['foundation', 'component', 'pattern', 'layout'].includes(String(value))) {
+  if (!['component', 'foundation', 'layout', 'pattern'].includes(String(value))) {
     throw new Error(`${label} must be a current ZORA component category.`);
   }
 }

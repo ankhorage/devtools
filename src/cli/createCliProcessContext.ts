@@ -4,7 +4,7 @@ import type { DevtoolsRepositoryCommandContext } from '../types/provider-command
 export function createCliProcessContext(): DevtoolsRepositoryCommandContext {
   return {
     cwd: process.cwd(),
-    writeStdout: (text) => process.stdout.write(text),
     writeStderr: (text) => process.stderr.write(text),
+    writeStdout: (text) => process.stdout.write(text),
   };
 }

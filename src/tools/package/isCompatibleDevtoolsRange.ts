@@ -20,7 +20,7 @@ export function isCompatibleDevtoolsRange(range: unknown, version: string): bool
 /*** Parse one stable semantic version used by the managed Devtools range contract. */
 function parseStableVersion(
   value: string,
-): { readonly major: number; readonly minor: number; readonly patch: number } | undefined {
+): undefined | { readonly major: number; readonly minor: number; readonly patch: number } {
   const match = /^(?<major>0|[1-9]\d*)\.(?<minor>0|[1-9]\d*)\.(?<patch>0|[1-9]\d*)$/u.exec(value);
   if (match?.groups === undefined) return undefined;
   return {

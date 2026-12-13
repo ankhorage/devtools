@@ -7,25 +7,25 @@ import { hasValidCiImpactSuites } from './hasValidCiImpactSuites.js';
 import { resolveCiValidationReuse } from './resolveCiValidationReuse.js';
 
 export type CiImpactKind = 'e2e' | 'smoke';
-export type CiImpactMode = 'skip' | 'full' | 'changed' | 'scoped';
+export type CiImpactMode = 'changed' | 'full' | 'scoped' | 'skip';
 
 export interface CiImpactSelection {
   readonly mode: CiImpactMode;
-  readonly scripts: readonly string[];
   readonly reason: string;
+  readonly scripts: readonly string[];
 }
 
 export interface CiImpactPlan {
   readonly base: string;
-  readonly unit: CiImpactSelection;
   readonly e2e: CiImpactSelection;
   readonly smoke: CiImpactSelection;
+  readonly unit: CiImpactSelection;
 }
 
 export interface CiImpactSuite {
   readonly kind: CiImpactKind;
-  readonly script: string;
   readonly paths: readonly string[];
+  readonly script: string;
 }
 
 export interface CiImpactConfiguration {
@@ -34,20 +34,20 @@ export interface CiImpactConfiguration {
 }
 
 export interface CiImpactJobDecision {
-  readonly state: 'selected' | 'skipped' | 'full';
-  readonly reason: string;
   readonly fallback: boolean;
+  readonly reason: string;
+  readonly state: 'full' | 'selected' | 'skipped';
 }
 
 export interface CiImpactWorkflowOutput {
-  readonly version: 1;
-  readonly plan: CiImpactPlan;
   readonly jobs: Readonly<Record<string, CiImpactJobDecision>>;
+  readonly plan: CiImpactPlan;
+  readonly version: 1;
 }
 
 interface CiImpactManifest {
-  readonly scripts?: Record<string, string>;
   readonly ankh?: { readonly ciImpact?: unknown };
+  readonly scripts?: Record<string, string>;
 }
 
 interface CiImpactExecutionContext {
@@ -59,7 +59,7 @@ type CiImpactOperation = 'plan' | 'unit' | CiImpactKind;
 
 /*** Select safe CI checks, using explicit suite ownership and Bun's dependency graph. */
 export function planCiImpact(
-  files: readonly string[] | null,
+  files: null | readonly string[],
   scripts: Readonly<Record<string, string | undefined>>,
   configuration: CiImpactConfiguration | undefined,
   base: string,
@@ -68,25 +68,25 @@ export function planCiImpact(
   const docs = files?.every(isDocumentation) === true;
   const baseSelection: CiImpactSelection = {
     mode: full ? 'full' : 'skip',
-    scripts: [],
     reason: full ? 'Unsafe or unavailable diff' : 'Documentation only',
+    scripts: [],
   };
   const unit: CiImpactSelection =
     scripts.test === undefined
-      ? { mode: 'skip', scripts: [], reason: 'No test script' }
+      ? { mode: 'skip', reason: 'No test script', scripts: [] }
       : full
-        ? { mode: 'full', scripts: ['test'], reason: 'Unsafe or unavailable diff' }
+        ? { mode: 'full', reason: 'Unsafe or unavailable diff', scripts: ['test'] }
         : docs
           ? baseSelection
           : scripts.test.trim() === 'bun test'
-            ? { mode: 'changed', scripts: ['test'], reason: 'Bun transitive import graph' }
-            : { mode: 'full', scripts: ['test'], reason: 'Unrecognized test runner' };
+            ? { mode: 'changed', reason: 'Bun transitive import graph', scripts: ['test'] }
+            : { mode: 'full', reason: 'Unrecognized test runner', scripts: ['test'] };
 
   return {
     base,
-    unit,
     e2e: selectSuites('e2e', files, scripts, configuration, full, docs),
     smoke: selectSuites('smoke', files, scripts, configuration, full, docs),
+    unit,
   };
 }
 
@@ -104,7 +104,7 @@ export function createCiImpactWorkflowOutput(
     ),
   );
 
-  return { version: 1, plan, jobs };
+  return { jobs, plan, version: 1 };
 }
 
 /*** Run the published CI impact command without evaluating repository values as shell commands. */
@@ -147,7 +147,7 @@ export function runCiImpact(argv: readonly string[], context: CiImpactExecutionC
 /*** Select scoped suites only when an exhaustive and unambiguous repository declaration is valid. */
 function selectSuites(
   kind: CiImpactKind,
-  files: readonly string[] | null,
+  files: null | readonly string[],
   scripts: Readonly<Record<string, string | undefined>>,
   configuration: CiImpactConfiguration | undefined,
   full: boolean,
@@ -165,25 +165,25 @@ function selectSuites(
       : suites.map((suite) => suite.script).filter((script) => scriptMap.get(script) !== undefined);
 
   if (fallbackScripts.length === 0)
-    return { mode: 'skip', scripts: [], reason: 'No suite scripts' };
-  if (docs) return { mode: 'skip', scripts: [], reason: 'Documentation only' };
-  if (full) return { mode: 'full', scripts: fallbackScripts, reason: 'Unsafe or unavailable diff' };
+    return { mode: 'skip', reason: 'No suite scripts', scripts: [] };
+  if (docs) return { mode: 'skip', reason: 'Documentation only', scripts: [] };
+  if (full) return { mode: 'full', reason: 'Unsafe or unavailable diff', scripts: fallbackScripts };
   if (
     (kind === 'e2e' ? configuration?.complete?.e2e : configuration?.complete?.smoke) !== true ||
     !validSuites
   ) {
-    return { mode: 'full', scripts: fallbackScripts, reason: 'No complete suite mapping' };
+    return { mode: 'full', reason: 'No complete suite mapping', scripts: fallbackScripts };
   }
   const matches = (files ?? []).map((file) =>
     suites.filter((suite) => suite.paths.some((pattern) => matchesPath(file, pattern))),
   );
   if (matches.some((found) => found.length !== 1)) {
-    return { mode: 'full', scripts: fallbackScripts, reason: 'Ambiguous or unmapped changed file' };
+    return { mode: 'full', reason: 'Ambiguous or unmapped changed file', scripts: fallbackScripts };
   }
   return {
     mode: 'scoped',
-    scripts: [...new Set(matches.flat().map((suite) => suite.script))],
     reason: 'Explicit complete suite mapping',
+    scripts: [...new Set(matches.flat().map((suite) => suite.script))],
   };
 }
 
@@ -198,14 +198,14 @@ function suitesForKind(
 /*** Classify a declared script from the aggregate selection without allowing an implied pass. */
 function createJobDecision(selection: CiImpactSelection, script: string): CiImpactJobDecision {
   if (selection.mode === 'full') {
-    return { state: 'full', reason: selection.reason, fallback: true };
+    return { fallback: true, reason: selection.reason, state: 'full' };
   }
   if (selection.mode === 'skip') {
-    return { state: 'skipped', reason: selection.reason, fallback: false };
+    return { fallback: false, reason: selection.reason, state: 'skipped' };
   }
   return selection.scripts.includes(script)
-    ? { state: 'selected', reason: selection.reason, fallback: false }
-    : { state: 'skipped', reason: selection.reason, fallback: false };
+    ? { fallback: false, reason: selection.reason, state: 'selected' }
+    : { fallback: false, reason: selection.reason, state: 'skipped' };
 }
 
 /*** Conservatively identify changes that invalidate impact pruning. */
@@ -238,7 +238,7 @@ function matchesPath(file: string, pattern: string): boolean {
 }
 
 /*** Read Git's binary-safe status output, failing closed for removals, renames, and invalid refs. */
-function readChangedFiles(base: string, cwd: string): readonly string[] | null {
+function readChangedFiles(base: string, cwd: string): null | readonly string[] {
   if (!/^[a-f0-9]{40}$/u.test(base)) return null;
   try {
     execFileSync('git', ['cat-file', '-e', base + '^{commit}'], { cwd, stdio: 'ignore' });
@@ -250,8 +250,8 @@ function readChangedFiles(base: string, cwd: string): readonly string[] | null {
     const items = output.split('\0').filter(Boolean);
     if (items.length % 2 !== 0) return null;
     const changes = Array.from({ length: items.length / 2 }, (_, index) => ({
-      status: items[index * 2],
       path: items[index * 2 + 1],
+      status: items[index * 2],
     }));
     return changes.every((item) => /^[AMT]$/u.test(item.status) && !item.path.includes('\n'))
       ? changes.map((item) => item.path)
@@ -300,8 +300,8 @@ function isCiImpactSuite(value: unknown): value is CiImpactSuite {
   if (typeof value !== 'object' || value === null) return false;
   const suite = value as {
     readonly kind?: unknown;
-    readonly script?: unknown;
     readonly paths?: unknown;
+    readonly script?: unknown;
   };
   return (
     (suite.kind === 'e2e' || suite.kind === 'smoke') &&
@@ -326,7 +326,7 @@ function runPlan(plan: CiImpactPlan, kind: 'unit' | CiImpactKind, cwd: string): 
 
 /*** Restrict the public command to known operations before it reads or executes repository state. */
 function parseOperation(argv: readonly string[]): CiImpactOperation {
-  if (argv.length !== 1 || !['plan', 'unit', 'e2e', 'smoke'].includes(argv[0] ?? '')) {
+  if (argv.length !== 1 || !['e2e', 'plan', 'smoke', 'unit'].includes(argv[0] ?? '')) {
     throw new Error('Expected exactly one operation: plan, unit, e2e, or smoke.');
   }
   return argv[0] as CiImpactOperation;

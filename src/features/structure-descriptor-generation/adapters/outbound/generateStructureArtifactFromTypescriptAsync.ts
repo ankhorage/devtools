@@ -1,8 +1,9 @@
 import { createHash } from 'node:crypto';
 import { resolve } from 'node:path';
 
-import { isStructureDescriptorDocument } from '@ankhorage/contracts/structure';
 import ts from 'typescript';
+
+import { isStructureDescriptorDocument } from '@ankhorage/contracts/structure';
 
 import type {
   StructureCompilerContext,
@@ -62,7 +63,7 @@ export function generateStructureArtifactFromTypescriptAsync(
 function createCompiler(
   targetDirectory: string,
   packageConfig: StructureGenerationPackage,
-): { readonly program: ts.Program; readonly checker: ts.TypeChecker } {
+): { readonly checker: ts.TypeChecker; readonly program: ts.Program } {
   const configPath = ts.findConfigFile(
     targetDirectory,
     (fileName) => ts.sys.fileExists(fileName),

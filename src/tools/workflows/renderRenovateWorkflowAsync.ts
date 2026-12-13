@@ -46,7 +46,7 @@ function readSingleRenovateWorkflowRelease(
 }
 
 /*** Reads an existing managed workflow without treating first-time creation as an error. */
-async function readOptionalWorkflowAsync(path: string): Promise<string | null> {
+async function readOptionalWorkflowAsync(path: string): Promise<null | string> {
   try {
     return await readFile(path, 'utf8');
   } catch (error) {

@@ -52,5 +52,16 @@ export default createConfig({
         '@typescript-eslint/no-unsafe-return': 'off',
       },
     },
+    {
+      // These builders intentionally serialize ordered public descriptors and conditional exports.
+      files: [
+        'src/cli/commands/init/createBootstrapManifest.ts',
+        'src/features/structure-descriptor-generation/adapters/outbound/generateStructureArtifactFromTypescriptAsync.ts',
+        'src/features/structure-descriptor-generation/utils/resolveStructureType.ts',
+      ],
+      rules: {
+        'perfectionist/sort-objects': 'off',
+      },
+    },
   ],
 });

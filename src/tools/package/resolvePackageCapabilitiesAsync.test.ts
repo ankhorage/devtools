@@ -2,11 +2,13 @@ import { mkdir, mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { pathToFileURL } from 'node:url';
 
-import type { Capability } from '@ankhorage/contracts/capability';
 import { afterEach, expect, test } from 'bun:test';
 
-import { inspectPackageManifest, syncPackageManifest } from './index.js';
+import type { Capability } from '@ankhorage/contracts/capability';
+
 import { resolvePackageCapabilitiesAsync } from './resolvePackageCapabilitiesAsync.js';
+
+import { inspectPackageManifest, syncPackageManifest } from './index.js';
 
 const temporaryDirectories: string[] = [];
 
@@ -24,8 +26,8 @@ test('package capability materialization leaves packages without Ankh metadata u
 
 test('package capability materialization leaves unrelated Ankh metadata without a catalog unchanged', async () => {
   const target = await createFixture({
-    name: '@example/structure-only',
     ankh: { structure: { output: 'structure.json', roots: { source: 'src' } } },
+    name: '@example/structure-only',
   });
 
   expect(await resolvePackageCapabilitiesAsync(target, await readManifest(target))).toBeUndefined();
@@ -40,9 +42,9 @@ test('package capability materialization leaves unrelated Ankh metadata without 
 
 test('package capability materialization ignores an unrelated public capabilities export', async () => {
   const target = await createFixture({
-    name: '@example/contracts-like',
     ankh: { structure: { output: 'structure.json', roots: { source: 'src' } } },
     exports: { './capabilities': './dist/capabilities.js' },
+    name: '@example/contracts-like',
   });
 
   expect(await resolvePackageCapabilitiesAsync(target, await readManifest(target))).toBeUndefined();
@@ -50,8 +52,8 @@ test('package capability materialization ignores an unrelated public capabilitie
 
 test('package capability materialization rejects stale metadata without a canonical catalog', async () => {
   const target = await createFixture({
-    name: '@example/stale-capabilities',
     ankh: { capabilities: [capability('fixture.stale')] },
+    name: '@example/stale-capabilities',
   });
 
   await expectCapabilityResolutionFailure(
@@ -75,9 +77,9 @@ test('package capability materialization supports static and cross-module derive
   const synchronized = await readFile(join(derivedTarget, 'package.json'), 'utf8');
   const materialized = await readManifest(derivedTarget);
   expect(materialized.ankh).toEqual({
+    capabilities: [capability('fixture.derived.one'), capability('fixture.derived.two')],
     category: 'fixture',
     provider: null,
-    capabilities: [capability('fixture.derived.one'), capability('fixture.derived.two')],
   });
   expect((await inspectPackageManifest(derivedTarget, '2.3.4')).state).toBe('current');
   expect((await syncPackageManifest(derivedTarget, '2.3.4', { dryRun: false })).action).toBe(
@@ -97,7 +99,7 @@ test('package capability materialization uses standalone toolkit normalization',
     {
       ...capability('fixture.normalized'),
       access: ['invoke', 'write'],
-      binding: { kind: 'action', bindableAs: ['source', 'target'] },
+      binding: { bindableAs: ['source', 'target'], kind: 'action' },
     },
   ]);
 });
@@ -115,9 +117,9 @@ test('package capability materialization requires Ankh discovery metadata for a 
 
 test('package capability materialization preserves provider-null and unrelated metadata', async () => {
   const target = await createCapabilityFixture(staticCatalogSource(), {
+    capabilities: [capability('fixture.stale')],
     category: 'fixture',
     provider: null,
-    capabilities: [capability('fixture.stale')],
   });
   const authored = await readManifest(target);
   await writeFile(
@@ -130,32 +132,32 @@ test('package capability materialization preserves provider-null and unrelated m
   const manifest = await readManifest(target);
   expect(manifest.extra).toBe('preserved');
   expect(manifest.ankh).toEqual({
+    capabilities: [capability('fixture.static')],
     category: 'fixture',
     provider: null,
-    capabilities: [capability('fixture.static')],
   });
 });
 
 test('package capability materialization preserves a CLI provider and removes stale capabilities', async () => {
   const target = await createCapabilityFixture(staticCatalogSource(), {
+    capabilities: [capability('fixture.static'), capability('fixture.removed')],
     category: 'fixture',
     provider: './dist/cli/index.js',
-    capabilities: [capability('fixture.static'), capability('fixture.removed')],
   });
 
   await syncPackageManifest(target, '2.3.4', { dryRun: false });
   expect((await readManifest(target)).ankh).toEqual({
+    capabilities: [capability('fixture.static')],
     category: 'fixture',
     provider: './dist/cli/index.js',
-    capabilities: [capability('fixture.static')],
   });
 });
 
 test('package capability materialization reports drift and is byte-stable', async () => {
   const target = await createCapabilityFixture(staticCatalogSource(), {
+    capabilities: [capability('fixture.stale')],
     category: 'fixture',
     provider: null,
-    capabilities: [capability('fixture.stale')],
   });
   const before = await readFile(join(target, 'package.json'), 'utf8');
 
@@ -235,7 +237,7 @@ async function createCapabilityFixture(
   source: string,
   ankh: Record<string, unknown> = { category: 'fixture', provider: null },
 ): Promise<string> {
-  const target = await createFixture({ name: '@example/fixture', version: '1.0.0', ankh });
+  const target = await createFixture({ ankh, name: '@example/fixture', version: '1.0.0' });
   await mkdir(join(target, 'src/capabilities'), { recursive: true });
   await Bun.write(join(target, 'src/capabilities/index.ts'), source);
   return target;
@@ -268,10 +270,10 @@ async function readManifest(target: string): Promise<Record<string, unknown>> {
 
 function capability(id: `${string}.${string}`): Capability {
   return {
+    access: ['invoke'],
+    binding: { bindableAs: ['target'], kind: 'action' },
     id,
     owner: '@example/fixture',
-    access: ['invoke'],
-    binding: { kind: 'action', bindableAs: ['target'] },
   };
 }
 

@@ -1,11 +1,13 @@
 import { mkdir, mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 
-import { REPOSITORY_RULE_METADATA } from '@ankhorage/rules-repository';
-import { isRecord, readOwnProperty } from '@ankhorage/utility/object';
 import { afterEach, expect, test } from 'bun:test';
 
+import { REPOSITORY_RULE_METADATA } from '@ankhorage/rules-repository';
+import { isRecord, readOwnProperty } from '@ankhorage/utility/object';
+
 import { readCurrentDoctorVersion } from '../tools/workflows/readCurrentDoctorVersion.js';
+
 import { findDevtoolsCommandByPath } from './commands.js';
 import { runRepositoryCommand } from './runRepositoryCommand.js';
 
@@ -72,7 +74,7 @@ test('syncs configs and merge-updates package.json without replacing unrelated f
   const target = await createTarget();
   await writeFile(
     join(target, 'package.json'),
-    `${JSON.stringify({ name: 'fixture', type: 'module', scripts: { test: 'bun test' } }, null, 2)}\n`,
+    `${JSON.stringify({ name: 'fixture', scripts: { test: 'bun test' }, type: 'module' }, null, 2)}\n`,
   );
   const context = createContext(target);
   const sync = getRepositoryCommand(['sync']);
@@ -120,13 +122,13 @@ test('migrates a Changesets repository and keeps the second sync byte-stable', a
     join(target, 'package.json'),
     `${JSON.stringify(
       {
+        devDependencies: { '@changesets/cli': '^2.31.0' },
         name: 'changesets-fixture',
         scripts: {
           changeset: 'changeset',
           'changeset:status': 'changeset status --since=origin/main',
           'version-packages': 'changeset version',
         },
-        devDependencies: { '@changesets/cli': '^2.31.0' },
       },
       null,
       2,
@@ -208,14 +210,14 @@ test('preserves an existing Prettier config during first synchronization', async
 test('migrates former shared-only Prettier wrappers to empty local configs', async () => {
   const fixtures = [
     {
+      expectedLocalConfig: 'export default {};\n',
       packageJson: '{"name":"fixture","type":"module"}\n',
       wrapper: "export { default } from '@ankhorage/devtools/prettier';\n",
-      expectedLocalConfig: 'export default {};\n',
     },
     {
+      expectedLocalConfig: 'module.exports = {};\n',
       packageJson: '{"name":"fixture"}\n',
       wrapper: "module.exports = require('@ankhorage/devtools/prettier');\n",
-      expectedLocalConfig: 'module.exports = {};\n',
     },
   ] as const;
 
@@ -290,14 +292,14 @@ function createContext(target: string) {
   const stderr: string[] = [];
   return {
     cwd: target,
-    stdout,
-    stderr,
-    get dependencySyncs() {
-      return state.dependencySyncs;
-    },
     get dependencySyncObservedManagedFiles() {
       return state.dependencySyncObservedManagedFiles;
     },
+    get dependencySyncs() {
+      return state.dependencySyncs;
+    },
+    stderr,
+    stdout,
     syncDependencies: async () => {
       state.dependencySyncs += 1;
       state.dependencySyncObservedManagedFiles = (
@@ -311,10 +313,10 @@ function createContext(target: string) {
           Bun.file(join(target, '.agents/skills/ankhorage-project-structure/SKILL.md')).exists(),
         ])
       ).every(Boolean);
-      return { relativePath: 'bun.lock', action: 'created' as const };
+      return { action: 'created' as const, relativePath: 'bun.lock' };
     },
-    writeStdout: (text: string) => stdout.push(text),
     writeStderr: (text: string) => stderr.push(text),
+    writeStdout: (text: string) => stdout.push(text),
   };
 }
 

@@ -3,18 +3,20 @@ import { access, mkdir, mkdtemp, readFile, rm, symlink, writeFile } from 'node:f
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 
-import type { ApmUpdateDescriptor } from '@ankhorage/apm/types';
 import { afterEach, expect, test } from 'bun:test';
+
+import type { ApmUpdateDescriptor } from '@ankhorage/apm/types';
 
 import {
   synchronizeApmReleaseDescriptorAsync,
   validatePackedApmReleaseAsync,
 } from '../../apmRelease.js';
+
 import { descriptor, manifest, projectionDescriptor } from './apmRelease.fixtures.test.js';
 
 const roots: string[] = [];
 afterEach(async () => {
-  await Promise.all(roots.splice(0).map((root) => rm(root, { recursive: true, force: true })));
+  await Promise.all(roots.splice(0).map((root) => rm(root, { force: true, recursive: true })));
 });
 
 test('synchronization rejects invalid opt-in rather than silently skipping it', async () => {
@@ -85,7 +87,7 @@ test('packed validation accepts a canonicalized extracted root reached through a
   const originalTemporaryRoot = process.env.TMPDIR;
   process.env.TMPDIR = symlinkedTemporaryRoot;
   try {
-    expect(await validatePackedApmReleaseAsync(root)).toMatchObject({ valid: true, blockers: [] });
+    expect(await validatePackedApmReleaseAsync(root)).toMatchObject({ blockers: [], valid: true });
   } finally {
     if (originalTemporaryRoot === undefined) delete process.env.TMPDIR;
     else process.env.TMPDIR = originalTemporaryRoot;
@@ -97,8 +99,8 @@ test('owner code requires consent and native conditional exports resolve from th
   expect((await validatePackedApmReleaseAsync(root)).blockers[0]).toContain('owner-code-consent');
   expect(await rejectedAsync(access(join(root, 'owner-ran')))).toBeInstanceOf(Error);
   expect(await validatePackedApmReleaseAsync(root, { allowOwnerCode: true })).toMatchObject({
-    valid: true,
     blockers: [],
+    valid: true,
   });
 });
 

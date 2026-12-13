@@ -3,27 +3,27 @@ import { expect, test } from 'bun:test';
 import { planBootstrapManifest } from './planBootstrapManifest.js';
 
 const manifest = {
-  name: '@ankhorage/bootstrap-fixture',
-  version: '0.1.0',
-  description: 'Fixture for bootstrap planning',
-  repository: { type: 'git', url: 'git+https://github.com/ankhorage/bootstrap-fixture.git' },
-  homepage: 'https://github.com/ankhorage/bootstrap-fixture',
   bugs: { url: 'https://github.com/ankhorage/bootstrap-fixture/issues' },
-  license: 'MIT',
+  description: 'Fixture for bootstrap planning',
+  homepage: 'https://github.com/ankhorage/bootstrap-fixture',
   keywords: ['fixture'],
+  license: 'MIT',
+  name: '@ankhorage/bootstrap-fixture',
   publishConfig: { access: 'public' },
+  repository: { type: 'git', url: 'git+https://github.com/ankhorage/bootstrap-fixture.git' },
+  version: '0.1.0',
 };
 
 test('plans compatible entrypoints and keeps authored scripts and dependency ranges', () => {
   const authored = {
     ...manifest,
-    scripts: { test: 'bun test src' },
     devDependencies: { typescript: '~6.0.3' },
+    scripts: { test: 'bun test src' },
   };
   const toolchain = {
-    typescript: '~6.0.2',
-    '@types/node': '^26.6.11',
     '@ankhorage/paradox': '^0.7.0',
+    '@types/node': '^26.6.11',
+    typescript: '~6.0.2',
   };
   const result = planBootstrapManifest(authored, toolchain);
   expect(result.scripts).toMatchObject({
@@ -32,7 +32,7 @@ test('plans compatible entrypoints and keeps authored scripts and dependency ran
   });
   expect(result.devDependencies).toMatchObject({ typescript: authored.devDependencies.typescript });
   expect(result.exports).toEqual({
-    '.': { types: './dist/index.d.ts', default: './dist/index.js' },
+    '.': { default: './dist/index.js', types: './dist/index.d.ts' },
   });
   expect(planBootstrapManifest(result, toolchain)).toEqual(result);
 });

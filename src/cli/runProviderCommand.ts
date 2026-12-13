@@ -1,4 +1,5 @@
 import type { DevtoolsProviderCommandContext } from '../types/provider-command.js';
+
 import type { DevtoolsCommandDefinition } from './commands.js';
 import { sync } from './commands/apm/sync.js';
 import { validate } from './commands/apm/validate.js';

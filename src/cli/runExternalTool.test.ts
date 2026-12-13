@@ -9,7 +9,7 @@ type FakeChildProcess = EventEmitter & {
   on(event: 'error', listener: (error: Error) => void): FakeChildProcess;
   on(
     event: 'exit',
-    listener: (code: number | null, signal: NodeJS.Signals | null) => void,
+    listener: (code: null | number, signal: NodeJS.Signals | null) => void,
   ): FakeChildProcess;
 };
 
@@ -23,9 +23,9 @@ describe('runExternalTool', () => {
       {
         logError: () => undefined,
         resolveExecutionTarget: () =>
-          Promise.resolve({ command: process.execPath, args: ['/tmp/eslint.js'], shell: false }),
+          Promise.resolve({ args: ['/tmp/eslint.js'], command: process.execPath, shell: false }),
         spawnProcess: (command, args, options) => {
-          spawnCalls.push({ command, args, options });
+          spawnCalls.push({ args, command, options });
           const child = new EventEmitter() as FakeChildProcess;
           queueMicrotask(() => child.emit('exit', 7, null));
           return child;
@@ -36,8 +36,8 @@ describe('runExternalTool', () => {
     expect(result).toEqual({ exitCode: 7 });
     expect(spawnCalls).toEqual([
       {
-        command: process.execPath,
         args: ['/tmp/eslint.js', '--max-warnings=0', 'src'],
+        command: process.execPath,
         options: {
           cwd: '/tmp/devtools-fixture',
           env: { FOO: 'bar' },

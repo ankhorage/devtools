@@ -59,11 +59,11 @@ function parseRepositoryMetadata(text: string): RepositoryMetadata | undefined {
     return undefined;
   }
   return {
-    schemaVersion: 1,
     kind: parsed.kind,
-    title: parsed.title,
-    summary: parsed.summary,
     purpose: parsed.purpose,
+    schemaVersion: 1,
+    summary: parsed.summary,
+    title: parsed.title,
     ...optionalMetadataFields(parsed),
   };
 }
@@ -141,11 +141,11 @@ function parseBuildTarget(value: unknown): RepositoryMetadataBuildTarget | undef
     return undefined;
   }
   return {
-    language: value.language,
-    framework: value.framework,
-    platforms,
     entry: value.entry,
+    framework: value.framework,
+    language: value.language,
     outDir: value.outDir,
+    platforms,
     ...(sources === undefined ? {} : { sources }),
     ...(builder === undefined ? {} : { builder }),
     ...(compilationValue === undefined ? {} : { compilation: compilationValue }),

@@ -213,10 +213,10 @@ function runFinalization(
     encoding: 'utf8',
     env: {
       ...process.env,
-      GITHUB_REPOSITORY: 'fixture/repository',
       GH_RELEASE_MODE: releaseMode,
       GH_STATE: fixture.bin,
       GH_TOKEN: 'fixture-token',
+      GITHUB_REPOSITORY: 'fixture/repository',
       PATH: `${fixture.bin}:${process.env.PATH}`,
       PUBLISHED_PACKAGE_VERSION: '1.0.0',
       RELEASE_SHA: fixture.releaseSha,

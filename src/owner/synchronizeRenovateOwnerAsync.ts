@@ -76,37 +76,37 @@ async function createManagedDefinitionsAsync(
 
   return [
     {
-      relativePath: 'package.json',
       contents: serializePackageManifest(applyBunRuntimePolicy(manifest)),
+      relativePath: 'package.json',
     },
     {
-      relativePath: '.github/workflows/ci.yml',
       contents: await renderWorkflowAsync(
         new URL('../tools/workflows/files/ci.yml', import.meta.url),
         workflowPolicy,
       ),
+      relativePath: '.github/workflows/ci.yml',
     },
     {
-      relativePath: '.github/scripts/ci-impact.ts',
       contents: await readFile(
         new URL('../tools/workflows/files/ci-impact.ts', import.meta.url),
         'utf8',
       ),
+      relativePath: '.github/scripts/ci-impact.ts',
     },
     {
-      relativePath: '.github/workflows/release.yml',
       contents: await renderWorkflowAsync(
         new URL('../tools/workflows/files/release.yml', import.meta.url),
         workflowPolicy,
       ),
+      relativePath: '.github/workflows/release.yml',
     },
     {
-      relativePath: '.github/workflows/renovate.yml',
       contents: await renderRenovateWorkflowAsync(
         new URL('../tools/workflows/files/renovate.yml', import.meta.url),
         targetDirectory,
         workflowPolicy,
       ),
+      relativePath: '.github/workflows/renovate.yml',
     },
   ];
 }
@@ -115,10 +115,10 @@ async function createManagedDefinitionsAsync(
 async function createWorkflowPolicyAsync(targetDirectory: string): Promise<WorkflowPolicy> {
   return {
     apmReleaseCommand: await resolveApmReleaseCommandAsync(targetDirectory),
-    structureReleaseCommand: await resolveStructureReleaseCommandAsync(targetDirectory),
     bunVersion: REPOSITORY_RULE_METADATA.runtime.bun.version,
     doctorVersion: readCurrentDoctorVersion(),
     nodeVersion: REPOSITORY_RULE_METADATA.runtime.node.setupVersion,
+    structureReleaseCommand: await resolveStructureReleaseCommandAsync(targetDirectory),
   };
 }
 

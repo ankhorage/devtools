@@ -1,8 +1,9 @@
 import { mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 
-import { isRecord } from '@ankhorage/utility/object';
 import { afterEach, expect, test } from 'bun:test';
+
+import { isRecord } from '@ankhorage/utility/object';
 
 import { refreshAnkhorageBunResolutionsAsync } from './refreshAnkhorageBunResolutionsAsync.js';
 
@@ -12,7 +13,7 @@ afterEach(async () => {
   await Promise.all(
     temporaryDirectories
       .splice(0)
-      .map((directory) => rm(directory, { recursive: true, force: true })),
+      .map((directory) => rm(directory, { force: true, recursive: true })),
   );
 });
 
@@ -22,7 +23,6 @@ test('refreshes Ankhorage lock resolutions without changing package.json ownersh
   const packagePath = path.join(root, 'package.json');
   const original = `${JSON.stringify(
     {
-      name: 'fixture',
       dependencies: {
         '@ankhorage/contracts': '^22.8.102',
         react: '^19.2.0',
@@ -30,6 +30,7 @@ test('refreshes Ankhorage lock resolutions without changing package.json ownersh
       devDependencies: {
         '@ankhorage/devtools': '^2.1.12',
       },
+      name: 'fixture',
     },
     null,
     2,

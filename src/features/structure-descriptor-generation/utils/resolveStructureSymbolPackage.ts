@@ -8,7 +8,7 @@ import type { StructureCompilerContext } from '../../../types/structure-generati
 export function resolveStructureSymbolPackage(
   symbol: ts.Symbol,
   context: StructureCompilerContext,
-): string | null {
+): null | string {
   const declaration = symbol.declarations?.at(0);
   if (!declaration) return null;
 
@@ -28,7 +28,7 @@ export function resolveStructureSymbolPackage(
 }
 
 /*** Resolve npm package ownership before classifying source paths as local project files. */
-function resolveNodeModulePackage(fileName: string): string | null {
+function resolveNodeModulePackage(fileName: string): null | string {
   const normalized = fileName.replaceAll('\\', '/');
   const marker = '/node_modules/';
   const markerIndex = normalized.lastIndexOf(marker);

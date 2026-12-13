@@ -22,10 +22,10 @@ describe('zora-designer template catalog', () => {
     const target = await mkdtemp('/tmp/devtools-zora-catalog-');
     temporaryDirectories.push(target);
     await writeJson(join(target, 'package.json'), {
-      name: '@ankhorage/templates',
-      version: OWNER_RELEASES.templates.minimumVersion,
-      type: 'module',
       exports: { '.': './dist/index.js', './package.json': './package.json' },
+      name: '@ankhorage/templates',
+      type: 'module',
+      version: OWNER_RELEASES.templates.minimumVersion,
     });
     await writeFixturePackage(target, '@ankhorage/contracts', {
       APP_CATEGORIES: ['business_productivity'],
@@ -61,10 +61,10 @@ async function writeFixturePackage(
   const root = join(target, 'node_modules', ...packageName.split('/'));
   await mkdir(root, { recursive: true });
   await writeJson(join(root, 'package.json'), {
-    name: packageName,
-    version: OWNER_RELEASES.contracts.minimumVersion,
-    type: 'module',
     exports: { '.': './index.js', './package.json': './package.json' },
+    name: packageName,
+    type: 'module',
+    version: OWNER_RELEASES.contracts.minimumVersion,
   });
   await writeFile(
     join(root, 'index.js'),

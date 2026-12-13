@@ -40,9 +40,9 @@ test('packed consumers can typecheck the public interface and receive GitHub Act
     /^impact=(.+)$/mu.exec(githubOutput)?.[1] ?? '',
   ) as CiImpactWorkflowOutput;
   expect(impact.jobs['test:e2e:account']).toEqual({
-    state: 'full',
-    reason: 'Unsafe or unavailable diff',
     fallback: true,
+    reason: 'Unsafe or unavailable diff',
+    state: 'full',
   });
   expect(await readFile(parentPlanPath, 'utf8')).toBe(parentPlan);
 }, 120_000);
@@ -70,12 +70,12 @@ async function createTemporaryDirectory(prefix: string): Promise<string> {
 function consumerManifest(packageDirectory: string, archive: string): string {
   return (
     JSON.stringify({
-      name: '@example/ci-impact-consumer',
-      private: true,
-      version: '1.0.0',
-      scripts: consumerScripts,
       ankh: { ciImpact: consumerConfiguration },
       devDependencies: { '@ankhorage/devtools': `file:${join(packageDirectory, archive)}` },
+      name: '@example/ci-impact-consumer',
+      private: true,
+      scripts: consumerScripts,
+      version: '1.0.0',
     }) + '\n'
   );
 }
@@ -103,9 +103,9 @@ const consumerScripts = {
 const consumerConfiguration = {
   complete: { e2e: true, smoke: true },
   suites: [
-    { kind: 'e2e' as const, script: 'test:e2e:account', paths: ['src/account/**'] },
-    { kind: 'e2e' as const, script: 'test:e2e:catalog', paths: ['src/catalog/**'] },
-    { kind: 'smoke' as const, script: 'test:smoke:account', paths: ['src/account/**'] },
+    { kind: 'e2e' as const, paths: ['src/account/**'], script: 'test:e2e:account' },
+    { kind: 'e2e' as const, paths: ['src/catalog/**'], script: 'test:e2e:catalog' },
+    { kind: 'smoke' as const, paths: ['src/account/**'], script: 'test:smoke:account' },
   ],
 };
 

@@ -149,10 +149,10 @@ async function resolveBaseConfigDefinitionAsync(
   if (!isActive && !(await hasOwnershipMarkerAsync(targetDirectory, relativePath)))
     return undefined;
   return {
-    relativePath,
     contents: await renderBaseConfigAsync(),
     isApplicable: () => isActive,
     ownershipMarker: OWNERSHIP_MARKER,
+    relativePath,
   };
 }
 
@@ -166,11 +166,11 @@ async function resolveTargetConfigDefinitionAsync(
     return undefined;
   }
   return {
-    relativePath,
     contents:
       target === undefined ? `${OWNERSHIP_MARKER}{}\n` : await renderTargetConfigAsync(target),
     isApplicable: () => target !== undefined,
     ownershipMarker: OWNERSHIP_MARKER,
+    relativePath,
   };
 }
 
@@ -299,7 +299,6 @@ async function renderTargetConfigAsync(target: ResolvedTypeScriptTarget): Promis
   const isSourceProfile = target.target.compilation === 'source';
   return `${OWNERSHIP_MARKER}${await formatJsonAsync(
     JSON.stringify({
-      extends: './tsconfig.base.json',
       compilerOptions: {
         jsx: target.jsx,
         outDir: target.target.outDir,
@@ -310,6 +309,7 @@ async function renderTargetConfigAsync(target: ResolvedTypeScriptTarget): Promis
         target.target.outDir,
         ...(isSourceProfile ? SOURCE_PROFILE_TEST_EXCLUSIONS : []),
       ],
+      extends: './tsconfig.base.json',
       ...(target.sources.entries.length === 0 ? {} : { files: target.sources.entries }),
       ...(target.sources.include.length === 0 ? {} : { include: target.sources.include }),
     }),

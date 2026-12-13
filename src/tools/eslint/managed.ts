@@ -101,9 +101,9 @@ export default [
 
 export const eslintManagedFiles = [
   {
-    relativePath: 'eslint.local.config.mjs',
     contents: EMPTY_LOCAL_CONFIG,
     mode: 'create-only',
+    relativePath: 'eslint.local.config.mjs',
   },
   {
     relativePath: 'eslint.config.mjs',
@@ -114,9 +114,9 @@ export const eslintManagedFiles = [
       existing === EXPO_ESLINT_CONFIG,
   },
   {
-    relativePath: 'eslint.examples.config.mjs',
     contents: ESLINT_EXAMPLES_CONFIG,
     isApplicable: hasTypeScriptExamples,
+    relativePath: 'eslint.examples.config.mjs',
   },
 ] as const satisfies readonly ManagedFileDefinition[];
 

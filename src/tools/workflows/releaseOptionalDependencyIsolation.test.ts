@@ -5,6 +5,7 @@ import { join } from 'node:path';
 import { afterEach, expect, test } from 'bun:test';
 
 import { createPackedOptionalDependencyFixtureAsync } from './createPackedOptionalDependencyFixtureAsync.test.js';
+
 import { workflowManagedFiles } from './index.js';
 
 const temporaryDirectories: string[] = [];

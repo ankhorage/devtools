@@ -29,7 +29,7 @@ it('ignores managed skill scripts only when matching files exist', () => {
     });
   } finally {
     process.chdir(originalDirectory);
-    rmSync(target, { recursive: true, force: true });
+    rmSync(target, { force: true, recursive: true });
   }
 });
 
@@ -42,23 +42,23 @@ describe('createKnipConfig', () => {
       expect(
         createKnipConfig({
           entry: ['scripts/release.ts'],
-          project: ['scripts/**/*.ts'],
           ignore: ['fixtures/**'],
           ignoreBinaries: ['eslint', 'prettier'],
           ignoreDependencies: ['optional-package'],
           ignoreFiles: ['examples/package/prettier.config.cjs'],
+          project: ['scripts/**/*.ts'],
         }),
       ).toEqual({
         entry: ['scripts/release.ts'],
-        project: ['scripts/**/*.ts'],
         ignore: ['fixtures/**'],
         ignoreBinaries: ['eslint', 'prettier'],
         ignoreDependencies: ['optional-package'],
         ignoreFiles: ['examples/package/prettier.config.cjs'],
+        project: ['scripts/**/*.ts'],
       });
     } finally {
       process.chdir(originalDirectory);
-      rmSync(target, { recursive: true, force: true });
+      rmSync(target, { force: true, recursive: true });
     }
   });
 
@@ -80,7 +80,7 @@ describe('createKnipConfig', () => {
       });
     } finally {
       process.chdir(originalDirectory);
-      rmSync(target, { recursive: true, force: true });
+      rmSync(target, { force: true, recursive: true });
     }
   });
 });
@@ -119,7 +119,7 @@ it('registers managed-tool and Worker entrypoints', () => {
     });
   } finally {
     process.chdir(current);
-    rmSync(target, { recursive: true, force: true });
+    rmSync(target, { force: true, recursive: true });
   }
 });
 
@@ -140,7 +140,7 @@ it('ignores nested managed skill scripts only when a TypeScript file exists in t
     });
   } finally {
     process.chdir(originalDirectory);
-    rmSync(target, { recursive: true, force: true });
+    rmSync(target, { force: true, recursive: true });
   }
 });
 
@@ -164,7 +164,7 @@ it('registers the ESLint config only when present and not plugin-discovered, and
     expect(createKnipConfig()).toEqual({});
   } finally {
     process.chdir(originalDirectory);
-    rmSync(target, { recursive: true, force: true });
+    rmSync(target, { force: true, recursive: true });
   }
 });
 
@@ -191,7 +191,7 @@ it('omits missing optional starter paths and retains present paths', () => {
     });
   } finally {
     process.chdir(originalDirectory);
-    rmSync(target, { recursive: true, force: true });
+    rmSync(target, { force: true, recursive: true });
   }
 });
 
@@ -210,7 +210,7 @@ it('uses the Expo-specific dependency boundary for a generated application boots
 export default createKnipConfig({ ignoreFiles: ['src/generated/**'] });
 `);
   } finally {
-    rmSync(target, { recursive: true, force: true });
+    rmSync(target, { force: true, recursive: true });
   }
 });
 
@@ -228,7 +228,7 @@ it('uses the Expo updates boundary when the application has no generated Runtime
 export default createKnipConfig({ ignoreDependencies: ['expo-updates'] });
 `);
   } finally {
-    rmSync(target, { recursive: true, force: true });
+    rmSync(target, { force: true, recursive: true });
   }
 });
 
@@ -253,7 +253,7 @@ it('ignores only Infra-owned provider packages selected by a generated Runtime a
 export default createKnipConfig({ ignoreDependencies: [/^@ankhorage\\/infra-/], ignoreFiles: ['src/generated/**'] });
 `);
   } finally {
-    rmSync(target, { recursive: true, force: true });
+    rmSync(target, { force: true, recursive: true });
   }
 });
 
@@ -265,18 +265,18 @@ describe('createKnipMonorepoConfig', () => {
     try {
       process.chdir(target);
       expect(createKnipMonorepoConfig()).toEqual({
-        workspaces: { '.': {}, 'packages/*': {}, 'apps/*': {} },
+        workspaces: { '.': {}, 'apps/*': {}, 'packages/*': {} },
       });
 
       mkdirSync(scriptsDirectory, { recursive: true });
       writeFileSync(join(scriptsDirectory, 'sync.ts'), 'export {};\n');
       expect(createKnipMonorepoConfig()).toEqual({
         ignoreFiles: ['.agents/skills/*/scripts/**/*.ts'],
-        workspaces: { '.': {}, 'packages/*': {}, 'apps/*': {} },
+        workspaces: { '.': {}, 'apps/*': {}, 'packages/*': {} },
       });
     } finally {
       process.chdir(originalDirectory);
-      rmSync(target, { recursive: true, force: true });
+      rmSync(target, { force: true, recursive: true });
     }
   });
 });

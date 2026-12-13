@@ -63,24 +63,24 @@ interface ZoraThemeApi extends Record<string, unknown> {
 }
 
 interface EventMetadata extends Record<string, unknown> {
-  description?: string;
   eventType: string;
   label: string;
+  description?: string;
   payloadFields?: unknown;
 }
 
 interface ComponentMetadata extends Record<string, unknown> {
   allowedChildren: readonly string[];
   directManifestNode: boolean;
-  events?: Record<string, EventMetadata>;
-  manifestPolicy?: { kind?: unknown };
   name: string;
   props: Record<string, unknown>;
+  events?: Record<string, EventMetadata>;
+  manifestPolicy?: { kind?: unknown };
 }
 
 interface RecipeFieldMetadata extends Record<string, unknown> {
-  options?: readonly string[];
   type: string;
+  options?: readonly string[];
 }
 
 interface RecipeMetadata extends Record<string, unknown> {
@@ -94,10 +94,10 @@ interface ZoraMetadataApi extends Record<string, unknown> {
 }
 
 interface ManifestNode extends Record<string, unknown> {
-  children?: ManifestNode[];
   id: string;
-  props?: Record<string, unknown>;
   type: string;
+  children?: ManifestNode[];
+  props?: Record<string, unknown>;
 }
 
 interface ManifestScreen extends Record<string, unknown> {
@@ -105,14 +105,14 @@ interface ManifestScreen extends Record<string, unknown> {
 }
 
 interface Region extends Record<string, unknown> {
+  id: string;
+  requestedCapability: string;
+  screenId: string;
   component?: unknown;
   evidenceId?: unknown;
-  id: string;
   parentNodeId?: unknown;
   props?: unknown;
   reason?: unknown;
-  requestedCapability: string;
-  screenId: string;
 }
 
 interface LoadedOwnerModule {
@@ -121,26 +121,25 @@ interface LoadedOwnerModule {
 }
 
 const OWNER_RELEASES = {
-  colorTheory: { packageName: '@ankhorage/color-theory', minimumVersion: '0.4.0' },
-  contracts: { packageName: '@ankhorage/contracts', minimumVersion: '22.0.2' },
-  templates: { packageName: '@ankhorage/templates', minimumVersion: '12.0.3' },
-  zora: { packageName: '@ankhorage/zora', minimumVersion: '21.1.0' },
+  colorTheory: { minimumVersion: '0.4.0', packageName: '@ankhorage/color-theory' },
+  contracts: { minimumVersion: '22.0.2', packageName: '@ankhorage/contracts' },
+  templates: { minimumVersion: '12.0.3', packageName: '@ankhorage/templates' },
+  zora: { minimumVersion: '21.1.0', packageName: '@ankhorage/zora' },
 };
 
 const OWNER_REQUIREMENTS = {
   colorTheory: {
     ...OWNER_RELEASES.colorTheory,
-    specifier: '@ankhorage/color-theory',
     exports: ['COLOR_HARMONIES', 'COLOR_HARMONY_CATALOG', 'TONE_PAIR_CATALOG', 'resolveTonePair'],
+    specifier: '@ankhorage/color-theory',
   },
   contracts: {
     ...OWNER_RELEASES.contracts,
-    specifier: '@ankhorage/contracts',
     exports: ['APP_CATEGORIES', 'NAVIGATOR_TYPES'],
+    specifier: '@ankhorage/contracts',
   },
   templates: {
     ...OWNER_RELEASES.templates,
-    specifier: '@ankhorage/templates',
     exports: [
       'CATEGORY_PRESETS',
       'resolveCategoryDesignPreset',
@@ -149,16 +148,17 @@ const OWNER_REQUIREMENTS = {
       'validateTemplateManifest',
       'assertTemplateManifestReady',
     ],
-  },
-  zoraTheme: {
-    ...OWNER_RELEASES.zora,
-    specifier: '@ankhorage/zora/theme',
-    exports: ['compileZoraTheme'],
+    specifier: '@ankhorage/templates',
   },
   zoraMetadata: {
     ...OWNER_RELEASES.zora,
-    specifier: '@ankhorage/zora/metadata',
     exports: ['ZORA_COMPONENT_META', 'ZORA_THEME_RECIPE_META'],
+    specifier: '@ankhorage/zora/metadata',
+  },
+  zoraTheme: {
+    ...OWNER_RELEASES.zora,
+    exports: ['compileZoraTheme'],
+    specifier: '@ankhorage/zora/theme',
   },
 };
 
@@ -184,14 +184,14 @@ export async function loadOwnerApis(targetDirectory = process.cwd()) {
     colorTheory: colorTheory.module,
     contracts: contracts.module,
     templates: templates.module,
-    zoraTheme: zoraTheme.module,
-    zoraMetadata: zoraMetadata.module,
     versions: {
       colorTheory: colorTheory.version,
       contracts: contracts.version,
       templates: templates.version,
       zora: zoraTheme.version,
     },
+    zoraMetadata: zoraMetadata.module,
+    zoraTheme: zoraTheme.module,
   };
 }
 
@@ -209,21 +209,16 @@ export async function inspectOwnerApis(targetDirectory = process.cwd()) {
     (metadata) => metadata !== undefined,
   );
   return {
-    versions: owners.versions,
     appCategories: owners.contracts.APP_CATEGORIES,
     categoryPresets: owners.templates.CATEGORY_PRESETS,
-    harmonyIds: owners.colorTheory.COLOR_HARMONIES,
-    harmonies: owners.colorTheory.COLOR_HARMONY_CATALOG,
-    tonePairs: owners.colorTheory.TONE_PAIR_CATALOG,
-    navigatorTypes: owners.contracts.NAVIGATOR_TYPES,
     components: componentMetadata.map((meta) => meta.name).sort(),
     events: componentMetadata
       .flatMap((meta) =>
         Object.values(meta.events ?? {}).map((event) => ({
           component: meta.name,
+          description: event.description,
           eventType: event.eventType,
           label: event.label,
-          description: event.description,
           payloadFields: event.payloadFields,
         })),
       )
@@ -232,7 +227,12 @@ export async function inspectOwnerApis(targetDirectory = process.cwd()) {
           `${right.component}:${right.eventType}`,
         ),
       ),
+    harmonies: owners.colorTheory.COLOR_HARMONY_CATALOG,
+    harmonyIds: owners.colorTheory.COLOR_HARMONIES,
+    navigatorTypes: owners.contracts.NAVIGATOR_TYPES,
     themeRecipes: Object.keys(owners.zoraMetadata.ZORA_THEME_RECIPE_META).sort(),
+    tonePairs: owners.colorTheory.TONE_PAIR_CATALOG,
+    versions: owners.versions,
   };
 }
 
@@ -256,17 +256,17 @@ export async function composeDesign(input: unknown, targetDirectory = process.cw
   const { computedTheme, ...resolvedDesign } = design;
   const requestedAuthoringState = input.authoringState === 'release' ? 'release' : 'draft';
   const composition = owners.templates.composeCategoryAppManifest({
+    authoringState: requestedAuthoringState,
     category: input.category,
+    dataBindings: input.dataBindings,
+    dataSources: input.dataSources,
+    modules: input.modules,
     name: input.name,
-    slug: input.slug,
-    version: input.version,
     navigator: input.navigator,
     screens: regionResult.screens,
-    dataSources: input.dataSources,
-    dataBindings: input.dataBindings,
-    modules: input.modules,
+    slug: input.slug,
     theme: input.theme,
-    authoringState: requestedAuthoringState,
+    version: input.version,
   });
   const ownerDiagnostics = [
     ...design.diagnostics,
@@ -276,16 +276,16 @@ export async function composeDesign(input: unknown, targetDirectory = process.cw
   const blockers = ownerDiagnostics.filter((diagnostic) => diagnostic.severity === 'error');
 
   return {
-    owners: owners.versions,
-    design: resolvedDesign,
-    computedTheme,
-    composition,
-    regionDiagnostics: regionResult.diagnostics,
-    capabilityGaps: regionResult.gaps,
-    ownerDiagnostics,
-    requestedAuthoringState,
     applicationGate: composition.status === 'blocked' ? 'blocked' : 'pass',
     blockers,
+    capabilityGaps: regionResult.gaps,
+    composition,
+    computedTheme,
+    design: resolvedDesign,
+    ownerDiagnostics,
+    owners: owners.versions,
+    regionDiagnostics: regionResult.diagnostics,
+    requestedAuthoringState,
   };
 }
 
@@ -318,7 +318,7 @@ export function resolveRegionNodes(
     }
   }
 
-  return { screens: resolvedScreens, diagnostics, gaps };
+  return { diagnostics, gaps, screens: resolvedScreens };
 }
 
 function resolveRegionNode(
@@ -330,14 +330,14 @@ function resolveRegionNode(
   if (meta && meta.directManifestNode && meta.manifestPolicy?.kind !== 'unresolved-element') {
     const props = assertSupportedProps(region.props ?? {}, meta, region.id);
     return {
-      node: { id: region.id, type: meta.name, props },
       diagnostic: {
-        regionId: region.id,
-        status: 'matched',
         component: meta.name,
         evidenceId: region.evidenceId ?? null,
+        regionId: region.id,
+        status: 'matched',
       },
       gap: null,
+      node: { id: region.id, props, type: meta.name },
     };
   }
 
@@ -350,21 +350,21 @@ function resolveRegionNode(
       ? region.reason
       : `No exact metadata-supported ZORA element was selected for region "${region.id}".`;
   const gap = {
+    evidenceId: region.evidenceId ?? null,
     id: `capability-gap:${region.id}`,
-    scope: 'capability',
+    reason,
     regionId: region.id,
     requestedCapability: region.requestedCapability,
-    evidenceId: region.evidenceId ?? null,
-    reason,
+    scope: 'capability',
   };
   return {
-    node: { id: region.id, type: placeholderMeta.name, props: {} },
     diagnostic: {
-      status: 'placeholder',
       component: placeholderMeta.name,
+      status: 'placeholder',
       ...gap,
     },
     gap,
+    node: { id: region.id, props: {}, type: placeholderMeta.name },
   };
 }
 
@@ -557,7 +557,7 @@ function resolvePublicExportPath(
 }
 
 /*** Select the canonical ESM import target without resolving a CommonJS compatibility condition. */
-function selectImportExportTarget(rawExport: unknown): string | null {
+function selectImportExportTarget(rawExport: unknown): null | string {
   if (typeof rawExport === 'string') return rawExport;
   if (!isRecord(rawExport)) return null;
   for (const condition of ['import', 'default', 'bun', 'browser', 'react-native']) {

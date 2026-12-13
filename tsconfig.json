@@ -1,17 +1,17 @@
 {
   "compilerOptions": {
-    "target": "ESNext",
+    "declaration": true,
+    "esModuleInterop": true,
+    "forceConsistentCasingInFileNames": true,
     "module": "NodeNext",
     "moduleResolution": "NodeNext",
-    "declaration": true,
-    "rootDir": "src",
     "outDir": "./dist",
-    "strict": true,
-    "esModuleInterop": true,
+    "rootDir": "src",
     "skipLibCheck": true,
-    "forceConsistentCasingInFileNames": true,
+    "strict": true,
+    "target": "ESNext",
     "types": ["bun"]
   },
-  "include": ["src/**/*"],
-  "exclude": ["src/**/*.test.ts", "src/tools/skills/assets/**/*.ts"]
+  "exclude": ["src/**/*.test.ts", "src/tools/skills/assets/**/*.ts"],
+  "include": ["src/**/*"]
 }

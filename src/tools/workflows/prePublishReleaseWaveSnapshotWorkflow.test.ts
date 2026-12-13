@@ -26,19 +26,19 @@ test('executes the rendered release-intent gate for explicit no-op and invalid C
 
   await expectReleaseIntentAsync({
     directory,
+    expected: 'false',
     script,
     status: { releases: [] },
-    expected: 'false',
   });
   await expectReleaseIntentAsync({
     directory,
+    expected: 'true',
     script,
     status: {
       releases: [
         { changesets: ['correct'], name: '@example/package', newVersion: '1.0.1', type: 'patch' },
       ],
     },
-    expected: 'true',
   });
   await expectReleaseIntentFailureAsync({ directory, script, status: {} });
   await expectReleaseIntentFailureAsync({ directory, script, status: { releases: [{}, {}] } });
@@ -71,10 +71,10 @@ printf '%s' "$FAKE_HTTP_STATUS"
 
   const denied = runAckReader({
     binDirectory,
+    body: '{"message":"Resource not accessible by integration"}',
     directory,
     reader,
     status: '403',
-    body: '{"message":"Resource not accessible by integration"}',
   });
   expect(denied.exitCode).not.toBe(0);
   expect(new TextDecoder().decode(denied.stdout)).toContain('Release-wave ACK read rejected');
@@ -135,10 +135,10 @@ async function expectReleaseIntentFailureAsync(input: {
 /*** Run the exact ACK-reader shell fragment against a deterministic local curl substitute. */
 function runAckReader(input: {
   readonly binDirectory: string;
-  readonly body?: string;
   readonly directory: string;
   readonly reader: string;
   readonly status: string;
+  readonly body?: string;
 }): ReturnType<typeof Bun.spawnSync> {
   return Bun.spawnSync(['sh', '-c', `${input.reader}\nprintf 'ack=%s' "$ack"`], {
     env: {
@@ -147,8 +147,8 @@ function runAckReader(input: {
       FAKE_HTTP_STATUS: input.status,
       PATH: `${input.binDirectory}:${process.env.PATH ?? ''}`,
       RELEASE_WAVE_STATE_BRANCH: 'release-wave-state',
-      RUNNER_TEMP: input.directory,
       request_id: 'request',
+      RUNNER_TEMP: input.directory,
     },
     stderr: 'pipe',
     stdout: 'pipe',

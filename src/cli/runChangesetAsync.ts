@@ -20,8 +20,8 @@ interface RunChangesetDependencies {
 }
 
 const defaultRunChangesetDependencies: RunChangesetDependencies = {
-  readCurrentPackageManifestAsync: async () => await readFile('package.json', 'utf8'),
   readGitFileAsync,
+  readCurrentPackageManifestAsync: async () => await readFile('package.json', 'utf8'),
   runExternalToolAsync: async (argv) =>
     await runExternalTool(getDevtoolsToolCommand('changeset'), argv),
 };
@@ -94,7 +94,7 @@ async function runRenamedPackageStatusAsync(
 async function readPackageNamesAsync(
   baseReference: string,
   dependencies: RunChangesetDependencies,
-): Promise<{ readonly base: string; readonly current: string } | undefined> {
+): Promise<undefined | { readonly base: string; readonly current: string }> {
   try {
     const current = readPackageName(await dependencies.readCurrentPackageManifestAsync());
     const base = readPackageName(await dependencies.readGitFileAsync(baseReference));

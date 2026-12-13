@@ -30,9 +30,9 @@ test('aggregate repository sync applies the documentation gitignore policy', asy
       await runRepositoryCommand(command, [], {
         cwd: target,
         syncDependencies: () =>
-          Promise.resolve({ relativePath: 'bun.lock', action: 'unchanged' as const }),
-        writeStdout: (text) => stdout.push(text),
+          Promise.resolve({ action: 'unchanged' as const, relativePath: 'bun.lock' }),
         writeStderr: (text) => stderr.push(text),
+        writeStdout: (text) => stdout.push(text),
       })
     ).exitCode,
   ).toBe(0);
