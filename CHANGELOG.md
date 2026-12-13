@@ -1,5 +1,11 @@
 # Changelog
 
+## 2.18.9
+
+### Patch Changes
+
+- c2213ac: Update Devtools-owned dependencies: `@ankhorage/repository`.
+
 ## 2.18.8
 
 ### Patch Changes
