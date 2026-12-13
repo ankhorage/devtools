@@ -26,11 +26,11 @@ exceptions or replaced by generic preferences from this skill.
 - If governance blocks implementation, report the conflict. Do not introduce
   alternative instruction files or overrides; canonical synchronization of
   unchanged published governance remains permitted.
-- For a new task, fetch the latest `origin/main` and create a fresh task branch from it. Never
-  implement directly on `main`.
+- For a new task, fetch the latest `origin/main` and use a fresh task branch from it. Never
+  implement directly on `main`. Reuse a platform-provided isolated checkout when available;
+  otherwise create an isolated checkout or worktree as needed.
 - Continue existing pull-request work on its existing branch. Do not create a nested task branch.
-- Preserve unrelated or dirty user work. Use an isolated worktree when changing branches would
-  disturb it.
+- Preserve unrelated or dirty user work. Do not modify or remove a platform-managed workspace.
 - Keep the diff within the requested issue. Do not mix opportunistic cleanup into the change.
 - Deliver coding work through a pull request. If remote writes are unavailable or unauthorized,
   prepare the branch and report the pending push or PR explicitly.

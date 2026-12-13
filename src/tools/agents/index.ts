@@ -286,8 +286,8 @@ function renderGitHubTaskLifecycleAndDelivery(): string {
 Treat each issue, PR, review, and change request as an independent task.
 
 - Fetch current origin/main, issue, PR, HEAD, review, and CI state.
-- Use a fresh isolated checkout or worktree for every task.
-- Isolate concurrent workspaces, builds, temporary files, and caches.
+- Reuse a platform-provided isolated checkout when available. Otherwise, create a fresh isolated checkout or worktree for every task.
+- Isolate concurrent task workspaces, builds, temporary resources, and caches.
 - Continue change requests on the existing PR branch.
 - Preserve unrelated user work and existing PR history.
 - Use Conventional Commits and PR titles.
@@ -302,11 +302,11 @@ Review the final diff and remove unauthorized changes.
 For every task with changes, including blocked tasks:
 
 1. Commit all recoverable task changes.
-2. Push to the intended remote branch.
+2. Deliver through the available authorized remote mechanism.
 3. Verify the exact remote HEAD SHA.
 4. Document blockers and findings in the PR.
 5. Keep incomplete or blocked PRs in Draft.
-6. Safely clean up task-owned temporary workspaces.
+6. Safely clean up task-owned temporary resources.
 
 A recovery commit does not imply successful completion.
 
@@ -314,8 +314,9 @@ If remote persistence is technically impossible, preserve local work
 and report the failed handoff, unpushed commits, and recovery location.
 Never discard unpushed work to satisfy cleanup requirements.
 
-Cleanup may remove only task-owned paths strictly beneath the resolved
-system \`/tmp\` path (\`/private/tmp\` on macOS), using Git-aware removal.
+Cleanup may remove only task-owned temporary resources that the active
+execution environment explicitly makes safe to remove. Never remove a
+platform-managed workspace or fixed environment path.
 
 Never remove unrelated work, shared paths, or unpersisted data.
 Report cleanup success, failure, or omission.
