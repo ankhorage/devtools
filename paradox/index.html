@@ -513,6 +513,11 @@
       <small>1 function</small>
     </button>
   </li><li>
+    <button class="nav-button" type="button" data-target="src/tools/eslint/sorting.ts">
+      src/tools/eslint/sorting.ts
+      <small>7 functions</small>
+    </button>
+  </li><li>
     <button class="nav-button" type="button" data-target="src/tools/gitignore/index.ts">
       src/tools/gitignore/index.ts
       <small>3 functions</small>
@@ -535,7 +540,7 @@
   </li><li>
     <button class="nav-button" type="button" data-target="src/tools/package/index.ts">
       src/tools/package/index.ts
-      <small>19 functions</small>
+      <small>18 functions</small>
     </button>
   </li><li>
     <button class="nav-button" type="button" data-target="src/tools/package/inspectMissingPackageScriptsAsync.ts">
@@ -679,7 +684,7 @@
       <div class="summary">
         <div><strong>20</strong><span class="muted">public exports</span></div>
         <div><strong>0</strong><span class="muted">components</span></div>
-        <div><strong>128</strong><span class="muted">modules</span></div>
+        <div><strong>130</strong><span class="muted">modules</span></div>
         <div><strong>5</strong><span class="muted">entrypoints</span></div>
       </div>
       <h3>Entrypoints</h3>
@@ -711,7 +716,7 @@
     <article class="item" data-search="documentation.public-function.description warning Exported function createConfig has no documentation description. src/tools/eslint/index.ts">
           <h3>documentation.public-function.description</h3>
           <p><strong>warning</strong> — Exported function createConfig has no documentation description.</p>
-          <p class="muted"><code>src/tools/eslint/index.ts:82</code></p>
+          <p class="muted"><code>src/tools/eslint/index.ts:85</code></p>
         </article>
   </section>
     <section class="panel">
@@ -961,15 +966,20 @@
     <p class="muted">Referenced module</p>
     <p><strong>Dependencies:</strong> <span class="empty">None</span></p>
     <p><strong>Exports:</strong> <code>assertSourceCompilerConfigAsync</code></p>
+  </article><article class="item" data-search="src/features/build-targets/application/managedTypeScriptConfigPaths.ts managedTypeScriptConfigPaths">
+    <h3>src/features/build-targets/application/managedTypeScriptConfigPaths.ts</h3>
+    <p class="muted">Referenced module</p>
+    <p><strong>Dependencies:</strong> <span class="empty">None</span></p>
+    <p><strong>Exports:</strong> <code>managedTypeScriptConfigPaths</code></p>
   </article><article class="item" data-search="src/features/build-targets/application/renderExtends.ts renderExtends">
     <h3>src/features/build-targets/application/renderExtends.ts</h3>
     <p class="muted">Referenced module</p>
     <p><strong>Dependencies:</strong> <span class="empty">None</span></p>
     <p><strong>Exports:</strong> <code>renderExtends</code></p>
-  </article><article class="item" data-search="src/features/build-targets/application/resolveBuildTargetManagedFilesAsync.ts src/features/build-targets/application/assertSourceCompilerConfigAsync.ts src/features/build-targets/application/renderExtends.ts src/features/managed-files/managedFiles.ts src/features/repository-metadata/application/readRepositoryMetadataFactAsync.ts src/tools/prettier/formatJsonAsync.ts resolveBuildTargetManagedFilesAsync">
+  </article><article class="item" data-search="src/features/build-targets/application/resolveBuildTargetManagedFilesAsync.ts src/features/build-targets/application/assertSourceCompilerConfigAsync.ts src/features/build-targets/application/managedTypeScriptConfigPaths.ts src/features/build-targets/application/renderExtends.ts src/features/managed-files/managedFiles.ts src/features/repository-metadata/application/readRepositoryMetadataFactAsync.ts src/tools/prettier/formatJsonAsync.ts resolveBuildTargetManagedFilesAsync">
     <h3>src/features/build-targets/application/resolveBuildTargetManagedFilesAsync.ts</h3>
     <p class="muted">Referenced module</p>
-    <p><strong>Dependencies:</strong> <code>src/features/build-targets/application/assertSourceCompilerConfigAsync.ts</code>, <code>src/features/build-targets/application/renderExtends.ts</code>, <code>src/features/managed-files/managedFiles.ts</code>, <code>src/features/repository-metadata/application/readRepositoryMetadataFactAsync.ts</code>, <code>src/tools/prettier/formatJsonAsync.ts</code></p>
+    <p><strong>Dependencies:</strong> <code>src/features/build-targets/application/assertSourceCompilerConfigAsync.ts</code>, <code>src/features/build-targets/application/managedTypeScriptConfigPaths.ts</code>, <code>src/features/build-targets/application/renderExtends.ts</code>, <code>src/features/managed-files/managedFiles.ts</code>, <code>src/features/repository-metadata/application/readRepositoryMetadataFactAsync.ts</code>, <code>src/tools/prettier/formatJsonAsync.ts</code></p>
     <p><strong>Exports:</strong> <code>resolveBuildTargetManagedFilesAsync</code></p>
   </article><article class="item" data-search="src/features/ci-impact/ciImpact.ts src/features/ci-impact/ciImpactGitHub.ts src/features/ci-impact/hasValidCiImpactSuites.ts src/features/ci-impact/resolveCiValidationReuse.ts CiImpactConfiguration CiImpactJobDecision CiImpactKind CiImpactMode CiImpactPlan CiImpactSelection CiImpactSuite CiImpactWorkflowOutput createCiImpactWorkflowOutput planCiImpact runCiImpact">
     <h3>src/features/ci-impact/ciImpact.ts</h3>
@@ -1141,10 +1151,10 @@
     <p class="muted">Referenced module</p>
     <p><strong>Dependencies:</strong> <code>src/features/repository-metadata/application/readRepositoryMetadataFactAsync.ts</code></p>
     <p><strong>Exports:</strong> <code>renderRepositorySectionsAsync</code></p>
-  </article><article class="item" data-search="src/tools/eslint/index.ts src/tools/eslint/resolveEslintProfile.ts src/tools/eslint/types.ts createConfig defaultIgnores defaultRestrictedImports DevtoolsConfigOptions DevtoolsEslintProfile FlatConfigItem ResolvedDevtoolsEslintProfile RestrictedImport">
+  </article><article class="item" data-search="src/tools/eslint/index.ts src/tools/eslint/resolveEslintProfile.ts src/tools/eslint/sorting.ts src/tools/eslint/types.ts createConfig defaultIgnores defaultRestrictedImports DevtoolsConfigOptions DevtoolsEslintProfile FlatConfigItem ResolvedDevtoolsEslintProfile RestrictedImport">
     <h3>src/tools/eslint/index.ts</h3>
     <p class="muted">Configured entrypoint</p>
-    <p><strong>Dependencies:</strong> <code>src/tools/eslint/resolveEslintProfile.ts</code>, <code>src/tools/eslint/types.ts</code></p>
+    <p><strong>Dependencies:</strong> <code>src/tools/eslint/resolveEslintProfile.ts</code>, <code>src/tools/eslint/sorting.ts</code>, <code>src/tools/eslint/types.ts</code></p>
     <p><strong>Exports:</strong> <code>createConfig</code>, <code>defaultIgnores</code>, <code>defaultRestrictedImports</code>, <code>DevtoolsConfigOptions</code>, <code>DevtoolsEslintProfile</code>, <code>FlatConfigItem</code>, <code>ResolvedDevtoolsEslintProfile</code>, <code>RestrictedImport</code></p>
   </article><article class="item" data-search="src/tools/eslint/managed.ts src/constants/eslint.ts src/features/managed-files/managedFiles.ts eslintManagedFiles">
     <h3>src/tools/eslint/managed.ts</h3>
@@ -1166,6 +1176,11 @@
     <p class="muted">Referenced module</p>
     <p><strong>Dependencies:</strong> <code>src/tools/eslint/types.ts</code></p>
     <p><strong>Exports:</strong> <code>resolveEslintProfileFromDetectionInput</code></p>
+  </article><article class="item" data-search="src/tools/eslint/sorting.ts src/features/build-targets/application/managedTypeScriptConfigPaths.ts src/tools/eslint/types.ts createEslintSortingConfigs">
+    <h3>src/tools/eslint/sorting.ts</h3>
+    <p class="muted">Referenced module</p>
+    <p><strong>Dependencies:</strong> <code>src/features/build-targets/application/managedTypeScriptConfigPaths.ts</code>, <code>src/tools/eslint/types.ts</code></p>
+    <p><strong>Exports:</strong> <code>createEslintSortingConfigs</code></p>
   </article><article class="item" data-search="src/tools/eslint/types.ts DevtoolsConfigOptions DevtoolsEslintProfile FlatConfigItem ResolvedDevtoolsEslintProfile RestrictedImport">
     <h3>src/tools/eslint/types.ts</h3>
     <p class="muted">Referenced module</p>
@@ -1366,7 +1381,7 @@
               <article class="item" id="symbol-provider" data-search="provider  value src/cli/index.ts ">
     <h4>provider</h4>
     
-    <p class="muted">value • <code>src/cli/index.ts:47:7</code></p>
+    <p class="muted">value • <code>src/cli/index.ts:48:7</code></p>
     
     
     <p><strong>Export paths:</strong> <code>src/cli/index.ts</code></p>
@@ -1490,7 +1505,7 @@ lifecycle scripts. expectedIntegrity rejects a stale candidate before any owner 
               <article class="item" id="symbol-createconfig" data-search="createConfig  function src/tools/eslint/index.ts  DevtoolsConfigOptions (options: DevtoolsConfigOptions) =&gt; Linter.Config&lt;import(&quot;@eslint/core&quot;).RulesConfig&gt;[]">
     <h4>createConfig</h4>
     
-    <p class="muted">function • <code>src/tools/eslint/index.ts:82:1</code></p>
+    <p class="muted">function • <code>src/tools/eslint/index.ts:85:1</code></p>
     
     
     <p><strong>Export paths:</strong> <code>src/tools/eslint/index.ts</code></p>
@@ -1525,7 +1540,7 @@ lifecycle scripts. expectedIntegrity rejects a stale candidate before any owner 
   </article><article class="item" id="symbol-defaultrestrictedimports" data-search="defaultRestrictedImports  value src/tools/eslint/index.ts ">
     <h4>defaultRestrictedImports</h4>
     
-    <p class="muted">value • <code>src/tools/eslint/index.ts:62:14</code></p>
+    <p class="muted">value • <code>src/tools/eslint/index.ts:65:14</code></p>
     
     
     <p><strong>Export paths:</strong> <code>src/tools/eslint/index.ts</code></p>
@@ -2258,11 +2273,14 @@ lifecycle scripts. expectedIntegrity rejects a stale candidate before any owner 
   package__ankhorage_devtools -.-&gt; module_src_features_apm_release_validation_utils_readApmReleaseMetadata_ts
   module_src_features_build_targets_application_assertSourceCompilerConfigAsync_ts[&quot;src/features/build-targets/application/assertSourceCompilerConfigAsync.ts&quot;]
   package__ankhorage_devtools -.-&gt; module_src_features_build_targets_application_assertSourceCompilerConfigAsync_ts
+  module_src_features_build_targets_application_managedTypeScriptConfigPaths_ts[&quot;src/features/build-targets/application/managedTypeScriptConfigPaths.ts&quot;]
+  package__ankhorage_devtools -.-&gt; module_src_features_build_targets_application_managedTypeScriptConfigPaths_ts
   module_src_features_build_targets_application_renderExtends_ts[&quot;src/features/build-targets/application/renderExtends.ts&quot;]
   package__ankhorage_devtools -.-&gt; module_src_features_build_targets_application_renderExtends_ts
   module_src_features_build_targets_application_resolveBuildTargetManagedFilesAsync_ts[&quot;src/features/build-targets/application/resolveBuildTargetManagedFilesAsync.ts&quot;]
   package__ankhorage_devtools -.-&gt; module_src_features_build_targets_application_resolveBuildTargetManagedFilesAsync_ts
   module_src_features_build_targets_application_resolveBuildTargetManagedFilesAsync_ts --&gt; module_src_features_build_targets_application_assertSourceCompilerConfigAsync_ts
+  module_src_features_build_targets_application_resolveBuildTargetManagedFilesAsync_ts --&gt; module_src_features_build_targets_application_managedTypeScriptConfigPaths_ts
   module_src_features_build_targets_application_resolveBuildTargetManagedFilesAsync_ts --&gt; module_src_features_build_targets_application_renderExtends_ts
   module_src_features_build_targets_application_resolveBuildTargetManagedFilesAsync_ts --&gt; module_src_features_managed_files_managedFiles_ts
   module_src_features_build_targets_application_resolveBuildTargetManagedFilesAsync_ts --&gt; module_src_features_repository_metadata_application_readRepositoryMetadataFactAsync_ts
@@ -2390,6 +2408,7 @@ lifecycle scripts. expectedIntegrity rejects a stale candidate before any owner 
   module_src_tools_agents_renderRepositorySectionsAsync_ts --&gt; module_src_features_repository_metadata_application_readRepositoryMetadataFactAsync_ts
   module_src_tools_eslint_index_ts[&quot;src/tools/eslint/index.ts&quot;]
   module_src_tools_eslint_index_ts --&gt; module_src_tools_eslint_resolveEslintProfile_ts
+  module_src_tools_eslint_index_ts --&gt; module_src_tools_eslint_sorting_ts
   module_src_tools_eslint_index_ts --&gt; module_src_tools_eslint_types_ts
   module_src_tools_eslint_managed_ts[&quot;src/tools/eslint/managed.ts&quot;]
   package__ankhorage_devtools -.-&gt; module_src_tools_eslint_managed_ts
@@ -2406,6 +2425,10 @@ lifecycle scripts. expectedIntegrity rejects a stale candidate before any owner 
   module_src_tools_eslint_resolveEslintProfileFromDetectionInput_ts[&quot;src/tools/eslint/resolveEslintProfileFromDetectionInput.ts&quot;]
   package__ankhorage_devtools -.-&gt; module_src_tools_eslint_resolveEslintProfileFromDetectionInput_ts
   module_src_tools_eslint_resolveEslintProfileFromDetectionInput_ts --&gt; module_src_tools_eslint_types_ts
+  module_src_tools_eslint_sorting_ts[&quot;src/tools/eslint/sorting.ts&quot;]
+  package__ankhorage_devtools -.-&gt; module_src_tools_eslint_sorting_ts
+  module_src_tools_eslint_sorting_ts --&gt; module_src_features_build_targets_application_managedTypeScriptConfigPaths_ts
+  module_src_tools_eslint_sorting_ts --&gt; module_src_tools_eslint_types_ts
   module_src_tools_eslint_types_ts[&quot;src/tools/eslint/types.ts&quot;]
   package__ankhorage_devtools -.-&gt; module_src_tools_eslint_types_ts
   module_src_tools_gitignore_index_ts[&quot;src/tools/gitignore/index.ts&quot;]
@@ -2743,11 +2766,14 @@ lifecycle scripts. expectedIntegrity rejects a stale candidate before any owner 
   package__ankhorage_devtools -.-&gt; module_src_features_apm_release_validation_utils_readApmReleaseMetadata_ts
   module_src_features_build_targets_application_assertSourceCompilerConfigAsync_ts[&quot;src/features/build-targets/application/assertSourceCompilerConfigAsync.ts&quot;]
   package__ankhorage_devtools -.-&gt; module_src_features_build_targets_application_assertSourceCompilerConfigAsync_ts
+  module_src_features_build_targets_application_managedTypeScriptConfigPaths_ts[&quot;src/features/build-targets/application/managedTypeScriptConfigPaths.ts&quot;]
+  package__ankhorage_devtools -.-&gt; module_src_features_build_targets_application_managedTypeScriptConfigPaths_ts
   module_src_features_build_targets_application_renderExtends_ts[&quot;src/features/build-targets/application/renderExtends.ts&quot;]
   package__ankhorage_devtools -.-&gt; module_src_features_build_targets_application_renderExtends_ts
   module_src_features_build_targets_application_resolveBuildTargetManagedFilesAsync_ts[&quot;src/features/build-targets/application/resolveBuildTargetManagedFilesAsync.ts&quot;]
   package__ankhorage_devtools -.-&gt; module_src_features_build_targets_application_resolveBuildTargetManagedFilesAsync_ts
   module_src_features_build_targets_application_resolveBuildTargetManagedFilesAsync_ts --&gt; module_src_features_build_targets_application_assertSourceCompilerConfigAsync_ts
+  module_src_features_build_targets_application_resolveBuildTargetManagedFilesAsync_ts --&gt; module_src_features_build_targets_application_managedTypeScriptConfigPaths_ts
   module_src_features_build_targets_application_resolveBuildTargetManagedFilesAsync_ts --&gt; module_src_features_build_targets_application_renderExtends_ts
   module_src_features_build_targets_application_resolveBuildTargetManagedFilesAsync_ts --&gt; module_src_features_managed_files_managedFiles_ts
   module_src_features_build_targets_application_resolveBuildTargetManagedFilesAsync_ts --&gt; module_src_features_repository_metadata_application_readRepositoryMetadataFactAsync_ts
@@ -2875,6 +2901,7 @@ lifecycle scripts. expectedIntegrity rejects a stale candidate before any owner 
   module_src_tools_agents_renderRepositorySectionsAsync_ts --&gt; module_src_features_repository_metadata_application_readRepositoryMetadataFactAsync_ts
   module_src_tools_eslint_index_ts[&quot;src/tools/eslint/index.ts&quot;]
   module_src_tools_eslint_index_ts --&gt; module_src_tools_eslint_resolveEslintProfile_ts
+  module_src_tools_eslint_index_ts --&gt; module_src_tools_eslint_sorting_ts
   module_src_tools_eslint_index_ts --&gt; module_src_tools_eslint_types_ts
   module_src_tools_eslint_managed_ts[&quot;src/tools/eslint/managed.ts&quot;]
   package__ankhorage_devtools -.-&gt; module_src_tools_eslint_managed_ts
@@ -2891,6 +2918,10 @@ lifecycle scripts. expectedIntegrity rejects a stale candidate before any owner 
   module_src_tools_eslint_resolveEslintProfileFromDetectionInput_ts[&quot;src/tools/eslint/resolveEslintProfileFromDetectionInput.ts&quot;]
   package__ankhorage_devtools -.-&gt; module_src_tools_eslint_resolveEslintProfileFromDetectionInput_ts
   module_src_tools_eslint_resolveEslintProfileFromDetectionInput_ts --&gt; module_src_tools_eslint_types_ts
+  module_src_tools_eslint_sorting_ts[&quot;src/tools/eslint/sorting.ts&quot;]
+  package__ankhorage_devtools -.-&gt; module_src_tools_eslint_sorting_ts
+  module_src_tools_eslint_sorting_ts --&gt; module_src_features_build_targets_application_managedTypeScriptConfigPaths_ts
+  module_src_tools_eslint_sorting_ts --&gt; module_src_tools_eslint_types_ts
   module_src_tools_eslint_types_ts[&quot;src/tools/eslint/types.ts&quot;]
   package__ankhorage_devtools -.-&gt; module_src_tools_eslint_types_ts
   module_src_tools_gitignore_index_ts[&quot;src/tools/gitignore/index.ts&quot;]
@@ -3060,6 +3091,7 @@ lifecycle scripts. expectedIntegrity rejects a stale candidate before any owner 
   module_src_features_apm_release_validation_composition_validatePackedApmReleaseAsync_ts[&quot;src/features/apm-release-validation/composition/validatePackedApmReleaseAsync.ts&quot;]
   module_src_features_apm_release_validation_utils_readApmReleaseMetadata_ts[&quot;src/features/apm-release-validation/utils/readApmReleaseMetadata.ts&quot;]
   module_src_features_build_targets_application_assertSourceCompilerConfigAsync_ts[&quot;src/features/build-targets/application/assertSourceCompilerConfigAsync.ts&quot;]
+  module_src_features_build_targets_application_managedTypeScriptConfigPaths_ts[&quot;src/features/build-targets/application/managedTypeScriptConfigPaths.ts&quot;]
   module_src_features_build_targets_application_renderExtends_ts[&quot;src/features/build-targets/application/renderExtends.ts&quot;]
   module_src_features_build_targets_application_resolveBuildTargetManagedFilesAsync_ts[&quot;src/features/build-targets/application/resolveBuildTargetManagedFilesAsync.ts&quot;]
   module_src_features_ci_impact_ciImpact_ts[&quot;src/features/ci-impact/ciImpact.ts&quot;]
@@ -3101,6 +3133,7 @@ lifecycle scripts. expectedIntegrity rejects a stale candidate before any owner 
   module_src_tools_eslint_packageJsonPath_ts[&quot;src/tools/eslint/packageJsonPath.ts&quot;]
   module_src_tools_eslint_resolveEslintProfile_ts[&quot;src/tools/eslint/resolveEslintProfile.ts&quot;]
   module_src_tools_eslint_resolveEslintProfileFromDetectionInput_ts[&quot;src/tools/eslint/resolveEslintProfileFromDetectionInput.ts&quot;]
+  module_src_tools_eslint_sorting_ts[&quot;src/tools/eslint/sorting.ts&quot;]
   module_src_tools_eslint_types_ts[&quot;src/tools/eslint/types.ts&quot;]
   module_src_tools_gitignore_index_ts[&quot;src/tools/gitignore/index.ts&quot;]
   module_src_tools_knip_index_ts[&quot;src/tools/knip/index.ts&quot;]
@@ -3252,6 +3285,7 @@ lifecycle scripts. expectedIntegrity rejects a stale candidate before any owner 
   module_src_features_apm_release_validation_composition_validatePackedApmReleaseAsync_ts --&gt; module_src_features_apm_release_validation_adapters_outbound_inspectPackedApmReleaseCandidateAsync_ts
   module_src_features_apm_release_validation_composition_validatePackedApmReleaseAsync_ts --&gt; module_src_types_apm_release_validation_ts
   module_src_features_build_targets_application_resolveBuildTargetManagedFilesAsync_ts --&gt; module_src_features_build_targets_application_assertSourceCompilerConfigAsync_ts
+  module_src_features_build_targets_application_resolveBuildTargetManagedFilesAsync_ts --&gt; module_src_features_build_targets_application_managedTypeScriptConfigPaths_ts
   module_src_features_build_targets_application_resolveBuildTargetManagedFilesAsync_ts --&gt; module_src_features_build_targets_application_renderExtends_ts
   module_src_features_build_targets_application_resolveBuildTargetManagedFilesAsync_ts --&gt; module_src_features_managed_files_managedFiles_ts
   module_src_features_build_targets_application_resolveBuildTargetManagedFilesAsync_ts --&gt; module_src_features_repository_metadata_application_readRepositoryMetadataFactAsync_ts
@@ -3310,6 +3344,7 @@ lifecycle scripts. expectedIntegrity rejects a stale candidate before any owner 
   module_src_tools_agents_index_ts --&gt; module_src_tools_package_readPackageManifestAsync_ts
   module_src_tools_agents_renderRepositorySectionsAsync_ts --&gt; module_src_features_repository_metadata_application_readRepositoryMetadataFactAsync_ts
   module_src_tools_eslint_index_ts --&gt; module_src_tools_eslint_resolveEslintProfile_ts
+  module_src_tools_eslint_index_ts --&gt; module_src_tools_eslint_sorting_ts
   module_src_tools_eslint_index_ts --&gt; module_src_tools_eslint_types_ts
   module_src_tools_eslint_managed_ts --&gt; module_src_constants_eslint_ts
   module_src_tools_eslint_managed_ts --&gt; module_src_features_managed_files_managedFiles_ts
@@ -3318,6 +3353,8 @@ lifecycle scripts. expectedIntegrity rejects a stale candidate before any owner 
   module_src_tools_eslint_resolveEslintProfile_ts --&gt; module_src_tools_eslint_resolveEslintProfileFromDetectionInput_ts
   module_src_tools_eslint_resolveEslintProfile_ts --&gt; module_src_tools_eslint_types_ts
   module_src_tools_eslint_resolveEslintProfileFromDetectionInput_ts --&gt; module_src_tools_eslint_types_ts
+  module_src_tools_eslint_sorting_ts --&gt; module_src_features_build_targets_application_managedTypeScriptConfigPaths_ts
+  module_src_tools_eslint_sorting_ts --&gt; module_src_tools_eslint_types_ts
   module_src_tools_gitignore_index_ts --&gt; module_src_features_managed_files_managedFiles_ts
   module_src_tools_knip_index_ts --&gt; module_src_constants_eslint_ts
   module_src_tools_knip_managed_ts --&gt; module_src_features_managed_files_managedFiles_ts
@@ -3411,6 +3448,7 @@ lifecycle scripts. expectedIntegrity rejects a stale candidate before any owner 
   module_src_features_apm_release_validation_composition_validatePackedApmReleaseAsync_ts[&quot;src/features/apm-release-validation/composition/validatePackedApmReleaseAsync.ts&quot;]
   module_src_features_apm_release_validation_utils_readApmReleaseMetadata_ts[&quot;src/features/apm-release-validation/utils/readApmReleaseMetadata.ts&quot;]
   module_src_features_build_targets_application_assertSourceCompilerConfigAsync_ts[&quot;src/features/build-targets/application/assertSourceCompilerConfigAsync.ts&quot;]
+  module_src_features_build_targets_application_managedTypeScriptConfigPaths_ts[&quot;src/features/build-targets/application/managedTypeScriptConfigPaths.ts&quot;]
   module_src_features_build_targets_application_renderExtends_ts[&quot;src/features/build-targets/application/renderExtends.ts&quot;]
   module_src_features_build_targets_application_resolveBuildTargetManagedFilesAsync_ts[&quot;src/features/build-targets/application/resolveBuildTargetManagedFilesAsync.ts&quot;]
   module_src_features_ci_impact_ciImpact_ts[&quot;src/features/ci-impact/ciImpact.ts&quot;]
@@ -3452,6 +3490,7 @@ lifecycle scripts. expectedIntegrity rejects a stale candidate before any owner 
   module_src_tools_eslint_packageJsonPath_ts[&quot;src/tools/eslint/packageJsonPath.ts&quot;]
   module_src_tools_eslint_resolveEslintProfile_ts[&quot;src/tools/eslint/resolveEslintProfile.ts&quot;]
   module_src_tools_eslint_resolveEslintProfileFromDetectionInput_ts[&quot;src/tools/eslint/resolveEslintProfileFromDetectionInput.ts&quot;]
+  module_src_tools_eslint_sorting_ts[&quot;src/tools/eslint/sorting.ts&quot;]
   module_src_tools_eslint_types_ts[&quot;src/tools/eslint/types.ts&quot;]
   module_src_tools_gitignore_index_ts[&quot;src/tools/gitignore/index.ts&quot;]
   module_src_tools_knip_index_ts[&quot;src/tools/knip/index.ts&quot;]
@@ -3603,6 +3642,7 @@ lifecycle scripts. expectedIntegrity rejects a stale candidate before any owner 
   module_src_features_apm_release_validation_composition_validatePackedApmReleaseAsync_ts --&gt; module_src_features_apm_release_validation_adapters_outbound_inspectPackedApmReleaseCandidateAsync_ts
   module_src_features_apm_release_validation_composition_validatePackedApmReleaseAsync_ts --&gt; module_src_types_apm_release_validation_ts
   module_src_features_build_targets_application_resolveBuildTargetManagedFilesAsync_ts --&gt; module_src_features_build_targets_application_assertSourceCompilerConfigAsync_ts
+  module_src_features_build_targets_application_resolveBuildTargetManagedFilesAsync_ts --&gt; module_src_features_build_targets_application_managedTypeScriptConfigPaths_ts
   module_src_features_build_targets_application_resolveBuildTargetManagedFilesAsync_ts --&gt; module_src_features_build_targets_application_renderExtends_ts
   module_src_features_build_targets_application_resolveBuildTargetManagedFilesAsync_ts --&gt; module_src_features_managed_files_managedFiles_ts
   module_src_features_build_targets_application_resolveBuildTargetManagedFilesAsync_ts --&gt; module_src_features_repository_metadata_application_readRepositoryMetadataFactAsync_ts
@@ -3661,6 +3701,7 @@ lifecycle scripts. expectedIntegrity rejects a stale candidate before any owner 
   module_src_tools_agents_index_ts --&gt; module_src_tools_package_readPackageManifestAsync_ts
   module_src_tools_agents_renderRepositorySectionsAsync_ts --&gt; module_src_features_repository_metadata_application_readRepositoryMetadataFactAsync_ts
   module_src_tools_eslint_index_ts --&gt; module_src_tools_eslint_resolveEslintProfile_ts
+  module_src_tools_eslint_index_ts --&gt; module_src_tools_eslint_sorting_ts
   module_src_tools_eslint_index_ts --&gt; module_src_tools_eslint_types_ts
   module_src_tools_eslint_managed_ts --&gt; module_src_constants_eslint_ts
   module_src_tools_eslint_managed_ts --&gt; module_src_features_managed_files_managedFiles_ts
@@ -3669,6 +3710,8 @@ lifecycle scripts. expectedIntegrity rejects a stale candidate before any owner 
   module_src_tools_eslint_resolveEslintProfile_ts --&gt; module_src_tools_eslint_resolveEslintProfileFromDetectionInput_ts
   module_src_tools_eslint_resolveEslintProfile_ts --&gt; module_src_tools_eslint_types_ts
   module_src_tools_eslint_resolveEslintProfileFromDetectionInput_ts --&gt; module_src_tools_eslint_types_ts
+  module_src_tools_eslint_sorting_ts --&gt; module_src_features_build_targets_application_managedTypeScriptConfigPaths_ts
+  module_src_tools_eslint_sorting_ts --&gt; module_src_tools_eslint_types_ts
   module_src_tools_gitignore_index_ts --&gt; module_src_features_managed_files_managedFiles_ts
   module_src_tools_knip_index_ts --&gt; module_src_constants_eslint_ts
   module_src_tools_knip_managed_ts --&gt; module_src_features_managed_files_managedFiles_ts
@@ -3764,6 +3807,7 @@ lifecycle scripts. expectedIntegrity rejects a stale candidate before any owner 
   module_src_features_apm_release_validation_composition_validatePackedApmReleaseAsync_ts[&quot;src/features/apm-release-validation/composition/validatePackedApmReleaseAsync.ts&quot;]
   module_src_features_apm_release_validation_utils_readApmReleaseMetadata_ts[&quot;src/features/apm-release-validation/utils/readApmReleaseMetadata.ts&quot;]
   module_src_features_build_targets_application_assertSourceCompilerConfigAsync_ts[&quot;src/features/build-targets/application/assertSourceCompilerConfigAsync.ts&quot;]
+  module_src_features_build_targets_application_managedTypeScriptConfigPaths_ts[&quot;src/features/build-targets/application/managedTypeScriptConfigPaths.ts&quot;]
   module_src_features_build_targets_application_renderExtends_ts[&quot;src/features/build-targets/application/renderExtends.ts&quot;]
   module_src_features_build_targets_application_resolveBuildTargetManagedFilesAsync_ts[&quot;src/features/build-targets/application/resolveBuildTargetManagedFilesAsync.ts&quot;]
   module_src_features_ci_impact_ciImpact_ts[&quot;src/features/ci-impact/ciImpact.ts&quot;]
@@ -3805,6 +3849,7 @@ lifecycle scripts. expectedIntegrity rejects a stale candidate before any owner 
   module_src_tools_eslint_packageJsonPath_ts[&quot;src/tools/eslint/packageJsonPath.ts&quot;]
   module_src_tools_eslint_resolveEslintProfile_ts[&quot;src/tools/eslint/resolveEslintProfile.ts&quot;]
   module_src_tools_eslint_resolveEslintProfileFromDetectionInput_ts[&quot;src/tools/eslint/resolveEslintProfileFromDetectionInput.ts&quot;]
+  module_src_tools_eslint_sorting_ts[&quot;src/tools/eslint/sorting.ts&quot;]
   module_src_tools_eslint_types_ts[&quot;src/tools/eslint/types.ts&quot;]
   module_src_tools_gitignore_index_ts[&quot;src/tools/gitignore/index.ts&quot;]
   module_src_tools_knip_index_ts[&quot;src/tools/knip/index.ts&quot;]
@@ -3949,6 +3994,7 @@ lifecycle scripts. expectedIntegrity rejects a stale candidate before any owner 
   module_src_features_apm_release_validation_composition_validatePackedApmReleaseAsync_ts[&quot;src/features/apm-release-validation/composition/validatePackedApmReleaseAsync.ts&quot;]
   module_src_features_apm_release_validation_utils_readApmReleaseMetadata_ts[&quot;src/features/apm-release-validation/utils/readApmReleaseMetadata.ts&quot;]
   module_src_features_build_targets_application_assertSourceCompilerConfigAsync_ts[&quot;src/features/build-targets/application/assertSourceCompilerConfigAsync.ts&quot;]
+  module_src_features_build_targets_application_managedTypeScriptConfigPaths_ts[&quot;src/features/build-targets/application/managedTypeScriptConfigPaths.ts&quot;]
   module_src_features_build_targets_application_renderExtends_ts[&quot;src/features/build-targets/application/renderExtends.ts&quot;]
   module_src_features_build_targets_application_resolveBuildTargetManagedFilesAsync_ts[&quot;src/features/build-targets/application/resolveBuildTargetManagedFilesAsync.ts&quot;]
   module_src_features_ci_impact_ciImpact_ts[&quot;src/features/ci-impact/ciImpact.ts&quot;]
@@ -3990,6 +4036,7 @@ lifecycle scripts. expectedIntegrity rejects a stale candidate before any owner 
   module_src_tools_eslint_packageJsonPath_ts[&quot;src/tools/eslint/packageJsonPath.ts&quot;]
   module_src_tools_eslint_resolveEslintProfile_ts[&quot;src/tools/eslint/resolveEslintProfile.ts&quot;]
   module_src_tools_eslint_resolveEslintProfileFromDetectionInput_ts[&quot;src/tools/eslint/resolveEslintProfileFromDetectionInput.ts&quot;]
+  module_src_tools_eslint_sorting_ts[&quot;src/tools/eslint/sorting.ts&quot;]
   module_src_tools_eslint_types_ts[&quot;src/tools/eslint/types.ts&quot;]
   module_src_tools_gitignore_index_ts[&quot;src/tools/gitignore/index.ts&quot;]
   module_src_tools_knip_index_ts[&quot;src/tools/knip/index.ts&quot;]
@@ -4138,7 +4185,7 @@ lifecycle scripts. expectedIntegrity rejects a stale candidate before any owner 
       <h2>src/cli/commands/apm/sync.ts</h2>
       <article class="item" data-search="sync src/cli/commands/apm/sync.ts Adapt the public APM release sync command to the shared release boundary.">
     <h3>sync</h3>
-    <p class="muted"><code>src/cli/commands/apm/sync.ts:5:1</code></p>
+    <p class="muted"><code>src/cli/commands/apm/sync.ts:6:1</code></p>
     <p>Adapt the public APM release sync command to the shared release boundary.</p>
 </article>
     </section>
@@ -4147,7 +4194,7 @@ lifecycle scripts. expectedIntegrity rejects a stale candidate before any owner 
       <h2>src/cli/commands/apm/validate.ts</h2>
       <article class="item" data-search="validate src/cli/commands/apm/validate.ts Adapt the public APM release validate command to the shared release boundary.">
     <h3>validate</h3>
-    <p class="muted"><code>src/cli/commands/apm/validate.ts:5:1</code></p>
+    <p class="muted"><code>src/cli/commands/apm/validate.ts:6:1</code></p>
     <p>Adapt the public APM release validate command to the shared release boundary.</p>
 </article>
     </section>
@@ -4156,59 +4203,59 @@ lifecycle scripts. expectedIntegrity rejects a stale candidate before any owner 
       <h2>src/cli/commands/init.ts</h2>
       <article class="item" data-search="init src/cli/commands/init.ts Initialize an empty or sparse directory through the canonical Sync reconciliation path.">
     <h3>init</h3>
-    <p class="muted"><code>src/cli/commands/init.ts:88:1</code></p>
+    <p class="muted"><code>src/cli/commands/init.ts:89:1</code></p>
     <p>Initialize an empty or sparse directory through the canonical Sync reconciliation path.</p>
 </article><article class="item" data-search="runBootstrapAsync src/cli/commands/init.ts Run the validated bootstrap mutation sequence only after input planning succeeds.">
     <h3>runBootstrapAsync</h3>
-    <p class="muted"><code>src/cli/commands/init.ts:107:1</code></p>
+    <p class="muted"><code>src/cli/commands/init.ts:108:1</code></p>
     <p>Run the validated bootstrap mutation sequence only after input planning succeeds.</p>
 </article><article class="item" data-search="writeBootstrapManifestAsync src/cli/commands/init.ts Write the planned manifest only when bootstrap owns a changed non-dry-run manifest.">
     <h3>writeBootstrapManifestAsync</h3>
-    <p class="muted"><code>src/cli/commands/init.ts:154:1</code></p>
+    <p class="muted"><code>src/cli/commands/init.ts:155:1</code></p>
     <p>Write the planned manifest only when bootstrap owns a changed non-dry-run manifest.</p>
 </article><article class="item" data-search="resolveInitOperations src/cli/commands/init.ts Resolve bootstrap operations outside the command&#39;s validation flow.">
     <h3>resolveInitOperations</h3>
-    <p class="muted"><code>src/cli/commands/init.ts:164:1</code></p>
+    <p class="muted"><code>src/cli/commands/init.ts:165:1</code></p>
     <p>Resolve bootstrap operations outside the command&#39;s validation flow.</p>
 </article><article class="item" data-search="createBootstrapArgumentsAsync src/cli/commands/init.ts Construct the immutable bootstrap plan after every fresh-project invariant is validated.">
     <h3>createBootstrapArgumentsAsync</h3>
-    <p class="muted"><code>src/cli/commands/init.ts:176:1</code></p>
+    <p class="muted"><code>src/cli/commands/init.ts:177:1</code></p>
     <p>Construct the immutable bootstrap plan after every fresh-project invariant is validated.</p>
 </article><article class="item" data-search="parseBootstrapOptions src/cli/commands/init.ts Parse the documented init options without applying any bootstrap behavior.">
     <h3>parseBootstrapOptions</h3>
-    <p class="muted"><code>src/cli/commands/init.ts:220:1</code></p>
+    <p class="muted"><code>src/cli/commands/init.ts:221:1</code></p>
     <p>Parse the documented init options without applying any bootstrap behavior.</p>
 </article><article class="item" data-search="parseBootstrapArgumentsAsync src/cli/commands/init.ts Parse explicit non-interactive identity inputs before creating project files.">
     <h3>parseBootstrapArgumentsAsync</h3>
-    <p class="muted"><code>src/cli/commands/init.ts:225:1</code></p>
+    <p class="muted"><code>src/cli/commands/init.ts:226:1</code></p>
     <p>Parse explicit non-interactive identity inputs before creating project files.</p>
 </article><article class="item" data-search="applicationManifest src/cli/commands/init.ts Keep owner-generated application manifest fields while applying explicit bootstrap identity.">
     <h3>applicationManifest</h3>
-    <p class="muted"><code>src/cli/commands/init.ts:239:1</code></p>
+    <p class="muted"><code>src/cli/commands/init.ts:240:1</code></p>
     <p>Keep owner-generated application manifest fields while applying explicit bootstrap identity.</p>
 </article><article class="item" data-search="stringValue src/cli/commands/init.ts Retain only string-valued command inputs at text-only boundaries.">
     <h3>stringValue</h3>
-    <p class="muted"><code>src/cli/commands/init.ts:255:1</code></p>
+    <p class="muted"><code>src/cli/commands/init.ts:256:1</code></p>
     <p>Retain only string-valued command inputs at text-only boundaries.</p>
 </article><article class="item" data-search="resolveOptionalReleaseProfile src/cli/commands/init.ts Require a release profile for fresh packages while preserving existing release choices by default.">
     <h3>resolveOptionalReleaseProfile</h3>
-    <p class="muted"><code>src/cli/commands/init.ts:259:1</code></p>
+    <p class="muted"><code>src/cli/commands/init.ts:260:1</code></p>
     <p>Require a release profile for fresh packages while preserving existing release choices by default.</p>
 </article><article class="item" data-search="metadataArguments src/cli/commands/init.ts Forward explicit authored metadata to the canonical metadata initializer.">
     <h3>metadataArguments</h3>
-    <p class="muted"><code>src/cli/commands/init.ts:268:1</code></p>
+    <p class="muted"><code>src/cli/commands/init.ts:269:1</code></p>
     <p>Forward explicit authored metadata to the canonical metadata initializer.</p>
 </article><article class="item" data-search="initializeFilesAsync src/cli/commands/init.ts Create deterministic standalone files and Changesets configuration without overwriting authored files.">
     <h3>initializeFilesAsync</h3>
-    <p class="muted"><code>src/cli/commands/init.ts:280:1</code></p>
+    <p class="muted"><code>src/cli/commands/init.ts:281:1</code></p>
     <p>Create deterministic standalone files and Changesets configuration without overwriting authored files.</p>
 </article><article class="item" data-search="parseGitHubVisibility src/cli/commands/init.ts Validate an optional GitHub visibility request independently from the package release profile.">
     <h3>parseGitHubVisibility</h3>
-    <p class="muted"><code>src/cli/commands/init.ts:307:1</code></p>
+    <p class="muted"><code>src/cli/commands/init.ts:308:1</code></p>
     <p>Validate an optional GitHub visibility request independently from the package release profile.</p>
 </article><article class="item" data-search="readBootstrapToolchainAsync src/cli/commands/init.ts Read released Devtools toolchain ranges that a standalone package may declare.">
     <h3>readBootstrapToolchainAsync</h3>
-    <p class="muted"><code>src/cli/commands/init.ts:314:1</code></p>
+    <p class="muted"><code>src/cli/commands/init.ts:315:1</code></p>
     <p>Read released Devtools toolchain ranges that a standalone package may declare.</p>
 </article>
     </section>
@@ -4251,59 +4298,59 @@ lifecycle scripts. expectedIntegrity rejects a stale candidate before any owner 
       <h2>src/cli/commands/init/collectBootstrapInputsAsync.ts</h2>
       <article class="item" data-search="collectBootstrapInputsAsync src/cli/commands/init/collectBootstrapInputsAsync.ts Prompt for a complete bootstrap plan only when standard input is an interactive terminal.">
     <h3>collectBootstrapInputsAsync</h3>
-    <p class="muted"><code>src/cli/commands/init/collectBootstrapInputsAsync.ts:44:1</code></p>
+    <p class="muted"><code>src/cli/commands/init/collectBootstrapInputsAsync.ts:46:1</code></p>
     <p>Prompt for a complete bootstrap plan only when standard input is an interactive terminal.</p>
 </article><article class="item" data-search="collectProjectIdentityAsync src/cli/commands/init/collectBootstrapInputsAsync.ts Gather a package name and GitHub identity with safe defaults from the target directory.">
     <h3>collectProjectIdentityAsync</h3>
-    <p class="muted"><code>src/cli/commands/init/collectBootstrapInputsAsync.ts:61:1</code></p>
+    <p class="muted"><code>src/cli/commands/init/collectBootstrapInputsAsync.ts:63:1</code></p>
     <p>Gather a package name and GitHub identity with safe defaults from the target directory.</p>
 </article><article class="item" data-search="collectProjectTypeAsync src/cli/commands/init/collectBootstrapInputsAsync.ts Select the technical project type, which alone decides the initialization path.">
     <h3>collectProjectTypeAsync</h3>
-    <p class="muted"><code>src/cli/commands/init/collectBootstrapInputsAsync.ts:99:1</code></p>
+    <p class="muted"><code>src/cli/commands/init/collectBootstrapInputsAsync.ts:101:1</code></p>
     <p>Select the technical project type, which alone decides the initialization path.</p>
 </article><article class="item" data-search="collectRepositoryKindAsync src/cli/commands/init/collectBootstrapInputsAsync.ts Select the canonical repository kind, defaulting from but never decided by the project type.">
     <h3>collectRepositoryKindAsync</h3>
-    <p class="muted"><code>src/cli/commands/init/collectBootstrapInputsAsync.ts:110:1</code></p>
+    <p class="muted"><code>src/cli/commands/init/collectBootstrapInputsAsync.ts:112:1</code></p>
     <p>Select the canonical repository kind, defaulting from but never decided by the project type.</p>
 </article><article class="item" data-search="collectApplicationStarterAsync src/cli/commands/init/collectBootstrapInputsAsync.ts Gather only released application choices, leaving all provider values explicit.">
     <h3>collectApplicationStarterAsync</h3>
-    <p class="muted"><code>src/cli/commands/init/collectBootstrapInputsAsync.ts:121:1</code></p>
+    <p class="muted"><code>src/cli/commands/init/collectBootstrapInputsAsync.ts:123:1</code></p>
     <p>Gather only released application choices, leaving all provider values explicit.</p>
 </article><article class="item" data-search="selectInfrastructureProviderAsync src/cli/commands/init/collectBootstrapInputsAsync.ts Select an explicit infrastructure capability and provider from the released planner catalog.">
     <h3>selectInfrastructureProviderAsync</h3>
-    <p class="muted"><code>src/cli/commands/init/collectBootstrapInputsAsync.ts:159:1</code></p>
+    <p class="muted"><code>src/cli/commands/init/collectBootstrapInputsAsync.ts:161:1</code></p>
     <p>Select an explicit infrastructure capability and provider from the released planner catalog.</p>
 </article><article class="item" data-search="collectProjectMetadataAsync src/cli/commands/init/collectBootstrapInputsAsync.ts Gather the remaining authored metadata still absent from CLI arguments.">
     <h3>collectProjectMetadataAsync</h3>
-    <p class="muted"><code>src/cli/commands/init/collectBootstrapInputsAsync.ts:189:1</code></p>
+    <p class="muted"><code>src/cli/commands/init/collectBootstrapInputsAsync.ts:191:1</code></p>
     <p>Gather the remaining authored metadata still absent from CLI arguments.</p>
 </article><article class="item" data-search="collectReleasePlanAsync src/cli/commands/init/collectBootstrapInputsAsync.ts Gather independent npm, GitHub visibility, and repository lifecycle choices.">
     <h3>collectReleasePlanAsync</h3>
-    <p class="muted"><code>src/cli/commands/init/collectBootstrapInputsAsync.ts:206:1</code></p>
+    <p class="muted"><code>src/cli/commands/init/collectBootstrapInputsAsync.ts:208:1</code></p>
     <p>Gather independent npm, GitHub visibility, and repository lifecycle choices.</p>
 </article><article class="item" data-search="isCompleteBootstrapInvocation src/cli/commands/init/collectBootstrapInputsAsync.ts Avoid prompting when an invocation already declares every fresh-package input.">
     <h3>isCompleteBootstrapInvocation</h3>
-    <p class="muted"><code>src/cli/commands/init/collectBootstrapInputsAsync.ts:232:1</code></p>
+    <p class="muted"><code>src/cli/commands/init/collectBootstrapInputsAsync.ts:234:1</code></p>
     <p>Avoid prompting when an invocation already declares every fresh-package input.</p>
 </article><article class="item" data-search="repositoryNameFromPackageName src/cli/commands/init/collectBootstrapInputsAsync.ts Derive the unscoped repository default from a scoped or unscoped npm package name.">
     <h3>repositoryNameFromPackageName</h3>
-    <p class="muted"><code>src/cli/commands/init/collectBootstrapInputsAsync.ts:247:1</code></p>
+    <p class="muted"><code>src/cli/commands/init/collectBootstrapInputsAsync.ts:249:1</code></p>
     <p>Derive the unscoped repository default from a scoped or unscoped npm package name.</p>
 </article><article class="item" data-search="scopeFromPackageName src/cli/commands/init/collectBootstrapInputsAsync.ts Read the npm scope of a package name without its leading at-sign.">
     <h3>scopeFromPackageName</h3>
-    <p class="muted"><code>src/cli/commands/init/collectBootstrapInputsAsync.ts:252:1</code></p>
+    <p class="muted"><code>src/cli/commands/init/collectBootstrapInputsAsync.ts:254:1</code></p>
     <p>Read the npm scope of a package name without its leading at-sign.</p>
 </article><article class="item" data-search="titleFromRepositoryName src/cli/commands/init/collectBootstrapInputsAsync.ts Suggest a human-readable title such as `Ankhorage Notification`.">
     <h3>titleFromRepositoryName</h3>
-    <p class="muted"><code>src/cli/commands/init/collectBootstrapInputsAsync.ts:257:1</code></p>
+    <p class="muted"><code>src/cli/commands/init/collectBootstrapInputsAsync.ts:259:1</code></p>
     <p>Suggest a human-readable title such as `Ankhorage Notification`.</p>
 </article><article class="item" data-search="confirmBootstrapPlanAsync src/cli/commands/init/collectBootstrapInputsAsync.ts Render the complete plan and reject every response except an explicit affirmative.">
     <h3>confirmBootstrapPlanAsync</h3>
-    <p class="muted"><code>src/cli/commands/init/collectBootstrapInputsAsync.ts:265:1</code></p>
+    <p class="muted"><code>src/cli/commands/init/collectBootstrapInputsAsync.ts:267:1</code></p>
     <p>Render the complete plan and reject every response except an explicit affirmative.</p>
 </article><article class="item" data-search="requiredValue src/cli/commands/init/collectBootstrapInputsAsync.ts Read a previously collected string without accepting missing interactive identity.">
     <h3>requiredValue</h3>
-    <p class="muted"><code>src/cli/commands/init/collectBootstrapInputsAsync.ts:277:1</code></p>
+    <p class="muted"><code>src/cli/commands/init/collectBootstrapInputsAsync.ts:279:1</code></p>
     <p>Read a previously collected string without accepting missing interactive identity.</p>
 </article>
     </section>
@@ -4333,11 +4380,11 @@ lifecycle scripts. expectedIntegrity rejects a stale candidate before any owner 
       <h2>src/cli/commands/init/materializeBootstrapApplicationAsync.ts</h2>
       <article class="item" data-search="materializeBootstrapApplicationAsync src/cli/commands/init/materializeBootstrapApplicationAsync.ts Materialize a selected application only for non-dry-run fresh-project invocations.">
     <h3>materializeBootstrapApplicationAsync</h3>
-    <p class="muted"><code>src/cli/commands/init/materializeBootstrapApplicationAsync.ts:6:1</code></p>
+    <p class="muted"><code>src/cli/commands/init/materializeBootstrapApplicationAsync.ts:7:1</code></p>
     <p>Materialize a selected application only for non-dry-run fresh-project invocations.</p>
 </article><article class="item" data-search="mergeStarterDependencies src/cli/commands/init/materializeBootstrapApplicationAsync.ts Apply exact Infra-owned provider identities through the generated package manifest boundary.">
     <h3>mergeStarterDependencies</h3>
-    <p class="muted"><code>src/cli/commands/init/materializeBootstrapApplicationAsync.ts:32:1</code></p>
+    <p class="muted"><code>src/cli/commands/init/materializeBootstrapApplicationAsync.ts:33:1</code></p>
     <p>Apply exact Infra-owned provider identities through the generated package manifest boundary.</p>
 </article>
     </section>
@@ -4394,7 +4441,7 @@ lifecycle scripts. expectedIntegrity rejects a stale candidate before any owner 
       <h2>src/cli/commands/structure/build.ts</h2>
       <article class="item" data-search="build src/cli/commands/structure/build.ts Adapt the public structure build command to deterministic owner artifact generation.">
     <h3>build</h3>
-    <p class="muted"><code>src/cli/commands/structure/build.ts:5:1</code></p>
+    <p class="muted"><code>src/cli/commands/structure/build.ts:6:1</code></p>
     <p>Adapt the public structure build command to deterministic owner artifact generation.</p>
 </article>
     </section>
@@ -4403,7 +4450,7 @@ lifecycle scripts. expectedIntegrity rejects a stale candidate before any owner 
       <h2>src/cli/commands/structure/check.ts</h2>
       <article class="item" data-search="check src/cli/commands/structure/check.ts Adapt the public structure check command to deterministic owner artifact verification.">
     <h3>check</h3>
-    <p class="muted"><code>src/cli/commands/structure/check.ts:5:1</code></p>
+    <p class="muted"><code>src/cli/commands/structure/check.ts:6:1</code></p>
     <p>Adapt the public structure check command to deterministic owner artifact verification.</p>
 </article>
     </section>
@@ -4443,15 +4490,15 @@ lifecycle scripts. expectedIntegrity rejects a stale candidate before any owner 
       <h2>src/cli/index.ts</h2>
       <article class="item" data-search="readPackageVersion src/cli/index.ts ">
     <h3>readPackageVersion</h3>
-    <p class="muted"><code>src/cli/index.ts:67:1</code></p>
+    <p class="muted"><code>src/cli/index.ts:68:1</code></p>
     <p class="empty">No description available.</p>
 </article><article class="item" data-search="isNonEmptyString src/cli/index.ts ">
     <h3>isNonEmptyString</h3>
-    <p class="muted"><code>src/cli/index.ts:79:1</code></p>
+    <p class="muted"><code>src/cli/index.ts:80:1</code></p>
     <p class="empty">No description available.</p>
 </article><article class="item" data-search="isRecord src/cli/index.ts ">
     <h3>isRecord</h3>
-    <p class="muted"><code>src/cli/index.ts:83:1</code></p>
+    <p class="muted"><code>src/cli/index.ts:84:1</code></p>
     <p class="empty">No description available.</p>
 </article>
     </section>
@@ -4542,7 +4589,7 @@ lifecycle scripts. expectedIntegrity rejects a stale candidate before any owner 
       <h2>src/cli/runProviderCommand.ts</h2>
       <article class="item" data-search="runProviderCommand src/cli/runProviderCommand.ts ">
     <h3>runProviderCommand</h3>
-    <p class="muted"><code>src/cli/runProviderCommand.ts:12:1</code></p>
+    <p class="muted"><code>src/cli/runProviderCommand.ts:13:1</code></p>
     <p class="empty">No description available.</p>
 </article>
     </section>
@@ -4551,47 +4598,47 @@ lifecycle scripts. expectedIntegrity rejects a stale candidate before any owner 
       <h2>src/cli/runRepositoryCommand.ts</h2>
       <article class="item" data-search="runRepositoryCommand src/cli/runRepositoryCommand.ts ">
     <h3>runRepositoryCommand</h3>
-    <p class="muted"><code>src/cli/runRepositoryCommand.ts:46:1</code></p>
+    <p class="muted"><code>src/cli/runRepositoryCommand.ts:47:1</code></p>
     <p class="empty">No description available.</p>
 </article><article class="item" data-search="parseRepositoryArguments src/cli/runRepositoryCommand.ts ">
     <h3>parseRepositoryArguments</h3>
-    <p class="muted"><code>src/cli/runRepositoryCommand.ts:68:1</code></p>
+    <p class="muted"><code>src/cli/runRepositoryCommand.ts:69:1</code></p>
     <p class="empty">No description available.</p>
 </article><article class="item" data-search="runReleaseTokenPermissionsOnly src/cli/runRepositoryCommand.ts Run the opt-in release-token permission repair without synchronizing unrelated workflow files.">
     <h3>runReleaseTokenPermissionsOnly</h3>
-    <p class="muted"><code>src/cli/runRepositoryCommand.ts:106:1</code></p>
+    <p class="muted"><code>src/cli/runRepositoryCommand.ts:107:1</code></p>
     <p>Run the opt-in release-token permission repair without synchronizing unrelated workflow files.</p>
 </article><article class="item" data-search="runStatus src/cli/runRepositoryCommand.ts ">
     <h3>runStatus</h3>
-    <p class="muted"><code>src/cli/runRepositoryCommand.ts:125:1</code></p>
+    <p class="muted"><code>src/cli/runRepositoryCommand.ts:126:1</code></p>
     <p class="empty">No description available.</p>
 </article><article class="item" data-search="runSync src/cli/runRepositoryCommand.ts ">
     <h3>runSync</h3>
-    <p class="muted"><code>src/cli/runRepositoryCommand.ts:152:1</code></p>
+    <p class="muted"><code>src/cli/runRepositoryCommand.ts:153:1</code></p>
     <p class="empty">No description available.</p>
 </article><article class="item" data-search="getManagedFilesAsync src/cli/runRepositoryCommand.ts ">
     <h3>getManagedFilesAsync</h3>
-    <p class="muted"><code>src/cli/runRepositoryCommand.ts:194:1</code></p>
+    <p class="muted"><code>src/cli/runRepositoryCommand.ts:195:1</code></p>
     <p class="empty">No description available.</p>
 </article><article class="item" data-search="writeStatusOutput src/cli/runRepositoryCommand.ts ">
     <h3>writeStatusOutput</h3>
-    <p class="muted"><code>src/cli/runRepositoryCommand.ts:236:1</code></p>
+    <p class="muted"><code>src/cli/runRepositoryCommand.ts:237:1</code></p>
     <p class="empty">No description available.</p>
 </article><article class="item" data-search="writeSyncOutput src/cli/runRepositoryCommand.ts ">
     <h3>writeSyncOutput</h3>
-    <p class="muted"><code>src/cli/runRepositoryCommand.ts:253:1</code></p>
+    <p class="muted"><code>src/cli/runRepositoryCommand.ts:254:1</code></p>
     <p class="empty">No description available.</p>
 </article><article class="item" data-search="getActionPrefix src/cli/runRepositoryCommand.ts ">
     <h3>getActionPrefix</h3>
-    <p class="muted"><code>src/cli/runRepositoryCommand.ts:263:1</code></p>
+    <p class="muted"><code>src/cli/runRepositoryCommand.ts:264:1</code></p>
     <p class="empty">No description available.</p>
 </article><article class="item" data-search="formatAction src/cli/runRepositoryCommand.ts ">
     <h3>formatAction</h3>
-    <p class="muted"><code>src/cli/runRepositoryCommand.ts:276:1</code></p>
+    <p class="muted"><code>src/cli/runRepositoryCommand.ts:277:1</code></p>
     <p class="empty">No description available.</p>
 </article><article class="item" data-search="getErrorMessage src/cli/runRepositoryCommand.ts ">
     <h3>getErrorMessage</h3>
-    <p class="muted"><code>src/cli/runRepositoryCommand.ts:295:1</code></p>
+    <p class="muted"><code>src/cli/runRepositoryCommand.ts:296:1</code></p>
     <p class="empty">No description available.</p>
 </article>
     </section>
@@ -4609,11 +4656,11 @@ lifecycle scripts. expectedIntegrity rejects a stale candidate before any owner 
       <h2>src/features/apm-release-validation/adapters/outbound/createApmReleaseDescriptorPort.ts</h2>
       <article class="item" data-search="createApmReleaseDescriptorPort src/features/apm-release-validation/adapters/outbound/createApmReleaseDescriptorPort.ts Supply bounded owner-document reads and idempotent writes for release synchronization.">
     <h3>createApmReleaseDescriptorPort</h3>
-    <p class="muted"><code>src/features/apm-release-validation/adapters/outbound/createApmReleaseDescriptorPort.ts:11:1</code></p>
+    <p class="muted"><code>src/features/apm-release-validation/adapters/outbound/createApmReleaseDescriptorPort.ts:13:1</code></p>
     <p>Supply bounded owner-document reads and idempotent writes for release synchronization.</p>
 </article><article class="item" data-search="descriptorPathAsync src/features/apm-release-validation/adapters/outbound/createApmReleaseDescriptorPort.ts Prevent descriptor reads and writes from following paths or symlinks outside the owner root.">
     <h3>descriptorPathAsync</h3>
-    <p class="muted"><code>src/features/apm-release-validation/adapters/outbound/createApmReleaseDescriptorPort.ts:32:1</code></p>
+    <p class="muted"><code>src/features/apm-release-validation/adapters/outbound/createApmReleaseDescriptorPort.ts:34:1</code></p>
     <p>Prevent descriptor reads and writes from following paths or symlinks outside the owner root.</p>
 </article>
     </section>
@@ -4622,19 +4669,19 @@ lifecycle scripts. expectedIntegrity rejects a stale candidate before any owner 
       <h2>src/features/apm-release-validation/adapters/outbound/inspectPackedApmReleaseCandidateAsync.ts</h2>
       <article class="item" data-search="inspectPackedApmReleaseCandidateAsync src/features/apm-release-validation/adapters/outbound/inspectPackedApmReleaseCandidateAsync.ts Validate the actual script-free packed candidate outside the checkout, retaining only accepted bytes.">
     <h3>inspectPackedApmReleaseCandidateAsync</h3>
-    <p class="muted"><code>src/features/apm-release-validation/adapters/outbound/inspectPackedApmReleaseCandidateAsync.ts:23:1</code></p>
+    <p class="muted"><code>src/features/apm-release-validation/adapters/outbound/inspectPackedApmReleaseCandidateAsync.ts:24:1</code></p>
     <p>Validate the actual script-free packed candidate outside the checkout, retaining only accepted bytes.</p>
 </article><article class="item" data-search="packCandidateAsync src/features/apm-release-validation/adapters/outbound/inspectPackedApmReleaseCandidateAsync.ts Build and extract only a script-free local package archive under a separate temporary root.">
     <h3>packCandidateAsync</h3>
-    <p class="muted"><code>src/features/apm-release-validation/adapters/outbound/inspectPackedApmReleaseCandidateAsync.ts:48:1</code></p>
+    <p class="muted"><code>src/features/apm-release-validation/adapters/outbound/inspectPackedApmReleaseCandidateAsync.ts:49:1</code></p>
     <p>Build and extract only a script-free local package archive under a separate temporary root.</p>
 </article><article class="item" data-search="readPackedCandidateAsync src/features/apm-release-validation/adapters/outbound/inspectPackedApmReleaseCandidateAsync.ts Read owner metadata strictly from the archive, not the source-tree descriptor.">
     <h3>readPackedCandidateAsync</h3>
-    <p class="muted"><code>src/features/apm-release-validation/adapters/outbound/inspectPackedApmReleaseCandidateAsync.ts:71:1</code></p>
+    <p class="muted"><code>src/features/apm-release-validation/adapters/outbound/inspectPackedApmReleaseCandidateAsync.ts:72:1</code></p>
     <p>Read owner metadata strictly from the archive, not the source-tree descriptor.</p>
 </article><article class="item" data-search="validatePackedCandidateAsync src/features/apm-release-validation/adapters/outbound/inspectPackedApmReleaseCandidateAsync.ts Require valid static evidence before optionally loading the exact packed owner extension.">
     <h3>validatePackedCandidateAsync</h3>
-    <p class="muted"><code>src/features/apm-release-validation/adapters/outbound/inspectPackedApmReleaseCandidateAsync.ts:93:1</code></p>
+    <p class="muted"><code>src/features/apm-release-validation/adapters/outbound/inspectPackedApmReleaseCandidateAsync.ts:94:1</code></p>
     <p>Require valid static evidence before optionally loading the exact packed owner extension.</p>
 </article>
     </section>
@@ -4770,67 +4817,67 @@ lifecycle scripts. expectedIntegrity rejects a stale candidate before any owner 
       <h2>src/features/build-targets/application/resolveBuildTargetManagedFilesAsync.ts</h2>
       <article class="item" data-search="resolveBuildTargetManagedFilesAsync src/features/build-targets/application/resolveBuildTargetManagedFilesAsync.ts Resolve the Devtools-owned TypeScript configurations declared by repository metadata.">
     <h3>resolveBuildTargetManagedFilesAsync</h3>
-    <p class="muted"><code>src/features/build-targets/application/resolveBuildTargetManagedFilesAsync.ts:39:1</code></p>
+    <p class="muted"><code>src/features/build-targets/application/resolveBuildTargetManagedFilesAsync.ts:46:1</code></p>
     <p>Resolve the Devtools-owned TypeScript configurations declared by repository metadata.</p>
 </article><article class="item" data-search="resolveTypeScriptTargetInventoryAsync src/features/build-targets/application/resolveBuildTargetManagedFilesAsync.ts Validate supported TypeScript targets without inferring an unknown target&#39;s platform role.">
     <h3>resolveTypeScriptTargetInventoryAsync</h3>
-    <p class="muted"><code>src/features/build-targets/application/resolveBuildTargetManagedFilesAsync.ts:57:1</code></p>
+    <p class="muted"><code>src/features/build-targets/application/resolveBuildTargetManagedFilesAsync.ts:64:1</code></p>
     <p>Validate supported TypeScript targets without inferring an unknown target&#39;s platform role.</p>
 </article><article class="item" data-search="resolveTypeScriptTargetAsync src/features/build-targets/application/resolveBuildTargetManagedFilesAsync.ts Validate one declared target against its public output, explicit compiler inputs, and build owner.">
     <h3>resolveTypeScriptTargetAsync</h3>
-    <p class="muted"><code>src/features/build-targets/application/resolveBuildTargetManagedFilesAsync.ts:96:1</code></p>
+    <p class="muted"><code>src/features/build-targets/application/resolveBuildTargetManagedFilesAsync.ts:103:1</code></p>
     <p>Validate one declared target against its public output, explicit compiler inputs, and build owner.</p>
 </article><article class="item" data-search="resolveManagedTargetDefinitionsAsync src/features/build-targets/application/resolveBuildTargetManagedFilesAsync.ts Return only target definitions that are active or provably managed from an earlier sync.">
     <h3>resolveManagedTargetDefinitionsAsync</h3>
-    <p class="muted"><code>src/features/build-targets/application/resolveBuildTargetManagedFilesAsync.ts:131:1</code></p>
+    <p class="muted"><code>src/features/build-targets/application/resolveBuildTargetManagedFilesAsync.ts:138:1</code></p>
     <p>Return only target definitions that are active or provably managed from an earlier sync.</p>
 </article><article class="item" data-search="resolveBaseConfigDefinitionAsync src/features/build-targets/application/resolveBuildTargetManagedFilesAsync.ts Resolve the shared base config only while target configs are active or visibly Devtools-owned.">
     <h3>resolveBaseConfigDefinitionAsync</h3>
-    <p class="muted"><code>src/features/build-targets/application/resolveBuildTargetManagedFilesAsync.ts:155:1</code></p>
+    <p class="muted"><code>src/features/build-targets/application/resolveBuildTargetManagedFilesAsync.ts:163:1</code></p>
     <p>Resolve the shared base config only while target configs are active or visibly Devtools-owned.</p>
 </article><article class="item" data-search="resolveTargetConfigDefinitionAsync src/features/build-targets/application/resolveBuildTargetManagedFilesAsync.ts Resolve one target config only while active or visibly Devtools-owned from an earlier sync.">
     <h3>resolveTargetConfigDefinitionAsync</h3>
-    <p class="muted"><code>src/features/build-targets/application/resolveBuildTargetManagedFilesAsync.ts:171:1</code></p>
+    <p class="muted"><code>src/features/build-targets/application/resolveBuildTargetManagedFilesAsync.ts:179:1</code></p>
     <p>Resolve one target config only while active or visibly Devtools-owned from an earlier sync.</p>
 </article><article class="item" data-search="readPackageManifestAsync src/features/build-targets/application/resolveBuildTargetManagedFilesAsync.ts Read the authored package manifest required to prove each declared public build artifact.">
     <h3>readPackageManifestAsync</h3>
-    <p class="muted"><code>src/features/build-targets/application/resolveBuildTargetManagedFilesAsync.ts:189:1</code></p>
+    <p class="muted"><code>src/features/build-targets/application/resolveBuildTargetManagedFilesAsync.ts:197:1</code></p>
     <p>Read the authored package manifest required to prove each declared public build artifact.</p>
 </article><article class="item" data-search="assertTargetPublicOutput src/features/build-targets/application/resolveBuildTargetManagedFilesAsync.ts Validate that the public export emits the declared artifact independently of compiler inputs.">
     <h3>assertTargetPublicOutput</h3>
-    <p class="muted"><code>src/features/build-targets/application/resolveBuildTargetManagedFilesAsync.ts:202:1</code></p>
+    <p class="muted"><code>src/features/build-targets/application/resolveBuildTargetManagedFilesAsync.ts:210:1</code></p>
     <p>Validate that the public export emits the declared artifact independently of compiler inputs.</p>
 </article><article class="item" data-search="collectExportPaths src/features/build-targets/application/resolveBuildTargetManagedFilesAsync.ts Traverse nested conditional exports while preserving only package-relative artifact paths.">
     <h3>collectExportPaths</h3>
-    <p class="muted"><code>src/features/build-targets/application/resolveBuildTargetManagedFilesAsync.ts:223:1</code></p>
+    <p class="muted"><code>src/features/build-targets/application/resolveBuildTargetManagedFilesAsync.ts:231:1</code></p>
     <p>Traverse nested conditional exports while preserving only package-relative artifact paths.</p>
 </article><article class="item" data-search="readTargetSources src/features/build-targets/application/resolveBuildTargetManagedFilesAsync.ts Resolve Devtools-required explicit compiler inputs without applying source-layout conventions.">
     <h3>readTargetSources</h3>
-    <p class="muted"><code>src/features/build-targets/application/resolveBuildTargetManagedFilesAsync.ts:230:1</code></p>
+    <p class="muted"><code>src/features/build-targets/application/resolveBuildTargetManagedFilesAsync.ts:238:1</code></p>
     <p>Resolve Devtools-required explicit compiler inputs without applying source-layout conventions.</p>
 </article><article class="item" data-search="assertTargetBuilderScript src/features/build-targets/application/resolveBuildTargetManagedFilesAsync.ts Validate an explicitly declared repository-owned builder by its package script key.">
     <h3>assertTargetBuilderScript</h3>
-    <p class="muted"><code>src/features/build-targets/application/resolveBuildTargetManagedFilesAsync.ts:242:1</code></p>
+    <p class="muted"><code>src/features/build-targets/application/resolveBuildTargetManagedFilesAsync.ts:250:1</code></p>
     <p>Validate an explicitly declared repository-owned builder by its package script key.</p>
 </article><article class="item" data-search="assertTargetCompilation src/features/build-targets/application/resolveBuildTargetManagedFilesAsync.ts Reject `source` profiles that declare no builder to own emission; unsupported values never survive metadata parsing.">
     <h3>assertTargetCompilation</h3>
-    <p class="muted"><code>src/features/build-targets/application/resolveBuildTargetManagedFilesAsync.ts:256:1</code></p>
+    <p class="muted"><code>src/features/build-targets/application/resolveBuildTargetManagedFilesAsync.ts:264:1</code></p>
     <p>Reject `source` profiles that declare no builder to own emission; unsupported values never survive metadata parsing.</p>
 </article><article class="item" data-search="assertSourceEntriesExistAsync src/features/build-targets/application/resolveBuildTargetManagedFilesAsync.ts Verify explicit source entries exist without interpreting public package export conditions.">
     <h3>assertSourceEntriesExistAsync</h3>
-    <p class="muted"><code>src/features/build-targets/application/resolveBuildTargetManagedFilesAsync.ts:263:1</code></p>
+    <p class="muted"><code>src/features/build-targets/application/resolveBuildTargetManagedFilesAsync.ts:271:1</code></p>
     <p>Verify explicit source entries exist without interpreting public package export conditions.</p>
 </article><article class="item" data-search="hasOwnershipMarkerAsync src/features/build-targets/application/resolveBuildTargetManagedFilesAsync.ts Detect a file generated by this owner without treating author-owned files as removable.">
     <h3>hasOwnershipMarkerAsync</h3>
-    <p class="muted"><code>src/features/build-targets/application/resolveBuildTargetManagedFilesAsync.ts:277:1</code></p>
+    <p class="muted"><code>src/features/build-targets/application/resolveBuildTargetManagedFilesAsync.ts:285:1</code></p>
     <p>Detect a file generated by this owner without treating author-owned files as removable.</p>
 </article><article class="item" data-search="renderBaseConfigAsync src/features/build-targets/application/resolveBuildTargetManagedFilesAsync.ts Render shared strict NodeNext compiler options for every declared TypeScript artifact.">
     <h3>renderBaseConfigAsync</h3>
-    <p class="muted"><code>src/features/build-targets/application/resolveBuildTargetManagedFilesAsync.ts:291:1</code></p>
+    <p class="muted"><code>src/features/build-targets/application/resolveBuildTargetManagedFilesAsync.ts:299:1</code></p>
     <p>Render shared strict NodeNext compiler options for every declared TypeScript artifact.</p>
 </article><article class="item" data-search="renderTargetConfigAsync src/features/build-targets/application/resolveBuildTargetManagedFilesAsync.ts Render one target-specific output configuration while leaving repository builders in control.">
     <h3>renderTargetConfigAsync</h3>
-    <p class="muted"><code>src/features/build-targets/application/resolveBuildTargetManagedFilesAsync.ts:309:1</code></p>
+    <p class="muted"><code>src/features/build-targets/application/resolveBuildTargetManagedFilesAsync.ts:317:1</code></p>
     <p>Render one target-specific output configuration while leaving repository builders in control.</p>
 </article>
     </section>
@@ -5129,27 +5176,27 @@ lifecycle scripts. expectedIntegrity rejects a stale candidate before any owner 
       <h2>src/features/repository-bootstrap/publishBootstrapRepositoryAsync.ts</h2>
       <article class="item" data-search="publishBootstrapRepositoryAsync src/features/repository-bootstrap/publishBootstrapRepositoryAsync.ts Natively publish exact validated bootstrap artifacts after an opt-in GitHub reconciliation.">
     <h3>publishBootstrapRepositoryAsync</h3>
-    <p class="muted"><code>src/features/repository-bootstrap/publishBootstrapRepositoryAsync.ts:50:1</code></p>
+    <p class="muted"><code>src/features/repository-bootstrap/publishBootstrapRepositoryAsync.ts:51:1</code></p>
     <p>Natively publish exact validated bootstrap artifacts after an opt-in GitHub reconciliation.</p>
 </article><article class="item" data-search="assertPublicationAuthorization src/features/repository-bootstrap/publishBootstrapRepositoryAsync.ts Validate all requested GitHub mutations before invoking either GitHub operation.">
     <h3>assertPublicationAuthorization</h3>
-    <p class="muted"><code>src/features/repository-bootstrap/publishBootstrapRepositoryAsync.ts:84:1</code></p>
+    <p class="muted"><code>src/features/repository-bootstrap/publishBootstrapRepositoryAsync.ts:85:1</code></p>
     <p>Validate all requested GitHub mutations before invoking either GitHub operation.</p>
 </article><article class="item" data-search="resolveRepository src/features/repository-bootstrap/publishBootstrapRepositoryAsync.ts Resolve one optional explicit GitHub target without inventing repository identity.">
     <h3>resolveRepository</h3>
-    <p class="muted"><code>src/features/repository-bootstrap/publishBootstrapRepositoryAsync.ts:104:1</code></p>
+    <p class="muted"><code>src/features/repository-bootstrap/publishBootstrapRepositoryAsync.ts:105:1</code></p>
     <p>Resolve one optional explicit GitHub target without inventing repository identity.</p>
 </article><article class="item" data-search="repositoryName src/features/repository-bootstrap/publishBootstrapRepositoryAsync.ts Resolve the GitHub repository identity only from the standard authored manifest URL.">
     <h3>repositoryName</h3>
-    <p class="muted"><code>src/features/repository-bootstrap/publishBootstrapRepositoryAsync.ts:117:1</code></p>
+    <p class="muted"><code>src/features/repository-bootstrap/publishBootstrapRepositoryAsync.ts:118:1</code></p>
     <p>Resolve the GitHub repository identity only from the standard authored manifest URL.</p>
 </article><article class="item" data-search="listInitialPublicationPathsAsync src/features/repository-bootstrap/publishBootstrapRepositoryAsync.ts List exact managed files and known artifacts written by completed bootstrap validation.">
     <h3>listInitialPublicationPathsAsync</h3>
-    <p class="muted"><code>src/features/repository-bootstrap/publishBootstrapRepositoryAsync.ts:124:1</code></p>
+    <p class="muted"><code>src/features/repository-bootstrap/publishBootstrapRepositoryAsync.ts:125:1</code></p>
     <p>List exact managed files and known artifacts written by completed bootstrap validation.</p>
 </article><article class="item" data-search="isRegularFileAsync src/features/repository-bootstrap/publishBootstrapRepositoryAsync.ts Accept one exact regular file without recursively authorizing a directory or symbolic link.">
     <h3>isRegularFileAsync</h3>
-    <p class="muted"><code>src/features/repository-bootstrap/publishBootstrapRepositoryAsync.ts:163:1</code></p>
+    <p class="muted"><code>src/features/repository-bootstrap/publishBootstrapRepositoryAsync.ts:164:1</code></p>
     <p>Accept one exact regular file without recursively authorizing a directory or symbolic link.</p>
 </article>
     </section>
@@ -5316,55 +5363,55 @@ lifecycle scripts. expectedIntegrity rejects a stale candidate before any owner 
       <h2>src/features/repository-metadata/application/runRepositoryMetadataCommandAsync.ts</h2>
       <article class="item" data-search="runRepositoryMetadataCommandAsync src/features/repository-metadata/application/runRepositoryMetadataCommandAsync.ts Initialize or inspect authored repository metadata without turning it into an enforcement gate.">
     <h3>runRepositoryMetadataCommandAsync</h3>
-    <p class="muted"><code>src/features/repository-metadata/application/runRepositoryMetadataCommandAsync.ts:12:1</code></p>
+    <p class="muted"><code>src/features/repository-metadata/application/runRepositoryMetadataCommandAsync.ts:13:1</code></p>
     <p>Initialize or inspect authored repository metadata without turning it into an enforcement gate.</p>
 </article><article class="item" data-search="parseMetadataArguments src/features/repository-metadata/application/runRepositoryMetadataCommandAsync.ts Parse deterministic metadata command arguments without consulting network or ambient configuration.">
     <h3>parseMetadataArguments</h3>
-    <p class="muted"><code>src/features/repository-metadata/application/runRepositoryMetadataCommandAsync.ts:61:1</code></p>
+    <p class="muted"><code>src/features/repository-metadata/application/runRepositoryMetadataCommandAsync.ts:62:1</code></p>
     <p>Parse deterministic metadata command arguments without consulting network or ambient configuration.</p>
 </article><article class="item" data-search="isMetadataValueOption src/features/repository-metadata/application/runRepositoryMetadataCommandAsync.ts Identify metadata initialization options that require a following authored value.">
     <h3>isMetadataValueOption</h3>
-    <p class="muted"><code>src/features/repository-metadata/application/runRepositoryMetadataCommandAsync.ts:98:1</code></p>
+    <p class="muted"><code>src/features/repository-metadata/application/runRepositoryMetadataCommandAsync.ts:99:1</code></p>
     <p>Identify metadata initialization options that require a following authored value.</p>
 </article><article class="item" data-search="assignMetadataValue src/features/repository-metadata/application/runRepositoryMetadataCommandAsync.ts Apply one explicit metadata input without accepting arbitrary option names.">
     <h3>assignMetadataValue</h3>
-    <p class="muted"><code>src/features/repository-metadata/application/runRepositoryMetadataCommandAsync.ts:105:1</code></p>
+    <p class="muted"><code>src/features/repository-metadata/application/runRepositoryMetadataCommandAsync.ts:106:1</code></p>
     <p>Apply one explicit metadata input without accepting arbitrary option names.</p>
 </article><article class="item" data-search="assertDirectoryAsync src/features/repository-metadata/application/runRepositoryMetadataCommandAsync.ts Require a local directory before any metadata inspection or initialization.">
     <h3>assertDirectoryAsync</h3>
-    <p class="muted"><code>src/features/repository-metadata/application/runRepositoryMetadataCommandAsync.ts:117:1</code></p>
+    <p class="muted"><code>src/features/repository-metadata/application/runRepositoryMetadataCommandAsync.ts:118:1</code></p>
     <p>Require a local directory before any metadata inspection or initialization.</p>
 </article><article class="item" data-search="initializeMetadataAsync src/features/repository-metadata/application/runRepositoryMetadataCommandAsync.ts Create an intentionally incomplete authored template only when metadata is absent.">
     <h3>initializeMetadataAsync</h3>
-    <p class="muted"><code>src/features/repository-metadata/application/runRepositoryMetadataCommandAsync.ts:122:1</code></p>
+    <p class="muted"><code>src/features/repository-metadata/application/runRepositoryMetadataCommandAsync.ts:123:1</code></p>
     <p>Create an intentionally incomplete authored template only when metadata is absent.</p>
 </article><article class="item" data-search="metadataTemplateAsync src/features/repository-metadata/application/runRepositoryMetadataCommandAsync.ts Build a template from only independently verifiable local repository facts.">
     <h3>metadataTemplateAsync</h3>
-    <p class="muted"><code>src/features/repository-metadata/application/runRepositoryMetadataCommandAsync.ts:136:1</code></p>
+    <p class="muted"><code>src/features/repository-metadata/application/runRepositoryMetadataCommandAsync.ts:137:1</code></p>
     <p>Build a template from only independently verifiable local repository facts.</p>
 </article><article class="item" data-search="isRepositoryMetadataKind src/features/repository-metadata/application/runRepositoryMetadataCommandAsync.ts Recognize the complete authored repository profile vocabulary before simulating a dry run.">
     <h3>isRepositoryMetadataKind</h3>
-    <p class="muted"><code>src/features/repository-metadata/application/runRepositoryMetadataCommandAsync.ts:159:1</code></p>
+    <p class="muted"><code>src/features/repository-metadata/application/runRepositoryMetadataCommandAsync.ts:160:1</code></p>
     <p>Recognize the complete authored repository profile vocabulary before simulating a dry run.</p>
 </article><article class="item" data-search="readManifestAsync src/features/repository-metadata/application/runRepositoryMetadataCommandAsync.ts Read package metadata defensively; absence never fabricates author-owned content.">
     <h3>readManifestAsync</h3>
-    <p class="muted"><code>src/features/repository-metadata/application/runRepositoryMetadataCommandAsync.ts:173:1</code></p>
+    <p class="muted"><code>src/features/repository-metadata/application/runRepositoryMetadataCommandAsync.ts:174:1</code></p>
     <p>Read package metadata defensively; absence never fabricates author-owned content.</p>
 </article><article class="item" data-search="authoredTasks src/features/repository-metadata/application/runRepositoryMetadataCommandAsync.ts Identify human-authored fields that deliberately remain absent from the bootstrap template.">
     <h3>authoredTasks</h3>
-    <p class="muted"><code>src/features/repository-metadata/application/runRepositoryMetadataCommandAsync.ts:181:1</code></p>
+    <p class="muted"><code>src/features/repository-metadata/application/runRepositoryMetadataCommandAsync.ts:182:1</code></p>
     <p>Identify human-authored fields that deliberately remain absent from the bootstrap template.</p>
 </article><article class="item" data-search="writeMetadataStatus src/features/repository-metadata/application/runRepositoryMetadataCommandAsync.ts Render preflight findings and ownership tasks as deterministic actionable CLI output.">
     <h3>writeMetadataStatus</h3>
-    <p class="muted"><code>src/features/repository-metadata/application/runRepositoryMetadataCommandAsync.ts:190:1</code></p>
+    <p class="muted"><code>src/features/repository-metadata/application/runRepositoryMetadataCommandAsync.ts:191:1</code></p>
     <p>Render preflight findings and ownership tasks as deterministic actionable CLI output.</p>
 </article><article class="item" data-search="pathExistsAsync src/features/repository-metadata/application/runRepositoryMetadataCommandAsync.ts Test one local path without shelling out or consulting external state.">
     <h3>pathExistsAsync</h3>
-    <p class="muted"><code>src/features/repository-metadata/application/runRepositoryMetadataCommandAsync.ts:206:1</code></p>
+    <p class="muted"><code>src/features/repository-metadata/application/runRepositoryMetadataCommandAsync.ts:207:1</code></p>
     <p>Test one local path without shelling out or consulting external state.</p>
 </article><article class="item" data-search="getErrorMessage src/features/repository-metadata/application/runRepositoryMetadataCommandAsync.ts Normalize any boundary error for the CLI adapter.">
     <h3>getErrorMessage</h3>
-    <p class="muted"><code>src/features/repository-metadata/application/runRepositoryMetadataCommandAsync.ts:214:1</code></p>
+    <p class="muted"><code>src/features/repository-metadata/application/runRepositoryMetadataCommandAsync.ts:215:1</code></p>
     <p>Normalize any boundary error for the CLI adapter.</p>
 </article>
     </section>
@@ -5373,35 +5420,35 @@ lifecycle scripts. expectedIntegrity rejects a stale candidate before any owner 
       <h2>src/features/structure-descriptor-generation/adapters/outbound/createStructureGenerationWorkspacePort.ts</h2>
       <article class="item" data-search="createStructureGenerationWorkspacePort src/features/structure-descriptor-generation/adapters/outbound/createStructureGenerationWorkspacePort.ts Create the bounded filesystem/compiler adapter used by structure build and check commands.">
     <h3>createStructureGenerationWorkspacePort</h3>
-    <p class="muted"><code>src/features/structure-descriptor-generation/adapters/outbound/createStructureGenerationWorkspacePort.ts:15:1</code></p>
+    <p class="muted"><code>src/features/structure-descriptor-generation/adapters/outbound/createStructureGenerationWorkspacePort.ts:16:1</code></p>
     <p>Create the bounded filesystem/compiler adapter used by structure build and check commands.</p>
 </article><article class="item" data-search="readStructurePackageAsync src/features/structure-descriptor-generation/adapters/outbound/createStructureGenerationWorkspacePort.ts Read and validate the package-owned structure generation declaration.">
     <h3>readStructurePackageAsync</h3>
-    <p class="muted"><code>src/features/structure-descriptor-generation/adapters/outbound/createStructureGenerationWorkspacePort.ts:29:1</code></p>
+    <p class="muted"><code>src/features/structure-descriptor-generation/adapters/outbound/createStructureGenerationWorkspacePort.ts:30:1</code></p>
     <p>Read and validate the package-owned structure generation declaration.</p>
 </article><article class="item" data-search="parseStructureConfig src/features/structure-descriptor-generation/adapters/outbound/createStructureGenerationWorkspacePort.ts Parse explicit structure roots and one generated output path without accepting path escapes.">
     <h3>parseStructureConfig</h3>
-    <p class="muted"><code>src/features/structure-descriptor-generation/adapters/outbound/createStructureGenerationWorkspacePort.ts:48:1</code></p>
+    <p class="muted"><code>src/features/structure-descriptor-generation/adapters/outbound/createStructureGenerationWorkspacePort.ts:49:1</code></p>
     <p>Parse explicit structure roots and one generated output path without accepting path escapes.</p>
 </article><article class="item" data-search="parseRoot src/features/structure-descriptor-generation/adapters/outbound/createStructureGenerationWorkspacePort.ts Parse one explicit root source/export declaration.">
     <h3>parseRoot</h3>
-    <p class="muted"><code>src/features/structure-descriptor-generation/adapters/outbound/createStructureGenerationWorkspacePort.ts:66:1</code></p>
+    <p class="muted"><code>src/features/structure-descriptor-generation/adapters/outbound/createStructureGenerationWorkspacePort.ts:67:1</code></p>
     <p>Parse one explicit root source/export declaration.</p>
 </article><article class="item" data-search="validateRelativePath src/features/structure-descriptor-generation/adapters/outbound/createStructureGenerationWorkspacePort.ts Require repository-relative paths that resolve inside the selected package root.">
     <h3>validateRelativePath</h3>
-    <p class="muted"><code>src/features/structure-descriptor-generation/adapters/outbound/createStructureGenerationWorkspacePort.ts:84:1</code></p>
+    <p class="muted"><code>src/features/structure-descriptor-generation/adapters/outbound/createStructureGenerationWorkspacePort.ts:85:1</code></p>
     <p>Require repository-relative paths that resolve inside the selected package root.</p>
 </article><article class="item" data-search="readOptionalFileAsync src/features/structure-descriptor-generation/adapters/outbound/createStructureGenerationWorkspacePort.ts Read an optional generated artifact without treating absence as a filesystem error.">
     <h3>readOptionalFileAsync</h3>
-    <p class="muted"><code>src/features/structure-descriptor-generation/adapters/outbound/createStructureGenerationWorkspacePort.ts:95:1</code></p>
+    <p class="muted"><code>src/features/structure-descriptor-generation/adapters/outbound/createStructureGenerationWorkspacePort.ts:96:1</code></p>
     <p>Read an optional generated artifact without treating absence as a filesystem error.</p>
 </article><article class="item" data-search="writeGeneratedFileAsync src/features/structure-descriptor-generation/adapters/outbound/createStructureGenerationWorkspacePort.ts Write one generated artifact after ensuring its owning directory exists.">
     <h3>writeGeneratedFileAsync</h3>
-    <p class="muted"><code>src/features/structure-descriptor-generation/adapters/outbound/createStructureGenerationWorkspacePort.ts:108:1</code></p>
+    <p class="muted"><code>src/features/structure-descriptor-generation/adapters/outbound/createStructureGenerationWorkspacePort.ts:109:1</code></p>
     <p>Write one generated artifact after ensuring its owning directory exists.</p>
 </article><article class="item" data-search="isNodeError src/features/structure-descriptor-generation/adapters/outbound/createStructureGenerationWorkspacePort.ts Narrow Node filesystem failures without unsafe error casts.">
     <h3>isNodeError</h3>
-    <p class="muted"><code>src/features/structure-descriptor-generation/adapters/outbound/createStructureGenerationWorkspacePort.ts:119:1</code></p>
+    <p class="muted"><code>src/features/structure-descriptor-generation/adapters/outbound/createStructureGenerationWorkspacePort.ts:120:1</code></p>
     <p>Narrow Node filesystem failures without unsafe error casts.</p>
 </article>
     </section>
@@ -5410,35 +5457,35 @@ lifecycle scripts. expectedIntegrity rejects a stale candidate before any owner 
       <h2>src/features/structure-descriptor-generation/adapters/outbound/generateStructureArtifactFromTypescriptAsync.ts</h2>
       <article class="item" data-search="generateStructureArtifactFromTypescriptAsync src/features/structure-descriptor-generation/adapters/outbound/generateStructureArtifactFromTypescriptAsync.ts Generate one deterministic structural descriptor artifact from explicit public type roots.">
     <h3>generateStructureArtifactFromTypescriptAsync</h3>
-    <p class="muted"><code>src/features/structure-descriptor-generation/adapters/outbound/generateStructureArtifactFromTypescriptAsync.ts:16:1</code></p>
+    <p class="muted"><code>src/features/structure-descriptor-generation/adapters/outbound/generateStructureArtifactFromTypescriptAsync.ts:17:1</code></p>
     <p>Generate one deterministic structural descriptor artifact from explicit public type roots.</p>
 </article><article class="item" data-search="createCompiler src/features/structure-descriptor-generation/adapters/outbound/generateStructureArtifactFromTypescriptAsync.ts Build a TypeScript program containing the target project plus every explicit structure root source.">
     <h3>createCompiler</h3>
-    <p class="muted"><code>src/features/structure-descriptor-generation/adapters/outbound/generateStructureArtifactFromTypescriptAsync.ts:62:1</code></p>
+    <p class="muted"><code>src/features/structure-descriptor-generation/adapters/outbound/generateStructureArtifactFromTypescriptAsync.ts:63:1</code></p>
     <p>Build a TypeScript program containing the target project plus every explicit structure root source.</p>
 </article><article class="item" data-search="assertProgramDiagnostics src/features/structure-descriptor-generation/adapters/outbound/generateStructureArtifactFromTypescriptAsync.ts Fail closed when target compilation contains an error diagnostic.">
     <h3>assertProgramDiagnostics</h3>
-    <p class="muted"><code>src/features/structure-descriptor-generation/adapters/outbound/generateStructureArtifactFromTypescriptAsync.ts:86:1</code></p>
+    <p class="muted"><code>src/features/structure-descriptor-generation/adapters/outbound/generateStructureArtifactFromTypescriptAsync.ts:87:1</code></p>
     <p>Fail closed when target compilation contains an error diagnostic.</p>
 </article><article class="item" data-search="resolveRoots src/features/structure-descriptor-generation/adapters/outbound/generateStructureArtifactFromTypescriptAsync.ts Resolve every opted-in export to a stable local descriptor definition.">
     <h3>resolveRoots</h3>
-    <p class="muted"><code>src/features/structure-descriptor-generation/adapters/outbound/generateStructureArtifactFromTypescriptAsync.ts:101:1</code></p>
+    <p class="muted"><code>src/features/structure-descriptor-generation/adapters/outbound/generateStructureArtifactFromTypescriptAsync.ts:102:1</code></p>
     <p>Resolve every opted-in export to a stable local descriptor definition.</p>
 </article><article class="item" data-search="resolveRoot src/features/structure-descriptor-generation/adapters/outbound/generateStructureArtifactFromTypescriptAsync.ts Resolve one configured public export and materialize its root definition.">
     <h3>resolveRoot</h3>
-    <p class="muted"><code>src/features/structure-descriptor-generation/adapters/outbound/generateStructureArtifactFromTypescriptAsync.ts:113:1</code></p>
+    <p class="muted"><code>src/features/structure-descriptor-generation/adapters/outbound/generateStructureArtifactFromTypescriptAsync.ts:114:1</code></p>
     <p>Resolve one configured public export and materialize its root definition.</p>
 </article><article class="item" data-search="materializeRootDefinition src/features/structure-descriptor-generation/adapters/outbound/generateStructureArtifactFromTypescriptAsync.ts Materialize a configured root inline while nested named types remain references.">
     <h3>materializeRootDefinition</h3>
-    <p class="muted"><code>src/features/structure-descriptor-generation/adapters/outbound/generateStructureArtifactFromTypescriptAsync.ts:145:1</code></p>
+    <p class="muted"><code>src/features/structure-descriptor-generation/adapters/outbound/generateStructureArtifactFromTypescriptAsync.ts:146:1</code></p>
     <p>Materialize a configured root inline while nested named types remain references.</p>
 </article><article class="item" data-search="renderArtifactSource src/features/structure-descriptor-generation/adapters/outbound/generateStructureArtifactFromTypescriptAsync.ts Render a generated source module containing the canonical document and its content fingerprint.">
     <h3>renderArtifactSource</h3>
-    <p class="muted"><code>src/features/structure-descriptor-generation/adapters/outbound/generateStructureArtifactFromTypescriptAsync.ts:174:1</code></p>
+    <p class="muted"><code>src/features/structure-descriptor-generation/adapters/outbound/generateStructureArtifactFromTypescriptAsync.ts:175:1</code></p>
     <p>Render a generated source module containing the canonical document and its content fingerprint.</p>
 </article><article class="item" data-search="formatDiagnostic src/features/structure-descriptor-generation/adapters/outbound/generateStructureArtifactFromTypescriptAsync.ts Render one compiler diagnostic without leaking absolute source paths.">
     <h3>formatDiagnostic</h3>
-    <p class="muted"><code>src/features/structure-descriptor-generation/adapters/outbound/generateStructureArtifactFromTypescriptAsync.ts:194:1</code></p>
+    <p class="muted"><code>src/features/structure-descriptor-generation/adapters/outbound/generateStructureArtifactFromTypescriptAsync.ts:195:1</code></p>
     <p>Render one compiler diagnostic without leaking absolute source paths.</p>
 </article>
     </section>
@@ -5478,47 +5525,47 @@ lifecycle scripts. expectedIntegrity rejects a stale candidate before any owner 
       <h2>src/features/structure-descriptor-generation/utils/resolveSemanticStructureWrapper.ts</h2>
       <article class="item" data-search="resolveSemanticStructureWrapper src/features/structure-descriptor-generation/utils/resolveSemanticStructureWrapper.ts Resolve canonical Contracts collection wrappers before generic TypeScript object expansion.">
     <h3>resolveSemanticStructureWrapper</h3>
-    <p class="muted"><code>src/features/structure-descriptor-generation/utils/resolveSemanticStructureWrapper.ts:19:1</code></p>
+    <p class="muted"><code>src/features/structure-descriptor-generation/utils/resolveSemanticStructureWrapper.ts:21:1</code></p>
     <p>Resolve canonical Contracts collection wrappers before generic TypeScript object expansion.</p>
 </article><article class="item" data-search="resolveSemanticStructureWrapperNode src/features/structure-descriptor-generation/utils/resolveSemanticStructureWrapper.ts Resolve canonical collection semantics from a declared TypeScript type node before normalization.">
     <h3>resolveSemanticStructureWrapperNode</h3>
-    <p class="muted"><code>src/features/structure-descriptor-generation/utils/resolveSemanticStructureWrapper.ts:29:1</code></p>
+    <p class="muted"><code>src/features/structure-descriptor-generation/utils/resolveSemanticStructureWrapper.ts:31:1</code></p>
     <p>Resolve canonical collection semantics from a declared TypeScript type node before normalization.</p>
 </article><article class="item" data-search="resolveWrapperNodeMatch src/features/structure-descriptor-generation/utils/resolveSemanticStructureWrapper.ts Follow declared type-reference aliases until a canonical Contracts wrapper symbol is reached.">
     <h3>resolveWrapperNodeMatch</h3>
-    <p class="muted"><code>src/features/structure-descriptor-generation/utils/resolveSemanticStructureWrapper.ts:39:1</code></p>
+    <p class="muted"><code>src/features/structure-descriptor-generation/utils/resolveSemanticStructureWrapper.ts:41:1</code></p>
     <p>Follow declared type-reference aliases until a canonical Contracts wrapper symbol is reached.</p>
 </article><article class="item" data-search="resolveWrapperMatch src/features/structure-descriptor-generation/utils/resolveSemanticStructureWrapper.ts Follow source alias declarations until the exact canonical Contracts wrapper is reached.">
     <h3>resolveWrapperMatch</h3>
-    <p class="muted"><code>src/features/structure-descriptor-generation/utils/resolveSemanticStructureWrapper.ts:69:1</code></p>
+    <p class="muted"><code>src/features/structure-descriptor-generation/utils/resolveSemanticStructureWrapper.ts:71:1</code></p>
     <p>Follow source alias declarations until the exact canonical Contracts wrapper is reached.</p>
 </article><article class="item" data-search="resolveWrapperFromReferenceNode src/features/structure-descriptor-generation/utils/resolveSemanticStructureWrapper.ts Resolve one source-level type reference against the canonical owner API identity.">
     <h3>resolveWrapperFromReferenceNode</h3>
-    <p class="muted"><code>src/features/structure-descriptor-generation/utils/resolveSemanticStructureWrapper.ts:95:1</code></p>
+    <p class="muted"><code>src/features/structure-descriptor-generation/utils/resolveSemanticStructureWrapper.ts:97:1</code></p>
     <p>Resolve one source-level type reference against the canonical owner API identity.</p>
 </article><article class="item" data-search="resolveCanonicalWrapperName src/features/structure-descriptor-generation/utils/resolveSemanticStructureWrapper.ts Resolve an exact canonical wrapper through package ownership or its public structure import.">
     <h3>resolveCanonicalWrapperName</h3>
-    <p class="muted"><code>src/features/structure-descriptor-generation/utils/resolveSemanticStructureWrapper.ts:113:1</code></p>
+    <p class="muted"><code>src/features/structure-descriptor-generation/utils/resolveSemanticStructureWrapper.ts:115:1</code></p>
     <p>Resolve an exact canonical wrapper through package ownership or its public structure import.</p>
 </article><article class="item" data-search="resolveStructureImportName src/features/structure-descriptor-generation/utils/resolveSemanticStructureWrapper.ts Recognize a named type imported from the exact Contracts structure owner subpath.">
     <h3>resolveStructureImportName</h3>
-    <p class="muted"><code>src/features/structure-descriptor-generation/utils/resolveSemanticStructureWrapper.ts:128:1</code></p>
+    <p class="muted"><code>src/features/structure-descriptor-generation/utils/resolveSemanticStructureWrapper.ts:130:1</code></p>
     <p>Recognize a named type imported from the exact Contracts structure owner subpath.</p>
 </article><article class="item" data-search="resolveAliasedSymbol src/features/structure-descriptor-generation/utils/resolveSemanticStructureWrapper.ts Resolve TypeScript import/re-export alias chains to their final declaration symbol.">
     <h3>resolveAliasedSymbol</h3>
-    <p class="muted"><code>src/features/structure-descriptor-generation/utils/resolveSemanticStructureWrapper.ts:145:1</code></p>
+    <p class="muted"><code>src/features/structure-descriptor-generation/utils/resolveSemanticStructureWrapper.ts:147:1</code></p>
     <p>Resolve TypeScript import/re-export alias chains to their final declaration symbol.</p>
 </article><article class="item" data-search="resolveDirectWrapper src/features/structure-descriptor-generation/utils/resolveSemanticStructureWrapper.ts Match a direct instantiation of one canonical collection wrapper.">
     <h3>resolveDirectWrapper</h3>
-    <p class="muted"><code>src/features/structure-descriptor-generation/utils/resolveSemanticStructureWrapper.ts:161:1</code></p>
+    <p class="muted"><code>src/features/structure-descriptor-generation/utils/resolveSemanticStructureWrapper.ts:163:1</code></p>
     <p>Match a direct instantiation of one canonical collection wrapper.</p>
 </article><article class="item" data-search="buildWrapperDescriptor src/features/structure-descriptor-generation/utils/resolveSemanticStructureWrapper.ts Convert one canonical wrapper instantiation to its portable descriptor kind.">
     <h3>buildWrapperDescriptor</h3>
-    <p class="muted"><code>src/features/structure-descriptor-generation/utils/resolveSemanticStructureWrapper.ts:173:1</code></p>
+    <p class="muted"><code>src/features/structure-descriptor-generation/utils/resolveSemanticStructureWrapper.ts:175:1</code></p>
     <p>Convert one canonical wrapper instantiation to its portable descriptor kind.</p>
 </article><article class="item" data-search="resolveIdentityField src/features/structure-descriptor-generation/utils/resolveSemanticStructureWrapper.ts Resolve an EntityRegistry identity-field marker from a string literal type argument.">
     <h3>resolveIdentityField</h3>
-    <p class="muted"><code>src/features/structure-descriptor-generation/utils/resolveSemanticStructureWrapper.ts:208:1</code></p>
+    <p class="muted"><code>src/features/structure-descriptor-generation/utils/resolveSemanticStructureWrapper.ts:210:1</code></p>
     <p>Resolve an EntityRegistry identity-field marker from a string literal type argument.</p>
 </article>
     </section>
@@ -5540,83 +5587,83 @@ lifecycle scripts. expectedIntegrity rejects a stale candidate before any owner 
       <h2>src/features/structure-descriptor-generation/utils/resolveStructureType.ts</h2>
       <article class="item" data-search="resolveStructureType src/features/structure-descriptor-generation/utils/resolveStructureType.ts Resolve one TypeScript type into the canonical structural descriptor graph.">
     <h3>resolveStructureType</h3>
-    <p class="muted"><code>src/features/structure-descriptor-generation/utils/resolveStructureType.ts:17:1</code></p>
+    <p class="muted"><code>src/features/structure-descriptor-generation/utils/resolveStructureType.ts:19:1</code></p>
     <p>Resolve one TypeScript type into the canonical structural descriptor graph.</p>
 </article><article class="item" data-search="resolveNamedType src/features/structure-descriptor-generation/utils/resolveStructureType.ts Resolve a named local type by reference or preserve an external owner reference.">
     <h3>resolveNamedType</h3>
-    <p class="muted"><code>src/features/structure-descriptor-generation/utils/resolveStructureType.ts:33:1</code></p>
+    <p class="muted"><code>src/features/structure-descriptor-generation/utils/resolveStructureType.ts:35:1</code></p>
     <p>Resolve a named local type by reference or preserve an external owner reference.</p>
 </article><article class="item" data-search="ensureStructureDefinition src/features/structure-descriptor-generation/utils/resolveStructureType.ts Materialize one local named descriptor exactly once while supporting recursive references.">
     <h3>ensureStructureDefinition</h3>
-    <p class="muted"><code>src/features/structure-descriptor-generation/utils/resolveStructureType.ts:47:1</code></p>
+    <p class="muted"><code>src/features/structure-descriptor-generation/utils/resolveStructureType.ts:49:1</code></p>
     <p>Materialize one local named descriptor exactly once while supporting recursive references.</p>
 </article><article class="item" data-search="resolveTypeBody src/features/structure-descriptor-generation/utils/resolveStructureType.ts Resolve primitives, literals, arrays, unions, and fixed object shapes.">
     <h3>resolveTypeBody</h3>
-    <p class="muted"><code>src/features/structure-descriptor-generation/utils/resolveStructureType.ts:67:1</code></p>
+    <p class="muted"><code>src/features/structure-descriptor-generation/utils/resolveStructureType.ts:69:1</code></p>
     <p>Resolve primitives, literals, arrays, unions, and fixed object shapes.</p>
 </article><article class="item" data-search="resolvePrimitive src/features/structure-descriptor-generation/utils/resolveStructureType.ts Resolve JSON-safe scalar primitives.">
     <h3>resolvePrimitive</h3>
-    <p class="muted"><code>src/features/structure-descriptor-generation/utils/resolveStructureType.ts:85:1</code></p>
+    <p class="muted"><code>src/features/structure-descriptor-generation/utils/resolveStructureType.ts:87:1</code></p>
     <p>Resolve JSON-safe scalar primitives.</p>
 </article><article class="item" data-search="isOpenStringIntersection src/features/structure-descriptor-generation/utils/resolveStructureType.ts Recognize TypeScript&#39;s autocomplete-friendly `string &amp; {}` pattern as scalar string semantics.">
     <h3>isOpenStringIntersection</h3>
-    <p class="muted"><code>src/features/structure-descriptor-generation/utils/resolveStructureType.ts:95:1</code></p>
+    <p class="muted"><code>src/features/structure-descriptor-generation/utils/resolveStructureType.ts:97:1</code></p>
     <p>Recognize TypeScript&#39;s autocomplete-friendly `string &amp; {}` pattern as scalar string semantics.</p>
 </article><article class="item" data-search="isEmptyObjectType src/features/structure-descriptor-generation/utils/resolveStructureType.ts Accept only structurally empty object members when recognizing an open-string intersection.">
     <h3>isEmptyObjectType</h3>
-    <p class="muted"><code>src/features/structure-descriptor-generation/utils/resolveStructureType.ts:107:1</code></p>
+    <p class="muted"><code>src/features/structure-descriptor-generation/utils/resolveStructureType.ts:109:1</code></p>
     <p>Accept only structurally empty object members when recognizing an open-string intersection.</p>
 </article><article class="item" data-search="resolveLiteral src/features/structure-descriptor-generation/utils/resolveStructureType.ts Resolve one scalar literal while leaving non-literal types untouched.">
     <h3>resolveLiteral</h3>
-    <p class="muted"><code>src/features/structure-descriptor-generation/utils/resolveStructureType.ts:119:1</code></p>
+    <p class="muted"><code>src/features/structure-descriptor-generation/utils/resolveStructureType.ts:121:1</code></p>
     <p>Resolve one scalar literal while leaving non-literal types untouched.</p>
 </article><article class="item" data-search="resolveUnion src/features/structure-descriptor-generation/utils/resolveStructureType.ts Resolve finite literal unions or a deterministic general union descriptor.">
     <h3>resolveUnion</h3>
-    <p class="muted"><code>src/features/structure-descriptor-generation/utils/resolveStructureType.ts:130:1</code></p>
+    <p class="muted"><code>src/features/structure-descriptor-generation/utils/resolveStructureType.ts:132:1</code></p>
     <p>Resolve finite literal unions or a deterministic general union descriptor.</p>
 </article><article class="item" data-search="isDefinedLiteral src/features/structure-descriptor-generation/utils/resolveStructureType.ts Narrow an optional scalar literal after union projection.">
     <h3>isDefinedLiteral</h3>
-    <p class="muted"><code>src/features/structure-descriptor-generation/utils/resolveStructureType.ts:157:1</code></p>
+    <p class="muted"><code>src/features/structure-descriptor-generation/utils/resolveStructureType.ts:159:1</code></p>
     <p>Narrow an optional scalar literal after union projection.</p>
 </article><article class="item" data-search="resolveArrayItem src/features/structure-descriptor-generation/utils/resolveStructureType.ts Resolve a homogeneous Array/ReadonlyArray element type while rejecting tuples.">
     <h3>resolveArrayItem</h3>
-    <p class="muted"><code>src/features/structure-descriptor-generation/utils/resolveStructureType.ts:164:1</code></p>
+    <p class="muted"><code>src/features/structure-descriptor-generation/utils/resolveStructureType.ts:166:1</code></p>
     <p>Resolve a homogeneous Array/ReadonlyArray element type while rejecting tuples.</p>
 </article><article class="item" data-search="resolveObject src/features/structure-descriptor-generation/utils/resolveStructureType.ts Resolve a fixed object shape and reject unmarked records or executable objects.">
     <h3>resolveObject</h3>
-    <p class="muted"><code>src/features/structure-descriptor-generation/utils/resolveStructureType.ts:179:1</code></p>
+    <p class="muted"><code>src/features/structure-descriptor-generation/utils/resolveStructureType.ts:181:1</code></p>
     <p>Resolve a fixed object shape and reject unmarked records or executable objects.</p>
 </article><article class="item" data-search="resolveObjectField src/features/structure-descriptor-generation/utils/resolveStructureType.ts Resolve one object property including optionality while rejecting methods.">
     <h3>resolveObjectField</h3>
-    <p class="muted"><code>src/features/structure-descriptor-generation/utils/resolveStructureType.ts:197:1</code></p>
+    <p class="muted"><code>src/features/structure-descriptor-generation/utils/resolveStructureType.ts:199:1</code></p>
     <p>Resolve one object property including optionality while rejecting methods.</p>
 </article><article class="item" data-search="hasDeclaredTypeNode src/features/structure-descriptor-generation/utils/resolveStructureType.ts Narrow property declarations that carry a source-level type node.">
     <h3>hasDeclaredTypeNode</h3>
-    <p class="muted"><code>src/features/structure-descriptor-generation/utils/resolveStructureType.ts:230:1</code></p>
+    <p class="muted"><code>src/features/structure-descriptor-generation/utils/resolveStructureType.ts:232:1</code></p>
     <p>Narrow property declarations that carry a source-level type node.</p>
 </article><article class="item" data-search="resolveUnionDiscriminator src/features/structure-descriptor-generation/utils/resolveStructureType.ts Resolve a stable discriminator shared by every object-like union variant.">
     <h3>resolveUnionDiscriminator</h3>
-    <p class="muted"><code>src/features/structure-descriptor-generation/utils/resolveStructureType.ts:240:1</code></p>
+    <p class="muted"><code>src/features/structure-descriptor-generation/utils/resolveStructureType.ts:242:1</code></p>
     <p>Resolve a stable discriminator shared by every object-like union variant.</p>
 </article><article class="item" data-search="resolveDiscriminatorValue src/features/structure-descriptor-generation/utils/resolveStructureType.ts Resolve one string/number literal discriminator value from an object variant.">
     <h3>resolveDiscriminatorValue</h3>
-    <p class="muted"><code>src/features/structure-descriptor-generation/utils/resolveStructureType.ts:260:1</code></p>
+    <p class="muted"><code>src/features/structure-descriptor-generation/utils/resolveStructureType.ts:262:1</code></p>
     <p>Resolve one string/number literal discriminator value from an object variant.</p>
 </article><article class="item" data-search="resolveNamedSymbol src/features/structure-descriptor-generation/utils/resolveStructureType.ts Return the meaningful alias/interface symbol for reference identity.">
     <h3>resolveNamedSymbol</h3>
-    <p class="muted"><code>src/features/structure-descriptor-generation/utils/resolveStructureType.ts:276:1</code></p>
+    <p class="muted"><code>src/features/structure-descriptor-generation/utils/resolveStructureType.ts:278:1</code></p>
     <p>Return the meaningful alias/interface symbol for reference identity.</p>
 </article><article class="item" data-search="stableSymbolName src/features/structure-descriptor-generation/utils/resolveStructureType.ts Require one stable source-level symbol name independent of declaration file paths.">
     <h3>stableSymbolName</h3>
-    <p class="muted"><code>src/features/structure-descriptor-generation/utils/resolveStructureType.ts:285:1</code></p>
+    <p class="muted"><code>src/features/structure-descriptor-generation/utils/resolveStructureType.ts:287:1</code></p>
     <p>Require one stable source-level symbol name independent of declaration file paths.</p>
 </article><article class="item" data-search="sortLiterals src/features/structure-descriptor-generation/utils/resolveStructureType.ts Sort finite scalar values deterministically without changing scalar identity.">
     <h3>sortLiterals</h3>
-    <p class="muted"><code>src/features/structure-descriptor-generation/utils/resolveStructureType.ts:292:1</code></p>
+    <p class="muted"><code>src/features/structure-descriptor-generation/utils/resolveStructureType.ts:294:1</code></p>
     <p>Sort finite scalar values deterministically without changing scalar identity.</p>
 </article><article class="item" data-search="unsupportedType src/features/structure-descriptor-generation/utils/resolveStructureType.ts Create one actionable unsupported-type error without exposing source paths.">
     <h3>unsupportedType</h3>
-    <p class="muted"><code>src/features/structure-descriptor-generation/utils/resolveStructureType.ts:299:1</code></p>
+    <p class="muted"><code>src/features/structure-descriptor-generation/utils/resolveStructureType.ts:301:1</code></p>
     <p>Create one actionable unsupported-type error without exposing source paths.</p>
 </article>
     </section>
@@ -5718,63 +5765,63 @@ lifecycle scripts. expectedIntegrity rejects a stale candidate before any owner 
       <h2>src/tools/agents/index.ts</h2>
       <article class="item" data-search="renderAgentsFile src/tools/agents/index.ts Render mandatory repository instructions from the target package identity.">
     <h3>renderAgentsFile</h3>
-    <p class="muted"><code>src/tools/agents/index.ts:29:1</code></p>
+    <p class="muted"><code>src/tools/agents/index.ts:30:1</code></p>
     <p>Render mandatory repository instructions from the target package identity.</p>
 </article><article class="item" data-search="readNextAgentsBlockAsync src/tools/agents/index.ts Preserve Next.js&#39;s complete managed instruction block when Next owns the target.">
     <h3>readNextAgentsBlockAsync</h3>
-    <p class="muted"><code>src/tools/agents/index.ts:51:1</code></p>
+    <p class="muted"><code>src/tools/agents/index.ts:52:1</code></p>
     <p>Preserve Next.js&#39;s complete managed instruction block when Next owns the target.</p>
 </article><article class="item" data-search="hasNextDependency src/tools/agents/index.ts Report whether the manifest directly declares Next.js.">
     <h3>hasNextDependency</h3>
-    <p class="muted"><code>src/tools/agents/index.ts:67:1</code></p>
+    <p class="muted"><code>src/tools/agents/index.ts:68:1</code></p>
     <p>Report whether the manifest directly declares Next.js.</p>
 </article><article class="item" data-search="renderSharedAgentPolicy src/tools/agents/index.ts Render shared agent policy for user-authorized feature work.">
     <h3>renderSharedAgentPolicy</h3>
-    <p class="muted"><code>src/tools/agents/index.ts:74:1</code></p>
+    <p class="muted"><code>src/tools/agents/index.ts:75:1</code></p>
     <p>Render shared agent policy for user-authorized feature work.</p>
 </article><article class="item" data-search="renderTaskAuthorityAndScope src/tools/agents/index.ts Render the shared task authority and scope policy.">
     <h3>renderTaskAuthorityAndScope</h3>
-    <p class="muted"><code>src/tools/agents/index.ts:92:1</code></p>
+    <p class="muted"><code>src/tools/agents/index.ts:93:1</code></p>
     <p>Render the shared task authority and scope policy.</p>
 </article><article class="item" data-search="renderArchitectureAndDependencies src/tools/agents/index.ts Render the shared architecture and dependencies policy.">
     <h3>renderArchitectureAndDependencies</h3>
-    <p class="muted"><code>src/tools/agents/index.ts:122:1</code></p>
+    <p class="muted"><code>src/tools/agents/index.ts:123:1</code></p>
     <p>Render the shared architecture and dependencies policy.</p>
 </article><article class="item" data-search="renderDependencyInstructions src/tools/agents/index.ts Render the shared dependencies policy.">
     <h3>renderDependencyInstructions</h3>
-    <p class="muted"><code>src/tools/agents/index.ts:151:1</code></p>
+    <p class="muted"><code>src/tools/agents/index.ts:152:1</code></p>
     <p>Render the shared dependencies policy.</p>
 </article><article class="item" data-search="renderManagedFileInstructions src/tools/agents/index.ts Render the shared managed and generated files policy.">
     <h3>renderManagedFileInstructions</h3>
-    <p class="muted"><code>src/tools/agents/index.ts:168:1</code></p>
+    <p class="muted"><code>src/tools/agents/index.ts:169:1</code></p>
     <p>Render the shared managed and generated files policy.</p>
 </article><article class="item" data-search="renderDatabaseAndInfrastructureInstructions src/tools/agents/index.ts Render the shared database and infrastructure policy.">
     <h3>renderDatabaseAndInfrastructureInstructions</h3>
-    <p class="muted"><code>src/tools/agents/index.ts:187:1</code></p>
+    <p class="muted"><code>src/tools/agents/index.ts:188:1</code></p>
     <p>Render the shared database and infrastructure policy.</p>
 </article><article class="item" data-search="renderSecurityInstructions src/tools/agents/index.ts Render the shared security policy without authorizing unsolicited audits.">
     <h3>renderSecurityInstructions</h3>
-    <p class="muted"><code>src/tools/agents/index.ts:202:1</code></p>
+    <p class="muted"><code>src/tools/agents/index.ts:203:1</code></p>
     <p>Render the shared security policy without authorizing unsolicited audits.</p>
 </article><article class="item" data-search="renderRepositorySkillInstructions src/tools/agents/index.ts Render the shared repository instructions and skills policy.">
     <h3>renderRepositorySkillInstructions</h3>
-    <p class="muted"><code>src/tools/agents/index.ts:222:1</code></p>
+    <p class="muted"><code>src/tools/agents/index.ts:223:1</code></p>
     <p>Render the shared repository instructions and skills policy.</p>
 </article><article class="item" data-search="renderDocumentationInstructions src/tools/agents/index.ts Render the shared documentation policy.">
     <h3>renderDocumentationInstructions</h3>
-    <p class="muted"><code>src/tools/agents/index.ts:246:1</code></p>
+    <p class="muted"><code>src/tools/agents/index.ts:247:1</code></p>
     <p>Render the shared documentation policy.</p>
 </article><article class="item" data-search="renderTestingAndReviewInstructions src/tools/agents/index.ts Render the exhaustive ordinary-work validation and review policy.">
     <h3>renderTestingAndReviewInstructions</h3>
-    <p class="muted"><code>src/tools/agents/index.ts:262:1</code></p>
+    <p class="muted"><code>src/tools/agents/index.ts:263:1</code></p>
     <p>Render the exhaustive ordinary-work validation and review policy.</p>
 </article><article class="item" data-search="renderGitHubTaskLifecycleAndDelivery src/tools/agents/index.ts Render the shared github task lifecycle and delivery policy.">
     <h3>renderGitHubTaskLifecycleAndDelivery</h3>
-    <p class="muted"><code>src/tools/agents/index.ts:283:1</code></p>
+    <p class="muted"><code>src/tools/agents/index.ts:284:1</code></p>
     <p>Render the shared github task lifecycle and delivery policy.</p>
 </article><article class="item" data-search="renderPullRequestInstructions src/tools/agents/index.ts Render the shared pull requests and release preparation policy.">
     <h3>renderPullRequestInstructions</h3>
-    <p class="muted"><code>src/tools/agents/index.ts:331:1</code></p>
+    <p class="muted"><code>src/tools/agents/index.ts:332:1</code></p>
     <p>Render the shared pull requests and release preparation policy.</p>
 </article>
     </section>
@@ -5825,31 +5872,31 @@ lifecycle scripts. expectedIntegrity rejects a stale candidate before any owner 
       <h2>src/tools/eslint/index.ts</h2>
       <article class="item" data-search="createConfig src/tools/eslint/index.ts ">
     <h3>createConfig</h3>
-    <p class="muted"><code>src/tools/eslint/index.ts:82:1</code></p>
+    <p class="muted"><code>src/tools/eslint/index.ts:85:1</code></p>
     <p class="empty">No description available.</p>
 </article><article class="item" data-search="normalizeOptions src/tools/eslint/index.ts ">
     <h3>normalizeOptions</h3>
-    <p class="muted"><code>src/tools/eslint/index.ts:98:1</code></p>
+    <p class="muted"><code>src/tools/eslint/index.ts:102:1</code></p>
     <p class="empty">No description available.</p>
 </article><article class="item" data-search="createTypeCheckedConfigs src/tools/eslint/index.ts ">
     <h3>createTypeCheckedConfigs</h3>
-    <p class="muted"><code>src/tools/eslint/index.ts:112:1</code></p>
+    <p class="muted"><code>src/tools/eslint/index.ts:116:1</code></p>
     <p class="empty">No description available.</p>
 </article><article class="item" data-search="createTypeScriptBaseConfig src/tools/eslint/index.ts ">
     <h3>createTypeScriptBaseConfig</h3>
-    <p class="muted"><code>src/tools/eslint/index.ts:120:1</code></p>
+    <p class="muted"><code>src/tools/eslint/index.ts:124:1</code></p>
     <p class="empty">No description available.</p>
 </article><article class="item" data-search="createJavaScriptConfigs src/tools/eslint/index.ts Create the shared JavaScript policy without TypeScript project parsing.">
     <h3>createJavaScriptConfigs</h3>
-    <p class="muted"><code>src/tools/eslint/index.ts:149:1</code></p>
+    <p class="muted"><code>src/tools/eslint/index.ts:152:1</code></p>
     <p>Create the shared JavaScript policy without TypeScript project parsing.</p>
 </article><article class="item" data-search="createTypeScriptRules src/tools/eslint/index.ts ">
     <h3>createTypeScriptRules</h3>
-    <p class="muted"><code>src/tools/eslint/index.ts:170:1</code></p>
+    <p class="muted"><code>src/tools/eslint/index.ts:172:1</code></p>
     <p class="empty">No description available.</p>
 </article><article class="item" data-search="createImportRules src/tools/eslint/index.ts ">
     <h3>createImportRules</h3>
-    <p class="muted"><code>src/tools/eslint/index.ts:189:1</code></p>
+    <p class="muted"><code>src/tools/eslint/index.ts:191:1</code></p>
     <p class="empty">No description available.</p>
 </article><article class="item" data-search="createQualityRules src/tools/eslint/index.ts ">
     <h3>createQualityRules</h3>
@@ -5965,6 +6012,39 @@ lifecycle scripts. expectedIntegrity rejects a stale candidate before any owner 
     <p>Apply Devtools profile precedence to traits from the canonical project detector.</p>
 </article>
     </section>
+  </section><section id="view-src-tools-eslint-sorting-ts" class="view" data-view="src/tools/eslint/sorting.ts" hidden>
+    <section class="panel">
+      <h2>src/tools/eslint/sorting.ts</h2>
+      <article class="item" data-search="createEslintSortingConfigs src/tools/eslint/sorting.ts Create source and JSON sorting configurations without enabling plugin presets.">
+    <h3>createEslintSortingConfigs</h3>
+    <p class="muted"><code>src/tools/eslint/sorting.ts:64:1</code></p>
+    <p>Create source and JSON sorting configurations without enabling plugin presets.</p>
+</article><article class="item" data-search="createManagedTsconfigSortingExclusion src/tools/eslint/sorting.ts Leave Devtools-generated TypeScript configs under their owning renderer rather than sorting them directly.">
+    <h3>createManagedTsconfigSortingExclusion</h3>
+    <p class="muted"><code>src/tools/eslint/sorting.ts:81:1</code></p>
+    <p>Leave Devtools-generated TypeScript configs under their owning renderer rather than sorting them directly.</p>
+</article><article class="item" data-search="createSourceSortingConfig src/tools/eslint/sorting.ts Configure the selected Perfectionist rules for one executable source scope.">
+    <h3>createSourceSortingConfig</h3>
+    <p class="muted"><code>src/tools/eslint/sorting.ts:89:1</code></p>
+    <p>Configure the selected Perfectionist rules for one executable source scope.</p>
+</article><article class="item" data-search="createJsonConfig src/tools/eslint/sorting.ts Configure JSON syntax validation through jsonc-eslint-parser without sorting every object.">
+    <h3>createJsonConfig</h3>
+    <p class="muted"><code>src/tools/eslint/sorting.ts:111:1</code></p>
+    <p>Configure JSON syntax validation through jsonc-eslint-parser without sorting every object.</p>
+</article><article class="item" data-search="createPackageJsonSortingConfig src/tools/eslint/sorting.ts Sort only package manifest fields whose order is specified by the manifest contract.">
+    <h3>createPackageJsonSortingConfig</h3>
+    <p class="muted"><code>src/tools/eslint/sorting.ts:121:1</code></p>
+    <p>Sort only package manifest fields whose order is specified by the manifest contract.</p>
+</article><article class="item" data-search="createTsconfigSortingConfig src/tools/eslint/sorting.ts Sort TypeScript configuration keys while retaining path-map and array evaluation order.">
+    <h3>createTsconfigSortingConfig</h3>
+    <p class="muted"><code>src/tools/eslint/sorting.ts:146:1</code></p>
+    <p>Sort TypeScript configuration keys while retaining path-map and array evaluation order.</p>
+</article><article class="item" data-search="createTranslationSortingConfig src/tools/eslint/sorting.ts Sort translation dictionaries, whose property order has no runtime meaning.">
+    <h3>createTranslationSortingConfig</h3>
+    <p class="muted"><code>src/tools/eslint/sorting.ts:161:1</code></p>
+    <p>Sort translation dictionaries, whose property order has no runtime meaning.</p>
+</article>
+    </section>
   </section><section id="view-src-tools-gitignore-index-ts" class="view" data-view="src/tools/gitignore/index.ts" hidden>
     <section class="panel">
       <h2>src/tools/gitignore/index.ts</h2>
@@ -6072,79 +6152,75 @@ discover their managed `eslint.config.mjs`.</p>
       <h2>src/tools/package/index.ts</h2>
       <article class="item" data-search="inspectPackageManifest src/tools/package/index.ts Inspect whether the Devtools-owned package manifest contract is current.">
     <h3>inspectPackageManifest</h3>
-    <p class="muted"><code>src/tools/package/index.ts:71:1</code></p>
+    <p class="muted"><code>src/tools/package/index.ts:72:1</code></p>
     <p>Inspect whether the Devtools-owned package manifest contract is current.</p>
 </article><article class="item" data-search="syncPackageManifest src/tools/package/index.ts Synchronize the Devtools-owned package manifest fields.">
     <h3>syncPackageManifest</h3>
-    <p class="muted"><code>src/tools/package/index.ts:94:1</code></p>
+    <p class="muted"><code>src/tools/package/index.ts:95:1</code></p>
     <p>Synchronize the Devtools-owned package manifest fields.</p>
 </article><article class="item" data-search="applyManagedPackageContract src/tools/package/index.ts Apply the Devtools-owned package scripts, dependencies, and Bun runtime policy.">
     <h3>applyManagedPackageContract</h3>
-    <p class="muted"><code>src/tools/package/index.ts:144:1</code></p>
+    <p class="muted"><code>src/tools/package/index.ts:145:1</code></p>
     <p>Apply the Devtools-owned package scripts, dependencies, and Bun runtime policy.</p>
 </article><article class="item" data-search="applyManagedPackageCapabilities src/tools/package/index.ts Apply a canonical capability catalog without replacing authored Ankh metadata.">
     <h3>applyManagedPackageCapabilities</h3>
-    <p class="muted"><code>src/tools/package/index.ts:179:1</code></p>
+    <p class="muted"><code>src/tools/package/index.ts:184:1</code></p>
     <p>Apply a canonical capability catalog without replacing authored Ankh metadata.</p>
 </article><article class="item" data-search="isManagedPackageContractCurrent src/tools/package/index.ts Check whether the Devtools-owned package manifest fields match current policy.">
     <h3>isManagedPackageContractCurrent</h3>
-    <p class="muted"><code>src/tools/package/index.ts:188:1</code></p>
+    <p class="muted"><code>src/tools/package/index.ts:193:1</code></p>
     <p>Check whether the Devtools-owned package manifest fields match current policy.</p>
 </article><article class="item" data-search="isManagedPackageContractCurrentAsync src/tools/package/index.ts Check managed package policy and materialized capability metadata without writing files.">
     <h3>isManagedPackageContractCurrentAsync</h3>
-    <p class="muted"><code>src/tools/package/index.ts:219:1</code></p>
+    <p class="muted"><code>src/tools/package/index.ts:224:1</code></p>
     <p>Check managed package policy and materialized capability metadata without writing files.</p>
 </article><article class="item" data-search="readCurrentDevtoolsVersion src/tools/package/index.ts Read the current Devtools package version used for consumer synchronization.">
     <h3>readCurrentDevtoolsVersion</h3>
-    <p class="muted"><code>src/tools/package/index.ts:239:1</code></p>
+    <p class="muted"><code>src/tools/package/index.ts:244:1</code></p>
     <p>Read the current Devtools package version used for consumer synchronization.</p>
 </article><article class="item" data-search="readPackageManifest src/tools/package/index.ts Read one package manifest snapshot and Changesets applicability state.">
     <h3>readPackageManifest</h3>
-    <p class="muted"><code>src/tools/package/index.ts:250:1</code></p>
+    <p class="muted"><code>src/tools/package/index.ts:255:1</code></p>
     <p>Read one package manifest snapshot and Changesets applicability state.</p>
 </article><article class="item" data-search="hasCurrentBunRuntimePolicy src/tools/package/index.ts Check the Bun package manager and Bun type dependency contract.">
     <h3>hasCurrentBunRuntimePolicy</h3>
-    <p class="muted"><code>src/tools/package/index.ts:260:1</code></p>
+    <p class="muted"><code>src/tools/package/index.ts:265:1</code></p>
     <p>Check the Bun package manager and Bun type dependency contract.</p>
 </article><article class="item" data-search="applyDevtoolsDependencyPlacement src/tools/package/index.ts Place Devtools in development dependencies for every consuming repository.">
     <h3>applyDevtoolsDependencyPlacement</h3>
-    <p class="muted"><code>src/tools/package/index.ts:269:1</code></p>
+    <p class="muted"><code>src/tools/package/index.ts:274:1</code></p>
     <p>Place Devtools in development dependencies for every consuming repository.</p>
 </article><article class="item" data-search="hasCurrentDevtoolsDependencyPlacement src/tools/package/index.ts Check that Devtools is development-only at the current synchronized version.">
     <h3>hasCurrentDevtoolsDependencyPlacement</h3>
-    <p class="muted"><code>src/tools/package/index.ts:279:1</code></p>
+    <p class="muted"><code>src/tools/package/index.ts:284:1</code></p>
     <p>Check that Devtools is development-only at the current synchronized version.</p>
-</article><article class="item" data-search="removeOwnedDependencies src/tools/package/index.ts Remove direct development dependencies owned by the Devtools package.">
-    <h3>removeOwnedDependencies</h3>
-    <p class="muted"><code>src/tools/package/index.ts:291:1</code></p>
-    <p>Remove direct development dependencies owned by the Devtools package.</p>
 </article><article class="item" data-search="normalizedDependencies src/tools/package/index.ts Preserve an existing dependencies object or omit a newly empty one.">
     <h3>normalizedDependencies</h3>
-    <p class="muted"><code>src/tools/package/index.ts:299:1</code></p>
+    <p class="muted"><code>src/tools/package/index.ts:296:1</code></p>
     <p>Preserve an existing dependencies object or omit a newly empty one.</p>
 </article><article class="item" data-search="hasStandardScripts src/tools/package/index.ts Check the canonical development-tool scripts.">
     <h3>hasStandardScripts</h3>
-    <p class="muted"><code>src/tools/package/index.ts:309:1</code></p>
+    <p class="muted"><code>src/tools/package/index.ts:306:1</code></p>
     <p>Check the canonical development-tool scripts.</p>
 </article><article class="item" data-search="hasCurrentChangesetsScripts src/tools/package/index.ts Check Changesets scripts when the repository participates in Changesets.">
     <h3>hasCurrentChangesetsScripts</h3>
-    <p class="muted"><code>src/tools/package/index.ts:319:1</code></p>
+    <p class="muted"><code>src/tools/package/index.ts:316:1</code></p>
     <p>Check Changesets scripts when the repository participates in Changesets.</p>
 </article><article class="item" data-search="isChangesetsEnabled src/tools/package/index.ts Determine whether the repository participates in Changesets synchronization.">
     <h3>isChangesetsEnabled</h3>
-    <p class="muted"><code>src/tools/package/index.ts:332:1</code></p>
+    <p class="muted"><code>src/tools/package/index.ts:329:1</code></p>
     <p>Determine whether the repository participates in Changesets synchronization.</p>
 </article><article class="item" data-search="inspectChangesetsConfigAsync src/tools/package/index.ts Inspect consumer-owned Changesets configuration without writing or invoking the CLI.">
     <h3>inspectChangesetsConfigAsync</h3>
-    <p class="muted"><code>src/tools/package/index.ts:347:1</code></p>
+    <p class="muted"><code>src/tools/package/index.ts:344:1</code></p>
     <p>Inspect consumer-owned Changesets configuration without writing or invoking the CLI.</p>
 </article><article class="item" data-search="toRecord src/tools/package/index.ts ">
     <h3>toRecord</h3>
-    <p class="muted"><code>src/tools/package/index.ts:357:1</code></p>
+    <p class="muted"><code>src/tools/package/index.ts:354:1</code></p>
     <p class="empty">No description available.</p>
 </article><article class="item" data-search="isRecord src/tools/package/index.ts Narrow an unknown JSON-like value to a non-array record.">
     <h3>isRecord</h3>
-    <p class="muted"><code>src/tools/package/index.ts:361:1</code></p>
+    <p class="muted"><code>src/tools/package/index.ts:358:1</code></p>
     <p>Narrow an unknown JSON-like value to a non-array record.</p>
 </article>
     </section>
@@ -6153,7 +6229,7 @@ discover their managed `eslint.config.mjs`.</p>
       <h2>src/tools/package/inspectMissingPackageScriptsAsync.ts</h2>
       <article class="item" data-search="inspectMissingPackageScriptsAsync src/tools/package/inspectMissingPackageScriptsAsync.ts Identify project-owned required scripts that cannot be safely inferred by sync.">
     <h3>inspectMissingPackageScriptsAsync</h3>
-    <p class="muted"><code>src/tools/package/inspectMissingPackageScriptsAsync.ts:9:1</code></p>
+    <p class="muted"><code>src/tools/package/inspectMissingPackageScriptsAsync.ts:10:1</code></p>
     <p>Identify project-owned required scripts that cannot be safely inferred by sync.</p>
 </article>
     </section>
@@ -6257,11 +6333,11 @@ discover their managed `eslint.config.mjs`.</p>
       <h2>src/tools/package/syncBunDependencies.ts</h2>
       <article class="item" data-search="planBunDependencySync src/tools/package/syncBunDependencies.ts ">
     <h3>planBunDependencySync</h3>
-    <p class="muted"><code>src/tools/package/syncBunDependencies.ts:8:1</code></p>
+    <p class="muted"><code>src/tools/package/syncBunDependencies.ts:9:1</code></p>
     <p class="empty">No description available.</p>
 </article><article class="item" data-search="syncBunDependencies src/tools/package/syncBunDependencies.ts ">
     <h3>syncBunDependencies</h3>
-    <p class="muted"><code>src/tools/package/syncBunDependencies.ts:15:1</code></p>
+    <p class="muted"><code>src/tools/package/syncBunDependencies.ts:16:1</code></p>
     <p class="empty">No description available.</p>
 </article>
     </section>
@@ -6338,59 +6414,59 @@ discover their managed `eslint.config.mjs`.</p>
       <h2>src/tools/skills/managed.ts</h2>
       <article class="item" data-search="inspectManagedSkills src/tools/skills/managed.ts ">
     <h3>inspectManagedSkills</h3>
-    <p class="muted"><code>src/tools/skills/managed.ts:28:1</code></p>
+    <p class="muted"><code>src/tools/skills/managed.ts:29:1</code></p>
     <p class="empty">No description available.</p>
 </article><article class="item" data-search="syncManagedSkills src/tools/skills/managed.ts ">
     <h3>syncManagedSkills</h3>
-    <p class="muted"><code>src/tools/skills/managed.ts:35:1</code></p>
+    <p class="muted"><code>src/tools/skills/managed.ts:36:1</code></p>
     <p class="empty">No description available.</p>
 </article><article class="item" data-search="applySkillAction src/tools/skills/managed.ts ">
     <h3>applySkillAction</h3>
-    <p class="muted"><code>src/tools/skills/managed.ts:54:1</code></p>
+    <p class="muted"><code>src/tools/skills/managed.ts:55:1</code></p>
     <p class="empty">No description available.</p>
 </article><article class="item" data-search="assertNoSymlinkSegments src/tools/skills/managed.ts ">
     <h3>assertNoSymlinkSegments</h3>
-    <p class="muted"><code>src/tools/skills/managed.ts:84:1</code></p>
+    <p class="muted"><code>src/tools/skills/managed.ts:85:1</code></p>
     <p class="empty">No description available.</p>
 </article><article class="item" data-search="collectCanonicalSkillFiles src/tools/skills/managed.ts ">
     <h3>collectCanonicalSkillFiles</h3>
-    <p class="muted"><code>src/tools/skills/managed.ts:105:1</code></p>
+    <p class="muted"><code>src/tools/skills/managed.ts:106:1</code></p>
     <p class="empty">No description available.</p>
 </article><article class="item" data-search="collectObsoletePaths src/tools/skills/managed.ts ">
     <h3>collectObsoletePaths</h3>
-    <p class="muted"><code>src/tools/skills/managed.ts:122:1</code></p>
+    <p class="muted"><code>src/tools/skills/managed.ts:123:1</code></p>
     <p class="empty">No description available.</p>
 </article><article class="item" data-search="createManagedSkillPlan src/tools/skills/managed.ts ">
     <h3>createManagedSkillPlan</h3>
-    <p class="muted"><code>src/tools/skills/managed.ts:155:1</code></p>
+    <p class="muted"><code>src/tools/skills/managed.ts:156:1</code></p>
     <p class="empty">No description available.</p>
 </article><article class="item" data-search="getSyncAction src/tools/skills/managed.ts ">
     <h3>getSyncAction</h3>
-    <p class="muted"><code>src/tools/skills/managed.ts:184:1</code></p>
+    <p class="muted"><code>src/tools/skills/managed.ts:185:1</code></p>
     <p class="empty">No description available.</p>
 </article><article class="item" data-search="inspectDesiredFile src/tools/skills/managed.ts ">
     <h3>inspectDesiredFile</h3>
-    <p class="muted"><code>src/tools/skills/managed.ts:197:1</code></p>
+    <p class="muted"><code>src/tools/skills/managed.ts:198:1</code></p>
     <p class="empty">No description available.</p>
 </article><article class="item" data-search="isRegularManagedFile src/tools/skills/managed.ts ">
     <h3>isRegularManagedFile</h3>
-    <p class="muted"><code>src/tools/skills/managed.ts:217:1</code></p>
+    <p class="muted"><code>src/tools/skills/managed.ts:218:1</code></p>
     <p class="empty">No description available.</p>
 </article><article class="item" data-search="readDirectoryFiles src/tools/skills/managed.ts ">
     <h3>readDirectoryFiles</h3>
-    <p class="muted"><code>src/tools/skills/managed.ts:233:1</code></p>
+    <p class="muted"><code>src/tools/skills/managed.ts:234:1</code></p>
     <p class="empty">No description available.</p>
 </article><article class="item" data-search="readTargetDirectoryFiles src/tools/skills/managed.ts ">
     <h3>readTargetDirectoryFiles</h3>
-    <p class="muted"><code>src/tools/skills/managed.ts:261:1</code></p>
+    <p class="muted"><code>src/tools/skills/managed.ts:262:1</code></p>
     <p class="empty">No description available.</p>
 </article><article class="item" data-search="removeEmptyParentDirectories src/tools/skills/managed.ts ">
     <h3>removeEmptyParentDirectories</h3>
-    <p class="muted"><code>src/tools/skills/managed.ts:291:1</code></p>
+    <p class="muted"><code>src/tools/skills/managed.ts:292:1</code></p>
     <p class="empty">No description available.</p>
 </article><article class="item" data-search="assertSkillName src/tools/skills/managed.ts ">
     <h3>assertSkillName</h3>
-    <p class="muted"><code>src/tools/skills/managed.ts:311:1</code></p>
+    <p class="muted"><code>src/tools/skills/managed.ts:312:1</code></p>
     <p class="empty">No description available.</p>
 </article>
     </section>
@@ -6496,19 +6572,19 @@ discover their managed `eslint.config.mjs`.</p>
       <h2>src/tools/workflows/index.ts</h2>
       <article class="item" data-search="createWorkflowDefinition src/tools/workflows/index.ts Create a managed workflow definition rendered from current shared runtime policies.">
     <h3>createWorkflowDefinition</h3>
-    <p class="muted"><code>src/tools/workflows/index.ts:39:1</code></p>
+    <p class="muted"><code>src/tools/workflows/index.ts:40:1</code></p>
     <p>Create a managed workflow definition rendered from current shared runtime policies.</p>
 </article><article class="item" data-search="createReleaseWorkflowDefinition src/tools/workflows/index.ts Render the legacy npm lane unchanged unless a repository explicitly opts into artifact-only release.">
     <h3>createReleaseWorkflowDefinition</h3>
-    <p class="muted"><code>src/tools/workflows/index.ts:56:1</code></p>
+    <p class="muted"><code>src/tools/workflows/index.ts:57:1</code></p>
     <p>Render the legacy npm lane unchanged unless a repository explicitly opts into artifact-only release.</p>
 </article><article class="item" data-search="hasChangesetsConfigAsync src/tools/workflows/index.ts Check the established Changesets opt-in without treating any read failure as absence.">
     <h3>hasChangesetsConfigAsync</h3>
-    <p class="muted"><code>src/tools/workflows/index.ts:83:1</code></p>
+    <p class="muted"><code>src/tools/workflows/index.ts:84:1</code></p>
     <p>Check the established Changesets opt-in without treating any read failure as absence.</p>
 </article><article class="item" data-search="createRenovateWorkflowDefinition src/tools/workflows/index.ts Creates the managed workflow whose immutable digest remains Renovate-owned.">
     <h3>createRenovateWorkflowDefinition</h3>
-    <p class="muted"><code>src/tools/workflows/index.ts:94:1</code></p>
+    <p class="muted"><code>src/tools/workflows/index.ts:95:1</code></p>
     <p>Creates the managed workflow whose immutable digest remains Renovate-owned.</p>
 </article>
     </section>

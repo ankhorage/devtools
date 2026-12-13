@@ -1,5 +1,11 @@
 # Changelog
 
+## 2.19.1
+
+### Patch Changes
+
+- 6e1dfa6: Unify managed source and JSON sorting with Perfectionist and JSONC ESLint rules.
+
 ## 2.19.0
 
 ### Minor Changes

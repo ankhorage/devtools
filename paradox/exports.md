@@ -60,7 +60,7 @@ Evidence for one exact packed release; inapplicable never means migration-safe.
 
 Kind: `function`
 Module: `src/tools/eslint/index.ts`
-Source: `src/tools/eslint/index.ts:82:1`
+Source: `src/tools/eslint/index.ts:85:1`
 
 ### Signatures
 
@@ -106,7 +106,7 @@ Source: `src/tools/eslint/index.ts:49:14`
 
 Kind: `value`
 Module: `src/tools/eslint/index.ts`
-Source: `src/tools/eslint/index.ts:62:14`
+Source: `src/tools/eslint/index.ts:65:14`
 
 ## DevtoolsConfigOptions
 
@@ -196,7 +196,7 @@ Source: `src/tools/eslint/types.ts:3:1`
 
 Kind: `value`
 Module: `src/cli/index.ts`
-Source: `src/cli/index.ts:47:7`
+Source: `src/cli/index.ts:48:7`
 
 ## ResolvedDevtoolsEslintProfile
 

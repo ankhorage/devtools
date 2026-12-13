@@ -218,11 +218,14 @@ graph TD
   package__ankhorage_devtools -.-> module_src_features_apm_release_validation_utils_readApmReleaseMetadata_ts
   module_src_features_build_targets_application_assertSourceCompilerConfigAsync_ts["src/features/build-targets/application/assertSourceCompilerConfigAsync.ts"]
   package__ankhorage_devtools -.-> module_src_features_build_targets_application_assertSourceCompilerConfigAsync_ts
+  module_src_features_build_targets_application_managedTypeScriptConfigPaths_ts["src/features/build-targets/application/managedTypeScriptConfigPaths.ts"]
+  package__ankhorage_devtools -.-> module_src_features_build_targets_application_managedTypeScriptConfigPaths_ts
   module_src_features_build_targets_application_renderExtends_ts["src/features/build-targets/application/renderExtends.ts"]
   package__ankhorage_devtools -.-> module_src_features_build_targets_application_renderExtends_ts
   module_src_features_build_targets_application_resolveBuildTargetManagedFilesAsync_ts["src/features/build-targets/application/resolveBuildTargetManagedFilesAsync.ts"]
   package__ankhorage_devtools -.-> module_src_features_build_targets_application_resolveBuildTargetManagedFilesAsync_ts
   module_src_features_build_targets_application_resolveBuildTargetManagedFilesAsync_ts --> module_src_features_build_targets_application_assertSourceCompilerConfigAsync_ts
+  module_src_features_build_targets_application_resolveBuildTargetManagedFilesAsync_ts --> module_src_features_build_targets_application_managedTypeScriptConfigPaths_ts
   module_src_features_build_targets_application_resolveBuildTargetManagedFilesAsync_ts --> module_src_features_build_targets_application_renderExtends_ts
   module_src_features_build_targets_application_resolveBuildTargetManagedFilesAsync_ts --> module_src_features_managed_files_managedFiles_ts
   module_src_features_build_targets_application_resolveBuildTargetManagedFilesAsync_ts --> module_src_features_repository_metadata_application_readRepositoryMetadataFactAsync_ts
@@ -350,6 +353,7 @@ graph TD
   module_src_tools_agents_renderRepositorySectionsAsync_ts --> module_src_features_repository_metadata_application_readRepositoryMetadataFactAsync_ts
   module_src_tools_eslint_index_ts["src/tools/eslint/index.ts"]
   module_src_tools_eslint_index_ts --> module_src_tools_eslint_resolveEslintProfile_ts
+  module_src_tools_eslint_index_ts --> module_src_tools_eslint_sorting_ts
   module_src_tools_eslint_index_ts --> module_src_tools_eslint_types_ts
   module_src_tools_eslint_managed_ts["src/tools/eslint/managed.ts"]
   package__ankhorage_devtools -.-> module_src_tools_eslint_managed_ts
@@ -366,6 +370,10 @@ graph TD
   module_src_tools_eslint_resolveEslintProfileFromDetectionInput_ts["src/tools/eslint/resolveEslintProfileFromDetectionInput.ts"]
   package__ankhorage_devtools -.-> module_src_tools_eslint_resolveEslintProfileFromDetectionInput_ts
   module_src_tools_eslint_resolveEslintProfileFromDetectionInput_ts --> module_src_tools_eslint_types_ts
+  module_src_tools_eslint_sorting_ts["src/tools/eslint/sorting.ts"]
+  package__ankhorage_devtools -.-> module_src_tools_eslint_sorting_ts
+  module_src_tools_eslint_sorting_ts --> module_src_features_build_targets_application_managedTypeScriptConfigPaths_ts
+  module_src_tools_eslint_sorting_ts --> module_src_tools_eslint_types_ts
   module_src_tools_eslint_types_ts["src/tools/eslint/types.ts"]
   package__ankhorage_devtools -.-> module_src_tools_eslint_types_ts
   module_src_tools_gitignore_index_ts["src/tools/gitignore/index.ts"]
