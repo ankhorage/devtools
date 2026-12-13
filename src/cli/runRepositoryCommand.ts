@@ -241,14 +241,18 @@ function writeStatusOutput(
   for (const status of statuses) {
     if (status.state === 'current') {
       context.writeStdout(`✓ ${status.relativePath}\n`);
-    } else if (status.state === 'missing') {
-      context.writeStdout(`+ ${status.relativePath} missing\n`);
-    } else if (status.state === 'obsolete') {
-      context.writeStdout(`- ${status.relativePath} obsolete\n`);
     } else {
-      context.writeStdout(`✗ ${status.relativePath} outdated\n`);
+      context.writeStdout(`${formatManagedDrift(status.relativePath, status.state)}\n`);
     }
   }
+}
+
+/*** Explain how to reconcile one managed artifact without treating repository-owned files as managed. */
+function formatManagedDrift(
+  relativePath: string,
+  state: Exclude<ManagedFileStatus['state'], 'current'>,
+): string {
+  return `✗ ${relativePath} ${state} (managed by @ankhorage/devtools; synchronize with ankh devtools sync .)`;
 }
 
 function writeSyncOutput(

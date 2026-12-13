@@ -78,6 +78,16 @@ test('gates expensive checks on direct validation reuse without removing the val
   );
 });
 
+test('runs the managed ownership preflight through the current Devtools source or installed provider', async () => {
+  const target = await createWorkflowTarget();
+  const ci = await workflowManagedFiles[0].render?.(target);
+
+  expect(ci).toContain('      - name: Enforce managed file ownership');
+  expect(ci).toContain("p.name === '@ankhorage/devtools'");
+  expect(ci).toContain('bun src/cli/bin/repository.ts status .');
+  expect(ci).toContain('bun ./node_modules/.bin/ankh devtools status .');
+});
+
 test('cancels superseded PR runs without replacing main-push runs', async () => {
   const target = await createWorkflowTarget();
   const ci = await workflowManagedFiles[0].render?.(target);

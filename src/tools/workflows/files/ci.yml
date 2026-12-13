@@ -53,6 +53,14 @@ jobs:
       - name: Install dependencies
         run: bun install --frozen-lockfile
 
+      - name: Enforce managed file ownership
+        run: |
+          if node -e "const p=require('./package.json'); process.exit(p.name === '@ankhorage/devtools' ? 0 : 1)"; then
+            bun src/cli/bin/repository.ts status .
+          else
+            bun ./node_modules/.bin/ankh devtools status .
+          fi
+
       - name: Reject package version rollback
         if: github.event_name == 'pull_request'
         run: |

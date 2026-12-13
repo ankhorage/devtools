@@ -3,3 +3,5 @@ dist
 README.md
 paradox/
 examples/package/
+docs/
+ankh.project-revision.json
