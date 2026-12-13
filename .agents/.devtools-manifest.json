@@ -5,7 +5,7 @@
     "ankhorage-coding-rules": {
       "files": {
         ".agents/skills/ankhorage-coding-rules/agents/openai.yaml": "sha256:d4c418aba3af19bd7cab27ccf6f86a14af426646b0d9c66ae9535fc3b7f861bb",
-        ".agents/skills/ankhorage-coding-rules/SKILL.md": "sha256:c93e29540341b8bcc6317613e6b0593e7962578fbdbdc11b46f68362e1cd1ada"
+        ".agents/skills/ankhorage-coding-rules/SKILL.md": "sha256:880b584c7be135ad508b16933c2e0ca50cd1edbfdd2160b5f07bad2c27940fa9"
       }
     },
     "ankhorage-project-structure": {

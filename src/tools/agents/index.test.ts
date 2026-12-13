@@ -11,9 +11,10 @@ import { agentsManagedFiles } from './index.js';
 
 const temporaryDirectories: string[] = [];
 const WORKSPACE_LIFECYCLE_INSTRUCTIONS = [
-  'Reuse a platform-provided isolated checkout when available.',
+  'authorized repository changes inside it are permitted.',
   'Deliver through the available authorized remote mechanism.',
-  'platform-managed workspace or fixed environment path.',
+  'agent-owned temporary Git checkouts and worktrees using',
+  'platform-managed workspace, or rely on a fixed filesystem path.',
 ] as const;
 
 afterEach(async () => {

@@ -222,7 +222,7 @@ Product acceptance belongs to the user. Automated acceptance campaigns are separ
 Treat each issue, PR, review, and change request as an independent task.
 
 - Fetch current origin/main, issue, PR, HEAD, review, and CI state.
-- Reuse a platform-provided isolated checkout when available. Otherwise, create a fresh isolated checkout or worktree for every task.
+- Reuse a platform-provided isolated checkout when available; authorized repository changes inside it are permitted. Otherwise, create a fresh isolated checkout or worktree for every task. Never remove or destroy a platform-managed workspace.
 - Isolate concurrent task workspaces, builds, temporary resources, and caches.
 - Continue change requests on the existing PR branch.
 - Preserve unrelated user work and existing PR history.
@@ -250,9 +250,10 @@ If remote persistence is technically impossible, preserve local work
 and report the failed handoff, unpushed commits, and recovery location.
 Never discard unpushed work to satisfy cleanup requirements.
 
-Cleanup may remove only task-owned temporary resources that the active
-execution environment explicitly makes safe to remove. Never remove a
-platform-managed workspace or fixed environment path.
+Cleanup may remove only agent-owned temporary Git checkouts and worktrees using
+Git-aware removal, plus other task-owned temporary resources that the active
+execution environment explicitly makes safe to remove. Never remove or destroy
+a platform-managed workspace, or rely on a fixed filesystem path.
 
 Never remove unrelated work, shared paths, or unpersisted data.
 Report cleanup success, failure, or omission.
