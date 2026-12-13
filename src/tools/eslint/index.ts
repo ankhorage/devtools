@@ -52,11 +52,8 @@ const javascriptImmutabilityRules: NonNullable<FlatConfigItem['rules']> = {
     'error',
     {
       message: 'Mutating an existing object or array is not allowed.',
-      selector: 'AssignmentExpression[left.type="MemberExpression"]',
-    },
-    {
-      message: 'Mutating an existing object or array is not allowed.',
-      selector: 'UpdateExpression[argument.type="MemberExpression"]',
+      selector:
+        ':matches(AssignmentExpression[left.type="MemberExpression"], UpdateExpression[argument.type="MemberExpression"], UnaryExpression[operator="delete"][argument.type="MemberExpression"])',
     },
     {
       message: 'Mutating array, Map, or Set data is not allowed.',
@@ -145,8 +142,9 @@ function createImmutabilityConfigs(options: NormalizedConfigOptions): FlatConfig
 
   return [
     {
-      files: options.immutabilityFiles,
-      ignores: options.javascriptFiles,
+      files: options.immutabilityFiles.flatMap((immutabilityFile) =>
+        options.files.map((sourceFile) => [immutabilityFile, sourceFile]),
+      ),
       plugins: { functional: functionalPlugin },
       rules: {
         'functional/immutable-data': 'error',
@@ -157,15 +155,15 @@ function createImmutabilityConfigs(options: NormalizedConfigOptions): FlatConfig
       ? []
       : [
           {
-            files: options.immutabilityFiles,
-            ignores: options.files,
+            files: options.immutabilityFiles.flatMap((immutabilityFile) =>
+              options.javascriptFiles.map((sourceFile) => [immutabilityFile, sourceFile]),
+            ),
             plugins: { functional: functionalPlugin },
             rules: javascriptImmutabilityRules,
           },
         ]),
   ];
 }
-
 function createTypeCheckedConfigs(options: NormalizedConfigOptions): FlatConfigItem[] {
   const configs = [
     ...tseslint.configs.recommendedTypeChecked,

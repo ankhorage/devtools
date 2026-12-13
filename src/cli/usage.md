@@ -327,7 +327,7 @@ export default createConfig({
 });
 ```
 
-Use `immutability.files` to apply the policy only to mutation-free domain or application paths. Keep provider adapters, UI/framework boundaries, and verified performance-critical mutation outside that list; this leaves every other canonical ESLint rule in force.
+Use `immutability.files` to apply the policy only to mutation-free domain or application paths. Its scope is always intersected with the configured TypeScript and JavaScript source globs. Keep provider adapters, UI/framework boundaries, and verified performance-critical mutation outside that list; this leaves every other canonical ESLint rule in force.
 
 ### Managed ESLint setup and local overrides
 

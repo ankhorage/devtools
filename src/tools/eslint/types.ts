@@ -12,7 +12,7 @@ export type ResolvedDevtoolsEslintProfile = Exclude<DevtoolsEslintProfile, 'auto
 
 /** Defines the source scope that explicitly opts into immutability enforcement. */
 export interface ImmutabilityPolicy {
-  /** Defaults to every configured TypeScript and JavaScript source file. */
+  /** Defaults to every configured TypeScript and JavaScript source file; selected globs are intersected with those sources. */
   readonly files?: string[];
 }
 
