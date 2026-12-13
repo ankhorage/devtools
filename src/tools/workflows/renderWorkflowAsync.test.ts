@@ -94,7 +94,8 @@ test('rejects pull-request edits to release-generated documentation', async () =
 
   expect(ci).toContain('      - name: Reject release-generated documentation edits');
   expect(ci).toContain("if: github.event_name == 'pull_request'");
-  expect(ci).toContain('git diff --name-only "$base_sha" "$head_sha" -- README.md paradox');
+  expect(ci).toContain('merge_base="$(git merge-base "$base_sha" "$head_sha")"');
+  expect(ci).toContain('git diff --name-only "$merge_base" "$head_sha" -- README.md paradox');
   expect(ci).toContain('Release-generated documentation must be changed by the release workflow');
 });
 
