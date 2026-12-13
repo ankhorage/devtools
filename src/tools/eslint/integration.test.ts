@@ -125,16 +125,15 @@ it('sorts source members without crossing explicit semantic boundaries', async (
     "import { a } from 'a';",
     '',
     'declare const key: string;',
-    'declare function trace(value: string): string;',
     '',
     'const value = { zebra: 1, alpha: 2, run() {} };',
     'const ordered = {',
-    '  zebra: trace("first"),',
-    '  zebra: trace("override"),',
+    '  zebra: "first",',
+    '  zebra: "override",',
     '',
-    '  [key]: trace("computed"),',
+    '  [key]: "computed",',
     '',
-    '  alpha: trace("last"),',
+    '  alpha: "last",',
     '};',
     'type Shape = { zebra: string; alpha?: string; run(): void; optionalRun?(): void };',
     '',
@@ -152,18 +151,32 @@ it('sorts source members without crossing explicit semantic boundaries', async (
   expect(output.indexOf('alpha: 2')).toBeLessThan(output.indexOf('zebra: 1'));
   expect(output.indexOf('zebra: string')).toBeLessThan(output.indexOf('alpha?: string'));
   expect(output.indexOf('run(): void')).toBeLessThan(output.indexOf('optionalRun?(): void'));
-  expect(output.indexOf('zebra: trace("first")')).toBeLessThan(
-    output.indexOf('zebra: trace("override")'),
-  );
-  expect(output.indexOf('zebra: trace("override")')).toBeLessThan(
-    output.indexOf('[key]: trace("computed")'),
-  );
-  expect(output.indexOf('[key]: trace("computed")')).toBeLessThan(
-    output.indexOf('alpha: trace("last")'),
+  expect(output.indexOf('zebra: "first"')).toBeLessThan(output.indexOf('zebra: "override"'));
+  expect(output.indexOf('zebra: "override"')).toBeLessThan(output.indexOf('[key]: "computed"'));
+  expect(output.indexOf('[key]: "computed"')).toBeLessThan(output.indexOf('alpha: "last"'));
+});
+
+it('preserves adjacent object-property evaluation order without formatting partitions', async () => {
+  const workspace = await createLintWorkspace();
+  const source = [
+    'declare function trace(value: string): string;',
+    '',
+    'const value = { zebra: trace("zebra"), alpha: trace("alpha") };',
+    '',
+    'void value;',
+    '',
+  ].join('\n');
+  const result = await workspace.lint(source, 'side-effects.ts');
+  const fixed = await workspace.lint(source, 'side-effects.ts', true);
+  const output = fixed.output ?? source;
+
+  expect(ruleIds(result)).not.toContain('perfectionist/sort-objects');
+  expect(output.indexOf('zebra: trace("zebra")')).toBeLessThan(
+    output.indexOf('alpha: trace("alpha")'),
   );
 });
 
-it('sorts only known-safe JSON paths, supports JSONC tsconfig files, and excludes managed output', async () => {
+it('sorts only known-safe JSON paths and supports JSONC tsconfig files', async () => {
   const workspace = await createLintWorkspace();
   const packageResult = await workspace.lint(
     [
@@ -210,6 +223,17 @@ it('sorts only known-safe JSON paths, supports JSONC tsconfig files, and exclude
     true,
   );
   expect(managedResult.output).toBeUndefined();
+});
+
+it('leaves Devtools-managed TypeScript configs to their canonical renderer', async () => {
+  const workspace = await createLintWorkspace();
+  const result = await workspace.lint(
+    '{"compilerOptions":{"zebra":true,"alpha":true}}',
+    'tsconfig.native.json',
+    true,
+  );
+
+  expect(result.output).toBeUndefined();
 });
 
 it('keeps the central TypeScript, unused-import, formatting, and restricted-import rules active', async () => {

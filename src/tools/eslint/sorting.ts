@@ -12,6 +12,8 @@ import jsonc from 'eslint-plugin-jsonc';
 import perfectionist from 'eslint-plugin-perfectionist';
 import * as jsoncParser from 'jsonc-eslint-parser';
 
+import { managedTypeScriptConfigPaths } from '../../features/build-targets/application/managedTypeScriptConfigPaths.js';
+
 import type { FlatConfigItem } from './types.js';
 
 const JSON_FILES = ['**/*.json'];
@@ -70,8 +72,17 @@ export function createEslintSortingConfigs(
     createJsonConfig(JSONC_FILES, 'JSONC'),
     createPackageJsonSortingConfig(),
     createTsconfigSortingConfig(),
+    createManagedTsconfigSortingExclusion(),
     createTranslationSortingConfig(),
   ];
+}
+
+/*** Leave Devtools-generated TypeScript configs under their owning renderer rather than sorting them directly. */
+function createManagedTsconfigSortingExclusion(): FlatConfigItem {
+  return {
+    files: Object.values(managedTypeScriptConfigPaths),
+    rules: { 'jsonc/sort-keys': 'off' },
+  };
 }
 
 /*** Configure the selected Perfectionist rules for one executable source scope. */
@@ -90,7 +101,7 @@ function createSourceSortingConfig(files: readonly string[]): FlatConfigItem {
       'perfectionist/sort-named-exports': ['error', naturalAscending],
       'perfectionist/sort-named-imports': ['error', naturalAscending],
       'perfectionist/sort-object-types': ['error', objectTypeOrder],
-      'perfectionist/sort-objects': ['error', objectOrder],
+      'perfectionist/sort-objects': ['error', ...unsafeObjectOrders, objectOrder],
       'perfectionist/sort-union-types': ['error', naturalAscending],
     },
   };
@@ -179,8 +190,28 @@ const objectOrder = {
   partitionByComment: true,
   partitionByComputedKey: true,
   partitionByNewLine: true,
-  useConfigurationIf: { declarationMatchesPattern: '^[A-Za-z_$][\\w$]*$' },
+  useConfigurationIf: {
+    declarationMatchesPattern: '^[A-Za-z_$][\\w$]*$',
+    objectType: 'non-destructured',
+  },
 } as const;
+
+const unsafeObjectOrders = [
+  'CallExpression',
+  'NewExpression',
+  'AssignmentExpression',
+  'AwaitExpression',
+  'UpdateExpression',
+  'YieldExpression',
+  'TaggedTemplateExpression',
+].map((expressionType) => ({
+  ...objectOrder,
+  type: 'unsorted' as const,
+  useConfigurationIf: {
+    ...objectOrder.useConfigurationIf,
+    matchesAstSelector: `ObjectExpression:has(${expressionType})`,
+  },
+}));
 
 const objectTypeOrder = {
   ...naturalAscending,
