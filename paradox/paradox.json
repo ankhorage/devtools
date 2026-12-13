@@ -18,7 +18,7 @@
     {
       "id": "npm",
       "label": "npm",
-      "value": "v2.18.10",
+      "value": "v2.19.0",
       "color": "cb3837"
     },
     {
@@ -653,9 +653,27 @@
       ]
     },
     {
+      "path": "src/features/build-targets/application/assertSourceCompilerConfigAsync.ts",
+      "isEntrypoint": false,
+      "dependencies": [],
+      "exports": [
+        "assertSourceCompilerConfigAsync"
+      ]
+    },
+    {
+      "path": "src/features/build-targets/application/renderExtends.ts",
+      "isEntrypoint": false,
+      "dependencies": [],
+      "exports": [
+        "renderExtends"
+      ]
+    },
+    {
       "path": "src/features/build-targets/application/resolveBuildTargetManagedFilesAsync.ts",
       "isEntrypoint": false,
       "dependencies": [
+        "src/features/build-targets/application/assertSourceCompilerConfigAsync.ts",
+        "src/features/build-targets/application/renderExtends.ts",
         "src/features/managed-files/managedFiles.ts",
         "src/features/repository-metadata/application/readRepositoryMetadataFactAsync.ts",
         "src/tools/prettier/formatJsonAsync.ts"
@@ -825,12 +843,33 @@
       ]
     },
     {
+      "path": "src/features/repository-metadata/application/parseBuildTarget.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/features/repository-metadata/application/readStringArray.ts"
+      ],
+      "exports": [
+        "parseBuildTarget"
+      ]
+    },
+    {
       "path": "src/features/repository-metadata/application/readRepositoryMetadataFactAsync.ts",
       "isEntrypoint": false,
-      "dependencies": [],
+      "dependencies": [
+        "src/features/repository-metadata/application/parseBuildTarget.ts",
+        "src/features/repository-metadata/application/readStringArray.ts"
+      ],
       "exports": [
         "readRepositoryMetadataFactAsync",
         "RepositoryMetadataFact"
+      ]
+    },
+    {
+      "path": "src/features/repository-metadata/application/readStringArray.ts",
+      "isEntrypoint": false,
+      "dependencies": [],
+      "exports": [
+        "readStringArray"
       ]
     },
     {
@@ -3671,13 +3710,35 @@
       }
     },
     {
+      "name": "assertSourceCompilerConfigAsync",
+      "description": "Validate the repository-owned source compiler config and return its normalized path.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/build-targets/application/assertSourceCompilerConfigAsync.ts",
+        "line": 6,
+        "column": 1
+      }
+    },
+    {
+      "name": "renderExtends",
+      "description": "Render the TypeScript config inheritance with an optional repository-owned source compiler config.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/build-targets/application/renderExtends.ts",
+        "line": 2,
+        "column": 1
+      }
+    },
+    {
       "name": "resolveBuildTargetManagedFilesAsync",
       "description": "Resolve the Devtools-owned TypeScript configurations declared by repository metadata.",
       "see": [],
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/build-targets/application/resolveBuildTargetManagedFilesAsync.ts",
-        "line": 36,
+        "line": 39,
         "column": 1
       }
     },
@@ -3688,7 +3749,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/build-targets/application/resolveBuildTargetManagedFilesAsync.ts",
-        "line": 54,
+        "line": 57,
         "column": 1
       }
     },
@@ -3699,7 +3760,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/build-targets/application/resolveBuildTargetManagedFilesAsync.ts",
-        "line": 93,
+        "line": 96,
         "column": 1
       }
     },
@@ -3710,7 +3771,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/build-targets/application/resolveBuildTargetManagedFilesAsync.ts",
-        "line": 120,
+        "line": 131,
         "column": 1
       }
     },
@@ -3721,7 +3782,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/build-targets/application/resolveBuildTargetManagedFilesAsync.ts",
-        "line": 144,
+        "line": 155,
         "column": 1
       }
     },
@@ -3732,7 +3793,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/build-targets/application/resolveBuildTargetManagedFilesAsync.ts",
-        "line": 160,
+        "line": 171,
         "column": 1
       }
     },
@@ -3743,7 +3804,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/build-targets/application/resolveBuildTargetManagedFilesAsync.ts",
-        "line": 178,
+        "line": 189,
         "column": 1
       }
     },
@@ -3754,7 +3815,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/build-targets/application/resolveBuildTargetManagedFilesAsync.ts",
-        "line": 191,
+        "line": 202,
         "column": 1
       }
     },
@@ -3765,7 +3826,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/build-targets/application/resolveBuildTargetManagedFilesAsync.ts",
-        "line": 212,
+        "line": 223,
         "column": 1
       }
     },
@@ -3776,7 +3837,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/build-targets/application/resolveBuildTargetManagedFilesAsync.ts",
-        "line": 219,
+        "line": 230,
         "column": 1
       }
     },
@@ -3787,7 +3848,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/build-targets/application/resolveBuildTargetManagedFilesAsync.ts",
-        "line": 231,
+        "line": 242,
         "column": 1
       }
     },
@@ -3798,7 +3859,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/build-targets/application/resolveBuildTargetManagedFilesAsync.ts",
-        "line": 245,
+        "line": 256,
         "column": 1
       }
     },
@@ -3809,7 +3870,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/build-targets/application/resolveBuildTargetManagedFilesAsync.ts",
-        "line": 252,
+        "line": 263,
         "column": 1
       }
     },
@@ -3820,7 +3881,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/build-targets/application/resolveBuildTargetManagedFilesAsync.ts",
-        "line": 266,
+        "line": 277,
         "column": 1
       }
     },
@@ -3831,7 +3892,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/build-targets/application/resolveBuildTargetManagedFilesAsync.ts",
-        "line": 280,
+        "line": 291,
         "column": 1
       }
     },
@@ -3842,7 +3903,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/build-targets/application/resolveBuildTargetManagedFilesAsync.ts",
-        "line": 298,
+        "line": 309,
         "column": 1
       }
     },
@@ -4639,13 +4700,90 @@
       }
     },
     {
+      "name": "parseBuildTarget",
+      "description": "Decode one portable build target without introducing a Devtools-local contract.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/repository-metadata/application/parseBuildTarget.ts",
+        "line": 13,
+        "column": 1
+      }
+    },
+    {
+      "name": "parseOptionalTargetFields",
+      "description": "Decode the optional target fields, rejecting the whole target when any present field is invalid.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/repository-metadata/application/parseBuildTarget.ts",
+        "line": 31,
+        "column": 1
+      }
+    },
+    {
+      "name": "parseBuildTargetSourceCompiler",
+      "description": "Decode the repository-relative reference to the repository-owned source compiler configuration; unsupported members are rejected like the canonical metadata decoder.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/repository-metadata/application/parseBuildTarget.ts",
+        "line": 62,
+        "column": 1
+      }
+    },
+    {
+      "name": "isBuildTargetCompilation",
+      "description": "Accept only the compilation profiles published by the Contracts package.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/repository-metadata/application/parseBuildTarget.ts",
+        "line": 77,
+        "column": 1
+      }
+    },
+    {
+      "name": "parseBuildTargetSources",
+      "description": "Decode explicit compiler inputs without inferring them from public package exports.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/repository-metadata/application/parseBuildTarget.ts",
+        "line": 84,
+        "column": 1
+      }
+    },
+    {
+      "name": "parseBuildTargetBuilder",
+      "description": "Decode an optional package script key without carrying executable command text in metadata.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/repository-metadata/application/parseBuildTarget.ts",
+        "line": 101,
+        "column": 1
+      }
+    },
+    {
+      "name": "hasStringFields",
+      "description": "Check required string-valued target fields.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/repository-metadata/application/parseBuildTarget.ts",
+        "line": 108,
+        "column": 1
+      }
+    },
+    {
       "name": "readRepositoryMetadataFactAsync",
       "description": "Read canonical repository metadata as inert JSON from the profile-owned local path.",
       "see": [],
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/repository-metadata/application/readRepositoryMetadataFactAsync.ts",
-        "line": 27,
+        "line": 26,
         "column": 1
       }
     },
@@ -4656,7 +4794,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/repository-metadata/application/readRepositoryMetadataFactAsync.ts",
-        "line": 48,
+        "line": 47,
         "column": 1
       }
     },
@@ -4667,7 +4805,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/repository-metadata/application/readRepositoryMetadataFactAsync.ts",
-        "line": 72,
+        "line": 71,
         "column": 1
       }
     },
@@ -4678,7 +4816,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/repository-metadata/application/readRepositoryMetadataFactAsync.ts",
-        "line": 81,
+        "line": 80,
         "column": 1
       }
     },
@@ -4689,7 +4827,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/repository-metadata/application/readRepositoryMetadataFactAsync.ts",
-        "line": 96,
+        "line": 95,
         "column": 1
       }
     },
@@ -4700,51 +4838,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/repository-metadata/application/readRepositoryMetadataFactAsync.ts",
-        "line": 110,
-        "column": 1
-      }
-    },
-    {
-      "name": "parseBuildTarget",
-      "description": "Decode one portable build target without introducing a Devtools-local contract.",
-      "see": [],
-      "security": [],
-      "sourceLocation": {
-        "filePath": "src/features/repository-metadata/application/readRepositoryMetadataFactAsync.ts",
-        "line": 125,
-        "column": 1
-      }
-    },
-    {
-      "name": "isBuildTargetCompilation",
-      "description": "Accept only the compilation profiles published by the Contracts package.",
-      "see": [],
-      "security": [],
-      "sourceLocation": {
-        "filePath": "src/features/repository-metadata/application/readRepositoryMetadataFactAsync.ts",
-        "line": 156,
-        "column": 1
-      }
-    },
-    {
-      "name": "parseBuildTargetSources",
-      "description": "Decode explicit compiler inputs without inferring them from public package exports.",
-      "see": [],
-      "security": [],
-      "sourceLocation": {
-        "filePath": "src/features/repository-metadata/application/readRepositoryMetadataFactAsync.ts",
-        "line": 163,
-        "column": 1
-      }
-    },
-    {
-      "name": "parseBuildTargetBuilder",
-      "description": "Decode an optional package script key without carrying executable command text in metadata.",
-      "see": [],
-      "security": [],
-      "sourceLocation": {
-        "filePath": "src/features/repository-metadata/application/readRepositoryMetadataFactAsync.ts",
-        "line": 180,
+        "line": 109,
         "column": 1
       }
     },
@@ -4755,18 +4849,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/repository-metadata/application/readRepositoryMetadataFactAsync.ts",
-        "line": 187,
-        "column": 1
-      }
-    },
-    {
-      "name": "hasStringFields",
-      "description": "Check required string-valued target fields.",
-      "see": [],
-      "security": [],
-      "sourceLocation": {
-        "filePath": "src/features/repository-metadata/application/readRepositoryMetadataFactAsync.ts",
-        "line": 197,
+        "line": 124,
         "column": 1
       }
     },
@@ -4777,7 +4860,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/repository-metadata/application/readRepositoryMetadataFactAsync.ts",
-        "line": 209,
+        "line": 134,
         "column": 1
       }
     },
@@ -4788,7 +4871,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/repository-metadata/application/readRepositoryMetadataFactAsync.ts",
-        "line": 225,
+        "line": 150,
         "column": 1
       }
     },
@@ -4799,7 +4882,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/repository-metadata/application/readRepositoryMetadataFactAsync.ts",
-        "line": 238,
+        "line": 163,
         "column": 1
       }
     },
@@ -4810,7 +4893,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/repository-metadata/application/readRepositoryMetadataFactAsync.ts",
-        "line": 249,
+        "line": 174,
         "column": 1
       }
     },
@@ -4821,7 +4904,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/repository-metadata/application/readRepositoryMetadataFactAsync.ts",
-        "line": 261,
+        "line": 186,
         "column": 1
       }
     },
@@ -4832,7 +4915,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/repository-metadata/application/readRepositoryMetadataFactAsync.ts",
-        "line": 283,
+        "line": 208,
         "column": 1
       }
     },
@@ -4843,7 +4926,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/repository-metadata/application/readRepositoryMetadataFactAsync.ts",
-        "line": 288,
+        "line": 213,
         "column": 1
       }
     },
@@ -4854,7 +4937,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/repository-metadata/application/readRepositoryMetadataFactAsync.ts",
-        "line": 298,
+        "line": 223,
         "column": 1
       }
     },
@@ -4865,18 +4948,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/repository-metadata/application/readRepositoryMetadataFactAsync.ts",
-        "line": 307,
-        "column": 1
-      }
-    },
-    {
-      "name": "readStringArray",
-      "description": "Read one Contract-compatible string-array shape from authored JSON.",
-      "see": [],
-      "security": [],
-      "sourceLocation": {
-        "filePath": "src/features/repository-metadata/application/readRepositoryMetadataFactAsync.ts",
-        "line": 319,
+        "line": 232,
         "column": 1
       }
     },
@@ -4887,7 +4959,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/repository-metadata/application/readRepositoryMetadataFactAsync.ts",
-        "line": 326,
+        "line": 244,
         "column": 1
       }
     },
@@ -4898,7 +4970,18 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/repository-metadata/application/readRepositoryMetadataFactAsync.ts",
-        "line": 343,
+        "line": 261,
+        "column": 1
+      }
+    },
+    {
+      "name": "readStringArray",
+      "description": "Read one Contract-compatible string-array shape from authored JSON.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/repository-metadata/application/readStringArray.ts",
+        "line": 2,
         "column": 1
       }
     },
@@ -8911,6 +8994,31 @@
         "fromPath": "src/features/build-targets/application/resolveBuildTargetManagedFilesAsync.ts",
         "toPath": "src/features/repository-metadata/application/readRepositoryMetadataFactAsync.ts",
         "sourcePath": "src/features/build-targets/application/resolveBuildTargetManagedFilesAsync.ts"
+      },
+      {
+        "fromPath": "src/features/build-targets/application/resolveBuildTargetManagedFilesAsync.ts",
+        "toPath": "src/features/build-targets/application/assertSourceCompilerConfigAsync.ts",
+        "sourcePath": "src/features/build-targets/application/resolveBuildTargetManagedFilesAsync.ts"
+      },
+      {
+        "fromPath": "src/features/build-targets/application/resolveBuildTargetManagedFilesAsync.ts",
+        "toPath": "src/features/build-targets/application/renderExtends.ts",
+        "sourcePath": "src/features/build-targets/application/resolveBuildTargetManagedFilesAsync.ts"
+      },
+      {
+        "fromPath": "src/features/repository-metadata/application/parseBuildTarget.ts",
+        "toPath": "src/features/repository-metadata/application/readStringArray.ts",
+        "sourcePath": "src/features/repository-metadata/application/parseBuildTarget.ts"
+      },
+      {
+        "fromPath": "src/features/repository-metadata/application/readRepositoryMetadataFactAsync.ts",
+        "toPath": "src/features/repository-metadata/application/parseBuildTarget.ts",
+        "sourcePath": "src/features/repository-metadata/application/readRepositoryMetadataFactAsync.ts"
+      },
+      {
+        "fromPath": "src/features/repository-metadata/application/readRepositoryMetadataFactAsync.ts",
+        "toPath": "src/features/repository-metadata/application/readStringArray.ts",
+        "sourcePath": "src/features/repository-metadata/application/readRepositoryMetadataFactAsync.ts"
       },
       {
         "fromPath": "src/features/repository-metadata/application/runRepositoryMetadataCommandAsync.ts",
@@ -13838,6 +13946,24 @@
         "sourcePath": "src/features/apm-release-validation/utils/readApmReleaseMetadata.ts"
       },
       {
+        "fromSymbol": "assertSourceCompilerConfigAsync",
+        "toSymbol": "normalize",
+        "callExpression": "normalize",
+        "sourcePath": "src/features/build-targets/application/assertSourceCompilerConfigAsync.ts"
+      },
+      {
+        "fromSymbol": "assertSourceCompilerConfigAsync",
+        "toSymbol": "isAbsolute",
+        "callExpression": "isAbsolute",
+        "sourcePath": "src/features/build-targets/application/assertSourceCompilerConfigAsync.ts"
+      },
+      {
+        "fromSymbol": "assertSourceCompilerConfigAsync",
+        "toSymbol": "join",
+        "callExpression": "join",
+        "sourcePath": "src/features/build-targets/application/assertSourceCompilerConfigAsync.ts"
+      },
+      {
         "fromSymbol": "resolveBuildTargetManagedFilesAsync",
         "toSymbol": "readRepositoryMetadataFactAsync",
         "callExpression": "readRepositoryMetadataFactAsync",
@@ -13895,6 +14021,18 @@
         "fromSymbol": "resolveTypeScriptTargetAsync",
         "toSymbol": "assertTargetCompilation",
         "callExpression": "assertTargetCompilation",
+        "sourcePath": "src/features/build-targets/application/resolveBuildTargetManagedFilesAsync.ts"
+      },
+      {
+        "fromSymbol": "resolveTypeScriptTargetAsync",
+        "toSymbol": "assertSourceCompilerConfigAsync",
+        "callExpression": "assertSourceCompilerConfigAsync",
+        "sourcePath": "src/features/build-targets/application/resolveBuildTargetManagedFilesAsync.ts"
+      },
+      {
+        "fromSymbol": "resolveTypeScriptTargetAsync",
+        "toSymbol": "renderExtends",
+        "callExpression": "renderExtends",
         "sourcePath": "src/features/build-targets/application/resolveBuildTargetManagedFilesAsync.ts"
       },
       {
@@ -14016,6 +14154,84 @@
         "toSymbol": "formatJsonAsync",
         "callExpression": "formatJsonAsync",
         "sourcePath": "src/features/build-targets/application/resolveBuildTargetManagedFilesAsync.ts"
+      },
+      {
+        "fromSymbol": "parseBuildTarget",
+        "toSymbol": "isRecord",
+        "callExpression": "isRecord",
+        "sourcePath": "src/features/repository-metadata/application/parseBuildTarget.ts"
+      },
+      {
+        "fromSymbol": "parseBuildTarget",
+        "toSymbol": "hasStringFields",
+        "callExpression": "hasStringFields",
+        "sourcePath": "src/features/repository-metadata/application/parseBuildTarget.ts"
+      },
+      {
+        "fromSymbol": "parseBuildTarget",
+        "toSymbol": "readStringArray",
+        "callExpression": "readStringArray",
+        "sourcePath": "src/features/repository-metadata/application/parseBuildTarget.ts"
+      },
+      {
+        "fromSymbol": "parseBuildTarget",
+        "toSymbol": "parseOptionalTargetFields",
+        "callExpression": "parseOptionalTargetFields",
+        "sourcePath": "src/features/repository-metadata/application/parseBuildTarget.ts"
+      },
+      {
+        "fromSymbol": "parseOptionalTargetFields",
+        "toSymbol": "readOwnProperty",
+        "callExpression": "readOwnProperty",
+        "sourcePath": "src/features/repository-metadata/application/parseBuildTarget.ts"
+      },
+      {
+        "fromSymbol": "parseOptionalTargetFields",
+        "toSymbol": "parseBuildTargetSources",
+        "callExpression": "parseBuildTargetSources",
+        "sourcePath": "src/features/repository-metadata/application/parseBuildTarget.ts"
+      },
+      {
+        "fromSymbol": "parseOptionalTargetFields",
+        "toSymbol": "parseBuildTargetBuilder",
+        "callExpression": "parseBuildTargetBuilder",
+        "sourcePath": "src/features/repository-metadata/application/parseBuildTarget.ts"
+      },
+      {
+        "fromSymbol": "parseOptionalTargetFields",
+        "toSymbol": "parseBuildTargetSourceCompiler",
+        "callExpression": "parseBuildTargetSourceCompiler",
+        "sourcePath": "src/features/repository-metadata/application/parseBuildTarget.ts"
+      },
+      {
+        "fromSymbol": "parseOptionalTargetFields",
+        "toSymbol": "isBuildTargetCompilation",
+        "callExpression": "isBuildTargetCompilation",
+        "sourcePath": "src/features/repository-metadata/application/parseBuildTarget.ts"
+      },
+      {
+        "fromSymbol": "parseBuildTargetSourceCompiler",
+        "toSymbol": "isRecord",
+        "callExpression": "isRecord",
+        "sourcePath": "src/features/repository-metadata/application/parseBuildTarget.ts"
+      },
+      {
+        "fromSymbol": "parseBuildTargetSources",
+        "toSymbol": "isRecord",
+        "callExpression": "isRecord",
+        "sourcePath": "src/features/repository-metadata/application/parseBuildTarget.ts"
+      },
+      {
+        "fromSymbol": "parseBuildTargetSources",
+        "toSymbol": "readStringArray",
+        "callExpression": "readStringArray",
+        "sourcePath": "src/features/repository-metadata/application/parseBuildTarget.ts"
+      },
+      {
+        "fromSymbol": "parseBuildTargetBuilder",
+        "toSymbol": "isRecord",
+        "callExpression": "isRecord",
+        "sourcePath": "src/features/repository-metadata/application/parseBuildTarget.ts"
       },
       {
         "fromSymbol": "readRepositoryMetadataFactAsync",
@@ -14141,66 +14357,6 @@
         "fromSymbol": "src/features/repository-metadata/application/readRepositoryMetadataFactAsync.ts",
         "toSymbol": "parseBuildTarget",
         "callExpression": "parseBuildTarget",
-        "sourcePath": "src/features/repository-metadata/application/readRepositoryMetadataFactAsync.ts"
-      },
-      {
-        "fromSymbol": "parseBuildTarget",
-        "toSymbol": "isRecord",
-        "callExpression": "isRecord",
-        "sourcePath": "src/features/repository-metadata/application/readRepositoryMetadataFactAsync.ts"
-      },
-      {
-        "fromSymbol": "parseBuildTarget",
-        "toSymbol": "hasStringFields",
-        "callExpression": "hasStringFields",
-        "sourcePath": "src/features/repository-metadata/application/readRepositoryMetadataFactAsync.ts"
-      },
-      {
-        "fromSymbol": "parseBuildTarget",
-        "toSymbol": "readStringArray",
-        "callExpression": "readStringArray",
-        "sourcePath": "src/features/repository-metadata/application/readRepositoryMetadataFactAsync.ts"
-      },
-      {
-        "fromSymbol": "parseBuildTarget",
-        "toSymbol": "readOwnProperty",
-        "callExpression": "readOwnProperty",
-        "sourcePath": "src/features/repository-metadata/application/readRepositoryMetadataFactAsync.ts"
-      },
-      {
-        "fromSymbol": "parseBuildTarget",
-        "toSymbol": "parseBuildTargetSources",
-        "callExpression": "parseBuildTargetSources",
-        "sourcePath": "src/features/repository-metadata/application/readRepositoryMetadataFactAsync.ts"
-      },
-      {
-        "fromSymbol": "parseBuildTarget",
-        "toSymbol": "parseBuildTargetBuilder",
-        "callExpression": "parseBuildTargetBuilder",
-        "sourcePath": "src/features/repository-metadata/application/readRepositoryMetadataFactAsync.ts"
-      },
-      {
-        "fromSymbol": "parseBuildTarget",
-        "toSymbol": "isBuildTargetCompilation",
-        "callExpression": "isBuildTargetCompilation",
-        "sourcePath": "src/features/repository-metadata/application/readRepositoryMetadataFactAsync.ts"
-      },
-      {
-        "fromSymbol": "parseBuildTargetSources",
-        "toSymbol": "isRecord",
-        "callExpression": "isRecord",
-        "sourcePath": "src/features/repository-metadata/application/readRepositoryMetadataFactAsync.ts"
-      },
-      {
-        "fromSymbol": "parseBuildTargetSources",
-        "toSymbol": "readStringArray",
-        "callExpression": "readStringArray",
-        "sourcePath": "src/features/repository-metadata/application/readRepositoryMetadataFactAsync.ts"
-      },
-      {
-        "fromSymbol": "parseBuildTargetBuilder",
-        "toSymbol": "isRecord",
-        "callExpression": "isRecord",
         "sourcePath": "src/features/repository-metadata/application/readRepositoryMetadataFactAsync.ts"
       },
       {
