@@ -1,5 +1,11 @@
 # Changelog
 
+## 2.19.2
+
+### Patch Changes
+
+- 561d6fb: Update Devtools-owned dependencies: `@ankhorage/templates`.
+
 ## 2.19.1
 
 ### Patch Changes
