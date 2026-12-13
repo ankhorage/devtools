@@ -130,6 +130,10 @@ export async function syncPackageManifest(
   const capabilities = await resolvePackageCapabilitiesAsync(targetDirectory, snapshot.manifest);
   if (capabilities !== undefined)
     updatedManifest = applyManagedPackageCapabilities(updatedManifest, capabilities);
+  updatedManifest = {
+    ...updatedManifest,
+    scripts: sortScripts(toRecord(updatedManifest.scripts)),
+  };
   await writeFile(
     resolve(targetDirectory, PACKAGE_PATH),
     `${JSON.stringify(updatedManifest, null, 2)}\n`,
@@ -174,7 +178,7 @@ export function applyManagedPackageContract(
     ...manifest,
     ...normalizedDependencies(manifest, dependencies),
     devDependencies,
-    scripts: sortScripts(scripts),
+    scripts,
   });
 }
 
