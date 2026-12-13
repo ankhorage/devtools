@@ -1,5 +1,35 @@
 # Changelog
 
+## 2.18.6
+
+### Patch Changes
+
+- 5d2d74d: Update Devtools-owned dependencies: `@ankhorage/templates`.
+
+## 2.18.5
+
+### Patch Changes
+
+- 284549a: Update Devtools-owned dependencies: `@ankhorage/paradox`, `@ankhorage/repository`, `@ankhorage/templates`.
+
+## 2.18.4
+
+### Patch Changes
+
+- 757954b: Update Devtools-owned dependencies: `@ankhorage/templates`.
+
+## 2.18.3
+
+### Patch Changes
+
+- b488f73: Update Devtools-owned dependencies: `@ankhorage/contracts`.
+
+## 2.18.2
+
+### Patch Changes
+
+- b93ba93: Update Devtools-owned dependencies: `@ankhorage/contracts`, `@ankhorage/rules-repository`.
+
 ## 2.18.1
 
 ### Patch Changes
