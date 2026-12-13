@@ -1,5 +1,11 @@
 # Changelog
 
+## 2.18.5
+
+### Patch Changes
+
+- 284549a: Update Devtools-owned dependencies: `@ankhorage/paradox`, `@ankhorage/repository`, `@ankhorage/templates`.
+
 ## 2.18.4
 
 ### Patch Changes
