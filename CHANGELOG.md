@@ -1,5 +1,11 @@
 # Changelog
 
+## 2.19.3
+
+### Patch Changes
+
+- 0d0cc85: Update Devtools-owned dependencies: `@ankhorage/apm`.
+
 ## 2.19.2
 
 ### Patch Changes
