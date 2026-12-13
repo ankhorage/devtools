@@ -1,5 +1,11 @@
 # Changelog
 
+## 2.20.1
+
+### Patch Changes
+
+- 83635f1: Render managed package scripts in the canonical natural key order so synchronization does not require a lint autofix.
+
 ## 2.20.0
 
 ### Minor Changes

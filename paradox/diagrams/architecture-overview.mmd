@@ -410,6 +410,7 @@ graph TD
   module_src_tools_package_index_ts --> module_src_tools_package_isPublicPublishingPackage_ts
   module_src_tools_package_index_ts --> module_src_tools_package_readPackageManifestAsync_ts
   module_src_tools_package_index_ts --> module_src_tools_package_resolvePackageCapabilitiesAsync_ts
+  module_src_tools_package_index_ts --> module_src_tools_package_sortScripts_ts
   module_src_tools_package_index_ts --> module_src_tools_package_standaloneTypeScriptScripts_ts
   module_src_tools_package_inspectMissingPackageScriptsAsync_ts["src/tools/package/inspectMissingPackageScriptsAsync.ts"]
   package__ankhorage_devtools -.-> module_src_tools_package_inspectMissingPackageScriptsAsync_ts
@@ -429,6 +430,8 @@ graph TD
   package__ankhorage_devtools -.-> module_src_tools_package_resolvePackageCapabilitiesAsync_ts
   module_src_tools_package_runBunCommandAsync_ts["src/tools/package/runBunCommandAsync.ts"]
   package__ankhorage_devtools -.-> module_src_tools_package_runBunCommandAsync_ts
+  module_src_tools_package_sortScripts_ts["src/tools/package/sortScripts.ts"]
+  package__ankhorage_devtools -.-> module_src_tools_package_sortScripts_ts
   module_src_tools_package_standaloneTypeScriptScripts_ts["src/tools/package/standaloneTypeScriptScripts.ts"]
   package__ankhorage_devtools -.-> module_src_tools_package_standaloneTypeScriptScripts_ts
   module_src_tools_package_syncBunDependencies_ts["src/tools/package/syncBunDependencies.ts"]
