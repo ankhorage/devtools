@@ -7,6 +7,7 @@ import { init } from './commands/init.js';
 import { runMetadataCommandAsync } from './commands/metadata/runMetadataCommandAsync.js';
 import { build } from './commands/structure/build.js';
 import { check } from './commands/structure/check.js';
+import { runChangesetAsync } from './runChangesetAsync.js';
 import { runExternalTool } from './runExternalTool.js';
 import { runRepositoryCommand } from './runRepositoryCommand.js';
 
@@ -26,7 +27,9 @@ export async function runProviderCommand(
     return await runMetadataCommandAsync(command.operation, argv, context);
   }
   if (command.kind === 'external') {
-    return await runExternalTool(command, argv, {
+    const toolArgs = [...command.defaultArgs, ...argv];
+    if (command.toolName === 'changeset') return await runChangesetAsync(toolArgs);
+    return await runExternalTool(command, toolArgs, {
       cwd: context.cwd,
       env: { ...context.env },
     });
