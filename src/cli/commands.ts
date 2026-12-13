@@ -1,5 +1,7 @@
 import type { Capability } from '@ankhorage/contracts/capability';
 
+import { externalToolCommandDefinitions } from './commands/externalToolCommandDefinitions.js';
+
 export type DevtoolsToolName = 'changeset' | 'format' | 'knip' | 'lint';
 type DevtoolsManagedScope =
   'agents' | 'all' | 'eslint' | 'knip' | 'package' | 'prettier' | 'skills' | 'vscode' | 'workflows';
@@ -13,6 +15,7 @@ interface DevtoolsCommandBase {
 
 export interface DevtoolsExternalCommandDefinition extends DevtoolsCommandBase {
   readonly binName: 'changeset' | 'eslint' | 'knip' | 'prettier';
+  readonly defaultArgs: readonly string[];
   readonly kind: 'external';
   readonly packageName: '@changesets/cli' | 'eslint' | 'knip' | 'prettier';
   readonly toolName: DevtoolsToolName;
@@ -90,22 +93,7 @@ const DEVTOOLS_COMMANDS = [
     path: ['metadata', 'status'],
     summary: 'Report advisory authored repository metadata status.',
   },
-  externalCommand(
-    'changeset',
-    'devtools.changeset',
-    'Run the shared Changesets toolchain.',
-    '@changesets/cli',
-    'changeset',
-  ),
-  externalCommand('lint', 'devtools.lint', 'Run the shared ESLint toolchain.', 'eslint', 'eslint'),
-  externalCommand(
-    'format',
-    'devtools.format',
-    'Run the shared Prettier toolchain.',
-    'prettier',
-    'prettier',
-  ),
-  externalCommand('knip', 'devtools.knip', 'Run the shared Knip toolchain.', 'knip', 'knip'),
+  ...externalToolCommandDefinitions,
   {
     capability: 'devtools.init',
     kind: 'init',
@@ -243,48 +231,8 @@ const DEVTOOLS_COMMANDS = [
 export function getDevtoolsCommands(): readonly DevtoolsCommandDefinition[] {
   return DEVTOOLS_COMMANDS;
 }
-
-export function findDevtoolsCommandByPath(
-  path: readonly string[],
-): DevtoolsCommandDefinition | null {
-  return (
-    DEVTOOLS_COMMANDS.find(
-      (command) =>
-        command.path.length === path.length &&
-        command.path.every((segment, index) => segment === path.at(index)),
-    ) ?? null
-  );
-}
-
-export function getDevtoolsToolCommand(
-  toolName: DevtoolsToolName,
-): DevtoolsExternalCommandDefinition {
-  for (const command of DEVTOOLS_COMMANDS) {
-    if (command.kind === 'external' && command.toolName === toolName) {
-      return command;
-    }
-  }
-
-  throw new Error(`Unknown devtools tool command: ${toolName}`);
-}
-
-function externalCommand(
-  toolName: DevtoolsToolName,
-  capability: Capability['id'],
-  summary: string,
-  packageName: DevtoolsExternalCommandDefinition['packageName'],
-  binName: DevtoolsExternalCommandDefinition['binName'],
-): DevtoolsExternalCommandDefinition {
-  return {
-    binName,
-    capability,
-    kind: 'external',
-    packageName,
-    path: [toolName],
-    summary,
-    toolName,
-  };
-}
+export { findDevtoolsCommandByPath } from './commands/findDevtoolsCommandByPath.js';
+export { findExternalToolCommand as getDevtoolsToolCommand } from './commands/findExternalToolCommand.js';
 
 function repositoryCommand(
   path: DevtoolsRepositoryCommandDefinition['path'],
