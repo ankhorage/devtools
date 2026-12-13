@@ -1,5 +1,11 @@
 # Changelog
 
+## 2.20.0
+
+### Minor Changes
+
+- 140534b: Add operation-based Devtools CLI commands with cached lint and format defaults, preparing the managed script namespace migration.
+
 ## 2.19.4
 
 ### Patch Changes

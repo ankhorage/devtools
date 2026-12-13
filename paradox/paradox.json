@@ -18,7 +18,7 @@
     {
       "id": "npm",
       "label": "npm",
-      "value": "v2.19.4",
+      "value": "v2.20.0",
       "color": "cb3837"
     },
     {
@@ -210,7 +210,9 @@
     {
       "path": "src/cli/commands.ts",
       "isEntrypoint": false,
-      "dependencies": [],
+      "dependencies": [
+        "src/cli/commands/externalToolCommandDefinitions.ts"
+      ],
       "exports": [
         "DevtoolsCommandDefinition",
         "DevtoolsExternalCommandDefinition",
@@ -253,6 +255,47 @@
       ],
       "exports": [
         "validate"
+      ]
+    },
+    {
+      "path": "src/cli/commands/externalToolCommandDefinitions.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/cli/commands.ts",
+        "src/cli/commands/externalToolCommands.ts"
+      ],
+      "exports": [
+        "externalToolCommandDefinitions"
+      ]
+    },
+    {
+      "path": "src/cli/commands/externalToolCommands.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/cli/commands.ts"
+      ],
+      "exports": [
+        "externalToolCommands"
+      ]
+    },
+    {
+      "path": "src/cli/commands/findDevtoolsCommandByPath.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/cli/commands.ts"
+      ],
+      "exports": [
+        "findDevtoolsCommandByPath"
+      ]
+    },
+    {
+      "path": "src/cli/commands/findExternalToolCommand.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/cli/commands.ts"
+      ],
+      "exports": [
+        "findExternalToolCommand"
       ]
     },
     {
@@ -484,6 +527,7 @@
         "src/cli/commands/metadata/runMetadataCommandAsync.ts",
         "src/cli/commands/structure/build.ts",
         "src/cli/commands/structure/check.ts",
+        "src/cli/runChangesetAsync.ts",
         "src/cli/runExternalTool.ts",
         "src/cli/runRepositoryCommand.ts",
         "src/types/provider-command.ts"
@@ -2243,7 +2287,7 @@
       "modulePath": "src/cli/index.ts",
       "sourceLocation": {
         "filePath": "src/cli/index.ts",
-        "line": 48,
+        "line": 50,
         "column": 7
       },
       "exportPaths": [
@@ -2450,40 +2494,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/cli/commands.ts",
-        "line": 243,
-        "column": 1
-      }
-    },
-    {
-      "name": "findDevtoolsCommandByPath",
-      "description": null,
-      "see": [],
-      "security": [],
-      "sourceLocation": {
-        "filePath": "src/cli/commands.ts",
-        "line": 247,
-        "column": 1
-      }
-    },
-    {
-      "name": "getDevtoolsToolCommand",
-      "description": null,
-      "see": [],
-      "security": [],
-      "sourceLocation": {
-        "filePath": "src/cli/commands.ts",
-        "line": 259,
-        "column": 1
-      }
-    },
-    {
-      "name": "externalCommand",
-      "description": null,
-      "see": [],
-      "security": [],
-      "sourceLocation": {
-        "filePath": "src/cli/commands.ts",
-        "line": 271,
+        "line": 231,
         "column": 1
       }
     },
@@ -2494,7 +2505,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/cli/commands.ts",
-        "line": 289,
+        "line": 237,
         "column": 1
       }
     },
@@ -2550,6 +2561,50 @@
       "sourceLocation": {
         "filePath": "src/cli/commands/apm/validate.ts",
         "line": 6,
+        "column": 1
+      }
+    },
+    {
+      "name": "externalToolCommands",
+      "description": "Create one command descriptor for a bundled external development tool.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/cli/commands/externalToolCommands.ts",
+        "line": 6,
+        "column": 1
+      }
+    },
+    {
+      "name": "toolDetails",
+      "description": "Resolve immutable binary metadata without dynamically indexing an object from CLI input.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/cli/commands/externalToolCommands.ts",
+        "line": 25,
+        "column": 1
+      }
+    },
+    {
+      "name": "findDevtoolsCommandByPath",
+      "description": "Find one provider command from its complete CLI path.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/cli/commands/findDevtoolsCommandByPath.ts",
+        "line": 5,
+        "column": 1
+      }
+    },
+    {
+      "name": "findExternalToolCommand",
+      "description": "Find an external-tool command by its tool and optional operation names.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/cli/commands/findExternalToolCommand.ts",
+        "line": 5,
         "column": 1
       }
     },
@@ -3143,7 +3198,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/cli/index.ts",
-        "line": 68,
+        "line": 70,
         "column": 1
       }
     },
@@ -3154,7 +3209,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/cli/index.ts",
-        "line": 80,
+        "line": 82,
         "column": 1
       }
     },
@@ -3165,7 +3220,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/cli/index.ts",
-        "line": 84,
+        "line": 86,
         "column": 1
       }
     },
@@ -3374,7 +3429,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/cli/runProviderCommand.ts",
-        "line": 13,
+        "line": 14,
         "column": 1
       }
     },
@@ -8176,6 +8231,21 @@
         "sourcePath": "src/ci-impact.ts"
       },
       {
+        "fromPath": "src/cli/commands.ts",
+        "toPath": "src/cli/commands/externalToolCommandDefinitions.ts",
+        "sourcePath": "src/cli/commands.ts"
+      },
+      {
+        "fromPath": "src/cli/commands.ts",
+        "toPath": "src/cli/commands/findDevtoolsCommandByPath.ts",
+        "sourcePath": "src/cli/commands.ts"
+      },
+      {
+        "fromPath": "src/cli/commands.ts",
+        "toPath": "src/cli/commands/findExternalToolCommand.ts",
+        "sourcePath": "src/cli/commands.ts"
+      },
+      {
         "fromPath": "src/cli/createCliProcessContext.ts",
         "toPath": "src/types/provider-command.ts",
         "sourcePath": "src/cli/createCliProcessContext.ts"
@@ -8258,6 +8328,11 @@
       {
         "fromPath": "src/cli/runProviderCommand.ts",
         "toPath": "src/cli/commands/structure/check.ts",
+        "sourcePath": "src/cli/runProviderCommand.ts"
+      },
+      {
+        "fromPath": "src/cli/runProviderCommand.ts",
+        "toPath": "src/cli/runChangesetAsync.ts",
         "sourcePath": "src/cli/runProviderCommand.ts"
       },
       {
@@ -8469,6 +8544,31 @@
         "fromPath": "src/cli/bin/structure.ts",
         "toPath": "src/cli/createCliProcessContext.ts",
         "sourcePath": "src/cli/bin/structure.ts"
+      },
+      {
+        "fromPath": "src/cli/commands/externalToolCommandDefinitions.ts",
+        "toPath": "src/cli/commands.ts",
+        "sourcePath": "src/cli/commands/externalToolCommandDefinitions.ts"
+      },
+      {
+        "fromPath": "src/cli/commands/externalToolCommandDefinitions.ts",
+        "toPath": "src/cli/commands/externalToolCommands.ts",
+        "sourcePath": "src/cli/commands/externalToolCommandDefinitions.ts"
+      },
+      {
+        "fromPath": "src/cli/commands/externalToolCommands.ts",
+        "toPath": "src/cli/commands.ts",
+        "sourcePath": "src/cli/commands/externalToolCommands.ts"
+      },
+      {
+        "fromPath": "src/cli/commands/findDevtoolsCommandByPath.ts",
+        "toPath": "src/cli/commands.ts",
+        "sourcePath": "src/cli/commands/findDevtoolsCommandByPath.ts"
+      },
+      {
+        "fromPath": "src/cli/commands/findExternalToolCommand.ts",
+        "toPath": "src/cli/commands.ts",
+        "sourcePath": "src/cli/commands/findExternalToolCommand.ts"
       },
       {
         "fromPath": "src/cli/commands/init.ts",
@@ -9299,12 +9399,6 @@
     "calls": [
       {
         "fromSymbol": "src/cli/commands.ts",
-        "toSymbol": "externalCommand",
-        "callExpression": "externalCommand",
-        "sourcePath": "src/cli/commands.ts"
-      },
-      {
-        "fromSymbol": "src/cli/commands.ts",
         "toSymbol": "repositoryCommand",
         "callExpression": "repositoryCommand",
         "sourcePath": "src/cli/commands.ts"
@@ -9685,6 +9779,12 @@
         "fromSymbol": "runProviderCommand",
         "toSymbol": "runMetadataCommandAsync",
         "callExpression": "runMetadataCommandAsync",
+        "sourcePath": "src/cli/runProviderCommand.ts"
+      },
+      {
+        "fromSymbol": "runProviderCommand",
+        "toSymbol": "runChangesetAsync",
+        "callExpression": "runChangesetAsync",
         "sourcePath": "src/cli/runProviderCommand.ts"
       },
       {
@@ -10226,6 +10326,30 @@
         "toSymbol": "createCliProcessContext",
         "callExpression": "createCliProcessContext",
         "sourcePath": "src/cli/bin/structure.ts"
+      },
+      {
+        "fromSymbol": "src/cli/commands/externalToolCommandDefinitions.ts",
+        "toSymbol": "externalToolCommands",
+        "callExpression": "externalToolCommands",
+        "sourcePath": "src/cli/commands/externalToolCommandDefinitions.ts"
+      },
+      {
+        "fromSymbol": "externalToolCommands",
+        "toSymbol": "toolDetails",
+        "callExpression": "toolDetails",
+        "sourcePath": "src/cli/commands/externalToolCommands.ts"
+      },
+      {
+        "fromSymbol": "findDevtoolsCommandByPath",
+        "toSymbol": "getDevtoolsCommands",
+        "callExpression": "getDevtoolsCommands",
+        "sourcePath": "src/cli/commands/findDevtoolsCommandByPath.ts"
+      },
+      {
+        "fromSymbol": "findExternalToolCommand",
+        "toSymbol": "getDevtoolsCommands",
+        "callExpression": "getDevtoolsCommands",
+        "sourcePath": "src/cli/commands/findExternalToolCommand.ts"
       },
       {
         "fromSymbol": "init",

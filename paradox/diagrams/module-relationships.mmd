@@ -14,6 +14,10 @@ graph LR
   module_src_cli_commands_apm_runApmReleaseCommandAsync_ts["src/cli/commands/apm/runApmReleaseCommandAsync.ts"]
   module_src_cli_commands_apm_sync_ts["src/cli/commands/apm/sync.ts"]
   module_src_cli_commands_apm_validate_ts["src/cli/commands/apm/validate.ts"]
+  module_src_cli_commands_externalToolCommandDefinitions_ts["src/cli/commands/externalToolCommandDefinitions.ts"]
+  module_src_cli_commands_externalToolCommands_ts["src/cli/commands/externalToolCommands.ts"]
+  module_src_cli_commands_findDevtoolsCommandByPath_ts["src/cli/commands/findDevtoolsCommandByPath.ts"]
+  module_src_cli_commands_findExternalToolCommand_ts["src/cli/commands/findExternalToolCommand.ts"]
   module_src_cli_commands_init_ts["src/cli/commands/init.ts"]
   module_src_cli_commands_init_applyFreshBootstrapDefaults_ts["src/cli/commands/init/applyFreshBootstrapDefaults.ts"]
   module_src_cli_commands_init_bootstrapPrompts_ts["src/cli/commands/init/bootstrapPrompts.ts"]
@@ -141,6 +145,7 @@ graph LR
   module_src_cli_bin_repository_ts --> module_src_cli_runRepositoryCommand_ts
   module_src_cli_bin_structure_ts --> module_src_cli_commands_structure_runStructureGenerationCommandAsync_ts
   module_src_cli_bin_structure_ts --> module_src_cli_createCliProcessContext_ts
+  module_src_cli_commands_ts --> module_src_cli_commands_externalToolCommandDefinitions_ts
   module_src_cli_commands_apm_runApmReleaseCommandAsync_ts --> module_src_features_apm_release_validation_composition_synchronizeApmReleaseDescriptorAsync_ts
   module_src_cli_commands_apm_runApmReleaseCommandAsync_ts --> module_src_features_apm_release_validation_composition_validatePackedApmReleaseAsync_ts
   module_src_cli_commands_apm_runApmReleaseCommandAsync_ts --> module_src_types_apm_release_validation_ts
@@ -148,6 +153,11 @@ graph LR
   module_src_cli_commands_apm_sync_ts --> module_src_types_provider_command_ts
   module_src_cli_commands_apm_validate_ts --> module_src_cli_commands_apm_runApmReleaseCommandAsync_ts
   module_src_cli_commands_apm_validate_ts --> module_src_types_provider_command_ts
+  module_src_cli_commands_externalToolCommandDefinitions_ts --> module_src_cli_commands_ts
+  module_src_cli_commands_externalToolCommandDefinitions_ts --> module_src_cli_commands_externalToolCommands_ts
+  module_src_cli_commands_externalToolCommands_ts --> module_src_cli_commands_ts
+  module_src_cli_commands_findDevtoolsCommandByPath_ts --> module_src_cli_commands_ts
+  module_src_cli_commands_findExternalToolCommand_ts --> module_src_cli_commands_ts
   module_src_cli_commands_init_ts --> module_src_cli_commands_ts
   module_src_cli_commands_init_ts --> module_src_cli_commands_init_applyFreshBootstrapDefaults_ts
   module_src_cli_commands_init_ts --> module_src_cli_commands_init_collectBootstrapInputsAsync_ts
@@ -202,6 +212,7 @@ graph LR
   module_src_cli_runProviderCommand_ts --> module_src_cli_commands_metadata_runMetadataCommandAsync_ts
   module_src_cli_runProviderCommand_ts --> module_src_cli_commands_structure_build_ts
   module_src_cli_runProviderCommand_ts --> module_src_cli_commands_structure_check_ts
+  module_src_cli_runProviderCommand_ts --> module_src_cli_runChangesetAsync_ts
   module_src_cli_runProviderCommand_ts --> module_src_cli_runExternalTool_ts
   module_src_cli_runProviderCommand_ts --> module_src_cli_runRepositoryCommand_ts
   module_src_cli_runProviderCommand_ts --> module_src_types_provider_command_ts

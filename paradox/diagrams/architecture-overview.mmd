@@ -45,6 +45,7 @@ graph TD
   module_src_cli_bin_structure_ts --> module_src_cli_createCliProcessContext_ts
   module_src_cli_commands_ts["src/cli/commands.ts"]
   package__ankhorage_devtools -.-> module_src_cli_commands_ts
+  module_src_cli_commands_ts --> module_src_cli_commands_externalToolCommandDefinitions_ts
   module_src_cli_commands_apm_runApmReleaseCommandAsync_ts["src/cli/commands/apm/runApmReleaseCommandAsync.ts"]
   package__ankhorage_devtools -.-> module_src_cli_commands_apm_runApmReleaseCommandAsync_ts
   module_src_cli_commands_apm_runApmReleaseCommandAsync_ts --> module_src_features_apm_release_validation_composition_synchronizeApmReleaseDescriptorAsync_ts
@@ -58,6 +59,19 @@ graph TD
   package__ankhorage_devtools -.-> module_src_cli_commands_apm_validate_ts
   module_src_cli_commands_apm_validate_ts --> module_src_cli_commands_apm_runApmReleaseCommandAsync_ts
   module_src_cli_commands_apm_validate_ts --> module_src_types_provider_command_ts
+  module_src_cli_commands_externalToolCommandDefinitions_ts["src/cli/commands/externalToolCommandDefinitions.ts"]
+  package__ankhorage_devtools -.-> module_src_cli_commands_externalToolCommandDefinitions_ts
+  module_src_cli_commands_externalToolCommandDefinitions_ts --> module_src_cli_commands_ts
+  module_src_cli_commands_externalToolCommandDefinitions_ts --> module_src_cli_commands_externalToolCommands_ts
+  module_src_cli_commands_externalToolCommands_ts["src/cli/commands/externalToolCommands.ts"]
+  package__ankhorage_devtools -.-> module_src_cli_commands_externalToolCommands_ts
+  module_src_cli_commands_externalToolCommands_ts --> module_src_cli_commands_ts
+  module_src_cli_commands_findDevtoolsCommandByPath_ts["src/cli/commands/findDevtoolsCommandByPath.ts"]
+  package__ankhorage_devtools -.-> module_src_cli_commands_findDevtoolsCommandByPath_ts
+  module_src_cli_commands_findDevtoolsCommandByPath_ts --> module_src_cli_commands_ts
+  module_src_cli_commands_findExternalToolCommand_ts["src/cli/commands/findExternalToolCommand.ts"]
+  package__ankhorage_devtools -.-> module_src_cli_commands_findExternalToolCommand_ts
+  module_src_cli_commands_findExternalToolCommand_ts --> module_src_cli_commands_ts
   module_src_cli_commands_init_ts["src/cli/commands/init.ts"]
   package__ankhorage_devtools -.-> module_src_cli_commands_init_ts
   module_src_cli_commands_init_ts --> module_src_cli_commands_ts
@@ -149,6 +163,7 @@ graph TD
   module_src_cli_runProviderCommand_ts --> module_src_cli_commands_metadata_runMetadataCommandAsync_ts
   module_src_cli_runProviderCommand_ts --> module_src_cli_commands_structure_build_ts
   module_src_cli_runProviderCommand_ts --> module_src_cli_commands_structure_check_ts
+  module_src_cli_runProviderCommand_ts --> module_src_cli_runChangesetAsync_ts
   module_src_cli_runProviderCommand_ts --> module_src_cli_runExternalTool_ts
   module_src_cli_runProviderCommand_ts --> module_src_cli_runRepositoryCommand_ts
   module_src_cli_runProviderCommand_ts --> module_src_types_provider_command_ts
