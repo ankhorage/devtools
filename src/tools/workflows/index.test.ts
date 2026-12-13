@@ -213,8 +213,8 @@ describe('managed CI Changesets contract', () => {
     expect(ci).toContain('Empty Changesets are not supported. Remove ');
     expect(ci).toContain('git branch --force main "$base_sha"');
     expect(ci).toContain(REPOSITORY_RULE_METADATA.changesets.workflowCommands.status);
-    expect(REPOSITORY_RULE_METADATA.changesets.packageScripts['changeset:status']).toContain(
-      '--since=origin/main',
+    expect(REPOSITORY_RULE_METADATA.changesets.workflowCommands.status).toBe(
+      'bun run devtools:changeset:status',
     );
   });
 });

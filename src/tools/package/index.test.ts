@@ -22,8 +22,8 @@ test('merges standard scripts and the shared devtools dependency', () => {
     },
     packageManager: REPOSITORY_RULE_METADATA.runtime.bun.packageManager,
     scripts: {
-      'knip:check': 'ankhorage-knip',
-      lint: 'ankhorage-eslint . --max-warnings=0',
+      'devtools:knip:check': 'ankh devtools knip check',
+      'devtools:lint:check': 'ankh devtools lint check',
       test: 'bun test',
     },
   });
@@ -60,9 +60,7 @@ test('centralizes Changesets for repositories with config or release scripts', (
 
     expect(updated).toMatchObject({
       scripts: {
-        changeset: 'ankhorage-changeset',
-        'changeset:status': 'ankhorage-changeset status --since=origin/main',
-        'version-packages': 'ankhorage-changeset version',
+        ...REPOSITORY_RULE_METADATA.changesets.packageScripts,
       },
     });
     expect(readNestedValue(updated, 'dependencies', '@changesets/cli')).toBeUndefined();
@@ -143,7 +141,10 @@ test('removes the obsolete knip script that conflicts with the installed binary'
   );
 
   expect(readNestedValue(updated, 'scripts', 'knip')).toBeUndefined();
-  expect(readNestedValue(updated, 'scripts', 'knip:check')).toBe('ankhorage-knip');
+  expect(readNestedValue(updated, 'scripts', 'knip:check')).toBeUndefined();
+  expect(readNestedValue(updated, 'scripts', 'devtools:knip:check')).toBe(
+    'ankh devtools knip check',
+  );
   expect(isManagedPackageContractCurrent(updated, '2.3.4')).toBe(true);
 });
 

@@ -3,8 +3,8 @@
  *
  * Package synchronization is merge-aware. It installs the current `@ankhorage/devtools` version
  * as a development dependency for every consumer, including `@ankhorage/ankh`. Individually
- * installed toolchain packages that devtools now owns are removed, and the canonical `lint`,
- * `lint:fix`, `format`, `format:check`, and `knip:check` scripts are written.
+ * installed toolchain packages that devtools now owns are removed, and the canonical `devtools:*`
+ * tool scripts are written.
  * Unrelated manifest fields, scripts, dependencies, and metadata are preserved.
  *
  * Status compares only the fields owned by this contract, so unrelated repository customization
@@ -26,8 +26,8 @@ import type {
 import { applyBunRuntimePolicy } from '../../policy/applyBunRuntimePolicy.js';
 
 import { assertToolchainVersions } from './assertToolchainVersions.js';
+import { isChangesetsEnabled } from './isChangesetsEnabled.js';
 import { isCompatibleDevtoolsRange } from './isCompatibleDevtoolsRange.js';
-import { isPublicPublishingPackage } from './isPublicPublishingPackage.js';
 import { readPackageManifestAsync } from './readPackageManifestAsync.js';
 import { resolvePackageCapabilitiesAsync } from './resolvePackageCapabilitiesAsync.js';
 import {
@@ -36,12 +36,24 @@ import {
 } from './standaloneTypeScriptScripts.js';
 const PACKAGE_PATH = 'package.json';
 const STANDARD_SCRIPTS = {
-  format: 'ankhorage-prettier --write .',
-  'format:check': 'ankhorage-prettier --check .',
-  'knip:check': 'ankhorage-knip',
-  lint: 'ankhorage-eslint . --max-warnings=0',
-  'lint:fix': 'ankhorage-eslint . --fix --max-warnings=0',
+  'devtools:format:apply': 'ankh devtools format apply',
+  'devtools:format:check': 'ankh devtools format check',
+  'devtools:knip:check': 'ankh devtools knip check',
+  'devtools:lint:apply': 'ankh devtools lint apply',
+  'devtools:lint:check': 'ankh devtools lint check',
 } as const;
+
+const REPLACED_SCRIPT_NAMES = [
+  'changeset',
+  'changeset:status',
+  'format',
+  'format:check',
+  'knip',
+  'knip:check',
+  'lint',
+  'lint:fix',
+  'version-packages',
+] as const;
 
 const DEVTOOLS_OWNED_DEV_DEPENDENCIES = [
   '@eslint/js',
@@ -153,7 +165,7 @@ export function applyManagedPackageContract(
 
   const scripts = { ...toRecord(manifest.scripts) };
   const changesetsEnabled = isChangesetsEnabled(manifest, changesetsConfigExists);
-  delete scripts.knip;
+  for (const name of REPLACED_SCRIPT_NAMES) delete scripts[name];
   Object.assign(scripts, STANDARD_SCRIPTS);
   if (scripts.typecheck === undefined && typeof scripts['check-types'] === 'string') {
     scripts.typecheck = 'bun run check-types';
@@ -305,7 +317,7 @@ function normalizedDependencies(
 /*** Check the canonical development-tool scripts. */
 function hasStandardScripts(scripts: Record<string, unknown>): boolean {
   return (
-    scripts.knip === undefined &&
+    REPLACED_SCRIPT_NAMES.every((name) => scripts[name] === undefined) &&
     Object.entries(STANDARD_SCRIPTS).every(
       ([name, command]) => new Map(Object.entries(scripts)).get(name) === command,
     )
@@ -321,21 +333,6 @@ function hasCurrentChangesetsScripts(
     !changesetsEnabled ||
     Object.entries(REPOSITORY_RULE_METADATA.changesets.packageScripts).every(
       ([name, command]) => new Map(Object.entries(scripts)).get(name) === command,
-    )
-  );
-}
-
-/*** Determine whether the repository participates in Changesets synchronization. */
-function isChangesetsEnabled(
-  manifest: Record<string, unknown>,
-  changesetsConfigExists: boolean,
-): boolean {
-  const scripts = toRecord(manifest.scripts);
-  return (
-    changesetsConfigExists ||
-    isPublicPublishingPackage(manifest) ||
-    Object.keys(REPOSITORY_RULE_METADATA.changesets.packageScripts).some(
-      (scriptName) => new Map(Object.entries(scripts)).get(scriptName) !== undefined,
     )
   );
 }

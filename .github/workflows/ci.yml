@@ -116,26 +116,26 @@ jobs:
 
       - name: Run lint
         run: |
-          if node -e "const p=require('./package.json'); process.exit(p.scripts?.lint ? 0 : 1)"; then
-            bun run lint
+          if node -e "const p=require('./package.json'); process.exit(p.scripts?.['devtools:lint:check'] ? 0 : 1)"; then
+            bun run devtools:lint:check
           else
-            echo "No lint script found; skipping."
+            echo "No devtools:lint:check script found; skipping."
           fi
 
       - name: Run format check
         run: |
-          if node -e "const p=require('./package.json'); process.exit(p.scripts?.['format:check'] ? 0 : 1)"; then
-            bun run format:check
+          if node -e "const p=require('./package.json'); process.exit(p.scripts?.['devtools:format:check'] ? 0 : 1)"; then
+            bun run devtools:format:check
           else
-            echo "No format:check script found; skipping."
+            echo "No devtools:format:check script found; skipping."
           fi
 
       - name: Run Knip
         run: |
-          if node -e "const p=require('./package.json'); process.exit(p.scripts?.['knip:check'] ? 0 : 1)"; then
-            bun run knip:check
+          if node -e "const p=require('./package.json'); process.exit(p.scripts?.['devtools:knip:check'] ? 0 : 1)"; then
+            bun run devtools:knip:check
           else
-            echo "No knip:check script found; skipping."
+            echo "No devtools:knip:check script found; skipping."
           fi
 
       - name: Check duplicate code
@@ -186,8 +186,18 @@ jobs:
               throw new Error("Empty Changesets are not supported. Remove " + empty.join(", ") + " for a no-release PR, or add release intent.");
             }
           '
-          if node -e "const p=require('./package.json'); process.exit(p.scripts?.['changeset:status'] ? 0 : 1)"; then
-            bun run changeset:status
+          if node -e "const p=require('./package.json'); process.exit(p.scripts?.['devtools:changeset:status'] ? 0 : 1)"; then
+            bun run devtools:changeset:status
           else
-            echo "No changeset:status script found; skipping validation."
+            echo "No devtools:changeset:status script found; skipping validation."
           fi
+
+      - name: Enforce Atlas cyclic-dependencies rule
+        run: cd src && bunx @ankhorage/atlas@0.14.1 --out atlas-audit.json --rule cyclic-dependencies=block
+
+      - name: Upload Atlas audit
+        if: always() && hashFiles('src/atlas-audit.json') != ''
+        uses: actions/upload-artifact@v7
+        with:
+          name: atlas-audit
+          path: src/atlas-audit.json

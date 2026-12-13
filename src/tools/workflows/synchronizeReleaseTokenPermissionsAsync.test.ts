@@ -130,7 +130,7 @@ jobs:
 
       - name: Version packages directly on main
         id: release
-        run: bun run version-packages
+        run: bun run devtools:changeset:version
 
   verify-publication:
     needs: release

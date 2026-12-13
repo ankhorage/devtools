@@ -13,10 +13,15 @@ const repositoryCommandPaths = [
   'structure check',
   'metadata init',
   'metadata status',
-  'changeset',
-  'lint',
-  'format',
-  'knip',
+  'changeset create',
+  'changeset status',
+  'changeset version',
+  'changeset publish',
+  'lint check',
+  'lint apply',
+  'format check',
+  'format apply',
+  'knip check',
   'init',
   'sync',
   'status',
@@ -46,12 +51,20 @@ describe('devtools command table', () => {
   });
 
   it('resolves single- and multi-segment command paths', () => {
-    expect(getDevtoolsToolCommand('changeset')).toMatchObject({
+    expect(getDevtoolsToolCommand('changeset', 'status')).toMatchObject({
       binName: 'changeset',
       capability: 'devtools.changeset',
+      defaultArgs: ['status', '--since=origin/main'],
       packageName: '@changesets/cli',
     });
-    expect(getDevtoolsToolCommand('lint').capability).toBe('devtools.lint');
+    expect(getDevtoolsToolCommand('lint', 'check')).toMatchObject({
+      capability: 'devtools.lint',
+      defaultArgs: ['.', '--cache', '--cache-strategy', 'content', '--max-warnings=0'],
+    });
+    expect(getDevtoolsToolCommand('format', 'apply')).toMatchObject({
+      capability: 'devtools.format',
+      defaultArgs: ['--write', '.', '--cache', '--cache-strategy', 'content'],
+    });
     expect(findDevtoolsCommandByPath(['init'])?.capability).toBe('devtools.init');
     expect(findDevtoolsCommandByPath(['agents', 'sync'])?.capability).toBe('devtools.agents.sync');
     expect(findDevtoolsCommandByPath(['skills', 'status'])?.capability).toBe(

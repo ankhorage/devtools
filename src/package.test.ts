@@ -78,8 +78,12 @@ function testManagedPackageMetadata(): void {
   expect(build).toContain('dist/tools/skills/assets');
   expect(build).toContain('src/tools/prettier/index.cjs');
   expect(build).toContain('dist/tools/prettier/index.cjs');
-  expect(scripts).toMatchObject({ 'knip:check': 'knip' });
+  expect(scripts).toMatchObject({
+    'devtools:knip:check': 'bun src/cli/bin/knip.ts check',
+    'devtools:lint:check': 'bun src/cli/bin/eslint.ts check',
+  });
   expect(scripts).not.toHaveProperty('knip');
+  expect(scripts).not.toHaveProperty('lint');
 
   const repositoryRulesVersion = dependencies['@ankhorage/rules-repository'];
   expect(repositoryRulesVersion).toMatch(CARET_SEMVER_RANGE);
@@ -94,9 +98,9 @@ describe('package release contract', () => {
     ) as Record<string, Record<string, unknown>>;
 
     expect(packageJson.scripts).toMatchObject({
-      changeset: 'bun src/cli/bin/changeset.ts',
-      'changeset:status': 'bun src/cli/bin/changeset.ts status --since=origin/main',
-      'version-packages': 'bun src/cli/bin/changeset.ts version',
+      'devtools:changeset:create': 'bun src/cli/bin/changeset.ts create',
+      'devtools:changeset:status': 'bun src/cli/bin/changeset.ts status',
+      'devtools:changeset:version': 'bun src/cli/bin/changeset.ts version',
     });
     const changesetsRange = packageJson.dependencies['@changesets/cli'];
     expect(changesetsRange).toBeString();

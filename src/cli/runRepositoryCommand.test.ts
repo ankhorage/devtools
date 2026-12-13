@@ -82,8 +82,8 @@ test('syncs configs and merge-updates package.json without replacing unrelated f
   expect((await runRepositoryCommand(sync, [], context)).exitCode).toBe(0);
   const packageJson = JSON.parse(await readFile(join(target, 'package.json'), 'utf8')) as unknown;
   expect(readNestedValue(packageJson, 'scripts', 'test')).toBe('bun test');
-  expect(readNestedValue(packageJson, 'scripts', 'lint')).toBe(
-    'ankhorage-eslint . --max-warnings=0',
+  expect(readNestedValue(packageJson, 'scripts', 'devtools:lint:check')).toBe(
+    'ankh devtools lint check',
   );
   expect(readNestedValue(packageJson, 'devDependencies', '@ankhorage/devtools')).toMatch(
     /^\^\d+\.\d+\.\d+$/u,
@@ -143,12 +143,11 @@ test('migrates a Changesets repository and keeps the second sync byte-stable', a
   const firstPackageJson = await readFile(join(target, 'package.json'), 'utf8');
   const packageJson = JSON.parse(firstPackageJson) as unknown;
 
-  expect(readNestedValue(packageJson, 'scripts', 'changeset')).toBe('ankhorage-changeset');
-  expect(readNestedValue(packageJson, 'scripts', 'changeset:status')).toBe(
-    'ankhorage-changeset status --since=origin/main',
-  );
-  expect(readNestedValue(packageJson, 'scripts', 'version-packages')).toBe(
-    'ankhorage-changeset version',
+  expect(readNestedValue(packageJson, 'scripts', 'changeset')).toBeUndefined();
+  expect(readNestedValue(packageJson, 'scripts', 'changeset:status')).toBeUndefined();
+  expect(readNestedValue(packageJson, 'scripts', 'version-packages')).toBeUndefined();
+  expect(readNestedValue(packageJson, 'scripts', 'devtools:changeset:status')).toBe(
+    'ankh devtools changeset status',
   );
   expect(readNestedValue(packageJson, 'devDependencies', '@changesets/cli')).toBeUndefined();
   expect(context.dependencySyncs).toBe(1);
