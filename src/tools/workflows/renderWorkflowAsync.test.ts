@@ -72,9 +72,9 @@ test('gates expensive checks on direct validation reuse without removing the val
   expect(ci).toContain("steps.impact.outputs.reuse_typecheck != 'true'");
   expect(ci).toContain('      - name: Run lint\n        run:');
   expect(ci).toContain('      - name: Run format check\n        run:');
-  expect(ci).toContain(
-    '      - name: Check duplicate code\n        run: bunx fallow dupes --fail-on-issues',
-  );
+  expect(ci).toContain('      - name: Check duplicate code\n        run: |');
+  expect(ci).toContain("p.scripts?.['devtools:fallow:check']");
+  expect(ci).toContain('bun run devtools:fallow:check');
 });
 
 test('runs the managed ownership preflight through the current Devtools source or installed provider', async () => {

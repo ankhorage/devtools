@@ -2,7 +2,7 @@ import type { Capability } from '@ankhorage/contracts/capability';
 
 import { externalToolCommandDefinitions } from './commands/externalToolCommandDefinitions.js';
 
-export type DevtoolsToolName = 'changeset' | 'format' | 'knip' | 'lint';
+export type DevtoolsToolName = 'changeset' | 'fallow' | 'format' | 'knip' | 'lint';
 type DevtoolsManagedScope =
   'agents' | 'all' | 'eslint' | 'knip' | 'package' | 'prettier' | 'skills' | 'vscode' | 'workflows';
 type DevtoolsManagedOperation = 'status' | 'sync';
@@ -14,10 +14,10 @@ interface DevtoolsCommandBase {
 }
 
 export interface DevtoolsExternalCommandDefinition extends DevtoolsCommandBase {
-  readonly binName: 'changeset' | 'eslint' | 'knip' | 'prettier';
+  readonly binName: 'changeset' | 'eslint' | 'fallow' | 'knip' | 'prettier';
   readonly defaultArgs: readonly string[];
   readonly kind: 'external';
-  readonly packageName: '@changesets/cli' | 'eslint' | 'knip' | 'prettier';
+  readonly packageName: '@changesets/cli' | 'eslint' | 'fallow' | 'knip' | 'prettier';
   readonly toolName: DevtoolsToolName;
 }
 

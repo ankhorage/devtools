@@ -22,6 +22,7 @@ test('merges standard scripts and the shared devtools dependency', () => {
     },
     packageManager: REPOSITORY_RULE_METADATA.runtime.bun.packageManager,
     scripts: {
+      'devtools:fallow:check': 'ankh devtools fallow check',
       'devtools:knip:check': 'ankh devtools knip check',
       'devtools:lint:check': 'ankh devtools lint check',
       test: 'bun test',

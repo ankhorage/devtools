@@ -78,6 +78,7 @@ function testManagedPackageMetadata(): void {
   expect(build).toContain('src/tools/prettier/index.cjs');
   expect(build).toContain('dist/tools/prettier/index.cjs');
   expect(scripts).toMatchObject({
+    'devtools:fallow:check': 'bun src/cli/bin/fallow.ts check',
     'devtools:knip:check': 'bun src/cli/bin/knip.ts check',
     'devtools:lint:check': 'bun src/cli/bin/eslint.ts check',
   });

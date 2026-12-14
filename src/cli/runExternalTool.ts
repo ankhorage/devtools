@@ -1,8 +1,9 @@
-import { spawn } from 'node:child_process';
+import { execFile, spawn } from 'node:child_process';
 import { existsSync } from 'node:fs';
 import { readFile } from 'node:fs/promises';
 import { createRequire } from 'node:module';
 import { dirname, extname, join, resolve } from 'node:path';
+import { promisify } from 'node:util';
 
 import type { DevtoolsExternalCommandDefinition } from './commands.js';
 import { formatCliError } from './formatCliError.js';
@@ -11,6 +12,11 @@ const require = createRequire(import.meta.url);
 
 export interface DevtoolsRunResult {
   readonly exitCode: number;
+}
+
+export interface DevtoolsCapturedRunResult extends DevtoolsRunResult {
+  readonly stderr: string;
+  readonly stdout: string;
 }
 
 interface DevtoolsRunnerOptions {
@@ -23,6 +29,8 @@ interface ResolvedExecutionTarget {
   readonly command: string;
   readonly shell: boolean;
 }
+
+const executeFileAsync = promisify(execFile);
 
 interface SpawnedProcess {
   on(event: 'error', listener: (error: Error) => void): SpawnedProcess;
@@ -125,6 +133,31 @@ export async function runExternalToolWithDependencies(
   });
 }
 
+/*** Run one bundled external tool while retaining its output for Devtools-owned orchestration. */
+export async function runExternalToolCapturingOutput(
+  command: DevtoolsExternalCommandDefinition,
+  argv: readonly string[],
+  options?: DevtoolsRunnerOptions,
+): Promise<DevtoolsCapturedRunResult> {
+  try {
+    const target = await resolveExecutionTarget(command);
+    const result = await executeFileAsync(target.command, [...target.args, ...argv], {
+      cwd: options?.cwd ?? process.cwd(),
+      env: options?.env ?? process.env,
+    });
+    return { exitCode: 0, stderr: result.stderr, stdout: result.stdout };
+  } catch (error) {
+    if (isExecutionError(error)) {
+      return {
+        exitCode: error.code ?? 1,
+        stderr: error.stderr,
+        stdout: error.stdout,
+      };
+    }
+    throw error;
+  }
+}
+
 async function resolveExecutionTarget(
   command: DevtoolsExternalCommandDefinition,
 ): Promise<ResolvedExecutionTarget> {
@@ -144,8 +177,22 @@ async function resolveExecutionTarget(
   };
 }
 
+/*** Identify the process error shape emitted when a captured external tool exits unsuccessfully. */
+function isExecutionError(
+  error: unknown,
+): error is { readonly stderr: string; readonly stdout: string; readonly code?: number } {
+  return (
+    typeof error === 'object' &&
+    error !== null &&
+    'stderr' in error &&
+    'stdout' in error &&
+    typeof error.stderr === 'string' &&
+    typeof error.stdout === 'string'
+  );
+}
+
 function findPackageJsonPath(packageName: string): string {
-  let currentDirectory = dirname(require.resolve(packageName));
+  let currentDirectory = dirname(resolvePackageEntry(packageName));
 
   while (currentDirectory !== dirname(currentDirectory)) {
     const packageJsonPath = join(currentDirectory, 'package.json');
@@ -158,6 +205,15 @@ function findPackageJsonPath(packageName: string): string {
   }
 
   throw new Error(`Could not find package metadata for ${packageName}.`);
+}
+
+/*** Resolve a package root when available, otherwise use its explicitly exported metadata entrypoint. */
+function resolvePackageEntry(packageName: string): string {
+  try {
+    return require.resolve(packageName);
+  } catch {
+    return require.resolve(`${packageName}/package.json`);
+  }
 }
 
 async function readPackageBinPath(packageName: string, binName: string): Promise<string> {

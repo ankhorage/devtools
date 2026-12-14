@@ -33,6 +33,13 @@ export const externalToolCommandDefinitions = [
     ['publish'],
   ),
   externalToolCommands(
+    ['fallow', 'check'],
+    'fallow',
+    'devtools.fallow',
+    'Check duplicate code with Fallow.',
+    [],
+  ),
+  externalToolCommands(
     ['lint', 'check'],
     'lint',
     'devtools.lint',
