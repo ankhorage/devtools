@@ -1,7 +1,6 @@
+import { afterEach, expect, test } from 'bun:test';
 import { mkdtemp, readFile, rm } from 'node:fs/promises';
 import { join } from 'node:path';
-
-import { afterEach, expect, test } from 'bun:test';
 
 import { init } from './init.js';
 

@@ -1,7 +1,7 @@
+import { afterEach, expect, it } from 'bun:test';
 import { mkdir, mkdtemp, rm, symlink, writeFile } from 'node:fs/promises';
 import { join, resolve } from 'node:path';
 
-import { afterEach, expect, it } from 'bun:test';
 import sharp from 'sharp';
 
 import { readCurrentDevtoolsVersion } from '../package/index.js';

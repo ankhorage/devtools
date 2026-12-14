@@ -1,7 +1,6 @@
+import { afterEach, expect, test } from 'bun:test';
 import { mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
-
-import { afterEach, expect, test } from 'bun:test';
 
 import { findDevtoolsCommandByPath } from './commands.js';
 import { runRepositoryCommand } from './runRepositoryCommand.js';
@@ -36,7 +35,9 @@ test('aggregate repository sync applies the documentation gitignore policy', asy
       })
     ).exitCode,
   ).toBe(0);
-  expect(await readFile(join(target, '.gitignore'), 'utf8')).toBe('dist/\nparadox/\ncustom/\n');
+  expect(await readFile(join(target, '.gitignore'), 'utf8')).toBe(
+    'dist/\nparadox/\ncustom/\n.eslintcache\nnode_modules/.cache/prettier/.prettier-cache\n',
+  );
   expect(stdout.join('')).toContain('.gitignore updated');
   expect(stderr).toEqual([]);
 });

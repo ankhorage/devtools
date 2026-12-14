@@ -9,13 +9,13 @@ export async function runBootstrapScriptsAsync(
 ): Promise<void> {
   for (const script of [
     ...(application ? [] : ['docs']),
-    'format',
+    'devtools:format:apply',
     'build',
     'typecheck',
     'test',
-    'lint',
-    'knip:check',
-    'format:check',
+    'devtools:lint:check',
+    'devtools:knip:check',
+    'devtools:format:check',
   ]) {
     await runBunScriptAsync(targetDirectory, script);
   }

@@ -1,7 +1,6 @@
+import { afterEach, describe, expect, test } from 'bun:test';
 import { mkdir, mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
-
-import { afterEach, describe, expect, test } from 'bun:test';
 
 import { REPOSITORY_RULE_METADATA } from '@ankhorage/rules-repository';
 
@@ -213,8 +212,8 @@ describe('managed CI Changesets contract', () => {
     expect(ci).toContain('Empty Changesets are not supported. Remove ');
     expect(ci).toContain('git branch --force main "$base_sha"');
     expect(ci).toContain(REPOSITORY_RULE_METADATA.changesets.workflowCommands.status);
-    expect(REPOSITORY_RULE_METADATA.changesets.packageScripts['changeset:status']).toContain(
-      '--since=origin/main',
+    expect(REPOSITORY_RULE_METADATA.changesets.workflowCommands.status).toBe(
+      'bun run devtools:changeset:status',
     );
   });
 });

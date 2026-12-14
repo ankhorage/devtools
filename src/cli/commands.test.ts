@@ -13,10 +13,6 @@ const repositoryCommandPaths = [
   'structure check',
   'metadata init',
   'metadata status',
-  'changeset',
-  'lint',
-  'format',
-  'knip',
   'changeset create',
   'changeset status',
   'changeset version',
@@ -55,12 +51,12 @@ describe('devtools command table', () => {
   });
 
   it('resolves single- and multi-segment command paths', () => {
-    expect(getDevtoolsToolCommand('changeset')).toMatchObject({
+    expect(getDevtoolsToolCommand('changeset', 'create')).toMatchObject({
       binName: 'changeset',
       capability: 'devtools.changeset',
       packageName: '@changesets/cli',
     });
-    expect(getDevtoolsToolCommand('lint').capability).toBe('devtools.lint');
+    expect(getDevtoolsToolCommand('lint', 'check').capability).toBe('devtools.lint');
     expect(findDevtoolsCommandByPath(['changeset', 'status'])).toMatchObject({
       defaultArgs: ['status', '--since=origin/main'],
     });

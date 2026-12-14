@@ -1,9 +1,8 @@
+import { expect, test } from 'bun:test';
 import { randomUUID } from 'node:crypto';
 import { chmod, mkdir, mkdtemp, readFile, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-
-import { expect, test } from 'bun:test';
 
 test('keeps the opt-in pre-publish snapshot gate before release-candidate preparation', async () => {
   const workflow = await readFile(new URL('./files/release.yml', import.meta.url), 'utf8');

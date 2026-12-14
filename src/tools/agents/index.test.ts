@@ -1,7 +1,6 @@
+import { afterEach, expect, test } from 'bun:test';
 import { lstat, mkdir, mkdtemp, readFile, readlink, rm, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
-
-import { afterEach, expect, test } from 'bun:test';
 
 import {
   inspectManagedFiles,
@@ -128,7 +127,7 @@ test('managed AGENTS.md includes scope, safety, testing, delivery and release ru
     'Read-only reviews report findings without creating commits.',
     'Never claim failing or unverified mandatory checks have passed.',
     'The release workflow regenerates documentation after the version bump.',
-    'After Changeset creation, run `bun run format`',
+    'After Changeset creation, run `bun run devtools:format:apply`',
     'Include the Changeset file in formatting.',
     'Skill scripts must use TypeScript (`.ts`) and run with Bun.',
   ];

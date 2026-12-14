@@ -1,6 +1,5 @@
-import { readFile } from 'node:fs/promises';
-
 import { expect, test } from 'bun:test';
+import { readFile } from 'node:fs/promises';
 
 test('opted-in releases validate and publish the same archive after versioning and rebuilding', async () => {
   const release = await readFile(new URL('./files/release.yml', import.meta.url), 'utf8');

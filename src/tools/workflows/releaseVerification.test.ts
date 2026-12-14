@@ -1,6 +1,5 @@
-import { rm } from 'node:fs/promises';
-
 import { afterEach, expect, test } from 'bun:test';
+import { rm } from 'node:fs/promises';
 
 import { createPackedCapabilityFixtureAsync } from './createPackedCapabilityFixtureAsync.test.js';
 
@@ -46,7 +45,7 @@ function expectReleaseOrdering(release: string): void {
   expect(publishIndex).toBeGreaterThan(candidateCommitIndex);
   const candidatePreparation = release.slice(candidatePreparationIndex, packedVerificationIndex);
   const candidateCommit = release.slice(candidateCommitIndex, publishIndex);
-  expect(candidatePreparation).toContain('bun run version-packages');
+  expect(candidatePreparation).toContain('bun run devtools:changeset:version');
   expect(candidatePreparation).not.toContain('git commit');
   expect(candidatePreparation).not.toContain('git push');
   expect(candidateCommit).toContain('git commit -m "chore(release): version packages [skip ci]"');
@@ -79,7 +78,7 @@ function expectReleaseMonotonicity(release: string): void {
   );
   expect(release).toContain('must be strictly greater than published npm version');
   expect(release.indexOf('Verify npm release baseline')).toBeLessThan(
-    release.indexOf('bun run version-packages'),
+    release.indexOf('bun run devtools:changeset:version'),
   );
 }
 

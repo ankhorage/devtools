@@ -1,9 +1,8 @@
+import { afterEach, expect, test } from 'bun:test';
 import { execFileSync } from 'node:child_process';
 import { mkdtemp, readdir, readFile, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-
-import { afterEach, expect, test } from 'bun:test';
 
 import type { CiImpactWorkflowOutput } from '../../ci-impact.js';
 

@@ -1,7 +1,6 @@
+import { afterEach, expect, test } from 'bun:test';
 import { mkdir, mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
-
-import { afterEach, expect, test } from 'bun:test';
 
 import { synchronizeReleaseTokenPermissionsAsync } from './synchronizeReleaseTokenPermissionsAsync.js';
 
@@ -130,7 +129,7 @@ jobs:
 
       - name: Version packages directly on main
         id: release
-        run: bun run version-packages
+        run: bun run devtools:changeset:version
 
   verify-publication:
     needs: release

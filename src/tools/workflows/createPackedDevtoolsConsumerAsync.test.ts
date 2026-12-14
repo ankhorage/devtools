@@ -29,6 +29,7 @@ export async function createPackedDevtoolsConsumerAsync(
       ankh: {},
       devDependencies: { '@ankhorage/devtools': `file:${join(packageDirectory, archive)}` },
       name: '@ankhorage/rules',
+      overrides: { '@ankhorage/devtools': `file:${join(packageDirectory, archive)}` },
       private: true,
       version: '1.0.0',
     })}\n`,

@@ -1,8 +1,7 @@
+import { afterEach, expect, test } from 'bun:test';
 import { chmod, mkdir, mkdtemp, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-
-import { afterEach, expect, test } from 'bun:test';
 
 import { createPackedOptionalDependencyFixtureAsync } from './createPackedOptionalDependencyFixtureAsync.test.js';
 

@@ -1,8 +1,7 @@
+import { describe, expect, it } from 'bun:test';
 import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-
-import { describe, expect, it } from 'bun:test';
 
 import { EXAMPLES_ESLINT_OWNERSHIP_MARKER } from './constants/eslint.js';
 import { createKnipConfig, createKnipMonorepoConfig } from './tools/knip/index.js';
