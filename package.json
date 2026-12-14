@@ -1,6 +1,6 @@
 {
   "name": "@ankhorage/devtools",
-  "version": "2.20.1",
+  "version": "3.0.0",
   "description": "Shared tooling, repository automation, and agent standards for Ankhorage TypeScript projects",
   "keywords": [
     "ankhorage",

@@ -555,12 +555,17 @@
   </li><li>
     <button class="nav-button" type="button" data-target="src/tools/package/index.ts">
       src/tools/package/index.ts
-      <small>18 functions</small>
+      <small>17 functions</small>
     </button>
   </li><li>
     <button class="nav-button" type="button" data-target="src/tools/package/inspectMissingPackageScriptsAsync.ts">
       src/tools/package/inspectMissingPackageScriptsAsync.ts
       <small>1 function</small>
+    </button>
+  </li><li>
+    <button class="nav-button" type="button" data-target="src/tools/package/isChangesetsEnabled.ts">
+      src/tools/package/isChangesetsEnabled.ts
+      <small>2 functions</small>
     </button>
   </li><li>
     <button class="nav-button" type="button" data-target="src/tools/package/isCompatibleDevtoolsRange.ts">
@@ -570,6 +575,11 @@
   </li><li>
     <button class="nav-button" type="button" data-target="src/tools/package/isPublicPublishingPackage.ts">
       src/tools/package/isPublicPublishingPackage.ts
+      <small>1 function</small>
+    </button>
+  </li><li>
+    <button class="nav-button" type="button" data-target="src/tools/package/migrateLegacyDevtoolsScripts.ts">
+      src/tools/package/migrateLegacyDevtoolsScripts.ts
       <small>1 function</small>
     </button>
   </li><li>
@@ -704,7 +714,7 @@
       <div class="summary">
         <div><strong>20</strong><span class="muted">public exports</span></div>
         <div><strong>0</strong><span class="muted">components</span></div>
-        <div><strong>135</strong><span class="muted">modules</span></div>
+        <div><strong>137</strong><span class="muted">modules</span></div>
         <div><strong>5</strong><span class="muted">entrypoints</span></div>
       </div>
       <h3>Entrypoints</h3>
@@ -761,10 +771,10 @@
     <p class="muted">Referenced module</p>
     <p><strong>Dependencies:</strong> <code>src/cli/commands/apm/runApmReleaseCommandAsync.ts</code>, <code>src/cli/createCliProcessContext.ts</code></p>
     <p><strong>Exports:</strong> <span class="empty">None</span></p>
-  </article><article class="item" data-search="src/cli/bin/changeset.ts src/cli/runChangesetAsync.ts">
+  </article><article class="item" data-search="src/cli/bin/changeset.ts src/cli/runStandaloneTool.ts">
     <h3>src/cli/bin/changeset.ts</h3>
     <p class="muted">Referenced module</p>
-    <p><strong>Dependencies:</strong> <code>src/cli/runChangesetAsync.ts</code></p>
+    <p><strong>Dependencies:</strong> <code>src/cli/runStandaloneTool.ts</code></p>
     <p><strong>Exports:</strong> <span class="empty">None</span></p>
   </article><article class="item" data-search="src/cli/bin/ci-impact.ts src/ci-impact.ts">
     <h3>src/cli/bin/ci-impact.ts</h3>
@@ -936,10 +946,10 @@
     <p class="muted">Referenced module</p>
     <p><strong>Dependencies:</strong> <code>src/cli/commands.ts</code>, <code>src/features/build-targets/application/resolveBuildTargetManagedFilesAsync.ts</code>, <code>src/features/managed-files/managedFiles.ts</code>, <code>src/features/repository-bootstrap/bootstrapFiles.ts</code>, <code>src/tools/agents/index.ts</code>, <code>src/tools/eslint/managed.ts</code>, <code>src/tools/gitignore/index.ts</code>, <code>src/tools/knip/managed.ts</code>, <code>src/tools/package/index.ts</code>, <code>src/tools/package/inspectMissingPackageScriptsAsync.ts</code>, <code>src/tools/package/syncBunDependencies.ts</code>, <code>src/tools/prettier/managed.ts</code>, <code>src/tools/skills/managed.ts</code>, <code>src/tools/vscode/index.ts</code>, <code>src/tools/workflows/index.ts</code>, <code>src/tools/workflows/synchronizeReleaseTokenPermissionsAsync.ts</code>, <code>src/types/provider-command.ts</code></p>
     <p><strong>Exports:</strong> <code>DevtoolsRepositoryCommandResult</code>, <code>parseRepositoryArguments</code>, <code>runRepositoryCommand</code></p>
-  </article><article class="item" data-search="src/cli/runStandaloneTool.ts src/cli/commands.ts src/cli/runExternalTool.ts runStandaloneTool">
+  </article><article class="item" data-search="src/cli/runStandaloneTool.ts src/cli/commands.ts src/cli/runChangesetAsync.ts src/cli/runExternalTool.ts runStandaloneTool">
     <h3>src/cli/runStandaloneTool.ts</h3>
     <p class="muted">Referenced module</p>
-    <p><strong>Dependencies:</strong> <code>src/cli/commands.ts</code>, <code>src/cli/runExternalTool.ts</code></p>
+    <p><strong>Dependencies:</strong> <code>src/cli/commands.ts</code>, <code>src/cli/runChangesetAsync.ts</code>, <code>src/cli/runExternalTool.ts</code></p>
     <p><strong>Exports:</strong> <code>runStandaloneTool</code></p>
   </article><article class="item" data-search="src/constants/eslint.ts EXAMPLES_ESLINT_OWNERSHIP_MARKER">
     <h3>src/constants/eslint.ts</h3>
@@ -1246,16 +1256,21 @@
     <p class="muted">Referenced module</p>
     <p><strong>Dependencies:</strong> <span class="empty">None</span></p>
     <p><strong>Exports:</strong> <code>assertToolchainVersions</code></p>
-  </article><article class="item" data-search="src/tools/package/index.ts src/features/managed-files/managedFiles.ts src/policy/applyBunRuntimePolicy.ts src/tools/package/assertToolchainVersions.ts src/tools/package/isCompatibleDevtoolsRange.ts src/tools/package/isPublicPublishingPackage.ts src/tools/package/readPackageManifestAsync.ts src/tools/package/resolvePackageCapabilitiesAsync.ts src/tools/package/sortScripts.ts src/tools/package/standaloneTypeScriptScripts.ts applyManagedPackageContract inspectChangesetsConfigAsync inspectPackageManifest isManagedPackageContractCurrent readCurrentDevtoolsVersion syncPackageManifest">
+  </article><article class="item" data-search="src/tools/package/index.ts src/features/managed-files/managedFiles.ts src/policy/applyBunRuntimePolicy.ts src/tools/package/assertToolchainVersions.ts src/tools/package/isChangesetsEnabled.ts src/tools/package/isCompatibleDevtoolsRange.ts src/tools/package/migrateLegacyDevtoolsScripts.ts src/tools/package/readPackageManifestAsync.ts src/tools/package/resolvePackageCapabilitiesAsync.ts src/tools/package/sortScripts.ts src/tools/package/standaloneTypeScriptScripts.ts applyManagedPackageContract inspectChangesetsConfigAsync inspectPackageManifest isManagedPackageContractCurrent readCurrentDevtoolsVersion syncPackageManifest">
     <h3>src/tools/package/index.ts</h3>
     <p class="muted">Referenced module</p>
-    <p><strong>Dependencies:</strong> <code>src/features/managed-files/managedFiles.ts</code>, <code>src/policy/applyBunRuntimePolicy.ts</code>, <code>src/tools/package/assertToolchainVersions.ts</code>, <code>src/tools/package/isCompatibleDevtoolsRange.ts</code>, <code>src/tools/package/isPublicPublishingPackage.ts</code>, <code>src/tools/package/readPackageManifestAsync.ts</code>, <code>src/tools/package/resolvePackageCapabilitiesAsync.ts</code>, <code>src/tools/package/sortScripts.ts</code>, <code>src/tools/package/standaloneTypeScriptScripts.ts</code></p>
+    <p><strong>Dependencies:</strong> <code>src/features/managed-files/managedFiles.ts</code>, <code>src/policy/applyBunRuntimePolicy.ts</code>, <code>src/tools/package/assertToolchainVersions.ts</code>, <code>src/tools/package/isChangesetsEnabled.ts</code>, <code>src/tools/package/isCompatibleDevtoolsRange.ts</code>, <code>src/tools/package/migrateLegacyDevtoolsScripts.ts</code>, <code>src/tools/package/readPackageManifestAsync.ts</code>, <code>src/tools/package/resolvePackageCapabilitiesAsync.ts</code>, <code>src/tools/package/sortScripts.ts</code>, <code>src/tools/package/standaloneTypeScriptScripts.ts</code></p>
     <p><strong>Exports:</strong> <code>applyManagedPackageContract</code>, <code>inspectChangesetsConfigAsync</code>, <code>inspectPackageManifest</code>, <code>isManagedPackageContractCurrent</code>, <code>readCurrentDevtoolsVersion</code>, <code>syncPackageManifest</code></p>
   </article><article class="item" data-search="src/tools/package/inspectMissingPackageScriptsAsync.ts src/features/managed-files/managedFiles.ts src/tools/package/isPublicPublishingPackage.ts src/tools/package/readPackageManifestAsync.ts inspectMissingPackageScriptsAsync">
     <h3>src/tools/package/inspectMissingPackageScriptsAsync.ts</h3>
     <p class="muted">Referenced module</p>
     <p><strong>Dependencies:</strong> <code>src/features/managed-files/managedFiles.ts</code>, <code>src/tools/package/isPublicPublishingPackage.ts</code>, <code>src/tools/package/readPackageManifestAsync.ts</code></p>
     <p><strong>Exports:</strong> <code>inspectMissingPackageScriptsAsync</code></p>
+  </article><article class="item" data-search="src/tools/package/isChangesetsEnabled.ts src/tools/package/isPublicPublishingPackage.ts isChangesetsEnabled">
+    <h3>src/tools/package/isChangesetsEnabled.ts</h3>
+    <p class="muted">Referenced module</p>
+    <p><strong>Dependencies:</strong> <code>src/tools/package/isPublicPublishingPackage.ts</code></p>
+    <p><strong>Exports:</strong> <code>isChangesetsEnabled</code></p>
   </article><article class="item" data-search="src/tools/package/isCompatibleDevtoolsRange.ts isCompatibleDevtoolsRange">
     <h3>src/tools/package/isCompatibleDevtoolsRange.ts</h3>
     <p class="muted">Referenced module</p>
@@ -1266,6 +1281,11 @@
     <p class="muted">Referenced module</p>
     <p><strong>Dependencies:</strong> <span class="empty">None</span></p>
     <p><strong>Exports:</strong> <code>isPublicPublishingPackage</code></p>
+  </article><article class="item" data-search="src/tools/package/migrateLegacyDevtoolsScripts.ts migrateLegacyDevtoolsScripts">
+    <h3>src/tools/package/migrateLegacyDevtoolsScripts.ts</h3>
+    <p class="muted">Referenced module</p>
+    <p><strong>Dependencies:</strong> <span class="empty">None</span></p>
+    <p><strong>Exports:</strong> <code>migrateLegacyDevtoolsScripts</code></p>
   </article><article class="item" data-search="src/tools/package/readPackageManifestAsync.ts readPackageManifestAsync">
     <h3>src/tools/package/readPackageManifestAsync.ts</h3>
     <p class="muted">Referenced module</p>
@@ -1426,7 +1446,7 @@
               <article class="item" id="symbol-provider" data-search="provider  value src/cli/index.ts ">
     <h4>provider</h4>
     
-    <p class="muted">value • <code>src/cli/index.ts:50:7</code></p>
+    <p class="muted">value • <code>src/cli/index.ts:49:7</code></p>
     
     
     <p><strong>Export paths:</strong> <code>src/cli/index.ts</code></p>
@@ -2121,7 +2141,7 @@ lifecycle scripts. expectedIntegrity rejects a stale candidate before any owner 
   module_src_cli_bin_apm_release_ts --&gt; module_src_cli_createCliProcessContext_ts
   module_src_cli_bin_changeset_ts[&quot;src/cli/bin/changeset.ts&quot;]
   package__ankhorage_devtools -.-&gt; module_src_cli_bin_changeset_ts
-  module_src_cli_bin_changeset_ts --&gt; module_src_cli_runChangesetAsync_ts
+  module_src_cli_bin_changeset_ts --&gt; module_src_cli_runStandaloneTool_ts
   module_src_cli_bin_ci_impact_ts[&quot;src/cli/bin/ci-impact.ts&quot;]
   package__ankhorage_devtools -.-&gt; module_src_cli_bin_ci_impact_ts
   module_src_cli_bin_ci_impact_ts --&gt; module_src_ci_impact_ts
@@ -2289,6 +2309,7 @@ lifecycle scripts. expectedIntegrity rejects a stale candidate before any owner 
   module_src_cli_runStandaloneTool_ts[&quot;src/cli/runStandaloneTool.ts&quot;]
   package__ankhorage_devtools -.-&gt; module_src_cli_runStandaloneTool_ts
   module_src_cli_runStandaloneTool_ts --&gt; module_src_cli_commands_ts
+  module_src_cli_runStandaloneTool_ts --&gt; module_src_cli_runChangesetAsync_ts
   module_src_cli_runStandaloneTool_ts --&gt; module_src_cli_runExternalTool_ts
   module_src_constants_eslint_ts[&quot;src/constants/eslint.ts&quot;]
   package__ankhorage_devtools -.-&gt; module_src_constants_eslint_ts
@@ -2506,8 +2527,9 @@ lifecycle scripts. expectedIntegrity rejects a stale candidate before any owner 
   module_src_tools_package_index_ts --&gt; module_src_features_managed_files_managedFiles_ts
   module_src_tools_package_index_ts --&gt; module_src_policy_applyBunRuntimePolicy_ts
   module_src_tools_package_index_ts --&gt; module_src_tools_package_assertToolchainVersions_ts
+  module_src_tools_package_index_ts --&gt; module_src_tools_package_isChangesetsEnabled_ts
   module_src_tools_package_index_ts --&gt; module_src_tools_package_isCompatibleDevtoolsRange_ts
-  module_src_tools_package_index_ts --&gt; module_src_tools_package_isPublicPublishingPackage_ts
+  module_src_tools_package_index_ts --&gt; module_src_tools_package_migrateLegacyDevtoolsScripts_ts
   module_src_tools_package_index_ts --&gt; module_src_tools_package_readPackageManifestAsync_ts
   module_src_tools_package_index_ts --&gt; module_src_tools_package_resolvePackageCapabilitiesAsync_ts
   module_src_tools_package_index_ts --&gt; module_src_tools_package_sortScripts_ts
@@ -2517,10 +2539,15 @@ lifecycle scripts. expectedIntegrity rejects a stale candidate before any owner 
   module_src_tools_package_inspectMissingPackageScriptsAsync_ts --&gt; module_src_features_managed_files_managedFiles_ts
   module_src_tools_package_inspectMissingPackageScriptsAsync_ts --&gt; module_src_tools_package_isPublicPublishingPackage_ts
   module_src_tools_package_inspectMissingPackageScriptsAsync_ts --&gt; module_src_tools_package_readPackageManifestAsync_ts
+  module_src_tools_package_isChangesetsEnabled_ts[&quot;src/tools/package/isChangesetsEnabled.ts&quot;]
+  package__ankhorage_devtools -.-&gt; module_src_tools_package_isChangesetsEnabled_ts
+  module_src_tools_package_isChangesetsEnabled_ts --&gt; module_src_tools_package_isPublicPublishingPackage_ts
   module_src_tools_package_isCompatibleDevtoolsRange_ts[&quot;src/tools/package/isCompatibleDevtoolsRange.ts&quot;]
   package__ankhorage_devtools -.-&gt; module_src_tools_package_isCompatibleDevtoolsRange_ts
   module_src_tools_package_isPublicPublishingPackage_ts[&quot;src/tools/package/isPublicPublishingPackage.ts&quot;]
   package__ankhorage_devtools -.-&gt; module_src_tools_package_isPublicPublishingPackage_ts
+  module_src_tools_package_migrateLegacyDevtoolsScripts_ts[&quot;src/tools/package/migrateLegacyDevtoolsScripts.ts&quot;]
+  package__ankhorage_devtools -.-&gt; module_src_tools_package_migrateLegacyDevtoolsScripts_ts
   module_src_tools_package_readPackageManifestAsync_ts[&quot;src/tools/package/readPackageManifestAsync.ts&quot;]
   package__ankhorage_devtools -.-&gt; module_src_tools_package_readPackageManifestAsync_ts
   module_src_tools_package_refreshAnkhorageBunResolutionsAsync_ts[&quot;src/tools/package/refreshAnkhorageBunResolutionsAsync.ts&quot;]
@@ -2632,7 +2659,7 @@ lifecycle scripts. expectedIntegrity rejects a stale candidate before any owner 
   module_src_cli_bin_apm_release_ts --&gt; module_src_cli_createCliProcessContext_ts
   module_src_cli_bin_changeset_ts[&quot;src/cli/bin/changeset.ts&quot;]
   package__ankhorage_devtools -.-&gt; module_src_cli_bin_changeset_ts
-  module_src_cli_bin_changeset_ts --&gt; module_src_cli_runChangesetAsync_ts
+  module_src_cli_bin_changeset_ts --&gt; module_src_cli_runStandaloneTool_ts
   module_src_cli_bin_ci_impact_ts[&quot;src/cli/bin/ci-impact.ts&quot;]
   package__ankhorage_devtools -.-&gt; module_src_cli_bin_ci_impact_ts
   module_src_cli_bin_ci_impact_ts --&gt; module_src_ci_impact_ts
@@ -2800,6 +2827,7 @@ lifecycle scripts. expectedIntegrity rejects a stale candidate before any owner 
   module_src_cli_runStandaloneTool_ts[&quot;src/cli/runStandaloneTool.ts&quot;]
   package__ankhorage_devtools -.-&gt; module_src_cli_runStandaloneTool_ts
   module_src_cli_runStandaloneTool_ts --&gt; module_src_cli_commands_ts
+  module_src_cli_runStandaloneTool_ts --&gt; module_src_cli_runChangesetAsync_ts
   module_src_cli_runStandaloneTool_ts --&gt; module_src_cli_runExternalTool_ts
   module_src_constants_eslint_ts[&quot;src/constants/eslint.ts&quot;]
   package__ankhorage_devtools -.-&gt; module_src_constants_eslint_ts
@@ -3017,8 +3045,9 @@ lifecycle scripts. expectedIntegrity rejects a stale candidate before any owner 
   module_src_tools_package_index_ts --&gt; module_src_features_managed_files_managedFiles_ts
   module_src_tools_package_index_ts --&gt; module_src_policy_applyBunRuntimePolicy_ts
   module_src_tools_package_index_ts --&gt; module_src_tools_package_assertToolchainVersions_ts
+  module_src_tools_package_index_ts --&gt; module_src_tools_package_isChangesetsEnabled_ts
   module_src_tools_package_index_ts --&gt; module_src_tools_package_isCompatibleDevtoolsRange_ts
-  module_src_tools_package_index_ts --&gt; module_src_tools_package_isPublicPublishingPackage_ts
+  module_src_tools_package_index_ts --&gt; module_src_tools_package_migrateLegacyDevtoolsScripts_ts
   module_src_tools_package_index_ts --&gt; module_src_tools_package_readPackageManifestAsync_ts
   module_src_tools_package_index_ts --&gt; module_src_tools_package_resolvePackageCapabilitiesAsync_ts
   module_src_tools_package_index_ts --&gt; module_src_tools_package_sortScripts_ts
@@ -3028,10 +3057,15 @@ lifecycle scripts. expectedIntegrity rejects a stale candidate before any owner 
   module_src_tools_package_inspectMissingPackageScriptsAsync_ts --&gt; module_src_features_managed_files_managedFiles_ts
   module_src_tools_package_inspectMissingPackageScriptsAsync_ts --&gt; module_src_tools_package_isPublicPublishingPackage_ts
   module_src_tools_package_inspectMissingPackageScriptsAsync_ts --&gt; module_src_tools_package_readPackageManifestAsync_ts
+  module_src_tools_package_isChangesetsEnabled_ts[&quot;src/tools/package/isChangesetsEnabled.ts&quot;]
+  package__ankhorage_devtools -.-&gt; module_src_tools_package_isChangesetsEnabled_ts
+  module_src_tools_package_isChangesetsEnabled_ts --&gt; module_src_tools_package_isPublicPublishingPackage_ts
   module_src_tools_package_isCompatibleDevtoolsRange_ts[&quot;src/tools/package/isCompatibleDevtoolsRange.ts&quot;]
   package__ankhorage_devtools -.-&gt; module_src_tools_package_isCompatibleDevtoolsRange_ts
   module_src_tools_package_isPublicPublishingPackage_ts[&quot;src/tools/package/isPublicPublishingPackage.ts&quot;]
   package__ankhorage_devtools -.-&gt; module_src_tools_package_isPublicPublishingPackage_ts
+  module_src_tools_package_migrateLegacyDevtoolsScripts_ts[&quot;src/tools/package/migrateLegacyDevtoolsScripts.ts&quot;]
+  package__ankhorage_devtools -.-&gt; module_src_tools_package_migrateLegacyDevtoolsScripts_ts
   module_src_tools_package_readPackageManifestAsync_ts[&quot;src/tools/package/readPackageManifestAsync.ts&quot;]
   package__ankhorage_devtools -.-&gt; module_src_tools_package_readPackageManifestAsync_ts
   module_src_tools_package_refreshAnkhorageBunResolutionsAsync_ts[&quot;src/tools/package/refreshAnkhorageBunResolutionsAsync.ts&quot;]
@@ -3226,8 +3260,10 @@ lifecycle scripts. expectedIntegrity rejects a stale candidate before any owner 
   module_src_tools_package_assertToolchainVersions_ts[&quot;src/tools/package/assertToolchainVersions.ts&quot;]
   module_src_tools_package_index_ts[&quot;src/tools/package/index.ts&quot;]
   module_src_tools_package_inspectMissingPackageScriptsAsync_ts[&quot;src/tools/package/inspectMissingPackageScriptsAsync.ts&quot;]
+  module_src_tools_package_isChangesetsEnabled_ts[&quot;src/tools/package/isChangesetsEnabled.ts&quot;]
   module_src_tools_package_isCompatibleDevtoolsRange_ts[&quot;src/tools/package/isCompatibleDevtoolsRange.ts&quot;]
   module_src_tools_package_isPublicPublishingPackage_ts[&quot;src/tools/package/isPublicPublishingPackage.ts&quot;]
+  module_src_tools_package_migrateLegacyDevtoolsScripts_ts[&quot;src/tools/package/migrateLegacyDevtoolsScripts.ts&quot;]
   module_src_tools_package_readPackageManifestAsync_ts[&quot;src/tools/package/readPackageManifestAsync.ts&quot;]
   module_src_tools_package_refreshAnkhorageBunResolutionsAsync_ts[&quot;src/tools/package/refreshAnkhorageBunResolutionsAsync.ts&quot;]
   module_src_tools_package_resolvePackageCapabilitiesAsync_ts[&quot;src/tools/package/resolvePackageCapabilitiesAsync.ts&quot;]
@@ -3260,7 +3296,7 @@ lifecycle scripts. expectedIntegrity rejects a stale candidate before any owner 
   module_src_types_structure_generation_ts[&quot;src/types/structure-generation.ts&quot;]
   module_src_cli_bin_apm_release_ts --&gt; module_src_cli_commands_apm_runApmReleaseCommandAsync_ts
   module_src_cli_bin_apm_release_ts --&gt; module_src_cli_createCliProcessContext_ts
-  module_src_cli_bin_changeset_ts --&gt; module_src_cli_runChangesetAsync_ts
+  module_src_cli_bin_changeset_ts --&gt; module_src_cli_runStandaloneTool_ts
   module_src_cli_bin_ci_impact_ts --&gt; module_src_ci_impact_ts
   module_src_cli_bin_eslint_ts --&gt; module_src_cli_runStandaloneTool_ts
   module_src_cli_bin_knip_ts --&gt; module_src_cli_runStandaloneTool_ts
@@ -3359,6 +3395,7 @@ lifecycle scripts. expectedIntegrity rejects a stale candidate before any owner 
   module_src_cli_runRepositoryCommand_ts --&gt; module_src_tools_workflows_synchronizeReleaseTokenPermissionsAsync_ts
   module_src_cli_runRepositoryCommand_ts --&gt; module_src_types_provider_command_ts
   module_src_cli_runStandaloneTool_ts --&gt; module_src_cli_commands_ts
+  module_src_cli_runStandaloneTool_ts --&gt; module_src_cli_runChangesetAsync_ts
   module_src_cli_runStandaloneTool_ts --&gt; module_src_cli_runExternalTool_ts
   module_src_features_apm_release_validation_adapters_outbound_createApmReleaseDescriptorPort_ts --&gt; module_src_features_apm_release_validation_adapters_outbound_readApmReleaseManifestAsync_ts
   module_src_features_apm_release_validation_adapters_outbound_createApmReleaseDescriptorPort_ts --&gt; module_src_types_apm_release_validation_ts
@@ -3454,8 +3491,9 @@ lifecycle scripts. expectedIntegrity rejects a stale candidate before any owner 
   module_src_tools_package_index_ts --&gt; module_src_features_managed_files_managedFiles_ts
   module_src_tools_package_index_ts --&gt; module_src_policy_applyBunRuntimePolicy_ts
   module_src_tools_package_index_ts --&gt; module_src_tools_package_assertToolchainVersions_ts
+  module_src_tools_package_index_ts --&gt; module_src_tools_package_isChangesetsEnabled_ts
   module_src_tools_package_index_ts --&gt; module_src_tools_package_isCompatibleDevtoolsRange_ts
-  module_src_tools_package_index_ts --&gt; module_src_tools_package_isPublicPublishingPackage_ts
+  module_src_tools_package_index_ts --&gt; module_src_tools_package_migrateLegacyDevtoolsScripts_ts
   module_src_tools_package_index_ts --&gt; module_src_tools_package_readPackageManifestAsync_ts
   module_src_tools_package_index_ts --&gt; module_src_tools_package_resolvePackageCapabilitiesAsync_ts
   module_src_tools_package_index_ts --&gt; module_src_tools_package_sortScripts_ts
@@ -3463,6 +3501,7 @@ lifecycle scripts. expectedIntegrity rejects a stale candidate before any owner 
   module_src_tools_package_inspectMissingPackageScriptsAsync_ts --&gt; module_src_features_managed_files_managedFiles_ts
   module_src_tools_package_inspectMissingPackageScriptsAsync_ts --&gt; module_src_tools_package_isPublicPublishingPackage_ts
   module_src_tools_package_inspectMissingPackageScriptsAsync_ts --&gt; module_src_tools_package_readPackageManifestAsync_ts
+  module_src_tools_package_isChangesetsEnabled_ts --&gt; module_src_tools_package_isPublicPublishingPackage_ts
   module_src_tools_package_refreshAnkhorageBunResolutionsAsync_ts --&gt; module_src_tools_package_runBunCommandAsync_ts
   module_src_tools_package_syncBunDependencies_ts --&gt; module_src_features_managed_files_managedFiles_ts
   module_src_tools_package_syncBunDependencies_ts --&gt; module_src_tools_package_refreshAnkhorageBunResolutionsAsync_ts
@@ -3596,8 +3635,10 @@ lifecycle scripts. expectedIntegrity rejects a stale candidate before any owner 
   module_src_tools_package_assertToolchainVersions_ts[&quot;src/tools/package/assertToolchainVersions.ts&quot;]
   module_src_tools_package_index_ts[&quot;src/tools/package/index.ts&quot;]
   module_src_tools_package_inspectMissingPackageScriptsAsync_ts[&quot;src/tools/package/inspectMissingPackageScriptsAsync.ts&quot;]
+  module_src_tools_package_isChangesetsEnabled_ts[&quot;src/tools/package/isChangesetsEnabled.ts&quot;]
   module_src_tools_package_isCompatibleDevtoolsRange_ts[&quot;src/tools/package/isCompatibleDevtoolsRange.ts&quot;]
   module_src_tools_package_isPublicPublishingPackage_ts[&quot;src/tools/package/isPublicPublishingPackage.ts&quot;]
+  module_src_tools_package_migrateLegacyDevtoolsScripts_ts[&quot;src/tools/package/migrateLegacyDevtoolsScripts.ts&quot;]
   module_src_tools_package_readPackageManifestAsync_ts[&quot;src/tools/package/readPackageManifestAsync.ts&quot;]
   module_src_tools_package_refreshAnkhorageBunResolutionsAsync_ts[&quot;src/tools/package/refreshAnkhorageBunResolutionsAsync.ts&quot;]
   module_src_tools_package_resolvePackageCapabilitiesAsync_ts[&quot;src/tools/package/resolvePackageCapabilitiesAsync.ts&quot;]
@@ -3630,7 +3671,7 @@ lifecycle scripts. expectedIntegrity rejects a stale candidate before any owner 
   module_src_types_structure_generation_ts[&quot;src/types/structure-generation.ts&quot;]
   module_src_cli_bin_apm_release_ts --&gt; module_src_cli_commands_apm_runApmReleaseCommandAsync_ts
   module_src_cli_bin_apm_release_ts --&gt; module_src_cli_createCliProcessContext_ts
-  module_src_cli_bin_changeset_ts --&gt; module_src_cli_runChangesetAsync_ts
+  module_src_cli_bin_changeset_ts --&gt; module_src_cli_runStandaloneTool_ts
   module_src_cli_bin_ci_impact_ts --&gt; module_src_ci_impact_ts
   module_src_cli_bin_eslint_ts --&gt; module_src_cli_runStandaloneTool_ts
   module_src_cli_bin_knip_ts --&gt; module_src_cli_runStandaloneTool_ts
@@ -3729,6 +3770,7 @@ lifecycle scripts. expectedIntegrity rejects a stale candidate before any owner 
   module_src_cli_runRepositoryCommand_ts --&gt; module_src_tools_workflows_synchronizeReleaseTokenPermissionsAsync_ts
   module_src_cli_runRepositoryCommand_ts --&gt; module_src_types_provider_command_ts
   module_src_cli_runStandaloneTool_ts --&gt; module_src_cli_commands_ts
+  module_src_cli_runStandaloneTool_ts --&gt; module_src_cli_runChangesetAsync_ts
   module_src_cli_runStandaloneTool_ts --&gt; module_src_cli_runExternalTool_ts
   module_src_features_apm_release_validation_adapters_outbound_createApmReleaseDescriptorPort_ts --&gt; module_src_features_apm_release_validation_adapters_outbound_readApmReleaseManifestAsync_ts
   module_src_features_apm_release_validation_adapters_outbound_createApmReleaseDescriptorPort_ts --&gt; module_src_types_apm_release_validation_ts
@@ -3824,8 +3866,9 @@ lifecycle scripts. expectedIntegrity rejects a stale candidate before any owner 
   module_src_tools_package_index_ts --&gt; module_src_features_managed_files_managedFiles_ts
   module_src_tools_package_index_ts --&gt; module_src_policy_applyBunRuntimePolicy_ts
   module_src_tools_package_index_ts --&gt; module_src_tools_package_assertToolchainVersions_ts
+  module_src_tools_package_index_ts --&gt; module_src_tools_package_isChangesetsEnabled_ts
   module_src_tools_package_index_ts --&gt; module_src_tools_package_isCompatibleDevtoolsRange_ts
-  module_src_tools_package_index_ts --&gt; module_src_tools_package_isPublicPublishingPackage_ts
+  module_src_tools_package_index_ts --&gt; module_src_tools_package_migrateLegacyDevtoolsScripts_ts
   module_src_tools_package_index_ts --&gt; module_src_tools_package_readPackageManifestAsync_ts
   module_src_tools_package_index_ts --&gt; module_src_tools_package_resolvePackageCapabilitiesAsync_ts
   module_src_tools_package_index_ts --&gt; module_src_tools_package_sortScripts_ts
@@ -3833,6 +3876,7 @@ lifecycle scripts. expectedIntegrity rejects a stale candidate before any owner 
   module_src_tools_package_inspectMissingPackageScriptsAsync_ts --&gt; module_src_features_managed_files_managedFiles_ts
   module_src_tools_package_inspectMissingPackageScriptsAsync_ts --&gt; module_src_tools_package_isPublicPublishingPackage_ts
   module_src_tools_package_inspectMissingPackageScriptsAsync_ts --&gt; module_src_tools_package_readPackageManifestAsync_ts
+  module_src_tools_package_isChangesetsEnabled_ts --&gt; module_src_tools_package_isPublicPublishingPackage_ts
   module_src_tools_package_refreshAnkhorageBunResolutionsAsync_ts --&gt; module_src_tools_package_runBunCommandAsync_ts
   module_src_tools_package_syncBunDependencies_ts --&gt; module_src_features_managed_files_managedFiles_ts
   module_src_tools_package_syncBunDependencies_ts --&gt; module_src_tools_package_refreshAnkhorageBunResolutionsAsync_ts
@@ -3968,8 +4012,10 @@ lifecycle scripts. expectedIntegrity rejects a stale candidate before any owner 
   module_src_tools_package_assertToolchainVersions_ts[&quot;src/tools/package/assertToolchainVersions.ts&quot;]
   module_src_tools_package_index_ts[&quot;src/tools/package/index.ts&quot;]
   module_src_tools_package_inspectMissingPackageScriptsAsync_ts[&quot;src/tools/package/inspectMissingPackageScriptsAsync.ts&quot;]
+  module_src_tools_package_isChangesetsEnabled_ts[&quot;src/tools/package/isChangesetsEnabled.ts&quot;]
   module_src_tools_package_isCompatibleDevtoolsRange_ts[&quot;src/tools/package/isCompatibleDevtoolsRange.ts&quot;]
   module_src_tools_package_isPublicPublishingPackage_ts[&quot;src/tools/package/isPublicPublishingPackage.ts&quot;]
+  module_src_tools_package_migrateLegacyDevtoolsScripts_ts[&quot;src/tools/package/migrateLegacyDevtoolsScripts.ts&quot;]
   module_src_tools_package_readPackageManifestAsync_ts[&quot;src/tools/package/readPackageManifestAsync.ts&quot;]
   module_src_tools_package_refreshAnkhorageBunResolutionsAsync_ts[&quot;src/tools/package/refreshAnkhorageBunResolutionsAsync.ts&quot;]
   module_src_tools_package_resolvePackageCapabilitiesAsync_ts[&quot;src/tools/package/resolvePackageCapabilitiesAsync.ts&quot;]
@@ -4160,8 +4206,10 @@ lifecycle scripts. expectedIntegrity rejects a stale candidate before any owner 
   module_src_tools_package_assertToolchainVersions_ts[&quot;src/tools/package/assertToolchainVersions.ts&quot;]
   module_src_tools_package_index_ts[&quot;src/tools/package/index.ts&quot;]
   module_src_tools_package_inspectMissingPackageScriptsAsync_ts[&quot;src/tools/package/inspectMissingPackageScriptsAsync.ts&quot;]
+  module_src_tools_package_isChangesetsEnabled_ts[&quot;src/tools/package/isChangesetsEnabled.ts&quot;]
   module_src_tools_package_isCompatibleDevtoolsRange_ts[&quot;src/tools/package/isCompatibleDevtoolsRange.ts&quot;]
   module_src_tools_package_isPublicPublishingPackage_ts[&quot;src/tools/package/isPublicPublishingPackage.ts&quot;]
+  module_src_tools_package_migrateLegacyDevtoolsScripts_ts[&quot;src/tools/package/migrateLegacyDevtoolsScripts.ts&quot;]
   module_src_tools_package_readPackageManifestAsync_ts[&quot;src/tools/package/readPackageManifestAsync.ts&quot;]
   module_src_tools_package_refreshAnkhorageBunResolutionsAsync_ts[&quot;src/tools/package/refreshAnkhorageBunResolutionsAsync.ts&quot;]
   module_src_tools_package_resolvePackageCapabilitiesAsync_ts[&quot;src/tools/package/resolvePackageCapabilitiesAsync.ts&quot;]
@@ -4328,10 +4376,10 @@ lifecycle scripts. expectedIntegrity rejects a stale candidate before any owner 
   </section><section id="view-src-cli-commands-findexternaltoolcommand-ts" class="view" data-view="src/cli/commands/findExternalToolCommand.ts" hidden>
     <section class="panel">
       <h2>src/cli/commands/findExternalToolCommand.ts</h2>
-      <article class="item" data-search="findExternalToolCommand src/cli/commands/findExternalToolCommand.ts Find an external-tool command by its tool and optional operation names.">
+      <article class="item" data-search="findExternalToolCommand src/cli/commands/findExternalToolCommand.ts Find an external-tool command by its tool and operation names.">
     <h3>findExternalToolCommand</h3>
     <p class="muted"><code>src/cli/commands/findExternalToolCommand.ts:5:1</code></p>
-    <p>Find an external-tool command by its tool and optional operation names.</p>
+    <p>Find an external-tool command by its tool and operation names.</p>
 </article>
     </section>
   </section><section id="view-src-cli-commands-init-ts" class="view" data-view="src/cli/commands/init.ts" hidden>
@@ -4626,15 +4674,15 @@ lifecycle scripts. expectedIntegrity rejects a stale candidate before any owner 
       <h2>src/cli/index.ts</h2>
       <article class="item" data-search="readPackageVersion src/cli/index.ts ">
     <h3>readPackageVersion</h3>
-    <p class="muted"><code>src/cli/index.ts:70:1</code></p>
+    <p class="muted"><code>src/cli/index.ts:69:1</code></p>
     <p class="empty">No description available.</p>
 </article><article class="item" data-search="isNonEmptyString src/cli/index.ts ">
     <h3>isNonEmptyString</h3>
-    <p class="muted"><code>src/cli/index.ts:82:1</code></p>
+    <p class="muted"><code>src/cli/index.ts:81:1</code></p>
     <p class="empty">No description available.</p>
 </article><article class="item" data-search="isRecord src/cli/index.ts ">
     <h3>isRecord</h3>
-    <p class="muted"><code>src/cli/index.ts:86:1</code></p>
+    <p class="muted"><code>src/cli/index.ts:85:1</code></p>
     <p class="empty">No description available.</p>
 </article>
     </section>
@@ -4795,7 +4843,7 @@ lifecycle scripts. expectedIntegrity rejects a stale candidate before any owner 
       <h2>src/cli/runStandaloneTool.ts</h2>
       <article class="item" data-search="runStandaloneTool src/cli/runStandaloneTool.ts ">
     <h3>runStandaloneTool</h3>
-    <p class="muted"><code>src/cli/runStandaloneTool.ts:4:1</code></p>
+    <p class="muted"><code>src/cli/runStandaloneTool.ts:5:1</code></p>
     <p class="empty">No description available.</p>
 </article>
     </section>
@@ -6198,15 +6246,15 @@ lifecycle scripts. expectedIntegrity rejects a stale candidate before any owner 
       <h2>src/tools/gitignore/index.ts</h2>
       <article class="item" data-search="renderGitignore src/tools/gitignore/index.ts Preserve repository-owned ignore rules while keeping documentation directories trackable.">
     <h3>renderGitignore</h3>
-    <p class="muted"><code>src/tools/gitignore/index.ts:16:1</code></p>
+    <p class="muted"><code>src/tools/gitignore/index.ts:17:1</code></p>
     <p>Preserve repository-owned ignore rules while keeping documentation directories trackable.</p>
 </article><article class="item" data-search="readGitignoreAsync src/tools/gitignore/index.ts Use the minimal shared ignore defaults only when the repository has no ignore file.">
     <h3>readGitignoreAsync</h3>
-    <p class="muted"><code>src/tools/gitignore/index.ts:25:1</code></p>
+    <p class="muted"><code>src/tools/gitignore/index.ts:30:1</code></p>
     <p>Use the minimal shared ignore defaults only when the repository has no ignore file.</p>
 </article><article class="item" data-search="isNodeError src/tools/gitignore/index.ts Check whether an unknown failure carries a Node.js error code.">
     <h3>isNodeError</h3>
-    <p class="muted"><code>src/tools/gitignore/index.ts:35:1</code></p>
+    <p class="muted"><code>src/tools/gitignore/index.ts:40:1</code></p>
     <p>Check whether an unknown failure carries a Node.js error code.</p>
 </article>
     </section>
@@ -6300,75 +6348,71 @@ discover their managed `eslint.config.mjs`.</p>
       <h2>src/tools/package/index.ts</h2>
       <article class="item" data-search="inspectPackageManifest src/tools/package/index.ts Inspect whether the Devtools-owned package manifest contract is current.">
     <h3>inspectPackageManifest</h3>
-    <p class="muted"><code>src/tools/package/index.ts:73:1</code></p>
+    <p class="muted"><code>src/tools/package/index.ts:74:1</code></p>
     <p>Inspect whether the Devtools-owned package manifest contract is current.</p>
 </article><article class="item" data-search="syncPackageManifest src/tools/package/index.ts Synchronize the Devtools-owned package manifest fields.">
     <h3>syncPackageManifest</h3>
-    <p class="muted"><code>src/tools/package/index.ts:96:1</code></p>
+    <p class="muted"><code>src/tools/package/index.ts:97:1</code></p>
     <p>Synchronize the Devtools-owned package manifest fields.</p>
 </article><article class="item" data-search="applyManagedPackageContract src/tools/package/index.ts Apply the Devtools-owned package scripts, dependencies, and Bun runtime policy.">
     <h3>applyManagedPackageContract</h3>
-    <p class="muted"><code>src/tools/package/index.ts:146:1</code></p>
+    <p class="muted"><code>src/tools/package/index.ts:148:1</code></p>
     <p>Apply the Devtools-owned package scripts, dependencies, and Bun runtime policy.</p>
 </article><article class="item" data-search="applyManagedPackageCapabilities src/tools/package/index.ts Apply a canonical capability catalog without replacing authored Ankh metadata.">
     <h3>applyManagedPackageCapabilities</h3>
-    <p class="muted"><code>src/tools/package/index.ts:183:1</code></p>
+    <p class="muted"><code>src/tools/package/index.ts:184:1</code></p>
     <p>Apply a canonical capability catalog without replacing authored Ankh metadata.</p>
 </article><article class="item" data-search="isManagedPackageContractCurrent src/tools/package/index.ts Check whether the Devtools-owned package manifest fields match current policy.">
     <h3>isManagedPackageContractCurrent</h3>
-    <p class="muted"><code>src/tools/package/index.ts:192:1</code></p>
+    <p class="muted"><code>src/tools/package/index.ts:193:1</code></p>
     <p>Check whether the Devtools-owned package manifest fields match current policy.</p>
 </article><article class="item" data-search="isManagedPackageContractCurrentAsync src/tools/package/index.ts Check managed package policy and materialized capability metadata without writing files.">
     <h3>isManagedPackageContractCurrentAsync</h3>
-    <p class="muted"><code>src/tools/package/index.ts:223:1</code></p>
+    <p class="muted"><code>src/tools/package/index.ts:224:1</code></p>
     <p>Check managed package policy and materialized capability metadata without writing files.</p>
 </article><article class="item" data-search="readCurrentDevtoolsVersion src/tools/package/index.ts Read the current Devtools package version used for consumer synchronization.">
     <h3>readCurrentDevtoolsVersion</h3>
-    <p class="muted"><code>src/tools/package/index.ts:243:1</code></p>
+    <p class="muted"><code>src/tools/package/index.ts:244:1</code></p>
     <p>Read the current Devtools package version used for consumer synchronization.</p>
 </article><article class="item" data-search="readPackageManifest src/tools/package/index.ts Read one package manifest snapshot and Changesets applicability state.">
     <h3>readPackageManifest</h3>
-    <p class="muted"><code>src/tools/package/index.ts:254:1</code></p>
+    <p class="muted"><code>src/tools/package/index.ts:255:1</code></p>
     <p>Read one package manifest snapshot and Changesets applicability state.</p>
 </article><article class="item" data-search="hasCurrentBunRuntimePolicy src/tools/package/index.ts Check the Bun package manager and Bun type dependency contract.">
     <h3>hasCurrentBunRuntimePolicy</h3>
-    <p class="muted"><code>src/tools/package/index.ts:264:1</code></p>
+    <p class="muted"><code>src/tools/package/index.ts:265:1</code></p>
     <p>Check the Bun package manager and Bun type dependency contract.</p>
 </article><article class="item" data-search="applyDevtoolsDependencyPlacement src/tools/package/index.ts Place Devtools in development dependencies for every consuming repository.">
     <h3>applyDevtoolsDependencyPlacement</h3>
-    <p class="muted"><code>src/tools/package/index.ts:273:1</code></p>
+    <p class="muted"><code>src/tools/package/index.ts:274:1</code></p>
     <p>Place Devtools in development dependencies for every consuming repository.</p>
 </article><article class="item" data-search="hasCurrentDevtoolsDependencyPlacement src/tools/package/index.ts Check that Devtools is development-only at the current synchronized version.">
     <h3>hasCurrentDevtoolsDependencyPlacement</h3>
-    <p class="muted"><code>src/tools/package/index.ts:283:1</code></p>
+    <p class="muted"><code>src/tools/package/index.ts:284:1</code></p>
     <p>Check that Devtools is development-only at the current synchronized version.</p>
 </article><article class="item" data-search="normalizedDependencies src/tools/package/index.ts Preserve an existing dependencies object or omit a newly empty one.">
     <h3>normalizedDependencies</h3>
-    <p class="muted"><code>src/tools/package/index.ts:295:1</code></p>
+    <p class="muted"><code>src/tools/package/index.ts:296:1</code></p>
     <p>Preserve an existing dependencies object or omit a newly empty one.</p>
 </article><article class="item" data-search="hasStandardScripts src/tools/package/index.ts Check the canonical development-tool scripts.">
     <h3>hasStandardScripts</h3>
-    <p class="muted"><code>src/tools/package/index.ts:305:1</code></p>
+    <p class="muted"><code>src/tools/package/index.ts:306:1</code></p>
     <p>Check the canonical development-tool scripts.</p>
 </article><article class="item" data-search="hasCurrentChangesetsScripts src/tools/package/index.ts Check Changesets scripts when the repository participates in Changesets.">
     <h3>hasCurrentChangesetsScripts</h3>
-    <p class="muted"><code>src/tools/package/index.ts:315:1</code></p>
+    <p class="muted"><code>src/tools/package/index.ts:316:1</code></p>
     <p>Check Changesets scripts when the repository participates in Changesets.</p>
-</article><article class="item" data-search="isChangesetsEnabled src/tools/package/index.ts Determine whether the repository participates in Changesets synchronization.">
-    <h3>isChangesetsEnabled</h3>
-    <p class="muted"><code>src/tools/package/index.ts:328:1</code></p>
-    <p>Determine whether the repository participates in Changesets synchronization.</p>
 </article><article class="item" data-search="inspectChangesetsConfigAsync src/tools/package/index.ts Inspect consumer-owned Changesets configuration without writing or invoking the CLI.">
     <h3>inspectChangesetsConfigAsync</h3>
-    <p class="muted"><code>src/tools/package/index.ts:343:1</code></p>
+    <p class="muted"><code>src/tools/package/index.ts:329:1</code></p>
     <p>Inspect consumer-owned Changesets configuration without writing or invoking the CLI.</p>
 </article><article class="item" data-search="toRecord src/tools/package/index.ts ">
     <h3>toRecord</h3>
-    <p class="muted"><code>src/tools/package/index.ts:353:1</code></p>
+    <p class="muted"><code>src/tools/package/index.ts:339:1</code></p>
     <p class="empty">No description available.</p>
 </article><article class="item" data-search="isRecord src/tools/package/index.ts Narrow an unknown JSON-like value to a non-array record.">
     <h3>isRecord</h3>
-    <p class="muted"><code>src/tools/package/index.ts:357:1</code></p>
+    <p class="muted"><code>src/tools/package/index.ts:343:1</code></p>
     <p>Narrow an unknown JSON-like value to a non-array record.</p>
 </article>
     </section>
@@ -6379,6 +6423,19 @@ discover their managed `eslint.config.mjs`.</p>
     <h3>inspectMissingPackageScriptsAsync</h3>
     <p class="muted"><code>src/tools/package/inspectMissingPackageScriptsAsync.ts:10:1</code></p>
     <p>Identify project-owned required scripts that cannot be safely inferred by sync.</p>
+</article>
+    </section>
+  </section><section id="view-src-tools-package-ischangesetsenabled-ts" class="view" data-view="src/tools/package/isChangesetsEnabled.ts" hidden>
+    <section class="panel">
+      <h2>src/tools/package/isChangesetsEnabled.ts</h2>
+      <article class="item" data-search="isChangesetsEnabled src/tools/package/isChangesetsEnabled.ts Determine whether a repository participates in canonical Changesets synchronization.">
+    <h3>isChangesetsEnabled</h3>
+    <p class="muted"><code>src/tools/package/isChangesetsEnabled.ts:8:1</code></p>
+    <p>Determine whether a repository participates in canonical Changesets synchronization.</p>
+</article><article class="item" data-search="toRecord src/tools/package/isChangesetsEnabled.ts Narrow an unknown JSON-like value to a non-array record.">
+    <h3>toRecord</h3>
+    <p class="muted"><code>src/tools/package/isChangesetsEnabled.ts:24:1</code></p>
+    <p>Narrow an unknown JSON-like value to a non-array record.</p>
 </article>
     </section>
   </section><section id="view-src-tools-package-iscompatibledevtoolsrange-ts" class="view" data-view="src/tools/package/isCompatibleDevtoolsRange.ts" hidden>
@@ -6405,6 +6462,15 @@ discover their managed `eslint.config.mjs`.</p>
     <h3>isPublicPublishingPackage</h3>
     <p class="muted"><code>src/tools/package/isPublicPublishingPackage.ts:4:1</code></p>
     <p>Recognize explicit public npm release intent without enrolling private applications.</p>
+</article>
+    </section>
+  </section><section id="view-src-tools-package-migratelegacydevtoolsscripts-ts" class="view" data-view="src/tools/package/migrateLegacyDevtoolsScripts.ts" hidden>
+    <section class="panel">
+      <h2>src/tools/package/migrateLegacyDevtoolsScripts.ts</h2>
+      <article class="item" data-search="migrateLegacyDevtoolsScripts src/tools/package/migrateLegacyDevtoolsScripts.ts Remove known Devtools delegates without deleting authored repository scripts.">
+    <h3>migrateLegacyDevtoolsScripts</h3>
+    <p class="muted"><code>src/tools/package/migrateLegacyDevtoolsScripts.ts:29:1</code></p>
+    <p>Remove known Devtools delegates without deleting authored repository scripts.</p>
 </article>
     </section>
   </section><section id="view-src-tools-package-readpackagemanifestasync-ts" class="view" data-view="src/tools/package/readPackageManifestAsync.ts" hidden>

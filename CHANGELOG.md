@@ -1,5 +1,11 @@
 # Changelog
 
+## 3.0.0
+
+### Major Changes
+
+- 9c41dc3: Unify managed Devtools tool scripts under the `devtools:*` namespace and add cached check/apply CLI commands.
+
 ## 2.20.1
 
 ### Patch Changes
