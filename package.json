@@ -1,6 +1,6 @@
 {
   "name": "@ankhorage/devtools",
-  "version": "2.19.2",
+  "version": "2.20.1",
   "description": "Shared tooling, repository automation, and agent standards for Ankhorage TypeScript projects",
   "keywords": [
     "ankhorage",
@@ -541,15 +541,15 @@
     "typecheck": "bun run check-types"
   },
   "dependencies": {
-    "@ankhorage/apm": "^0.8.15",
+    "@ankhorage/apm": "^0.8.16",
     "@ankhorage/capability": "^0.2.3",
     "@ankhorage/contracts": "^28.7.1",
     "@ankhorage/infra": "^7.8.1",
     "@ankhorage/project-detector": "^0.3.6",
     "@ankhorage/projects": "^0.11.5",
     "@ankhorage/repository": "^0.14.11",
-    "@ankhorage/rules-repository": "^0.8.0",
-    "@ankhorage/templates": "13.2.9",
+    "@ankhorage/rules-repository": "^0.9.0",
+    "@ankhorage/templates": "13.2.11",
     "@ankhorage/utility": "^0.5.5",
     "@changesets/cli": "^3.2.0",
     "@eslint/compat": "^2.1.1",
@@ -576,7 +576,7 @@
   },
   "devDependencies": {
     "@ankhorage/ankh": "^0.13.11",
-    "@ankhorage/doctor": "0.15.40",
+    "@ankhorage/doctor": "0.15.41",
     "@ankhorage/paradox": "^0.7.7",
     "@techstark/opencv-js": "^5.0.0-release.1",
     "@types/bun": "^1.4.5",

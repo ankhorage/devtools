@@ -1,7 +1,7 @@
 import type { DevtoolsExternalCommandDefinition, DevtoolsToolName } from '../commands.js';
 import { getDevtoolsCommands } from '../commands.js';
 
-/*** Find one external-tool command by its tool and operation names. */
+/*** Find an external-tool command by its tool and operation names. */
 export function findExternalToolCommand(
   toolName: DevtoolsToolName,
   operation: string,

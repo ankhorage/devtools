@@ -1,8 +1,7 @@
+import { afterEach, describe, expect, it, test } from 'bun:test';
 import { lstat, mkdir, mkdtemp, readFile, readlink, rm, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { pathToFileURL } from 'node:url';
-
-import { afterEach, describe, expect, it, test } from 'bun:test';
 
 import {
   inspectManagedFiles,

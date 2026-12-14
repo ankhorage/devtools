@@ -1,7 +1,6 @@
+import { afterEach, expect, test } from 'bun:test';
 import { mkdir, mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
-
-import { afterEach, expect, test } from 'bun:test';
 
 import { REPOSITORY_RULE_METADATA } from '@ankhorage/rules-repository';
 import { isRecord, readOwnProperty } from '@ankhorage/utility/object';
@@ -42,9 +41,9 @@ test('syncs only the selected concern and aggregate status reports drift', async
 
   context.stdout.length = 0;
   expect((await runRepositoryCommand(allStatus, [], context)).exitCode).toBe(1);
-  expect(context.stdout.join('')).toContain('package.json missing');
-  expect(context.stdout.join('')).toContain('.vscode/settings.json missing');
-  expect(context.stdout.join('')).toContain('.vscode/launch.json missing');
+  expect(context.stdout.join('')).toContain(
+    '.vscode/launch.json missing (managed by @ankhorage/devtools; synchronize',
+  );
   expect(context.stderr).toEqual([]);
 });
 

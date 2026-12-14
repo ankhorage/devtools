@@ -107,12 +107,59 @@ ankh devtools format check
 ankh devtools knip check
 ```
 
-These delegate to the same bundled tools as the package binaries:
+These canonical commands delegate to the same bundled tools as the package binaries:
 
 - `ankh devtools changeset <create|status|version|publish>` → `ankhorage-changeset`
 - `ankh devtools lint <check|apply>` → `ankhorage-eslint`
 - `ankh devtools format <check|apply>` → `ankhorage-prettier`
 - `ankh devtools knip check` → `ankhorage-knip`
+
+Operation commands own the canonical defaults for managed scripts:
+
+```bash
+ankh devtools changeset create
+ankh devtools changeset status
+ankh devtools changeset version
+ankh devtools changeset publish
+ankh devtools lint check
+ankh devtools lint apply
+ankh devtools format check
+ankh devtools format apply
+ankh devtools knip check
+```
+
+`lint check` and `lint apply` use ESLint's content cache; `format check` and `format apply` use
+Prettier's content cache. A cold cache still evaluates the full applicable scope. The current
+managed script contract, its Rules Repository dependency, and generated CI and release workflows
+remain unchanged until the coordinated Major migration.
+
+## Doctor migration sequence
+
+Doctor #869 must first release support for canonical required-script metadata while the legacy
+managed scripts remain current. With the bootstrap Devtools and Doctor releases installed in the
+repository, verify that transitional state:
+
+```bash
+bunx @ankhorage/ankh devtools package status .
+bunx @ankhorage/doctor validate .
+```
+
+Both commands must pass before moving a repository to the namespace. The bootstrap synchronizer
+intentionally continues to render the legacy script contract, so it must not be used to claim that
+`devtools:*` scripts are synchronized. The later Major release from Devtools PR #1150 is the only
+namespace-writing synchronizer. Its executable cutover route is:
+
+```bash
+bun install --frozen-lockfile
+bunx @ankhorage/ankh devtools package sync .
+bunx @ankhorage/ankh devtools package status .
+bunx @ankhorage/doctor validate .
+```
+
+The middle status command is required: it proves the canonical managed-file contract after sync,
+before Doctor validates it. No compatibility alias is introduced; the legacy and namespace
+contracts are validated by their respective released synchronizers. PR #1150 removes the legacy
+commands as part of its Major cutover.
 
 The synchronized package scripts are:
 

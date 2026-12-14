@@ -1,8 +1,7 @@
+import { expect, test } from 'bun:test';
 import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-
-import { expect, test } from 'bun:test';
 
 const workflow = readFileSync(new URL('./files/release.yml', import.meta.url), 'utf8');
 

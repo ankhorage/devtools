@@ -241,14 +241,35 @@ function writeStatusOutput(
   for (const status of statuses) {
     if (status.state === 'current') {
       context.writeStdout(`✓ ${status.relativePath}\n`);
-    } else if (status.state === 'missing') {
-      context.writeStdout(`+ ${status.relativePath} missing\n`);
-    } else if (status.state === 'obsolete') {
-      context.writeStdout(`- ${status.relativePath} obsolete\n`);
+    } else if (isRepositoryOwnedScriptStatus(status.relativePath)) {
+      context.writeStdout(
+        `${formatMissingRepositoryOwnedScript(status.relativePath, status.state)}\n`,
+      );
     } else {
-      context.writeStdout(`✗ ${status.relativePath} outdated\n`);
+      context.writeStdout(`${formatManagedDrift(status.relativePath, status.state)}\n`);
     }
   }
+}
+
+/*** Identify package-script diagnostics that status reports but cannot synchronize. */
+function isRepositoryOwnedScriptStatus(relativePath: string): boolean {
+  return relativePath.startsWith('package.json#scripts.');
+}
+
+/*** Explain how to reconcile one managed artifact without treating repository-owned files as managed. */
+function formatManagedDrift(
+  relativePath: string,
+  state: Exclude<ManagedFileStatus['state'], 'current'>,
+): string {
+  return `✗ ${relativePath} ${state} (managed by @ankhorage/devtools; synchronize with ankh devtools sync .)`;
+}
+
+/*** Explain how to add a required script without misrepresenting it as generated content. */
+function formatMissingRepositoryOwnedScript(
+  relativePath: string,
+  state: Exclude<ManagedFileStatus['state'], 'current'>,
+): string {
+  return `✗ ${relativePath} ${state} (repository-owned required script; add it to package.json)`;
 }
 
 function writeSyncOutput(

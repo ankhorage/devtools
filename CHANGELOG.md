@@ -1,5 +1,29 @@
 # Changelog
 
+## 2.20.1
+
+### Patch Changes
+
+- 83635f1: Render managed package scripts in the canonical natural key order so synchronization does not require a lint autofix.
+
+## 2.20.0
+
+### Minor Changes
+
+- 140534b: Add operation-based Devtools CLI commands with cached lint and format defaults, preparing the managed script namespace migration.
+
+## 2.19.4
+
+### Patch Changes
+
+- bea1616: Enforce managed-file ownership through the canonical repository status preflight.
+
+## 2.19.3
+
+### Patch Changes
+
+- 0d0cc85: Update Devtools-owned dependencies: `@ankhorage/apm`.
+
 ## 2.19.2
 
 ### Patch Changes

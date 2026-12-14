@@ -1,9 +1,8 @@
+import { afterEach, expect, test } from 'bun:test';
 import { createHash } from 'node:crypto';
 import { chmod, mkdtemp, readFile, rm } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-
-import { afterEach, expect, test } from 'bun:test';
 
 import { workflowManagedFiles } from './index.js';
 

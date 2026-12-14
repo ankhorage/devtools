@@ -1,6 +1,5 @@
-import { mkdtemp, rm } from 'node:fs/promises';
-
 import { expect, test } from 'bun:test';
+import { mkdtemp, rm } from 'node:fs/promises';
 
 import { findDevtoolsCommandByPath } from './commands.js';
 import { parseRepositoryArguments, runRepositoryCommand } from './runRepositoryCommand.js';

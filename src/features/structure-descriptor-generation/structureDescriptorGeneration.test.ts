@@ -1,7 +1,6 @@
+import { afterEach, expect, test } from 'bun:test';
 import { mkdir, mkdtemp, readFile, rename, rm, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
-
-import { afterEach, expect, test } from 'bun:test';
 
 import { synchronizeStructureArtifactForDirectoryAsync } from './composition/synchronizeStructureArtifactForDirectoryAsync.js';
 

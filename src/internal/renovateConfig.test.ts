@@ -1,7 +1,6 @@
+import { describe, expect, test } from 'bun:test';
 import { readFile } from 'node:fs/promises';
 import { runInNewContext } from 'node:vm';
-
-import { describe, expect, test } from 'bun:test';
 
 describe('Renovate configuration', () => {
   test('activates the Devtools owner profile without duplicating runtime policy ownership', async () => {

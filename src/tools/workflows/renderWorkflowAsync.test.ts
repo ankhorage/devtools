@@ -1,7 +1,6 @@
+import { afterEach, expect, test } from 'bun:test';
 import { mkdir, mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
-
-import { afterEach, expect, test } from 'bun:test';
 
 import {
   inspectManagedFiles,
@@ -76,6 +75,27 @@ test('gates expensive checks on direct validation reuse without removing the val
   expect(ci).toContain(
     '      - name: Check duplicate code\n        run: bunx fallow dupes --fail-on-issues',
   );
+});
+
+test('runs the managed ownership preflight through the current Devtools source or installed provider', async () => {
+  const target = await createWorkflowTarget();
+  const ci = await workflowManagedFiles[0].render?.(target);
+
+  expect(ci).toContain('      - name: Enforce managed file ownership');
+  expect(ci).toContain("p.name === '@ankhorage/devtools'");
+  expect(ci).toContain('bun src/cli/bin/repository.ts status .');
+  expect(ci).toContain('bun ./node_modules/.bin/ankh devtools status .');
+});
+
+test('rejects pull-request edits to release-generated documentation', async () => {
+  const target = await createWorkflowTarget();
+  const ci = await workflowManagedFiles[0].render?.(target);
+
+  expect(ci).toContain('      - name: Reject release-generated documentation edits');
+  expect(ci).toContain("if: github.event_name == 'pull_request'");
+  expect(ci).toContain('merge_base="$(git merge-base "$base_sha" "$head_sha")"');
+  expect(ci).toContain('git diff --name-only "$merge_base" "$head_sha" -- README.md paradox');
+  expect(ci).toContain('Release-generated documentation must be changed by the release workflow');
 });
 
 test('cancels superseded PR runs without replacing main-push runs', async () => {

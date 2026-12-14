@@ -1,6 +1,5 @@
-import { createHash } from 'node:crypto';
-
 import { expect, test } from 'bun:test';
+import { createHash } from 'node:crypto';
 
 import { resolveMigrationPath } from '@ankhorage/apm';
 import type { ApmUpdateDescriptor } from '@ankhorage/apm/types';

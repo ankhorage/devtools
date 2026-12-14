@@ -27,10 +27,9 @@ export async function runProviderCommand(
     return await runMetadataCommandAsync(command.operation, argv, context);
   }
   if (command.kind === 'external') {
-    if (command.toolName === 'changeset') {
-      return await runChangesetAsync([...command.defaultArgs, ...argv]);
-    }
-    return await runExternalTool(command, [...command.defaultArgs, ...argv], {
+    const toolArgs = [...command.defaultArgs, ...argv];
+    if (command.toolName === 'changeset') return await runChangesetAsync(toolArgs);
+    return await runExternalTool(command, toolArgs, {
       cwd: context.cwd,
       env: { ...context.env },
     });

@@ -1,7 +1,6 @@
+import { afterEach, describe, expect, it } from 'bun:test';
 import { mkdir, mkdtemp, readdir, readFile, rm, symlink, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
-
-import { afterEach, describe, expect, it } from 'bun:test';
 
 import { readCurrentDevtoolsVersion } from '../package/index.js';
 

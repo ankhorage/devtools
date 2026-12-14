@@ -1,6 +1,5 @@
-import { rm } from 'node:fs/promises';
-
 import { afterEach, expect, test } from 'bun:test';
+import { rm } from 'node:fs/promises';
 
 import { createPackedCapabilityFixtureAsync } from './createPackedCapabilityFixtureAsync.test.js';
 

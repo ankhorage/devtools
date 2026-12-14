@@ -51,18 +51,19 @@ describe('devtools command table', () => {
   });
 
   it('resolves single- and multi-segment command paths', () => {
-    expect(getDevtoolsToolCommand('changeset', 'status')).toMatchObject({
+    expect(getDevtoolsToolCommand('changeset', 'create')).toMatchObject({
       binName: 'changeset',
       capability: 'devtools.changeset',
-      defaultArgs: ['status', '--since=origin/main'],
       packageName: '@changesets/cli',
     });
-    expect(getDevtoolsToolCommand('lint', 'check')).toMatchObject({
-      capability: 'devtools.lint',
+    expect(getDevtoolsToolCommand('lint', 'check').capability).toBe('devtools.lint');
+    expect(findDevtoolsCommandByPath(['changeset', 'status'])).toMatchObject({
+      defaultArgs: ['status', '--since=origin/main'],
+    });
+    expect(findDevtoolsCommandByPath(['lint', 'check'])).toMatchObject({
       defaultArgs: ['.', '--cache', '--cache-strategy', 'content', '--max-warnings=0'],
     });
-    expect(getDevtoolsToolCommand('format', 'apply')).toMatchObject({
-      capability: 'devtools.format',
+    expect(findDevtoolsCommandByPath(['format', 'apply'])).toMatchObject({
       defaultArgs: ['--write', '.', '--cache', '--cache-strategy', 'content'],
     });
     expect(findDevtoolsCommandByPath(['init'])?.capability).toBe('devtools.init');

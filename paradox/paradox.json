@@ -18,7 +18,7 @@
     {
       "id": "npm",
       "label": "npm",
-      "value": "v2.19.2",
+      "value": "v2.20.1",
       "color": "cb3837"
     },
     {
@@ -210,7 +210,9 @@
     {
       "path": "src/cli/commands.ts",
       "isEntrypoint": false,
-      "dependencies": [],
+      "dependencies": [
+        "src/cli/commands/externalToolCommandDefinitions.ts"
+      ],
       "exports": [
         "DevtoolsCommandDefinition",
         "DevtoolsExternalCommandDefinition",
@@ -253,6 +255,47 @@
       ],
       "exports": [
         "validate"
+      ]
+    },
+    {
+      "path": "src/cli/commands/externalToolCommandDefinitions.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/cli/commands.ts",
+        "src/cli/commands/externalToolCommands.ts"
+      ],
+      "exports": [
+        "externalToolCommandDefinitions"
+      ]
+    },
+    {
+      "path": "src/cli/commands/externalToolCommands.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/cli/commands.ts"
+      ],
+      "exports": [
+        "externalToolCommands"
+      ]
+    },
+    {
+      "path": "src/cli/commands/findDevtoolsCommandByPath.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/cli/commands.ts"
+      ],
+      "exports": [
+        "findDevtoolsCommandByPath"
+      ]
+    },
+    {
+      "path": "src/cli/commands/findExternalToolCommand.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/cli/commands.ts"
+      ],
+      "exports": [
+        "findExternalToolCommand"
       ]
     },
     {
@@ -484,6 +527,7 @@
         "src/cli/commands/metadata/runMetadataCommandAsync.ts",
         "src/cli/commands/structure/build.ts",
         "src/cli/commands/structure/check.ts",
+        "src/cli/runChangesetAsync.ts",
         "src/cli/runExternalTool.ts",
         "src/cli/runRepositoryCommand.ts",
         "src/types/provider-command.ts"
@@ -1196,6 +1240,7 @@
         "src/tools/package/isPublicPublishingPackage.ts",
         "src/tools/package/readPackageManifestAsync.ts",
         "src/tools/package/resolvePackageCapabilitiesAsync.ts",
+        "src/tools/package/sortScripts.ts",
         "src/tools/package/standaloneTypeScriptScripts.ts"
       ],
       "exports": [
@@ -1267,6 +1312,14 @@
       "dependencies": [],
       "exports": [
         "runBunCommandAsync"
+      ]
+    },
+    {
+      "path": "src/tools/package/sortScripts.ts",
+      "isEntrypoint": false,
+      "dependencies": [],
+      "exports": [
+        "sortScripts"
       ]
     },
     {
@@ -2243,7 +2296,7 @@
       "modulePath": "src/cli/index.ts",
       "sourceLocation": {
         "filePath": "src/cli/index.ts",
-        "line": 48,
+        "line": 50,
         "column": 7
       },
       "exportPaths": [
@@ -2450,40 +2503,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/cli/commands.ts",
-        "line": 243,
-        "column": 1
-      }
-    },
-    {
-      "name": "findDevtoolsCommandByPath",
-      "description": null,
-      "see": [],
-      "security": [],
-      "sourceLocation": {
-        "filePath": "src/cli/commands.ts",
-        "line": 247,
-        "column": 1
-      }
-    },
-    {
-      "name": "getDevtoolsToolCommand",
-      "description": null,
-      "see": [],
-      "security": [],
-      "sourceLocation": {
-        "filePath": "src/cli/commands.ts",
-        "line": 259,
-        "column": 1
-      }
-    },
-    {
-      "name": "externalCommand",
-      "description": null,
-      "see": [],
-      "security": [],
-      "sourceLocation": {
-        "filePath": "src/cli/commands.ts",
-        "line": 271,
+        "line": 231,
         "column": 1
       }
     },
@@ -2494,7 +2514,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/cli/commands.ts",
-        "line": 289,
+        "line": 237,
         "column": 1
       }
     },
@@ -2550,6 +2570,50 @@
       "sourceLocation": {
         "filePath": "src/cli/commands/apm/validate.ts",
         "line": 6,
+        "column": 1
+      }
+    },
+    {
+      "name": "externalToolCommands",
+      "description": "Create one command descriptor for a bundled external development tool.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/cli/commands/externalToolCommands.ts",
+        "line": 6,
+        "column": 1
+      }
+    },
+    {
+      "name": "toolDetails",
+      "description": "Resolve immutable binary metadata without dynamically indexing an object from CLI input.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/cli/commands/externalToolCommands.ts",
+        "line": 25,
+        "column": 1
+      }
+    },
+    {
+      "name": "findDevtoolsCommandByPath",
+      "description": "Find one provider command from its complete CLI path.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/cli/commands/findDevtoolsCommandByPath.ts",
+        "line": 5,
+        "column": 1
+      }
+    },
+    {
+      "name": "findExternalToolCommand",
+      "description": "Find an external-tool command by its tool and optional operation names.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/cli/commands/findExternalToolCommand.ts",
+        "line": 5,
         "column": 1
       }
     },
@@ -3143,7 +3207,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/cli/index.ts",
-        "line": 68,
+        "line": 70,
         "column": 1
       }
     },
@@ -3154,7 +3218,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/cli/index.ts",
-        "line": 80,
+        "line": 82,
         "column": 1
       }
     },
@@ -3165,7 +3229,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/cli/index.ts",
-        "line": 84,
+        "line": 86,
         "column": 1
       }
     },
@@ -3374,7 +3438,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/cli/runProviderCommand.ts",
-        "line": 13,
+        "line": 14,
         "column": 1
       }
     },
@@ -3456,13 +3520,46 @@
       }
     },
     {
+      "name": "isRepositoryOwnedScriptStatus",
+      "description": "Identify package-script diagnostics that status reports but cannot synchronize.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/cli/runRepositoryCommand.ts",
+        "line": 255,
+        "column": 1
+      }
+    },
+    {
+      "name": "formatManagedDrift",
+      "description": "Explain how to reconcile one managed artifact without treating repository-owned files as managed.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/cli/runRepositoryCommand.ts",
+        "line": 260,
+        "column": 1
+      }
+    },
+    {
+      "name": "formatMissingRepositoryOwnedScript",
+      "description": "Explain how to add a required script without misrepresenting it as generated content.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/cli/runRepositoryCommand.ts",
+        "line": 268,
+        "column": 1
+      }
+    },
+    {
       "name": "writeSyncOutput",
       "description": null,
       "see": [],
       "security": [],
       "sourceLocation": {
         "filePath": "src/cli/runRepositoryCommand.ts",
-        "line": 254,
+        "line": 275,
         "column": 1
       }
     },
@@ -3473,7 +3570,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/cli/runRepositoryCommand.ts",
-        "line": 264,
+        "line": 285,
         "column": 1
       }
     },
@@ -3484,7 +3581,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/cli/runRepositoryCommand.ts",
-        "line": 277,
+        "line": 298,
         "column": 1
       }
     },
@@ -3495,7 +3592,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/cli/runRepositoryCommand.ts",
-        "line": 296,
+        "line": 317,
         "column": 1
       }
     },
@@ -6806,7 +6903,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/tools/package/index.ts",
-        "line": 72,
+        "line": 73,
         "column": 1
       }
     },
@@ -6817,7 +6914,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/tools/package/index.ts",
-        "line": 95,
+        "line": 96,
         "column": 1
       }
     },
@@ -6828,7 +6925,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/tools/package/index.ts",
-        "line": 145,
+        "line": 146,
         "column": 1
       }
     },
@@ -6839,7 +6936,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/tools/package/index.ts",
-        "line": 184,
+        "line": 183,
         "column": 1
       }
     },
@@ -6850,7 +6947,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/tools/package/index.ts",
-        "line": 193,
+        "line": 192,
         "column": 1
       }
     },
@@ -6861,7 +6958,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/tools/package/index.ts",
-        "line": 224,
+        "line": 223,
         "column": 1
       }
     },
@@ -6872,7 +6969,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/tools/package/index.ts",
-        "line": 244,
+        "line": 243,
         "column": 1
       }
     },
@@ -6883,7 +6980,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/tools/package/index.ts",
-        "line": 255,
+        "line": 254,
         "column": 1
       }
     },
@@ -6894,7 +6991,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/tools/package/index.ts",
-        "line": 265,
+        "line": 264,
         "column": 1
       }
     },
@@ -6905,7 +7002,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/tools/package/index.ts",
-        "line": 274,
+        "line": 273,
         "column": 1
       }
     },
@@ -6916,7 +7013,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/tools/package/index.ts",
-        "line": 284,
+        "line": 283,
         "column": 1
       }
     },
@@ -6927,7 +7024,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/tools/package/index.ts",
-        "line": 296,
+        "line": 295,
         "column": 1
       }
     },
@@ -6938,7 +7035,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/tools/package/index.ts",
-        "line": 306,
+        "line": 305,
         "column": 1
       }
     },
@@ -6949,7 +7046,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/tools/package/index.ts",
-        "line": 316,
+        "line": 315,
         "column": 1
       }
     },
@@ -6960,7 +7057,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/tools/package/index.ts",
-        "line": 329,
+        "line": 328,
         "column": 1
       }
     },
@@ -6971,7 +7068,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/tools/package/index.ts",
-        "line": 344,
+        "line": 343,
         "column": 1
       }
     },
@@ -6982,7 +7079,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/tools/package/index.ts",
-        "line": 354,
+        "line": 353,
         "column": 1
       }
     },
@@ -6993,7 +7090,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/tools/package/index.ts",
-        "line": 358,
+        "line": 357,
         "column": 1
       }
     },
@@ -7148,6 +7245,17 @@
       "sourceLocation": {
         "filePath": "src/tools/package/runBunCommandAsync.ts",
         "line": 4,
+        "column": 1
+      }
+    },
+    {
+      "name": "sortScripts",
+      "description": "Order manifest scripts with the canonical package JSON natural-key policy.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/tools/package/sortScripts.ts",
+        "line": 2,
         "column": 1
       }
     },
@@ -8143,6 +8251,21 @@
         "sourcePath": "src/ci-impact.ts"
       },
       {
+        "fromPath": "src/cli/commands.ts",
+        "toPath": "src/cli/commands/externalToolCommandDefinitions.ts",
+        "sourcePath": "src/cli/commands.ts"
+      },
+      {
+        "fromPath": "src/cli/commands.ts",
+        "toPath": "src/cli/commands/findDevtoolsCommandByPath.ts",
+        "sourcePath": "src/cli/commands.ts"
+      },
+      {
+        "fromPath": "src/cli/commands.ts",
+        "toPath": "src/cli/commands/findExternalToolCommand.ts",
+        "sourcePath": "src/cli/commands.ts"
+      },
+      {
         "fromPath": "src/cli/createCliProcessContext.ts",
         "toPath": "src/types/provider-command.ts",
         "sourcePath": "src/cli/createCliProcessContext.ts"
@@ -8225,6 +8348,11 @@
       {
         "fromPath": "src/cli/runProviderCommand.ts",
         "toPath": "src/cli/commands/structure/check.ts",
+        "sourcePath": "src/cli/runProviderCommand.ts"
+      },
+      {
+        "fromPath": "src/cli/runProviderCommand.ts",
+        "toPath": "src/cli/runChangesetAsync.ts",
         "sourcePath": "src/cli/runProviderCommand.ts"
       },
       {
@@ -8436,6 +8564,31 @@
         "fromPath": "src/cli/bin/structure.ts",
         "toPath": "src/cli/createCliProcessContext.ts",
         "sourcePath": "src/cli/bin/structure.ts"
+      },
+      {
+        "fromPath": "src/cli/commands/externalToolCommandDefinitions.ts",
+        "toPath": "src/cli/commands.ts",
+        "sourcePath": "src/cli/commands/externalToolCommandDefinitions.ts"
+      },
+      {
+        "fromPath": "src/cli/commands/externalToolCommandDefinitions.ts",
+        "toPath": "src/cli/commands/externalToolCommands.ts",
+        "sourcePath": "src/cli/commands/externalToolCommandDefinitions.ts"
+      },
+      {
+        "fromPath": "src/cli/commands/externalToolCommands.ts",
+        "toPath": "src/cli/commands.ts",
+        "sourcePath": "src/cli/commands/externalToolCommands.ts"
+      },
+      {
+        "fromPath": "src/cli/commands/findDevtoolsCommandByPath.ts",
+        "toPath": "src/cli/commands.ts",
+        "sourcePath": "src/cli/commands/findDevtoolsCommandByPath.ts"
+      },
+      {
+        "fromPath": "src/cli/commands/findExternalToolCommand.ts",
+        "toPath": "src/cli/commands.ts",
+        "sourcePath": "src/cli/commands/findExternalToolCommand.ts"
       },
       {
         "fromPath": "src/cli/commands/init.ts",
@@ -8770,6 +8923,11 @@
       {
         "fromPath": "src/tools/package/index.ts",
         "toPath": "src/tools/package/resolvePackageCapabilitiesAsync.ts",
+        "sourcePath": "src/tools/package/index.ts"
+      },
+      {
+        "fromPath": "src/tools/package/index.ts",
+        "toPath": "src/tools/package/sortScripts.ts",
         "sourcePath": "src/tools/package/index.ts"
       },
       {
@@ -9266,12 +9424,6 @@
     "calls": [
       {
         "fromSymbol": "src/cli/commands.ts",
-        "toSymbol": "externalCommand",
-        "callExpression": "externalCommand",
-        "sourcePath": "src/cli/commands.ts"
-      },
-      {
-        "fromSymbol": "src/cli/commands.ts",
         "toSymbol": "repositoryCommand",
         "callExpression": "repositoryCommand",
         "sourcePath": "src/cli/commands.ts"
@@ -9656,6 +9808,12 @@
       },
       {
         "fromSymbol": "runProviderCommand",
+        "toSymbol": "runChangesetAsync",
+        "callExpression": "runChangesetAsync",
+        "sourcePath": "src/cli/runProviderCommand.ts"
+      },
+      {
+        "fromSymbol": "runProviderCommand",
         "toSymbol": "runExternalTool",
         "callExpression": "runExternalTool",
         "sourcePath": "src/cli/runProviderCommand.ts"
@@ -9856,6 +10014,24 @@
         "fromSymbol": "writeStatusOutput",
         "toSymbol": "writeStdout",
         "callExpression": "context.writeStdout",
+        "sourcePath": "src/cli/runRepositoryCommand.ts"
+      },
+      {
+        "fromSymbol": "writeStatusOutput",
+        "toSymbol": "isRepositoryOwnedScriptStatus",
+        "callExpression": "isRepositoryOwnedScriptStatus",
+        "sourcePath": "src/cli/runRepositoryCommand.ts"
+      },
+      {
+        "fromSymbol": "writeStatusOutput",
+        "toSymbol": "formatMissingRepositoryOwnedScript",
+        "callExpression": "formatMissingRepositoryOwnedScript",
+        "sourcePath": "src/cli/runRepositoryCommand.ts"
+      },
+      {
+        "fromSymbol": "writeStatusOutput",
+        "toSymbol": "formatManagedDrift",
+        "callExpression": "formatManagedDrift",
         "sourcePath": "src/cli/runRepositoryCommand.ts"
       },
       {
@@ -10175,6 +10351,30 @@
         "toSymbol": "createCliProcessContext",
         "callExpression": "createCliProcessContext",
         "sourcePath": "src/cli/bin/structure.ts"
+      },
+      {
+        "fromSymbol": "src/cli/commands/externalToolCommandDefinitions.ts",
+        "toSymbol": "externalToolCommands",
+        "callExpression": "externalToolCommands",
+        "sourcePath": "src/cli/commands/externalToolCommandDefinitions.ts"
+      },
+      {
+        "fromSymbol": "externalToolCommands",
+        "toSymbol": "toolDetails",
+        "callExpression": "toolDetails",
+        "sourcePath": "src/cli/commands/externalToolCommands.ts"
+      },
+      {
+        "fromSymbol": "findDevtoolsCommandByPath",
+        "toSymbol": "getDevtoolsCommands",
+        "callExpression": "getDevtoolsCommands",
+        "sourcePath": "src/cli/commands/findDevtoolsCommandByPath.ts"
+      },
+      {
+        "fromSymbol": "findExternalToolCommand",
+        "toSymbol": "getDevtoolsCommands",
+        "callExpression": "getDevtoolsCommands",
+        "sourcePath": "src/cli/commands/findExternalToolCommand.ts"
       },
       {
         "fromSymbol": "init",
@@ -12184,6 +12384,18 @@
         "fromSymbol": "syncPackageManifest",
         "toSymbol": "applyManagedPackageCapabilities",
         "callExpression": "applyManagedPackageCapabilities",
+        "sourcePath": "src/tools/package/index.ts"
+      },
+      {
+        "fromSymbol": "syncPackageManifest",
+        "toSymbol": "sortScripts",
+        "callExpression": "sortScripts",
+        "sourcePath": "src/tools/package/index.ts"
+      },
+      {
+        "fromSymbol": "syncPackageManifest",
+        "toSymbol": "toRecord",
+        "callExpression": "toRecord",
         "sourcePath": "src/tools/package/index.ts"
       },
       {

@@ -1,7 +1,6 @@
+import { afterEach, expect, test } from 'bun:test';
 import { mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
-
-import { afterEach, expect, test } from 'bun:test';
 
 import { findDevtoolsCommandByPath } from './commands.js';
 import { runRepositoryCommand } from './runRepositoryCommand.js';

@@ -14,6 +14,10 @@ graph LR
   module_src_cli_commands_apm_runApmReleaseCommandAsync_ts["src/cli/commands/apm/runApmReleaseCommandAsync.ts"]
   module_src_cli_commands_apm_sync_ts["src/cli/commands/apm/sync.ts"]
   module_src_cli_commands_apm_validate_ts["src/cli/commands/apm/validate.ts"]
+  module_src_cli_commands_externalToolCommandDefinitions_ts["src/cli/commands/externalToolCommandDefinitions.ts"]
+  module_src_cli_commands_externalToolCommands_ts["src/cli/commands/externalToolCommands.ts"]
+  module_src_cli_commands_findDevtoolsCommandByPath_ts["src/cli/commands/findDevtoolsCommandByPath.ts"]
+  module_src_cli_commands_findExternalToolCommand_ts["src/cli/commands/findExternalToolCommand.ts"]
   module_src_cli_commands_init_ts["src/cli/commands/init.ts"]
   module_src_cli_commands_init_applyFreshBootstrapDefaults_ts["src/cli/commands/init/applyFreshBootstrapDefaults.ts"]
   module_src_cli_commands_init_bootstrapPrompts_ts["src/cli/commands/init/bootstrapPrompts.ts"]
@@ -104,6 +108,7 @@ graph LR
   module_src_tools_package_refreshAnkhorageBunResolutionsAsync_ts["src/tools/package/refreshAnkhorageBunResolutionsAsync.ts"]
   module_src_tools_package_resolvePackageCapabilitiesAsync_ts["src/tools/package/resolvePackageCapabilitiesAsync.ts"]
   module_src_tools_package_runBunCommandAsync_ts["src/tools/package/runBunCommandAsync.ts"]
+  module_src_tools_package_sortScripts_ts["src/tools/package/sortScripts.ts"]
   module_src_tools_package_standaloneTypeScriptScripts_ts["src/tools/package/standaloneTypeScriptScripts.ts"]
   module_src_tools_package_syncBunDependencies_ts["src/tools/package/syncBunDependencies.ts"]
   module_src_tools_prettier_formatJsonAsync_ts["src/tools/prettier/formatJsonAsync.ts"]
@@ -141,6 +146,7 @@ graph LR
   module_src_cli_bin_repository_ts --> module_src_cli_runRepositoryCommand_ts
   module_src_cli_bin_structure_ts --> module_src_cli_commands_structure_runStructureGenerationCommandAsync_ts
   module_src_cli_bin_structure_ts --> module_src_cli_createCliProcessContext_ts
+  module_src_cli_commands_ts --> module_src_cli_commands_externalToolCommandDefinitions_ts
   module_src_cli_commands_apm_runApmReleaseCommandAsync_ts --> module_src_features_apm_release_validation_composition_synchronizeApmReleaseDescriptorAsync_ts
   module_src_cli_commands_apm_runApmReleaseCommandAsync_ts --> module_src_features_apm_release_validation_composition_validatePackedApmReleaseAsync_ts
   module_src_cli_commands_apm_runApmReleaseCommandAsync_ts --> module_src_types_apm_release_validation_ts
@@ -148,6 +154,11 @@ graph LR
   module_src_cli_commands_apm_sync_ts --> module_src_types_provider_command_ts
   module_src_cli_commands_apm_validate_ts --> module_src_cli_commands_apm_runApmReleaseCommandAsync_ts
   module_src_cli_commands_apm_validate_ts --> module_src_types_provider_command_ts
+  module_src_cli_commands_externalToolCommandDefinitions_ts --> module_src_cli_commands_ts
+  module_src_cli_commands_externalToolCommandDefinitions_ts --> module_src_cli_commands_externalToolCommands_ts
+  module_src_cli_commands_externalToolCommands_ts --> module_src_cli_commands_ts
+  module_src_cli_commands_findDevtoolsCommandByPath_ts --> module_src_cli_commands_ts
+  module_src_cli_commands_findExternalToolCommand_ts --> module_src_cli_commands_ts
   module_src_cli_commands_init_ts --> module_src_cli_commands_ts
   module_src_cli_commands_init_ts --> module_src_cli_commands_init_applyFreshBootstrapDefaults_ts
   module_src_cli_commands_init_ts --> module_src_cli_commands_init_collectBootstrapInputsAsync_ts
@@ -202,6 +213,7 @@ graph LR
   module_src_cli_runProviderCommand_ts --> module_src_cli_commands_metadata_runMetadataCommandAsync_ts
   module_src_cli_runProviderCommand_ts --> module_src_cli_commands_structure_build_ts
   module_src_cli_runProviderCommand_ts --> module_src_cli_commands_structure_check_ts
+  module_src_cli_runProviderCommand_ts --> module_src_cli_runChangesetAsync_ts
   module_src_cli_runProviderCommand_ts --> module_src_cli_runExternalTool_ts
   module_src_cli_runProviderCommand_ts --> module_src_cli_runRepositoryCommand_ts
   module_src_cli_runProviderCommand_ts --> module_src_types_provider_command_ts
@@ -322,6 +334,7 @@ graph LR
   module_src_tools_package_index_ts --> module_src_tools_package_isPublicPublishingPackage_ts
   module_src_tools_package_index_ts --> module_src_tools_package_readPackageManifestAsync_ts
   module_src_tools_package_index_ts --> module_src_tools_package_resolvePackageCapabilitiesAsync_ts
+  module_src_tools_package_index_ts --> module_src_tools_package_sortScripts_ts
   module_src_tools_package_index_ts --> module_src_tools_package_standaloneTypeScriptScripts_ts
   module_src_tools_package_inspectMissingPackageScriptsAsync_ts --> module_src_features_managed_files_managedFiles_ts
   module_src_tools_package_inspectMissingPackageScriptsAsync_ts --> module_src_tools_package_isPublicPublishingPackage_ts

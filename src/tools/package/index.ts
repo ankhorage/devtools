@@ -30,6 +30,7 @@ import { isChangesetsEnabled } from './isChangesetsEnabled.js';
 import { isCompatibleDevtoolsRange } from './isCompatibleDevtoolsRange.js';
 import { readPackageManifestAsync } from './readPackageManifestAsync.js';
 import { resolvePackageCapabilitiesAsync } from './resolvePackageCapabilitiesAsync.js';
+import { sortScripts } from './sortScripts.js';
 import {
   applyStandaloneTypeScriptScripts,
   hasStandaloneTypeScriptScripts,
@@ -139,9 +140,9 @@ export async function syncPackageManifest(
     updatedManifest = applyStandaloneTypeScriptScripts(updatedManifest);
   }
   const capabilities = await resolvePackageCapabilitiesAsync(targetDirectory, snapshot.manifest);
-  if (capabilities !== undefined) {
+  if (capabilities !== undefined)
     updatedManifest = applyManagedPackageCapabilities(updatedManifest, capabilities);
-  }
+  updatedManifest = { ...updatedManifest, scripts: sortScripts(toRecord(updatedManifest.scripts)) };
   await writeFile(
     resolve(targetDirectory, PACKAGE_PATH),
     `${JSON.stringify(updatedManifest, null, 2)}\n`,
@@ -159,9 +160,7 @@ export function applyManagedPackageContract(
   devtoolsVersion: string,
   changesetsConfigExists = false,
 ): Record<string, unknown> {
-  if (manifest.name === '@ankhorage/devtools') {
-    return applyBunRuntimePolicy(manifest);
-  }
+  if (manifest.name === '@ankhorage/devtools') return applyBunRuntimePolicy(manifest);
 
   const scripts = { ...toRecord(manifest.scripts) };
   const changesetsEnabled = isChangesetsEnabled(manifest, changesetsConfigExists);

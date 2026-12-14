@@ -1,6 +1,6 @@
 import type { Capability } from '@ankhorage/contracts/capability';
 
-import { externalToolCommands } from './commands/externalToolCommands.js';
+import { externalToolCommandDefinitions } from './commands/externalToolCommandDefinitions.js';
 
 export type DevtoolsToolName = 'changeset' | 'format' | 'knip' | 'lint';
 type DevtoolsManagedScope =
@@ -12,6 +12,7 @@ interface DevtoolsCommandBase {
   readonly path: readonly [string, ...string[]];
   readonly summary: string;
 }
+
 export interface DevtoolsExternalCommandDefinition extends DevtoolsCommandBase {
   readonly binName: 'changeset' | 'eslint' | 'knip' | 'prettier';
   readonly defaultArgs: readonly string[];
@@ -19,6 +20,7 @@ export interface DevtoolsExternalCommandDefinition extends DevtoolsCommandBase {
   readonly packageName: '@changesets/cli' | 'eslint' | 'knip' | 'prettier';
   readonly toolName: DevtoolsToolName;
 }
+
 export interface DevtoolsRepositoryCommandDefinition extends DevtoolsCommandBase {
   readonly kind: 'repository';
   readonly operation: DevtoolsManagedOperation;
@@ -91,69 +93,7 @@ const DEVTOOLS_COMMANDS = [
     path: ['metadata', 'status'],
     summary: 'Report advisory authored repository metadata status.',
   },
-  externalToolCommands(
-    ['changeset', 'create'],
-    'changeset',
-    'devtools.changeset',
-    'Create a Changeset.',
-    [],
-  ),
-  externalToolCommands(
-    ['changeset', 'status'],
-    'changeset',
-    'devtools.changeset',
-    'Check Changeset release status.',
-    ['status', '--since=origin/main'],
-  ),
-  externalToolCommands(
-    ['changeset', 'version'],
-    'changeset',
-    'devtools.changeset',
-    'Apply Changeset release versions.',
-    ['version'],
-  ),
-  externalToolCommands(
-    ['changeset', 'publish'],
-    'changeset',
-    'devtools.changeset',
-    'Publish the Changeset release.',
-    ['publish'],
-  ),
-  externalToolCommands(
-    ['lint', 'check'],
-    'lint',
-    'devtools.lint',
-    'Check source files with ESLint.',
-    ['.', '--cache', '--cache-strategy', 'content', '--max-warnings=0'],
-  ),
-  externalToolCommands(
-    ['lint', 'apply'],
-    'lint',
-    'devtools.lint',
-    'Apply ESLint fixes to source files.',
-    ['.', '--cache', '--cache-strategy', 'content', '--fix', '--max-warnings=0'],
-  ),
-  externalToolCommands(
-    ['format', 'check'],
-    'format',
-    'devtools.format',
-    'Check source formatting with Prettier.',
-    ['--check', '.', '--cache', '--cache-strategy', 'content'],
-  ),
-  externalToolCommands(
-    ['format', 'apply'],
-    'format',
-    'devtools.format',
-    'Apply Prettier formatting to source files.',
-    ['--write', '.', '--cache', '--cache-strategy', 'content'],
-  ),
-  externalToolCommands(
-    ['knip', 'check'],
-    'knip',
-    'devtools.knip',
-    'Check unused code with Knip.',
-    [],
-  ),
+  ...externalToolCommandDefinitions,
   {
     capability: 'devtools.init',
     kind: 'init',
@@ -287,6 +227,7 @@ const DEVTOOLS_COMMANDS = [
     'status',
   ),
 ] as const satisfies readonly DevtoolsCommandDefinition[];
+
 export function getDevtoolsCommands(): readonly DevtoolsCommandDefinition[] {
   return DEVTOOLS_COMMANDS;
 }

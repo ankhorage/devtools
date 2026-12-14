@@ -1,6 +1,5 @@
-import { existsSync, readdirSync, readFileSync } from 'node:fs';
-
 import { describe, expect, it } from 'bun:test';
+import { existsSync, readdirSync, readFileSync } from 'node:fs';
 
 const CARET_SEMVER_RANGE = /^\^\d+\.\d+\.\d+$/u;
 const obsoleteSkillName = ['ankhorage', 'package-structure'].join('-');
