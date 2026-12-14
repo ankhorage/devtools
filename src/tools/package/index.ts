@@ -28,6 +28,7 @@ import { applyBunRuntimePolicy } from '../../policy/applyBunRuntimePolicy.js';
 import { assertToolchainVersions } from './assertToolchainVersions.js';
 import { isChangesetsEnabled } from './isChangesetsEnabled.js';
 import { isCompatibleDevtoolsRange } from './isCompatibleDevtoolsRange.js';
+import { migrateLegacyDevtoolsScripts } from './migrateLegacyDevtoolsScripts.js';
 import { readPackageManifestAsync } from './readPackageManifestAsync.js';
 import { resolvePackageCapabilitiesAsync } from './resolvePackageCapabilitiesAsync.js';
 import { sortScripts } from './sortScripts.js';
@@ -43,18 +44,6 @@ const STANDARD_SCRIPTS = {
   'devtools:lint:apply': 'ankh devtools lint apply',
   'devtools:lint:check': 'ankh devtools lint check',
 } as const;
-
-const REPLACED_SCRIPT_NAMES = new Set<string>([
-  'changeset',
-  'changeset:status',
-  'format',
-  'format:check',
-  'knip',
-  'knip:check',
-  'lint',
-  'lint:fix',
-  'version-packages',
-]);
 
 const DEVTOOLS_OWNED_DEV_DEPENDENCIES = [
   '@eslint/js',
@@ -112,6 +101,7 @@ export async function syncPackageManifest(
 ): Promise<ManagedFileSyncResult> {
   const snapshot = await readPackageManifest(targetDirectory);
   assertToolchainVersions(snapshot.manifest, devtoolsVersion);
+  migrateLegacyDevtoolsScripts(toRecord(snapshot.manifest.scripts));
   if (
     snapshot.exists &&
     (await isManagedPackageContractCurrentAsync(
@@ -161,9 +151,8 @@ export function applyManagedPackageContract(
   changesetsConfigExists = false,
 ): Record<string, unknown> {
   if (manifest.name === '@ankhorage/devtools') return applyBunRuntimePolicy(manifest);
-  const scripts = Object.fromEntries(
-    Object.entries(toRecord(manifest.scripts)).filter(([name]) => !REPLACED_SCRIPT_NAMES.has(name)),
-  );
+
+  const scripts = migrateLegacyDevtoolsScripts(toRecord(manifest.scripts));
   const changesetsEnabled = isChangesetsEnabled(manifest, changesetsConfigExists);
   Object.assign(scripts, STANDARD_SCRIPTS);
   if (scripts.typecheck === undefined && typeof scripts['check-types'] === 'string') {
@@ -316,9 +305,7 @@ function normalizedDependencies(
 /*** Check the canonical development-tool scripts. */
 function hasStandardScripts(scripts: Record<string, unknown>): boolean {
   return (
-    Array.from(REPLACED_SCRIPT_NAMES).every(
-      (name) => new Map(Object.entries(scripts)).get(name) === undefined,
-    ) &&
+    Object.keys(migrateLegacyDevtoolsScripts(scripts)).length === Object.keys(scripts).length &&
     Object.entries(STANDARD_SCRIPTS).every(
       ([name, command]) => new Map(Object.entries(scripts)).get(name) === command,
     )

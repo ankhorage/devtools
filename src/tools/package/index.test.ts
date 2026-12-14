@@ -148,6 +148,23 @@ test('removes the obsolete knip script that conflicts with the installed binary'
   expect(isManagedPackageContractCurrent(updated, '2.3.4')).toBe(true);
 });
 
+test('rejects repository-owned scripts that conflict with the namespace migration', () => {
+  expect(() =>
+    applyManagedPackageContract(
+      {
+        name: 'fixture',
+        scripts: {
+          lint: 'bun run lint:custom',
+          'lint:fix': 'ankhorage-eslint . --fix --max-warnings=0',
+        },
+      },
+      '2.3.4',
+    ),
+  ).toThrow(
+    'Repository-owned scripts conflict with the Devtools namespace migration: lint. Rename or remove them before synchronizing.',
+  );
+});
+
 test('moves devtools to devDependencies for ankh', () => {
   const updated = applyManagedPackageContract(
     {

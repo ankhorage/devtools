@@ -17,7 +17,7 @@ afterEach(async () => {
   );
 });
 
-test('removes documentation directory ignore rules while preserving repository-owned entries', async () => {
+test('synchronizes tool caches while preserving repository-owned ignore entries', async () => {
   const target = await createTarget();
   const gitignorePath = join(target, '.gitignore');
   await writeFile(
@@ -35,7 +35,15 @@ test('removes documentation directory ignore rules while preserving repository-o
     { action: 'updated', relativePath: '.gitignore' },
   ]);
   expect(await readFile(gitignorePath, 'utf8')).toBe(
-    ['node_modules/', '/paradox', '!docs/keep.md', 'custom/', ''].join('\n'),
+    [
+      'node_modules/',
+      '/paradox',
+      '!docs/keep.md',
+      'custom/',
+      '.eslintcache',
+      'node_modules/.cache/prettier/.prettier-cache',
+      '',
+    ].join('\n'),
   );
   expect(await syncManagedFiles(target, gitignoreManagedFiles, { dryRun: false })).toEqual([
     { action: 'unchanged', relativePath: '.gitignore' },
@@ -55,7 +63,9 @@ test('creates the minimal gitignore without mutating a dry run', async () => {
   expect(await syncManagedFiles(target, gitignoreManagedFiles, { dryRun: false })).toEqual([
     { action: 'created', relativePath: '.gitignore' },
   ]);
-  expect(await readFile(join(target, '.gitignore'), 'utf8')).toBe('node_modules\ndist\n');
+  expect(await readFile(join(target, '.gitignore'), 'utf8')).toBe(
+    'node_modules\ndist\n.eslintcache\nnode_modules/.cache/prettier/.prettier-cache\n',
+  );
 });
 
 async function createTarget(): Promise<string> {

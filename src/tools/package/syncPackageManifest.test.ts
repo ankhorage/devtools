@@ -62,6 +62,27 @@ test('orders standalone TypeScript scripts after complete manifest synchronizati
   expect(await inspectPackageManifest(target, '2.3.4')).toMatchObject({ state: 'current' });
 });
 
+test('reports a repository-owned namespace conflict before writing the manifest', async () => {
+  const target = await mkdtemp('/tmp/devtools-package-manifest-conflict-');
+  temporaryDirectories.push(target);
+  await writeFile(
+    join(target, 'package.json'),
+    `${JSON.stringify({ name: 'fixture', scripts: { format: 'bun run format:custom' } }, null, 2)}\n`,
+  );
+
+  await syncPackageManifest(target, '2.3.4', { dryRun: false }).then(
+    () => {
+      throw new Error('Expected the namespace conflict to reject synchronization.');
+    },
+    (error: unknown) =>
+      expect(error).toHaveProperty(
+        'message',
+        'Repository-owned scripts conflict with the Devtools namespace migration: format. Rename or remove them before synchronizing.',
+      ),
+  );
+  expect(await readFile(join(target, 'package.json'), 'utf8')).toContain('bun run format:custom');
+});
+
 /*** Create a standalone TypeScript fixture with Changesets and custom scripts. */
 async function createStandaloneTypeScriptFixtureAsync(): Promise<string> {
   const target = await mkdtemp('/tmp/devtools-package-manifest-');
