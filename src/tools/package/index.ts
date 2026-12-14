@@ -44,7 +44,7 @@ const STANDARD_SCRIPTS = {
   'devtools:lint:check': 'ankh devtools lint check',
 } as const;
 
-const REPLACED_SCRIPT_NAMES = [
+const REPLACED_SCRIPT_NAMES = new Set<string>([
   'changeset',
   'changeset:status',
   'format',
@@ -54,7 +54,7 @@ const REPLACED_SCRIPT_NAMES = [
   'lint',
   'lint:fix',
   'version-packages',
-] as const;
+]);
 
 const DEVTOOLS_OWNED_DEV_DEPENDENCIES = [
   '@eslint/js',
@@ -161,10 +161,10 @@ export function applyManagedPackageContract(
   changesetsConfigExists = false,
 ): Record<string, unknown> {
   if (manifest.name === '@ankhorage/devtools') return applyBunRuntimePolicy(manifest);
-
-  const scripts = { ...toRecord(manifest.scripts) };
+  const scripts = Object.fromEntries(
+    Object.entries(toRecord(manifest.scripts)).filter(([name]) => !REPLACED_SCRIPT_NAMES.has(name)),
+  );
   const changesetsEnabled = isChangesetsEnabled(manifest, changesetsConfigExists);
-  for (const name of REPLACED_SCRIPT_NAMES) delete scripts[name];
   Object.assign(scripts, STANDARD_SCRIPTS);
   if (scripts.typecheck === undefined && typeof scripts['check-types'] === 'string') {
     scripts.typecheck = 'bun run check-types';
@@ -316,7 +316,9 @@ function normalizedDependencies(
 /*** Check the canonical development-tool scripts. */
 function hasStandardScripts(scripts: Record<string, unknown>): boolean {
   return (
-    REPLACED_SCRIPT_NAMES.every((name) => scripts[name] === undefined) &&
+    Array.from(REPLACED_SCRIPT_NAMES).every(
+      (name) => new Map(Object.entries(scripts)).get(name) === undefined,
+    ) &&
     Object.entries(STANDARD_SCRIPTS).every(
       ([name, command]) => new Map(Object.entries(scripts)).get(name) === command,
     )
