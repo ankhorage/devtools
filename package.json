@@ -550,7 +550,7 @@
     "@ankhorage/repository": "^0.14.11",
     "@ankhorage/rules-repository": "^0.7.0",
     "@ankhorage/templates": "13.2.11",
-    "@ankhorage/utility": "^0.5.5",
+    "@ankhorage/utility": "^1.14.0",
     "@changesets/cli": "^3.2.0",
     "@eslint/compat": "^2.1.1",
     "@eslint/js": "^10.0.1",
