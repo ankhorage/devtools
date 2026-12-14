@@ -8,19 +8,19 @@ const temporaryDirectories: string[] = [];
 
 const expectedScriptNames = [
   'build',
-  'changeset',
-  'changeset:status',
+  'devtools:changeset:create',
+  'devtools:changeset:status',
+  'devtools:changeset:version',
+  'devtools:format:apply',
+  'devtools:format:check',
+  'devtools:knip:check',
+  'devtools:lint:apply',
+  'devtools:lint:check',
   'docs',
-  'format',
-  'format:check',
-  'knip:check',
-  'lint',
-  'lint:fix',
   'test',
   'test:2',
   'test:10',
   'typecheck',
-  'version-packages',
 ];
 
 afterEach(async () => {
@@ -45,14 +45,19 @@ test('orders standalone TypeScript scripts after complete manifest synchronizati
   expect(Object.keys(scripts)).toEqual(expectedScriptNames);
   expect(scripts).toMatchObject({
     build: 'tsc -p tsconfig.build.json',
-    changeset: 'ankhorage-changeset',
-    'changeset:status': 'ankhorage-changeset status --since=origin/main',
+    'devtools:changeset:create': 'ankh devtools changeset create',
+    'devtools:changeset:status': 'ankh devtools changeset status',
+    'devtools:changeset:version': 'ankh devtools changeset version',
+    'devtools:format:apply': 'ankh devtools format apply',
+    'devtools:format:check': 'ankh devtools format check',
+    'devtools:knip:check': 'ankh devtools knip check',
+    'devtools:lint:apply': 'ankh devtools lint apply',
+    'devtools:lint:check': 'ankh devtools lint check',
     docs: 'paradox',
     test: 'custom test',
     'test:2': 'bun test two',
     'test:10': 'bun test ten',
     typecheck: 'tsc --noEmit -p tsconfig.json',
-    'version-packages': 'ankhorage-changeset version',
   });
   expect(await inspectPackageManifest(target, '2.3.4')).toMatchObject({ state: 'current' });
 });

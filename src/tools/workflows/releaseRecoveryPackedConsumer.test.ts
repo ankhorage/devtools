@@ -15,7 +15,7 @@ afterEach(async () => {
       .splice(0)
       .map(async (directory) => rm(directory, { force: true, recursive: true })),
   );
-});
+}, 60_000);
 
 test('executes release-candidate recovery selection with a frozen packed Devtools consumer', async () => {
   const release = await workflowManagedFiles[1].render?.('.');
