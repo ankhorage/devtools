@@ -29,7 +29,7 @@ afterEach(async () => {
   );
 });
 
-it('derives a canonical ScreenSpec through the released local Utility image pipeline', async () => {
+it('derives a canonical ScreenSpec through released Image recognition primitives', async () => {
   const target = await createOwnerFixture();
   await linkDevtoolsSource(target);
   const inputPath = await writeScreenAnalysisInput(target, {
@@ -44,36 +44,49 @@ it('derives a canonical ScreenSpec through the released local Utility image pipe
     componentNames: string[];
     confidence: number;
     diagnostics: { kind: string }[];
-    screen: { id: string; name: string; root: { type: string } };
+    graph: { root: { children: unknown[]; id: string } };
+    owners: { image: string };
+    screen: { id: string; name: string; root: { id: string; type: string } };
     unresolvedComponentName: string;
   };
   expect(output.screen).toMatchObject({ id: 'home', name: 'Home' });
-  expect(output.screen.root.type).toBe('Screen');
+  expect(output.screen.root).toMatchObject({ id: 'home-screen', type: 'Screen' });
+  expect(output.owners.image).toMatch(/^0\.\d+\.\d+/);
+  expect(output.graph.root.id).toBe('image');
+  expect(output.graph.root.children.length).toBeGreaterThan(0);
   expect(output.componentNames).toContain('Screen');
   expect(output.unresolvedComponentName).toBe('MissingElement');
   expect(output.confidence).toBeGreaterThan(0);
   expect(Array.isArray(output.diagnostics)).toBe(true);
 });
 
-it('uses core Tabletop metadata and keeps unavailable OCR supplementary', async () => {
+it('uses core Tabletop metadata when OCR is not requested', async () => {
   const target = await createOwnerFixture();
   await linkDevtoolsSource(target);
-  const inputPath = await writeScreenAnalysisInput(
-    target,
-    { id: 'table', name: 'Table' },
-    { langPath: './missing-tessdata', language: 'eng' },
-  );
+  const inputPath = await writeScreenAnalysisInput(target, { id: 'table', name: 'Table' });
 
   const result = await runScript([inputPath], target);
   expect(result.exitCode).toBe(0);
   const output = JSON.parse(result.stdout) as {
     componentNames: string[];
-    diagnostics: { kind: string }[];
     owners: { zora: string };
   };
   expect(output.componentNames).toContain('TabletopTable');
   expect(output.owners.zora).toBe(OWNER_RELEASES.zora.minimumVersion);
-  expect(output.diagnostics.some((diagnostic) => diagnostic.kind === 'ocr')).toBe(true);
+});
+
+it('rejects the retired local trained-data path instead of ignoring it', async () => {
+  const target = await createOwnerFixture();
+  await linkDevtoolsSource(target);
+  const inputPath = await writeScreenAnalysisInput(
+    target,
+    { id: 'table', name: 'Table' },
+    { langPath: './tessdata', language: 'eng' },
+  );
+
+  const result = await runScript([inputPath], target);
+  expect(result.exitCode).toBe(1);
+  expect(result.stderr).toContain('ocr.langPath is not supported');
 });
 
 it('fails clearly when the target does not have Devtools installed', async () => {
@@ -85,27 +98,7 @@ it('fails clearly when the target does not have Devtools installed', async () =>
   expect(result.stderr).toContain('requires the target repository to have @ankhorage/devtools');
 });
 
-it('fails clearly when installed Devtools lacks Utility image engines', async () => {
-  const target = await createOwnerFixture();
-  await writeFixturePackage(target, '@ankhorage/devtools', '1.0.0', {
-    './package.json': './package.json',
-  });
-  await writeFixturePackage(target, '@ankhorage/utility', '0.5.0', {
-    './image': './image.js',
-    './package.json': './package.json',
-  });
-  await writeFile(
-    join(target, 'node_modules/@ankhorage/utility/image.js'),
-    'export const analyzeScreenImageAsync = async () => ({});\nexport const createTesseractScreenOcrAsync = async () => ({});\n',
-  );
-  const inputPath = await writeScreenAnalysisInput(target, { id: 'home', name: 'Home' });
-
-  const result = await runScript([inputPath], target);
-  expect(result.exitCode).toBe(1);
-  expect(result.stderr).toContain('bun add -D sharp @techstark/opencv-js');
-});
-
-it('fails clearly when installed Devtools does not provide Utility image analysis', async () => {
+it('fails clearly when installed Devtools does not provide Image recognition', async () => {
   const target = await createOwnerFixture();
   await writeFixturePackage(target, '@ankhorage/devtools', '1.0.0', {
     './package.json': './package.json',
@@ -114,7 +107,7 @@ it('fails clearly when installed Devtools does not provide Utility image analysi
 
   const result = await runScript([inputPath], target);
   expect(result.exitCode).toBe(1);
-  expect(result.stderr).toContain('requires @ankhorage/utility 0.5.x');
+  expect(result.stderr).toContain('requires @ankhorage/image');
 });
 
 it('synchronizes recognition assets through managed skill ownership', async () => {
@@ -166,7 +159,7 @@ async function createOwnerFixture(): Promise<string> {
   return target;
 }
 
-/*** Link the current Devtools package so the copied skill resolves its declared Utility dependency. */
+/*** Link the current Devtools package so the copied skill resolves its declared Image dependency. */
 async function linkDevtoolsSource(target: string): Promise<void> {
   const scopeDirectory = join(target, 'node_modules/@ankhorage');
   await mkdir(scopeDirectory, { recursive: true });
@@ -177,7 +170,7 @@ async function linkDevtoolsSource(target: string): Promise<void> {
 async function writeScreenAnalysisInput(
   target: string,
   screen: { id: string; name: string; title?: string },
-  ocr?: { langPath: string; language?: string },
+  ocr?: { langPath?: string; language?: string },
 ): Promise<string> {
   const imagePath = await createScreenImage(target);
   const inputPath = join(target, 'screen-analysis-input.json');
@@ -189,19 +182,16 @@ async function writeScreenAnalysisInput(
   return inputPath;
 }
 
-/*** Generate one local PNG without relying on remote screenshot fixtures. */
+/*** Generate one local PNG with nested outlined regions without relying on remote fixtures. */
 async function createScreenImage(target: string): Promise<string> {
   const imagePath = join(target, 'screen.png');
-  await sharp({
-    create: {
-      background: { alpha: 1, b: 255, g: 255, r: 255 },
-      channels: 4,
-      height: 160,
-      width: 120,
-    },
-  })
-    .png()
-    .toFile(imagePath);
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="240" height="320">
+    <rect width="240" height="320" fill="#ffffff"/>
+    <rect x="20" y="20" width="200" height="120" fill="#ffffff" stroke="#000000" stroke-width="3"/>
+    <rect x="40" y="40" width="60" height="40" fill="#ffffff" stroke="#000000" stroke-width="3"/>
+    <rect x="20" y="180" width="200" height="100" fill="#ffffff" stroke="#000000" stroke-width="3"/>
+  </svg>`;
+  await sharp(Buffer.from(svg)).png().toFile(imagePath);
   return imagePath;
 }
 
