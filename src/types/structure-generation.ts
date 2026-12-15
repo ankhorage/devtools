@@ -1,9 +1,4 @@
-import type ts from 'typescript';
-
-import type {
-  StructureDescriptorDefinition,
-  StructureDescriptorDocument,
-} from '@ankhorage/contracts/structure';
+import type { StructureDescriptorDocument } from '@ankhorage/structure';
 
 export interface StructureGenerationRoot {
   readonly export: string;
@@ -42,14 +37,4 @@ export interface StructureGenerationWorkspacePort {
   readonly readOutputAsync: (relativePath: string) => Promise<null | string>;
   readonly readPackageAsync: () => Promise<null | StructureGenerationPackage>;
   readonly writeOutputAsync: (relativePath: string, source: string) => Promise<void>;
-}
-
-export interface StructureCompilerContext {
-  readonly checker: ts.TypeChecker;
-  readonly definitions: Map<string, StructureDescriptorDefinition>;
-  readonly definitionSymbols: Map<string, ts.Symbol>;
-  readonly packageName: string;
-  readonly program: ts.Program;
-  readonly resolving: Set<string>;
-  readonly targetDirectory: string;
 }

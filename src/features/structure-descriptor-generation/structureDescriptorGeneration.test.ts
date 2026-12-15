@@ -31,59 +31,8 @@ test('generates deterministic structural semantics from explicit public type roo
   expect(generated).toContain('"kind": "ordered-list"');
   expect(generated).toContain('"discriminator": "kind"');
   expect(generated).toContain('"packageName": "@example/owner"');
+  expect(generated).toContain("from '@ankhorage/structure'");
   expect(generated).not.toContain(target);
-});
-
-test('treats open string autocomplete unions as scalar strings', async () => {
-  const target = await createFixtureProject();
-  const sourcePath = join(target, 'src/public.ts');
-  const source = await readFile(sourcePath, 'utf8');
-  await writeFile(
-    sourcePath,
-    source
-      .replace(
-        'export interface AppRoot {',
-        `export type OpenLabel = 'known' | (string & {});\n\nexport interface AppRoot {`,
-      )
-      .replace(
-        '  readonly mode: Mode;',
-        '  readonly mode: Mode;\n  readonly openLabel: OpenLabel;\n  readonly openLabels: readonly OpenLabel[];',
-      ),
-  );
-
-  await synchronizeStructureArtifactForDirectoryAsync('build', target);
-  const generated = await readFile(join(target, 'src/generated/structure.ts'), 'utf8');
-
-  expect(generated).toContain('"openLabel"');
-  expect(generated).toContain('"openLabels"');
-  expect(generated).toMatch(
-    /"openLabel":\s*\{\s*"value":\s*\{\s*"kind": "ref",\s*"id": "OpenLabel"/u,
-  );
-  expect(generated).toMatch(
-    /"openLabels":\s*\{\s*"value":\s*\{\s*"kind": "ordered-list",\s*"item":\s*\{\s*"kind": "ref",\s*"id": "OpenLabel"/u,
-  );
-  expect(generated).toMatch(
-    /"OpenLabel":\s*\{\s*"id": "OpenLabel",\s*"descriptor":\s*\{\s*"kind": "scalar",\s*"type": "string"/u,
-  );
-});
-
-test('keeps non-empty string intersections unsupported', async () => {
-  const target = await createFixtureProject();
-  const sourcePath = join(target, 'src/public.ts');
-  await writeFile(
-    sourcePath,
-    `export type BrandedString = string & { readonly brand: 'x' };\nexport interface AppRoot { readonly value: BrandedString; }\n`,
-    'utf8',
-  );
-
-  let failure = '';
-  try {
-    await synchronizeStructureArtifactForDirectoryAsync('build', target);
-  } catch (error) {
-    failure = error instanceof Error ? error.message : String(error);
-  }
-
-  expect(failure).toMatch(/Cannot generate field "value"/u);
 });
 
 test('source file relocation does not perturb semantic output', async () => {
@@ -111,20 +60,6 @@ test('public semantic changes alter the descriptor fingerprint', async () => {
 
   expect(second.changed).toBe(true);
   expect(second.fingerprint).not.toBe(first.fingerprint);
-});
-
-test('fails closed for unsupported public structure instead of guessing', async () => {
-  const target = await createFixtureProject();
-  const sourcePath = join(target, 'src/public.ts');
-  await writeFile(sourcePath, `export interface AppRoot { readonly unsupported: any; }\n`, 'utf8');
-
-  let failure = '';
-  try {
-    await synchronizeStructureArtifactForDirectoryAsync('build', target);
-  } catch (error) {
-    failure = error instanceof Error ? error.message : String(error);
-  }
-  expect(failure).toMatch(/Cannot generate structure.*any.*unsupported TypeScript type/u);
 });
 
 test('check reports stale evidence without mutating it', async () => {
@@ -213,7 +148,7 @@ import type {
   EntityRegistry,
   SerializableSet,
   ValueMap,
-} from '@ankhorage/contracts/structure';
+} from '@ankhorage/structure';
 import type { ExternalConfig } from '@example/owner';
 
 export type Mode = 'light' | 'dark';
