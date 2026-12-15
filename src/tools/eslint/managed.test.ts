@@ -122,6 +122,28 @@ test('renders a Prettier-stable managed ESLint config', async () => {
   });
 });
 
+test('renders a Prettier-stable managed examples ESLint config', async () => {
+  const target = await mkdtemp('/tmp/devtools-eslint-managed-');
+  temporaryDirectories.push(target);
+  await mkdir(join(target, 'examples'));
+  await writeFile(join(target, 'examples', 'example.ts'), 'export {};\n');
+
+  await syncManagedFiles(target, eslintManagedFiles, { dryRun: false });
+
+  const config = await readFile(join(target, 'eslint.examples.config.mjs'), 'utf8');
+  expect(
+    await format(config, {
+      arrowParens: 'avoid',
+      filepath: 'eslint.examples.config.mjs',
+      printWidth: 80,
+      semi: true,
+      singleQuote: true,
+      tabWidth: 2,
+      trailingComma: 'all',
+    }),
+  ).toBe(config);
+});
+
 test('ignores dependency, generated, and declaration files when detecting TypeScript examples', async () => {
   const target = await mkdtemp('/tmp/devtools-eslint-managed-');
   temporaryDirectories.push(target);
