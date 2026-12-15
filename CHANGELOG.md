@@ -1,5 +1,11 @@
 # Changelog
 
+## 3.3.0
+
+### Minor Changes
+
+- 83ccb3e: Generate structure descriptor artifacts with the published `@ankhorage/structure/compiler` API.
+
 ## 3.2.2
 
 ### Patch Changes
