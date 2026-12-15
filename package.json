@@ -1,6 +1,6 @@
 {
   "name": "@ankhorage/devtools",
-  "version": "3.0.0",
+  "version": "3.1.1",
   "description": "Shared tooling, repository automation, and agent standards for Ankhorage TypeScript projects",
   "keywords": [
     "ankhorage",
@@ -189,6 +189,21 @@
         },
         "label": "Run Changesets",
         "description": "Run the shared Changesets toolchain."
+      },
+      {
+        "id": "devtools.fallow",
+        "owner": "@ankhorage/devtools",
+        "access": [
+          "invoke"
+        ],
+        "binding": {
+          "kind": "action",
+          "bindableAs": [
+            "target"
+          ]
+        },
+        "label": "Check duplicate code",
+        "description": "Check duplicate code with Fallow."
       },
       {
         "id": "devtools.lint",
@@ -528,6 +543,7 @@
     "devtools:changeset:create": "bun src/cli/bin/changeset.ts create",
     "devtools:changeset:status": "bun src/cli/bin/changeset.ts status",
     "devtools:changeset:version": "bun src/cli/bin/changeset.ts version",
+    "devtools:fallow:check": "bun src/cli/bin/fallow.ts check",
     "devtools:format:apply": "bun src/cli/bin/prettier.ts apply",
     "devtools:format:check": "bun src/cli/bin/prettier.ts check",
     "devtools:knip:check": "bun src/cli/bin/knip.ts check",
@@ -566,6 +582,7 @@
     "eslint-plugin-react-native": "^5.0.0",
     "eslint-plugin-security": "^4.2.1",
     "eslint-plugin-unused-imports": "^4.4.1",
+    "fallow": "^3.58.0",
     "jsonc-eslint-parser": "^3.3.2",
     "knip": "^6.55.0",
     "prettier": "^3.10.2",

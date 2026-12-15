@@ -38,6 +38,7 @@ import {
 } from './standaloneTypeScriptScripts.js';
 const PACKAGE_PATH = 'package.json';
 const STANDARD_SCRIPTS = {
+  'devtools:fallow:check': 'ankh devtools fallow check',
   'devtools:format:apply': 'ankh devtools format apply',
   'devtools:format:check': 'ankh devtools format check',
   'devtools:knip:check': 'ankh devtools knip check',

@@ -1,4 +1,5 @@
 import { afterEach, expect, test } from 'bun:test';
+import { execFileSync, spawnSync } from 'node:child_process';
 import { mkdir, mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 
@@ -73,8 +74,9 @@ test('gates expensive checks on direct validation reuse without removing the val
   expect(ci).toContain('      - name: Run lint\n        run:');
   expect(ci).toContain('      - name: Run format check\n        run:');
   expect(ci).toContain(
-    '      - name: Check duplicate code\n        run: bunx fallow dupes --fail-on-issues',
+    '      - name: Check duplicate code\n        run: bun run devtools:fallow:check',
   );
+  expect(ci).not.toContain("p.scripts?.['devtools:fallow:check']");
 });
 
 test('runs the managed ownership preflight through the current Devtools source or installed provider', async () => {
@@ -87,15 +89,24 @@ test('runs the managed ownership preflight through the current Devtools source o
   expect(ci).toContain('bun ./node_modules/.bin/ankh devtools status .');
 });
 
-test('rejects pull-request edits to release-generated documentation', async () => {
+test('permits the initial generated README addition when the PR base has no README', async () => {
   const target = await createWorkflowTarget();
   const ci = await workflowManagedFiles[0].render?.(target);
 
-  expect(ci).toContain('      - name: Reject release-generated documentation edits');
-  expect(ci).toContain("if: github.event_name == 'pull_request'");
-  expect(ci).toContain('merge_base="$(git merge-base "$base_sha" "$head_sha")"');
-  expect(ci).toContain('git diff --name-only "$merge_base" "$head_sha" -- README.md paradox');
-  expect(ci).toContain('Release-generated documentation must be changed by the release workflow');
+  if (ci === undefined) throw new Error('Expected the managed CI workflow renderer.');
+
+  const fixture = await createDocumentationGateFixtureAsync(false);
+  expect(runDocumentationGate(ci, fixture)).toBe(0);
+});
+
+test('rejects a generated README change when the PR base already owns the README', async () => {
+  const target = await createWorkflowTarget();
+  const ci = await workflowManagedFiles[0].render?.(target);
+
+  if (ci === undefined) throw new Error('Expected the managed CI workflow renderer.');
+
+  const fixture = await createDocumentationGateFixtureAsync(true);
+  expect(runDocumentationGate(ci, fixture)).toBe(1);
 });
 
 test('cancels superseded PR runs without replacing main-push runs', async () => {
@@ -171,4 +182,49 @@ async function createWorkflowTarget(): Promise<string> {
   await mkdir(join(target, '.github/workflows'), { recursive: true });
   await writeFile(join(target, '.changeset/config.json'), '{}\n');
   return target;
+}
+
+/*** Create a minimal PR history for the managed documentation gate. */
+async function createDocumentationGateFixtureAsync(baseHasReadme: boolean) {
+  const directory = await mkdtemp('/tmp/devtools-documentation-gate-');
+  temporaryDirectories.push(directory);
+  execFileSync('git', ['init', '--initial-branch=main'], { cwd: directory });
+  execFileSync('git', ['config', 'user.email', 'devtools@example.test'], { cwd: directory });
+  execFileSync('git', ['config', 'user.name', 'Devtools Test'], { cwd: directory });
+  await writeFile(join(directory, 'source.ts'), 'export {};\n');
+  if (baseHasReadme) await writeFile(join(directory, 'README.md'), '# Generated\n');
+  execFileSync('git', ['add', '.'], { cwd: directory });
+  execFileSync('git', ['commit', '-m', 'base'], { cwd: directory });
+  const baseSha = execFileSync('git', ['rev-parse', 'HEAD'], {
+    cwd: directory,
+    encoding: 'utf8',
+  }).trim();
+  await writeFile(join(directory, 'README.md'), '# Generated documentation\n');
+  execFileSync('git', ['add', 'README.md'], { cwd: directory });
+  execFileSync('git', ['commit', '-m', 'generated README'], { cwd: directory });
+  const headSha = execFileSync('git', ['rev-parse', 'HEAD'], {
+    cwd: directory,
+    encoding: 'utf8',
+  }).trim();
+  return { baseSha, directory, headSha };
+}
+
+/*** Execute the rendered documentation gate against a controlled pull-request history. */
+function runDocumentationGate(
+  workflow: string,
+  fixture: { readonly baseSha: string; readonly directory: string; readonly headSha: string },
+): null | number {
+  const stepStart = workflow.indexOf('      - name: Reject release-generated documentation edits');
+  const scriptStart = workflow.indexOf('        run: |\n', stepStart) + '        run: |\n'.length;
+  const scriptEnd = workflow.indexOf('\n\n      - name:', scriptStart);
+  const script = workflow
+    .slice(scriptStart, scriptEnd)
+    .replace(/^ {10}/gmu, '')
+    .replace("base_sha='${{ github.event.pull_request.base.sha }}'", 'base_sha="$BASE_SHA"')
+    .replace("head_sha='${{ github.event.pull_request.head.sha }}'", 'head_sha="$HEAD_SHA"');
+  return spawnSync('bash', ['-c', script], {
+    cwd: fixture.directory,
+    encoding: 'utf8',
+    env: { ...process.env, BASE_SHA: fixture.baseSha, HEAD_SHA: fixture.headSha },
+  }).status;
 }

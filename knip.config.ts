@@ -8,6 +8,7 @@ export default createKnipConfig({
     'paradox.config.ts',
   ],
   ignoreBinaries: ['ankhorage-repository'],
+  ignoreDependencies: ['fallow'],
   ignoreFiles: [
     'examples/package/prettier.config.cjs',
     'examples/monorepo/eslint.config.mjs',

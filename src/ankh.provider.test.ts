@@ -15,6 +15,7 @@ const EXPECTED_COMMAND_PATHS = [
   'changeset status',
   'changeset version',
   'changeset publish',
+  'fallow check',
   'lint check',
   'lint apply',
   'format check',

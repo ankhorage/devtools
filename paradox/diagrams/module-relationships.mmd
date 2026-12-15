@@ -6,6 +6,7 @@ graph LR
   module_src_cli_bin_changeset_ts["src/cli/bin/changeset.ts"]
   module_src_cli_bin_ci_impact_ts["src/cli/bin/ci-impact.ts"]
   module_src_cli_bin_eslint_ts["src/cli/bin/eslint.ts"]
+  module_src_cli_bin_fallow_ts["src/cli/bin/fallow.ts"]
   module_src_cli_bin_knip_ts["src/cli/bin/knip.ts"]
   module_src_cli_bin_prettier_ts["src/cli/bin/prettier.ts"]
   module_src_cli_bin_repository_ts["src/cli/bin/repository.ts"]
@@ -16,6 +17,7 @@ graph LR
   module_src_cli_commands_apm_validate_ts["src/cli/commands/apm/validate.ts"]
   module_src_cli_commands_externalToolCommandDefinitions_ts["src/cli/commands/externalToolCommandDefinitions.ts"]
   module_src_cli_commands_externalToolCommands_ts["src/cli/commands/externalToolCommands.ts"]
+  module_src_cli_commands_fallow_runFallowCheckAsync_ts["src/cli/commands/fallow/runFallowCheckAsync.ts"]
   module_src_cli_commands_findDevtoolsCommandByPath_ts["src/cli/commands/findDevtoolsCommandByPath.ts"]
   module_src_cli_commands_findExternalToolCommand_ts["src/cli/commands/findExternalToolCommand.ts"]
   module_src_cli_commands_init_ts["src/cli/commands/init.ts"]
@@ -141,6 +143,8 @@ graph LR
   module_src_cli_bin_changeset_ts --> module_src_cli_runStandaloneTool_ts
   module_src_cli_bin_ci_impact_ts --> module_src_ci_impact_ts
   module_src_cli_bin_eslint_ts --> module_src_cli_runStandaloneTool_ts
+  module_src_cli_bin_fallow_ts --> module_src_cli_commands_fallow_runFallowCheckAsync_ts
+  module_src_cli_bin_fallow_ts --> module_src_cli_createCliProcessContext_ts
   module_src_cli_bin_knip_ts --> module_src_cli_runStandaloneTool_ts
   module_src_cli_bin_prettier_ts --> module_src_cli_runStandaloneTool_ts
   module_src_cli_bin_repository_ts --> module_src_cli_commands_ts
@@ -159,6 +163,9 @@ graph LR
   module_src_cli_commands_externalToolCommandDefinitions_ts --> module_src_cli_commands_ts
   module_src_cli_commands_externalToolCommandDefinitions_ts --> module_src_cli_commands_externalToolCommands_ts
   module_src_cli_commands_externalToolCommands_ts --> module_src_cli_commands_ts
+  module_src_cli_commands_fallow_runFallowCheckAsync_ts --> module_src_cli_commands_ts
+  module_src_cli_commands_fallow_runFallowCheckAsync_ts --> module_src_cli_runExternalTool_ts
+  module_src_cli_commands_fallow_runFallowCheckAsync_ts --> module_src_types_provider_command_ts
   module_src_cli_commands_findDevtoolsCommandByPath_ts --> module_src_cli_commands_ts
   module_src_cli_commands_findExternalToolCommand_ts --> module_src_cli_commands_ts
   module_src_cli_commands_init_ts --> module_src_cli_commands_ts
@@ -211,6 +218,7 @@ graph LR
   module_src_cli_runProviderCommand_ts --> module_src_cli_commands_ts
   module_src_cli_runProviderCommand_ts --> module_src_cli_commands_apm_sync_ts
   module_src_cli_runProviderCommand_ts --> module_src_cli_commands_apm_validate_ts
+  module_src_cli_runProviderCommand_ts --> module_src_cli_commands_fallow_runFallowCheckAsync_ts
   module_src_cli_runProviderCommand_ts --> module_src_cli_commands_init_ts
   module_src_cli_runProviderCommand_ts --> module_src_cli_commands_metadata_runMetadataCommandAsync_ts
   module_src_cli_runProviderCommand_ts --> module_src_cli_commands_structure_build_ts

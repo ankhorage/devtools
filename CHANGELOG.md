@@ -1,5 +1,17 @@
 # Changelog
 
+## 3.1.1
+
+### Patch Changes
+
+- 09e25ad: Permit the managed CI documentation gate to accept an initial generated README addition while continuing to reject later generated documentation edits.
+
+## 3.1.0
+
+### Minor Changes
+
+- 7f77389: Add the managed Fallow duplicate-code gate with repository-owned opt-out configuration.
+
 ## 3.0.0
 
 ### Major Changes

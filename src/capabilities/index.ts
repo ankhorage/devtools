@@ -61,6 +61,14 @@ export const CAPABILITIES = [
   {
     access: ['invoke'],
     binding: { bindableAs: ['target'], kind: 'action' },
+    description: 'Check duplicate code with Fallow.',
+    id: 'devtools.fallow',
+    label: 'Check duplicate code',
+    owner: '@ankhorage/devtools',
+  },
+  {
+    access: ['invoke'],
+    binding: { bindableAs: ['target'], kind: 'action' },
     description: 'Run the shared ESLint toolchain.',
     id: 'devtools.lint',
     label: 'Run ESLint',

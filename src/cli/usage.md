@@ -173,6 +173,7 @@ The synchronized package scripts are:
     "devtools:lint:apply": "ankh devtools lint apply",
     "devtools:format:check": "ankh devtools format check",
     "devtools:format:apply": "ankh devtools format apply",
+    "devtools:fallow:check": "ankh devtools fallow check",
     "devtools:knip:check": "ankh devtools knip check"
   }
 }
@@ -398,6 +399,7 @@ It owns:
 - `devtools:lint:apply`
 - `devtools:format:check`
 - `devtools:format:apply`
+- `devtools:fallow:check`
 - `devtools:knip:check`
 - `devtools:changeset:create`, `devtools:changeset:status`, and `devtools:changeset:version` for Changesets-enabled repositories
 
