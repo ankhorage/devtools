@@ -14,16 +14,21 @@ import {
 import { analyzeScreenImageAsync } from './assets/zora-designer/scripts/recognition/analyzeScreenImageAsync.ts';
 import { createScreenOcr } from './assets/zora-designer/scripts/recognition/createScreenOcr.ts';
 import { toScreenTextObservations } from './assets/zora-designer/scripts/recognition/toScreenTextObservations.ts';
-import type { ImageRecognitionApi } from './assets/zora-designer/scripts/types/screenRecognition.ts';
-import {
-  line,
-  MISSING,
-  ocrResult,
-  rect,
-  SCREEN,
-  TEXT,
-  word,
-} from './zoraDesignerRecognitionFixtures.ts';
+import type {
+  ImageRecognitionApi,
+  ScreenComponentMeta,
+  ScreenOcrResult,
+  ScreenRect,
+} from './assets/zora-designer/scripts/types/screenRecognition.ts';
+
+const SCREEN = component('Screen', 'layout', {
+  allowedChildren: ['Text', 'MissingElement'],
+  description: 'Screen page layout',
+});
+const TEXT = component('Text', 'component', { props: { text: { type: 'string' } } });
+const MISSING = component('MissingElement', 'component', {
+  manifestPolicy: { kind: 'unresolved-element' },
+});
 
 const temporaryDirectories: string[] = [];
 
@@ -167,4 +172,45 @@ function createRecordingOcr(crops: number[]) {
     recognizeScreenAsync: () =>
       Promise.resolve([{ bounds: rect(30, 10, 60, 10), confidence: 0.95, text: 'Title' }]),
   };
+}
+
+/*** Build a minimal valid owner component with test-specific overrides. */
+function component(
+  name: string,
+  category: string,
+  overrides: Partial<ScreenComponentMeta> = {},
+): ScreenComponentMeta {
+  return {
+    allowedChildren: [],
+    category,
+    directManifestNode: true,
+    name,
+    props: {},
+    ...overrides,
+  };
+}
+
+/*** Create a rectangle value. */
+function rect(x: number, y: number, width: number, height: number): ScreenRect {
+  return { height, width, x, y };
+}
+
+/*** Create one OCR word. */
+function word(text: string, bounds: ScreenRect, confidence: number) {
+  return { bounds, confidence, text };
+}
+
+/*** Create one OCR line. */
+function line(
+  text: string,
+  bounds: ScreenRect,
+  confidence: number,
+  words: ReturnType<typeof word>[],
+) {
+  return { ...word(text, bounds, confidence), words };
+}
+
+/*** Create one OCR result from lines. */
+function ocrResult(lines: ReturnType<typeof line>[]): ScreenOcrResult {
+  return { confidence: 90, lines, text: lines.map((entry) => entry.text).join('\n') };
 }

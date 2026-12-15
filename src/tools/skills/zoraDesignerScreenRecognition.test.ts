@@ -4,17 +4,46 @@ import { consumeScreenVisualRepeatedProps } from './assets/zora-designer/scripts
 import { consumeScreenVisualTextProps } from './assets/zora-designer/scripts/recognition/consumeScreenVisualTextProps.ts';
 import { groupRepeatedScreenVisualChildren } from './assets/zora-designer/scripts/recognition/groupRepeatedScreenVisualChildren.ts';
 import { matchScreenComponentTree } from './assets/zora-designer/scripts/recognition/matchScreenComponentTree.ts';
-import type { ScreenVisualNode } from './assets/zora-designer/scripts/types/screenRecognition.ts';
-import {
-  BUTTON,
-  component,
-  MISSING,
-  node,
-  rect,
-  SCREEN,
-  TEXT,
-  TILE_GRID,
-} from './zoraDesignerRecognitionFixtures.ts';
+import type {
+  ScreenComponentMeta,
+  ScreenRect,
+  ScreenVisualNode,
+} from './assets/zora-designer/scripts/types/screenRecognition.ts';
+
+const SCREEN: ScreenComponentMeta = component('Screen', 'layout', {
+  allowedChildren: ['Text', 'Button', 'MissingElement', 'TileGrid'],
+  description: 'Screen page layout',
+});
+const TEXT: ScreenComponentMeta = component('Text', 'component', {
+  props: { text: { type: 'string' } },
+});
+const BUTTON: ScreenComponentMeta = component('Button', 'component', {
+  props: { label: { type: 'string' }, onPress: { type: 'action' } },
+});
+const MISSING: ScreenComponentMeta = component('MissingElement', 'component', {
+  manifestPolicy: { kind: 'unresolved-element' },
+});
+const TILE_GRID: ScreenComponentMeta = component('TileGrid', 'pattern', {
+  blueprint: {
+    defaultProps: {
+      tiles: [
+        { id: 'a', title: 'A' },
+        { id: 'b', title: 'B' },
+      ],
+    },
+  },
+  description: 'Grid of repeated tiles',
+  props: {
+    layout: { enum: ['grid', 'vertical'], type: 'enum' },
+    tiles: {
+      itemSchema: [
+        { key: 'id', schema: { type: 'string' } },
+        { key: 'title', schema: { type: 'string' } },
+      ],
+      type: 'array',
+    },
+  },
+});
 
 describe('groupRepeatedScreenVisualChildren', () => {
   it('groups aligned similar siblings and leaves dissimilar siblings alone', () => {
@@ -146,3 +175,41 @@ describe('matchScreenComponentTree', () => {
     ).toThrow('No direct manifest component can represent the analyzed screen root.');
   });
 });
+
+/*** Build a minimal valid owner component with test-specific overrides. */
+function component(
+  name: string,
+  category: string,
+  overrides: Partial<ScreenComponentMeta> = {},
+): ScreenComponentMeta {
+  return {
+    allowedChildren: [],
+    category,
+    directManifestNode: true,
+    name,
+    props: {},
+    ...overrides,
+  };
+}
+
+/*** Create a rectangle value. */
+function rect(x: number, y: number, width: number, height: number): ScreenRect {
+  return { height, width, x, y };
+}
+
+/*** Create one visual node with optional text evidence. */
+function node(
+  id: string,
+  bounds: ScreenRect,
+  children: readonly ScreenVisualNode[] = [],
+  text?: string,
+): ScreenVisualNode {
+  return {
+    arrangement: 'none',
+    bounds,
+    children,
+    id,
+    repeated: false,
+    ...(text === undefined ? {} : { text }),
+  };
+}
