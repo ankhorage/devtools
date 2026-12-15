@@ -1,7 +1,4 @@
-import { afterEach, describe, expect, it } from 'bun:test';
-import { mkdtemp, rm, writeFile } from 'node:fs/promises';
-import { tmpdir } from 'node:os';
-import { join } from 'node:path';
+import { describe, expect, it } from 'bun:test';
 
 import sharp from 'sharp';
 
@@ -30,14 +27,6 @@ const MISSING = component('MissingElement', 'component', {
   manifestPolicy: { kind: 'unresolved-element' },
 });
 
-const temporaryDirectories: string[] = [];
-
-afterEach(async () => {
-  await Promise.all(
-    temporaryDirectories.splice(0).map((path) => rm(path, { force: true, recursive: true })),
-  );
-});
-
 describe('toScreenTextObservations', () => {
   it('drops oversized low-confidence glyphs and normalizes confidence', () => {
     const result = ocrResult([
@@ -60,8 +49,10 @@ describe('toScreenTextObservations', () => {
 });
 
 describe('createScreenOcr', () => {
-  it('recognizes regional crops through a temporary file that is always removed', async () => {
-    const seen: { input: string; lang?: string }[] = [];
+  it('reads in-memory bytes with automatic screen and single-line regional segmentation', async () => {
+    const seen: Parameters<ImageRecognitionApi['recognizeTextAsync']>[0][] = [];
+    const screen = Uint8Array.from([9, 9]);
+    const crop = Uint8Array.from([1, 2, 3]);
     const ocr = createScreenOcr(
       {
         recognizeTextAsync: (input) => {
@@ -69,51 +60,71 @@ describe('createScreenOcr', () => {
           return Promise.resolve(ocrResult([line('Hi', rect(1, 2, 3, 4), 90, [])]));
         },
       },
-      '/screens/home.png',
-      'deu',
+      screen,
+      { lang: 'deu', langPath: '/data/tessdata' },
     );
 
-    const regional = await ocr.recognizeAsync(Uint8Array.from([1, 2, 3]));
+    const regional = await ocr.recognizeAsync(crop);
     await ocr.recognizeScreenAsync();
 
     expect(regional).toEqual([{ bounds: rect(1, 2, 3, 4), confidence: 0.9, text: 'Hi' }]);
-    expect(seen.map((entry) => entry.lang)).toEqual(['deu', 'deu']);
-    expect(seen[1]?.input).toBe('/screens/home.png');
-    expect(await Bun.file(seen[0]?.input ?? '').exists()).toBe(false);
+    expect(seen).toEqual([
+      { input: crop, lang: 'deu', langPath: '/data/tessdata', mode: 'single-line' },
+      { input: screen, lang: 'deu', langPath: '/data/tessdata', mode: 'auto' },
+    ]);
+  });
+
+  it('omits unset engine options', async () => {
+    const seen: object[] = [];
+    const ocr = createScreenOcr(
+      {
+        recognizeTextAsync: (input) => {
+          seen.push(input);
+          return Promise.resolve(ocrResult([]));
+        },
+      },
+      Uint8Array.from([1]),
+    );
+    await ocr.recognizeScreenAsync();
+    expect(seen).toEqual([{ input: Uint8Array.from([1]), mode: 'auto' }]);
   });
 });
 
 describe('analyzeScreenImageAsync', () => {
-  it('attaches screen OCR and recovers textless regions through Image primitives', async () => {
-    const imagePath = await createRegionImage();
-    const crops: number[] = [];
-    const ocr = createRecordingOcr(crops);
+  it('runs OCR on the normalized encoded bytes and recovers textless regions', async () => {
+    const encoded = await createEncodedScreen();
+    const calls: { input: Uint8Array; mode?: string }[] = [];
 
-    const result = await analyzeScreenImageAsync(createApi(), imagePath, {
+    const result = await analyzeScreenImageAsync(createApi(encoded, calls), '/screens/home.png', {
       components: [SCREEN, TEXT, MISSING],
-      ocr,
+      ocr: { lang: 'eng', langPath: '/data/tessdata' },
       screen: { id: 'home', name: 'Home', title: 'Home' },
       unresolvedComponentName: 'MissingElement',
     });
 
     expect(result.screen).toMatchObject({ id: 'home', name: 'Home', title: 'Home' });
     expect(result.screen.root.type).toBe('Screen');
-    expect(crops.length).toBe(1);
+    expect(calls[0]).toMatchObject({ input: encoded, mode: 'auto' });
+    expect(calls.slice(1).every((call) => call.mode === 'single-line')).toBe(true);
+    expect(calls.length).toBe(2);
     expect(JSON.stringify(result.graph)).toContain('Title');
     expect(JSON.stringify(result.graph)).toContain('Recovered');
   });
 
   it('keeps unavailable OCR supplementary by reporting a diagnostic', async () => {
-    const imagePath = await createRegionImage();
-    const result = await analyzeScreenImageAsync(createApi(), imagePath, {
-      components: [SCREEN, TEXT, MISSING],
-      ocr: {
-        recognizeAsync: () => Promise.resolve([]),
-        recognizeScreenAsync: () => Promise.reject(new Error('trained data unavailable')),
+    const result = await analyzeScreenImageAsync(
+      {
+        ...createApi(await createEncodedScreen(), []),
+        recognizeTextAsync: () => Promise.reject(new Error('trained data unavailable')),
       },
-      screen: { id: 'home', name: 'Home' },
-      unresolvedComponentName: 'MissingElement',
-    });
+      '/screens/home.png',
+      {
+        components: [SCREEN, TEXT, MISSING],
+        ocr: {},
+        screen: { id: 'home', name: 'Home' },
+        unresolvedComponentName: 'MissingElement',
+      },
+    );
 
     expect(result.diagnostics).toContainEqual({
       kind: 'ocr',
@@ -123,7 +134,7 @@ describe('analyzeScreenImageAsync', () => {
   });
 
   it('requires owner component metadata', async () => {
-    const error = await analyzeScreenImageAsync(createApi(), '/missing.png', {
+    const error = await analyzeScreenImageAsync(createApi(new Uint8Array(), []), '/missing.png', {
       components: [],
       screen: { id: 'home', name: 'Home' },
     }).catch((reason: unknown) => reason);
@@ -133,45 +144,42 @@ describe('analyzeScreenImageAsync', () => {
 });
 
 /*** Compose real Image graph and OCR recovery primitives around deterministic pixel inputs. */
-function createApi(): ImageRecognitionApi {
+function createApi(
+  encoded: Uint8Array,
+  calls: { input: Uint8Array; mode?: string }[],
+): ImageRecognitionApi {
   return {
     attachOcrObservations,
     createVisualGraph,
     detectContourRegionsAsync: () =>
       Promise.resolve([{ bounds: rect(10, 10, 100, 40) }, { bounds: rect(10, 80, 100, 60) }]),
     normalizeImageRgbaAsync: () =>
-      Promise.resolve({ data: new Uint8Array(200 * 300 * 4), height: 300, width: 200 }),
-    recognizeTextAsync: () => Promise.reject(new Error('not used')),
+      Promise.resolve({ data: new Uint8Array(200 * 300 * 4), encoded, height: 300, width: 200 }),
+    recognizeTextAsync: (input) => {
+      calls.push(
+        input.mode === undefined
+          ? { input: input.input }
+          : { input: input.input, mode: input.mode },
+      );
+      return Promise.resolve(
+        input.mode === 'single-line'
+          ? ocrResult([line('Recovered', rect(0, 0, 20, 10), 90, [])])
+          : ocrResult([line('Title', rect(30, 10, 60, 10), 95, [])]),
+      );
+    },
     recoverRegionOcrObservationsAsync,
   };
 }
 
-/*** Write one real PNG so regional OCR crops can be extracted. */
-async function createRegionImage(): Promise<string> {
-  const directory = await mkdtemp(join(tmpdir(), 'devtools-zora-recognition-'));
-  temporaryDirectories.push(directory);
-  const path = join(directory, 'screen.png');
-  await writeFile(
-    path,
+/*** Encode one blank PNG in memory, standing in for Image's normalized screen bytes. */
+async function createEncodedScreen(): Promise<Uint8Array> {
+  return new Uint8Array(
     await sharp({
       create: { background: '#ffffff', channels: 3, height: 300, width: 200 },
     })
       .png()
       .toBuffer(),
   );
-  return path;
-}
-
-/*** Create OCR evidence that records each regional crop size it receives. */
-function createRecordingOcr(crops: number[]) {
-  return {
-    recognizeAsync: (image: Uint8Array) => {
-      crops.push(image.byteLength);
-      return Promise.resolve([{ bounds: rect(0, 0, 20, 10), confidence: 0.9, text: 'Recovered' }]);
-    },
-    recognizeScreenAsync: () =>
-      Promise.resolve([{ bounds: rect(30, 10, 60, 10), confidence: 0.95, text: 'Title' }]),
-  };
 }
 
 /*** Build a minimal valid owner component with test-specific overrides. */

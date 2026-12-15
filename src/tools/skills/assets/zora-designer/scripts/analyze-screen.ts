@@ -8,8 +8,11 @@ import { pathToFileURL } from 'node:url';
 import { loadOwnerApis } from './owner-api.ts';
 import { analyzeScreenImageAsync } from './recognition/analyzeScreenImageAsync.ts';
 import { assertScreenComponentMeta } from './recognition/assertScreenComponentMeta.ts';
-import { createScreenOcr } from './recognition/createScreenOcr.ts';
-import type { ImageRecognitionApi, ScreenComponentMeta } from './types/screenRecognition.ts';
+import type {
+  ImageRecognitionApi,
+  ScreenComponentMeta,
+  ScreenOcrOptions,
+} from './types/screenRecognition.ts';
 import { assertNonEmptyString } from './utils/assertNonEmptyString.ts';
 import { assertRecord } from './utils/assertRecord.ts';
 import { isRecord } from './utils/isRecord.ts';
@@ -28,9 +31,7 @@ interface AnalyzeScreenInput {
     readonly title?: string;
   };
   readonly minConfidence?: number;
-  readonly ocr?: {
-    readonly language?: string;
-  };
+  readonly ocr?: ScreenOcrOptions;
 }
 
 interface ScreenAnalysisRuntime {
@@ -43,7 +44,7 @@ export async function analyzeScreenAsync(
   input: unknown,
   targetDirectory = process.cwd(),
 ): Promise<Record<string, unknown>> {
-  const parsedInput = readAnalyzeScreenInput(input);
+  const parsedInput = readAnalyzeScreenInput(input, targetDirectory);
   const owners = await loadOwnerApis(targetDirectory);
   const components = readComponentCatalog(owners.zoraMetadata.ZORA_COMPONENT_META);
   const unresolvedComponentName = resolveUnresolvedComponentName(components);
@@ -56,9 +57,7 @@ export async function analyzeScreenAsync(
     ...(parsedInput.minConfidence === undefined
       ? {}
       : { minConfidence: parsedInput.minConfidence }),
-    ...(parsedInput.ocr
-      ? { ocr: createScreenOcr(runtime.api, imagePath, parsedInput.ocr.language) }
-      : {}),
+    ...(parsedInput.ocr ? { ocr: parsedInput.ocr } : {}),
   });
   return {
     componentCount: components.length,
@@ -168,7 +167,7 @@ function resolveUnresolvedComponentName(
 }
 
 /*** Parse and validate portable JSON input for one recognition operation. */
-function readAnalyzeScreenInput(value: unknown): AnalyzeScreenInput {
+function readAnalyzeScreenInput(value: unknown, targetDirectory: string): AnalyzeScreenInput {
   assertRecord(value, 'Screen analysis input');
   assertNonEmptyString(value.image, 'image');
   assertRecord(value.screen, 'screen');
@@ -177,7 +176,7 @@ function readAnalyzeScreenInput(value: unknown): AnalyzeScreenInput {
   assertOptionalString(value.screen.title, 'screen.title');
   assertOptionalString(value.screen.description, 'screen.description');
   const minConfidence = readMinConfidence(value.minConfidence);
-  const ocr = readOcrOptions(value.ocr);
+  const ocr = readOcrOptions(value.ocr, targetDirectory);
 
   return {
     image: value.image,
@@ -202,16 +201,15 @@ function readMinConfidence(value: unknown): number | undefined {
 }
 
 /*** Read optional local OCR configuration without making OCR a geometry prerequisite. */
-function readOcrOptions(value: unknown): AnalyzeScreenInput['ocr'] {
+function readOcrOptions(value: unknown, targetDirectory: string): AnalyzeScreenInput['ocr'] {
   if (value === undefined) return undefined;
   assertRecord(value, 'ocr');
-  if (value.langPath !== undefined) {
-    throw new Error(
-      'ocr.langPath is not supported: @ankhorage/image recognizeTextAsync resolves Tesseract trained data itself. Remove ocr.langPath.',
-    );
-  }
   assertOptionalString(value.language, 'ocr.language');
-  return value.language === undefined ? {} : { language: value.language };
+  assertOptionalString(value.langPath, 'ocr.langPath');
+  return {
+    ...(value.language === undefined ? {} : { lang: value.language }),
+    ...(value.langPath === undefined ? {} : { langPath: resolve(targetDirectory, value.langPath) }),
+  };
 }
 
 /*** Narrow the released Image root export to the recognition primitives used by the skill. */

@@ -54,6 +54,12 @@ export interface ScreenRegionOcr {
 }
 
 /*** Local OCR evidence providers used for the whole screen and for regional recovery. */
+/*** Local Tesseract settings; trained data is loaded from `langPath` when given. */
+export interface ScreenOcrOptions {
+  readonly lang?: string;
+  readonly langPath?: string;
+}
+
 export interface ScreenOcr extends ScreenRegionOcr {
   readonly recognizeScreenAsync: () => Promise<readonly ScreenTextObservation[]>;
 }
@@ -88,12 +94,15 @@ export interface ImageRecognitionApi {
   }) => Promise<readonly { readonly bounds: ScreenRect }[]>;
   readonly normalizeImageRgbaAsync: (input: string | Uint8Array) => Promise<{
     readonly data: Uint8Array;
+    readonly encoded: Uint8Array;
     readonly height: number;
     readonly width: number;
   }>;
   readonly recognizeTextAsync: (input: {
-    readonly input: string;
+    readonly input: Uint8Array;
     readonly lang?: string;
+    readonly langPath?: string;
+    readonly mode?: 'auto' | 'single-line';
   }) => Promise<ScreenOcrResult>;
   readonly recoverRegionOcrObservationsAsync: (input: {
     readonly graph: ScreenVisualGraph;
@@ -146,7 +155,7 @@ export interface ScreenAnalysisOptions {
     readonly title?: string;
   };
   readonly minConfidence?: number;
-  readonly ocr?: ScreenOcr;
+  readonly ocr?: ScreenOcrOptions;
   readonly unresolvedComponentName?: string;
 }
 

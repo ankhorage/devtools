@@ -51,15 +51,18 @@ target repository root.
 ```
 
 OCR is supplementary. Enable it only when text evidence helps distinguish visually similar
-components. Image resolves the Tesseract trained data for the requested language itself, so no
-`langPath` is accepted:
+components. `language` selects the Tesseract language and the optional `langPath` loads trained data
+from a local directory (resolved against the target repository) instead of Image's default source.
+The whole screen is read with automatic page segmentation and regional crops with single-line
+segmentation, both from the normalized screen bytes that also define the geometry:
 
 ```json
 {
   "image": "design/screens/home.png",
   "screen": { "id": "home", "name": "Home" },
   "ocr": {
-    "language": "eng"
+    "language": "eng",
+    "langPath": "design/tessdata"
   }
 }
 ```

@@ -1,5 +1,3 @@
-import { readFile } from 'node:fs/promises';
-
 import { DEFAULT_MIN_CONFIDENCE } from '../constants/screenRecognition.ts';
 import type {
   ImageRecognitionApi,
@@ -10,6 +8,7 @@ import type {
   ScreenVisualGraph,
 } from '../types/screenRecognition.ts';
 
+import { createScreenOcr } from './createScreenOcr.ts';
 import { matchScreenComponentTree } from './matchScreenComponentTree.ts';
 
 interface OcrEvidence {
@@ -30,7 +29,12 @@ export async function analyzeScreenImageAsync(
   const regions = await api.detectContourRegionsAsync(pixels);
   const geometry = api.createVisualGraph(regions, pixels.width, pixels.height);
   const { diagnostics, graph } = options.ocr
-    ? await collectOcrEvidenceAsync(api, imagePath, geometry, options.ocr)
+    ? await collectOcrEvidenceAsync(
+        api,
+        pixels.encoded,
+        geometry,
+        createScreenOcr(api, pixels.encoded, options.ocr),
+      )
     : { diagnostics: [], graph: geometry };
 
   const matched = matchScreenComponentTree({
@@ -57,10 +61,13 @@ export async function analyzeScreenImageAsync(
   };
 }
 
-/*** Attach whole-screen and regional OCR evidence, reporting failures instead of blocking geometry. */
+/***
+ * Attach whole-screen and regional OCR evidence, reporting failures instead of blocking geometry.
+ * Regional crops are cut from the normalized encoded bytes so they share the geometry's coordinates.
+ */
 async function collectOcrEvidenceAsync(
   api: ImageRecognitionApi,
-  imagePath: string,
+  encoded: Uint8Array,
   geometry: ScreenVisualGraph,
   ocr: ScreenOcr,
 ): Promise<OcrEvidence> {
@@ -69,7 +76,7 @@ async function collectOcrEvidenceAsync(
     const withText = api.attachOcrObservations(geometry, observations);
     const recovered = await api.recoverRegionOcrObservationsAsync({
       graph: withText,
-      image: await readFile(imagePath),
+      image: encoded,
       ocr,
     });
     return {
