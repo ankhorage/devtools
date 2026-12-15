@@ -18,7 +18,7 @@
     {
       "id": "npm",
       "label": "npm",
-      "value": "v3.1.1",
+      "value": "v3.2.1",
       "color": "cb3837"
     },
     {
@@ -88,7 +88,7 @@
       "severity": "warning",
       "message": "Exported function createConfig has no documentation description.",
       "sourcePath": "src/tools/eslint/index.ts",
-      "line": 85
+      "line": 103
     }
   ],
   "config": null,
@@ -1063,6 +1063,7 @@
         "src/features/apm-release-validation/adapters/outbound/resolveApmReleaseCommandAsync.ts",
         "src/features/structure-descriptor-generation/adapters/outbound/resolveStructureReleaseCommandAsync.ts",
         "src/policy/applyBunRuntimePolicy.ts",
+        "src/policy/resolveAtlasAuditPolicyAsync.ts",
         "src/tools/package/refreshAnkhorageBunResolutionsAsync.ts",
         "src/tools/workflows/readCurrentDoctorVersion.ts",
         "src/tools/workflows/renderRenovateWorkflowAsync.ts",
@@ -1142,6 +1143,7 @@
         "DevtoolsConfigOptions",
         "DevtoolsEslintProfile",
         "FlatConfigItem",
+        "ImmutabilityPolicy",
         "ResolvedDevtoolsEslintProfile",
         "RestrictedImport"
       ]
@@ -1208,6 +1210,7 @@
         "DevtoolsConfigOptions",
         "DevtoolsEslintProfile",
         "FlatConfigItem",
+        "ImmutabilityPolicy",
         "ResolvedDevtoolsEslintProfile",
         "RestrictedImport"
       ]
@@ -1842,7 +1845,7 @@
       "modulePath": "src/tools/eslint/index.ts",
       "sourceLocation": {
         "filePath": "src/tools/eslint/index.ts",
-        "line": 85,
+        "line": 103,
         "column": 1
       },
       "exportPaths": [
@@ -1956,7 +1959,7 @@
       "modulePath": "src/tools/eslint/index.ts",
       "sourceLocation": {
         "filePath": "src/tools/eslint/index.ts",
-        "line": 49,
+        "line": 66,
         "column": 14
       },
       "exportPaths": [
@@ -1978,7 +1981,7 @@
       "modulePath": "src/tools/eslint/index.ts",
       "sourceLocation": {
         "filePath": "src/tools/eslint/index.ts",
-        "line": 65,
+        "line": 82,
         "column": 14
       },
       "exportPaths": [
@@ -2000,7 +2003,7 @@
       "modulePath": "src/tools/eslint/types.ts",
       "sourceLocation": {
         "filePath": "src/tools/eslint/types.ts",
-        "line": 13,
+        "line": 19,
         "column": 1
       },
       "exportPaths": [
@@ -2009,6 +2012,7 @@
       "relatedSymbols": [
         "DevtoolsEslintProfile",
         "FlatConfigItem",
+        "ImmutabilityPolicy",
         "RestrictedImport"
       ],
       "signatures": [],
@@ -2032,6 +2036,13 @@
           "kind": "property",
           "type": "string[]",
           "required": true,
+          "description": null
+        },
+        {
+          "name": "immutability",
+          "kind": "property",
+          "type": "ImmutabilityPolicy | undefined",
+          "required": false,
           "description": null
         },
         {
@@ -2327,6 +2338,36 @@
       "relatedSymbols": [],
       "signatures": [],
       "members": [],
+      "structuredRows": []
+    },
+    {
+      "name": "ImmutabilityPolicy",
+      "title": null,
+      "description": null,
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "type",
+      "modulePath": "src/tools/eslint/types.ts",
+      "sourceLocation": {
+        "filePath": "src/tools/eslint/types.ts",
+        "line": 14,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/tools/eslint/index.ts"
+      ],
+      "relatedSymbols": [],
+      "signatures": [],
+      "members": [
+        {
+          "name": "files",
+          "kind": "property",
+          "type": "string[] | undefined",
+          "required": false,
+          "description": null
+        }
+      ],
       "structuredRows": []
     },
     {
@@ -5968,7 +6009,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/owner/synchronizeRenovateOwnerAsync.ts",
-        "line": 20,
+        "line": 21,
         "column": 1
       }
     },
@@ -5979,7 +6020,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/owner/synchronizeRenovateOwnerAsync.ts",
-        "line": 55,
+        "line": 56,
         "column": 1
       }
     },
@@ -5990,7 +6031,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/owner/synchronizeRenovateOwnerAsync.ts",
-        "line": 65,
+        "line": 66,
         "column": 1
       }
     },
@@ -6001,7 +6042,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/owner/synchronizeRenovateOwnerAsync.ts",
-        "line": 115,
+        "line": 116,
         "column": 1
       }
     },
@@ -6012,7 +6053,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/owner/synchronizeRenovateOwnerAsync.ts",
-        "line": 126,
+        "line": 128,
         "column": 1
       }
     },
@@ -6023,7 +6064,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/owner/synchronizeRenovateOwnerAsync.ts",
-        "line": 145,
+        "line": 147,
         "column": 1
       }
     },
@@ -6034,7 +6075,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/owner/synchronizeRenovateOwnerAsync.ts",
-        "line": 153,
+        "line": 155,
         "column": 1
       }
     },
@@ -6045,7 +6086,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/owner/synchronizeRenovateOwnerAsync.ts",
-        "line": 158,
+        "line": 160,
         "column": 1
       }
     },
@@ -6397,7 +6438,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/tools/eslint/index.ts",
-        "line": 85,
+        "line": 103,
         "column": 1
       }
     },
@@ -6408,7 +6449,18 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/tools/eslint/index.ts",
-        "line": 102,
+        "line": 121,
+        "column": 1
+      }
+    },
+    {
+      "name": "createImmutabilityConfigs",
+      "description": null,
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/tools/eslint/index.ts",
+        "line": 140,
         "column": 1
       }
     },
@@ -6419,7 +6471,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/tools/eslint/index.ts",
-        "line": 116,
+        "line": 167,
         "column": 1
       }
     },
@@ -6430,7 +6482,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/tools/eslint/index.ts",
-        "line": 124,
+        "line": 175,
         "column": 1
       }
     },
@@ -6441,7 +6493,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/tools/eslint/index.ts",
-        "line": 152,
+        "line": 203,
         "column": 1
       }
     },
@@ -6452,7 +6504,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/tools/eslint/index.ts",
-        "line": 172,
+        "line": 223,
         "column": 1
       }
     },
@@ -6463,7 +6515,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/tools/eslint/index.ts",
-        "line": 191,
+        "line": 242,
         "column": 1
       }
     },
@@ -6474,7 +6526,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/tools/eslint/index.ts",
-        "line": 209,
+        "line": 260,
         "column": 1
       }
     },
@@ -6485,7 +6537,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/tools/eslint/index.ts",
-        "line": 217,
+        "line": 268,
         "column": 1
       }
     },
@@ -6496,7 +6548,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/tools/eslint/index.ts",
-        "line": 224,
+        "line": 275,
         "column": 1
       }
     },
@@ -6507,7 +6559,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/tools/eslint/index.ts",
-        "line": 236,
+        "line": 287,
         "column": 1
       }
     },
@@ -6518,7 +6570,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/tools/eslint/index.ts",
-        "line": 259,
+        "line": 310,
         "column": 1
       }
     },
@@ -6529,7 +6581,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/tools/eslint/index.ts",
-        "line": 270,
+        "line": 321,
         "column": 1
       }
     },
@@ -6562,7 +6614,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/tools/eslint/managed.ts",
-        "line": 124,
+        "line": 126,
         "column": 1
       }
     },
@@ -6573,7 +6625,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/tools/eslint/managed.ts",
-        "line": 131,
+        "line": 133,
         "column": 1
       }
     },
@@ -6584,7 +6636,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/tools/eslint/managed.ts",
-        "line": 136,
+        "line": 138,
         "column": 1
       }
     },
@@ -6595,7 +6647,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/tools/eslint/managed.ts",
-        "line": 146,
+        "line": 148,
         "column": 1
       }
     },
@@ -6606,7 +6658,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/tools/eslint/managed.ts",
-        "line": 154,
+        "line": 156,
         "column": 1
       }
     },
@@ -6617,7 +6669,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/tools/eslint/managed.ts",
-        "line": 160,
+        "line": 162,
         "column": 1
       }
     },
@@ -6628,7 +6680,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/tools/eslint/managed.ts",
-        "line": 181,
+        "line": 183,
         "column": 1
       }
     },
@@ -6639,7 +6691,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/tools/eslint/managed.ts",
-        "line": 186,
+        "line": 188,
         "column": 1
       }
     },
@@ -8630,6 +8682,11 @@
       },
       {
         "fromPath": "src/owner/synchronizeRenovateOwnerAsync.ts",
+        "toPath": "src/policy/resolveAtlasAuditPolicyAsync.ts",
+        "sourcePath": "src/owner/synchronizeRenovateOwnerAsync.ts"
+      },
+      {
+        "fromPath": "src/owner/synchronizeRenovateOwnerAsync.ts",
         "toPath": "src/tools/package/refreshAnkhorageBunResolutionsAsync.ts",
         "sourcePath": "src/owner/synchronizeRenovateOwnerAsync.ts"
       },
@@ -10404,6 +10461,12 @@
       },
       {
         "fromSymbol": "createWorkflowPolicyAsync",
+        "toSymbol": "resolveAtlasAuditPolicyAsync",
+        "callExpression": "resolveAtlasAuditPolicyAsync",
+        "sourcePath": "src/owner/synchronizeRenovateOwnerAsync.ts"
+      },
+      {
+        "fromSymbol": "createWorkflowPolicyAsync",
         "toSymbol": "readCurrentDoctorVersion",
         "callExpression": "readCurrentDoctorVersion",
         "sourcePath": "src/owner/synchronizeRenovateOwnerAsync.ts"
@@ -11990,6 +12053,12 @@
         "fromSymbol": "createConfig",
         "toSymbol": "createProfileConfigs",
         "callExpression": "createProfileConfigs",
+        "sourcePath": "src/tools/eslint/index.ts"
+      },
+      {
+        "fromSymbol": "createConfig",
+        "toSymbol": "createImmutabilityConfigs",
+        "callExpression": "createImmutabilityConfigs",
         "sourcePath": "src/tools/eslint/index.ts"
       },
       {
@@ -16216,6 +16285,11 @@
       {
         "fromSymbol": "DevtoolsConfigOptions",
         "toType": "FlatConfigItem",
+        "sourcePath": "src/tools/eslint/types.ts"
+      },
+      {
+        "fromSymbol": "DevtoolsConfigOptions",
+        "toType": "ImmutabilityPolicy",
         "sourcePath": "src/tools/eslint/types.ts"
       },
       {
