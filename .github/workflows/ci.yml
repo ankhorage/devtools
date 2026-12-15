@@ -67,7 +67,15 @@ jobs:
           base_sha='${{ github.event.pull_request.base.sha }}'
           head_sha='${{ github.event.pull_request.head.sha }}'
           merge_base="$(git merge-base "$base_sha" "$head_sha")"
-          generated_files="$(git diff --name-only "$merge_base" "$head_sha" -- README.md paradox)"
+          generated_files="$(git diff --name-only "$merge_base" "$head_sha" -- paradox)"
+          if git cat-file -e "${base_sha}:README.md"; then
+            generated_files="$(printf '%s\n%s' "$generated_files" "$(git diff --name-only "$merge_base" "$head_sha" -- README.md)")"
+          else
+            readme_change="$(git diff --name-status --no-renames "$merge_base" "$head_sha" -- README.md)"
+            if [ -n "$readme_change" ] && [ "$readme_change" != "$(printf 'A\tREADME.md')" ]; then
+              generated_files="$(printf '%s\n%s' "$generated_files" "$readme_change")"
+            fi
+          fi
           if [ -n "$generated_files" ]; then
             echo 'Release-generated documentation must be changed by the release workflow, not a pull request:'
             echo "$generated_files"
