@@ -18,7 +18,7 @@
     {
       "id": "npm",
       "label": "npm",
-      "value": "v3.0.0",
+      "value": "v3.1.0",
       "color": "cb3837"
     },
     {
@@ -173,6 +173,15 @@
       "exports": []
     },
     {
+      "path": "src/cli/bin/fallow.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/cli/commands/fallow/runFallowCheckAsync.ts",
+        "src/cli/createCliProcessContext.ts"
+      ],
+      "exports": []
+    },
+    {
       "path": "src/cli/bin/knip.ts",
       "isEntrypoint": false,
       "dependencies": [
@@ -276,6 +285,18 @@
       ],
       "exports": [
         "externalToolCommands"
+      ]
+    },
+    {
+      "path": "src/cli/commands/fallow/runFallowCheckAsync.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/cli/commands.ts",
+        "src/cli/runExternalTool.ts",
+        "src/types/provider-command.ts"
+      ],
+      "exports": [
+        "runFallowCheckAsync"
       ]
     },
     {
@@ -511,8 +532,10 @@
         "src/cli/formatCliError.ts"
       ],
       "exports": [
+        "DevtoolsCapturedRunResult",
         "DevtoolsRunResult",
         "runExternalTool",
+        "runExternalToolCapturingOutput",
         "runExternalToolWithDependencies"
       ]
     },
@@ -523,6 +546,7 @@
         "src/cli/commands.ts",
         "src/cli/commands/apm/sync.ts",
         "src/cli/commands/apm/validate.ts",
+        "src/cli/commands/fallow/runFallowCheckAsync.ts",
         "src/cli/commands/init.ts",
         "src/cli/commands/metadata/runMetadataCommandAsync.ts",
         "src/cli/commands/structure/build.ts",
@@ -2616,6 +2640,50 @@
       }
     },
     {
+      "name": "runFallowCheckAsync",
+      "description": "Validate effective Fallow configuration before enforcing its duplicate-code gate.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/cli/commands/fallow/runFallowCheckAsync.ts",
+        "line": 35,
+        "column": 1
+      }
+    },
+    {
+      "name": "writeConfigurationFailure",
+      "description": "Preserve Fallow's own configuration diagnostics when validation rejects repository input.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/cli/commands/fallow/runFallowCheckAsync.ts",
+        "line": 65,
+        "column": 1
+      }
+    },
+    {
+      "name": "parseDuplicatesEnabled",
+      "description": "Read the required duplicate-analysis switch from Fallow's resolved configuration output.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/cli/commands/fallow/runFallowCheckAsync.ts",
+        "line": 80,
+        "column": 1
+      }
+    },
+    {
+      "name": "isRecord",
+      "description": "Distinguish a JSON object from parsed scalar configuration output.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/cli/commands/fallow/runFallowCheckAsync.ts",
+        "line": 91,
+        "column": 1
+      }
+    },
+    {
       "name": "findDevtoolsCommandByPath",
       "description": "Find one provider command from its complete CLI path.",
       "see": [],
@@ -3370,7 +3438,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/cli/runExternalTool.ts",
-        "line": 62,
+        "line": 70,
         "column": 1
       }
     },
@@ -3381,7 +3449,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/cli/runExternalTool.ts",
-        "line": 70,
+        "line": 78,
         "column": 1
       }
     },
@@ -3392,8 +3460,19 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/cli/runExternalTool.ts",
-        "line": 91,
+        "line": 99,
         "column": 11
+      }
+    },
+    {
+      "name": "runExternalToolCapturingOutput",
+      "description": "Run one bundled external tool while retaining its output for Devtools-owned orchestration.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/cli/runExternalTool.ts",
+        "line": 137,
+        "column": 1
       }
     },
     {
@@ -3403,7 +3482,18 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/cli/runExternalTool.ts",
-        "line": 128,
+        "line": 161,
+        "column": 1
+      }
+    },
+    {
+      "name": "isExecutionError",
+      "description": "Identify the process error shape emitted when a captured external tool exits unsuccessfully.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/cli/runExternalTool.ts",
+        "line": 181,
         "column": 1
       }
     },
@@ -3414,7 +3504,18 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/cli/runExternalTool.ts",
-        "line": 147,
+        "line": 194,
+        "column": 1
+      }
+    },
+    {
+      "name": "resolvePackageEntry",
+      "description": "Resolve a package root when available, otherwise use its explicitly exported metadata entrypoint.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/cli/runExternalTool.ts",
+        "line": 211,
         "column": 1
       }
     },
@@ -3425,7 +3526,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/cli/runExternalTool.ts",
-        "line": 163,
+        "line": 219,
         "column": 1
       }
     },
@@ -3436,7 +3537,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/cli/runExternalTool.ts",
-        "line": 190,
+        "line": 246,
         "column": 1
       }
     },
@@ -3447,7 +3548,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/cli/runExternalTool.ts",
-        "line": 200,
+        "line": 256,
         "column": 1
       }
     },
@@ -3458,7 +3559,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/cli/runProviderCommand.ts",
-        "line": 14,
+        "line": 15,
         "column": 1
       }
     },
@@ -6923,7 +7024,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/tools/package/index.ts",
-        "line": 74,
+        "line": 75,
         "column": 1
       }
     },
@@ -6934,7 +7035,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/tools/package/index.ts",
-        "line": 97,
+        "line": 98,
         "column": 1
       }
     },
@@ -6945,7 +7046,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/tools/package/index.ts",
-        "line": 148,
+        "line": 149,
         "column": 1
       }
     },
@@ -6956,7 +7057,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/tools/package/index.ts",
-        "line": 184,
+        "line": 185,
         "column": 1
       }
     },
@@ -6967,7 +7068,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/tools/package/index.ts",
-        "line": 193,
+        "line": 194,
         "column": 1
       }
     },
@@ -6978,7 +7079,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/tools/package/index.ts",
-        "line": 224,
+        "line": 225,
         "column": 1
       }
     },
@@ -6989,7 +7090,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/tools/package/index.ts",
-        "line": 244,
+        "line": 245,
         "column": 1
       }
     },
@@ -7000,7 +7101,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/tools/package/index.ts",
-        "line": 255,
+        "line": 256,
         "column": 1
       }
     },
@@ -7011,7 +7112,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/tools/package/index.ts",
-        "line": 265,
+        "line": 266,
         "column": 1
       }
     },
@@ -7022,7 +7123,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/tools/package/index.ts",
-        "line": 274,
+        "line": 275,
         "column": 1
       }
     },
@@ -7033,7 +7134,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/tools/package/index.ts",
-        "line": 284,
+        "line": 285,
         "column": 1
       }
     },
@@ -7044,7 +7145,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/tools/package/index.ts",
-        "line": 296,
+        "line": 297,
         "column": 1
       }
     },
@@ -7055,7 +7156,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/tools/package/index.ts",
-        "line": 306,
+        "line": 307,
         "column": 1
       }
     },
@@ -7066,7 +7167,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/tools/package/index.ts",
-        "line": 316,
+        "line": 317,
         "column": 1
       }
     },
@@ -7077,7 +7178,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/tools/package/index.ts",
-        "line": 329,
+        "line": 330,
         "column": 1
       }
     },
@@ -7088,7 +7189,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/tools/package/index.ts",
-        "line": 339,
+        "line": 340,
         "column": 1
       }
     },
@@ -7099,7 +7200,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/tools/package/index.ts",
-        "line": 343,
+        "line": 344,
         "column": 1
       }
     },
@@ -8374,6 +8475,11 @@
       },
       {
         "fromPath": "src/cli/runProviderCommand.ts",
+        "toPath": "src/cli/commands/fallow/runFallowCheckAsync.ts",
+        "sourcePath": "src/cli/runProviderCommand.ts"
+      },
+      {
+        "fromPath": "src/cli/runProviderCommand.ts",
         "toPath": "src/cli/commands/init.ts",
         "sourcePath": "src/cli/runProviderCommand.ts"
       },
@@ -8576,6 +8682,16 @@
         "fromPath": "src/cli/bin/eslint.ts",
         "toPath": "src/cli/runStandaloneTool.ts",
         "sourcePath": "src/cli/bin/eslint.ts"
+      },
+      {
+        "fromPath": "src/cli/bin/fallow.ts",
+        "toPath": "src/cli/commands/fallow/runFallowCheckAsync.ts",
+        "sourcePath": "src/cli/bin/fallow.ts"
+      },
+      {
+        "fromPath": "src/cli/bin/fallow.ts",
+        "toPath": "src/cli/createCliProcessContext.ts",
+        "sourcePath": "src/cli/bin/fallow.ts"
       },
       {
         "fromPath": "src/cli/bin/knip.ts",
@@ -9163,6 +9279,21 @@
         "sourcePath": "src/cli/commands/apm/validate.ts"
       },
       {
+        "fromPath": "src/cli/commands/fallow/runFallowCheckAsync.ts",
+        "toPath": "src/types/provider-command.ts",
+        "sourcePath": "src/cli/commands/fallow/runFallowCheckAsync.ts"
+      },
+      {
+        "fromPath": "src/cli/commands/fallow/runFallowCheckAsync.ts",
+        "toPath": "src/cli/commands.ts",
+        "sourcePath": "src/cli/commands/fallow/runFallowCheckAsync.ts"
+      },
+      {
+        "fromPath": "src/cli/commands/fallow/runFallowCheckAsync.ts",
+        "toPath": "src/cli/runExternalTool.ts",
+        "sourcePath": "src/cli/commands/fallow/runFallowCheckAsync.ts"
+      },
+      {
         "fromPath": "src/cli/commands/init/applyFreshBootstrapDefaults.ts",
         "toPath": "src/cli/commands/init/createBootstrapManifest.ts",
         "sourcePath": "src/cli/commands/init/applyFreshBootstrapDefaults.ts"
@@ -9690,6 +9821,12 @@
         "sourcePath": "src/cli/runExternalTool.ts"
       },
       {
+        "fromSymbol": "src/cli/runExternalTool.ts",
+        "toSymbol": "promisify",
+        "callExpression": "promisify",
+        "sourcePath": "src/cli/runExternalTool.ts"
+      },
+      {
         "fromSymbol": "spawnProcess",
         "toSymbol": "spawn",
         "callExpression": "spawn",
@@ -9756,6 +9893,24 @@
         "sourcePath": "src/cli/runExternalTool.ts"
       },
       {
+        "fromSymbol": "runExternalToolCapturingOutput",
+        "toSymbol": "resolveExecutionTarget",
+        "callExpression": "resolveExecutionTarget",
+        "sourcePath": "src/cli/runExternalTool.ts"
+      },
+      {
+        "fromSymbol": "runExternalToolCapturingOutput",
+        "toSymbol": "executeFileAsync",
+        "callExpression": "executeFileAsync",
+        "sourcePath": "src/cli/runExternalTool.ts"
+      },
+      {
+        "fromSymbol": "runExternalToolCapturingOutput",
+        "toSymbol": "isExecutionError",
+        "callExpression": "isExecutionError",
+        "sourcePath": "src/cli/runExternalTool.ts"
+      },
+      {
         "fromSymbol": "resolveExecutionTarget",
         "toSymbol": "readPackageBinPath",
         "callExpression": "readPackageBinPath",
@@ -9771,6 +9926,12 @@
         "fromSymbol": "findPackageJsonPath",
         "toSymbol": "dirname",
         "callExpression": "dirname",
+        "sourcePath": "src/cli/runExternalTool.ts"
+      },
+      {
+        "fromSymbol": "findPackageJsonPath",
+        "toSymbol": "resolvePackageEntry",
+        "callExpression": "resolvePackageEntry",
         "sourcePath": "src/cli/runExternalTool.ts"
       },
       {
@@ -9861,6 +10022,12 @@
         "fromSymbol": "runProviderCommand",
         "toSymbol": "runMetadataCommandAsync",
         "callExpression": "runMetadataCommandAsync",
+        "sourcePath": "src/cli/runProviderCommand.ts"
+      },
+      {
+        "fromSymbol": "runProviderCommand",
+        "toSymbol": "runFallowCheckAsync",
+        "callExpression": "runFallowCheckAsync",
         "sourcePath": "src/cli/runProviderCommand.ts"
       },
       {
@@ -10372,6 +10539,18 @@
         "toSymbol": "runStandaloneTool",
         "callExpression": "runStandaloneTool",
         "sourcePath": "src/cli/bin/eslint.ts"
+      },
+      {
+        "fromSymbol": "src/cli/bin/fallow.ts",
+        "toSymbol": "runFallowCheckAsync",
+        "callExpression": "runFallowCheckAsync",
+        "sourcePath": "src/cli/bin/fallow.ts"
+      },
+      {
+        "fromSymbol": "src/cli/bin/fallow.ts",
+        "toSymbol": "createCliProcessContext",
+        "callExpression": "createCliProcessContext",
+        "sourcePath": "src/cli/bin/fallow.ts"
       },
       {
         "fromSymbol": "src/cli/bin/knip.ts",
@@ -13870,6 +14049,78 @@
         "toSymbol": "runApmReleaseCommandAsync",
         "callExpression": "runApmReleaseCommandAsync",
         "sourcePath": "src/cli/commands/apm/validate.ts"
+      },
+      {
+        "fromSymbol": "readConfiguration",
+        "toSymbol": "runExternalToolCapturingOutput",
+        "callExpression": "runExternalToolCapturingOutput",
+        "sourcePath": "src/cli/commands/fallow/runFallowCheckAsync.ts"
+      },
+      {
+        "fromSymbol": "readConfiguration",
+        "toSymbol": "getDevtoolsToolCommand",
+        "callExpression": "getDevtoolsToolCommand",
+        "sourcePath": "src/cli/commands/fallow/runFallowCheckAsync.ts"
+      },
+      {
+        "fromSymbol": "runDuplicateCheck",
+        "toSymbol": "runExternalTool",
+        "callExpression": "runExternalTool",
+        "sourcePath": "src/cli/commands/fallow/runFallowCheckAsync.ts"
+      },
+      {
+        "fromSymbol": "runDuplicateCheck",
+        "toSymbol": "getDevtoolsToolCommand",
+        "callExpression": "getDevtoolsToolCommand",
+        "sourcePath": "src/cli/commands/fallow/runFallowCheckAsync.ts"
+      },
+      {
+        "fromSymbol": "runFallowCheckAsync",
+        "toSymbol": "writeStderr",
+        "callExpression": "context.writeStderr",
+        "sourcePath": "src/cli/commands/fallow/runFallowCheckAsync.ts"
+      },
+      {
+        "fromSymbol": "runFallowCheckAsync",
+        "toSymbol": "readConfiguration",
+        "callExpression": "dependencies.readConfiguration",
+        "sourcePath": "src/cli/commands/fallow/runFallowCheckAsync.ts"
+      },
+      {
+        "fromSymbol": "runFallowCheckAsync",
+        "toSymbol": "writeConfigurationFailure",
+        "callExpression": "writeConfigurationFailure",
+        "sourcePath": "src/cli/commands/fallow/runFallowCheckAsync.ts"
+      },
+      {
+        "fromSymbol": "runFallowCheckAsync",
+        "toSymbol": "parseDuplicatesEnabled",
+        "callExpression": "parseDuplicatesEnabled",
+        "sourcePath": "src/cli/commands/fallow/runFallowCheckAsync.ts"
+      },
+      {
+        "fromSymbol": "runFallowCheckAsync",
+        "toSymbol": "writeStdout",
+        "callExpression": "context.writeStdout",
+        "sourcePath": "src/cli/commands/fallow/runFallowCheckAsync.ts"
+      },
+      {
+        "fromSymbol": "runFallowCheckAsync",
+        "toSymbol": "runDuplicateCheck",
+        "callExpression": "dependencies.runDuplicateCheck",
+        "sourcePath": "src/cli/commands/fallow/runFallowCheckAsync.ts"
+      },
+      {
+        "fromSymbol": "writeConfigurationFailure",
+        "toSymbol": "writeStderr",
+        "callExpression": "context.writeStderr",
+        "sourcePath": "src/cli/commands/fallow/runFallowCheckAsync.ts"
+      },
+      {
+        "fromSymbol": "parseDuplicatesEnabled",
+        "toSymbol": "isRecord",
+        "callExpression": "isRecord",
+        "sourcePath": "src/cli/commands/fallow/runFallowCheckAsync.ts"
       },
       {
         "fromSymbol": "applyFreshBootstrapDefaults",

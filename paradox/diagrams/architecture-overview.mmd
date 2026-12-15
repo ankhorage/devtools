@@ -28,6 +28,10 @@ graph TD
   module_src_cli_bin_eslint_ts["src/cli/bin/eslint.ts"]
   package__ankhorage_devtools -.-> module_src_cli_bin_eslint_ts
   module_src_cli_bin_eslint_ts --> module_src_cli_runStandaloneTool_ts
+  module_src_cli_bin_fallow_ts["src/cli/bin/fallow.ts"]
+  package__ankhorage_devtools -.-> module_src_cli_bin_fallow_ts
+  module_src_cli_bin_fallow_ts --> module_src_cli_commands_fallow_runFallowCheckAsync_ts
+  module_src_cli_bin_fallow_ts --> module_src_cli_createCliProcessContext_ts
   module_src_cli_bin_knip_ts["src/cli/bin/knip.ts"]
   package__ankhorage_devtools -.-> module_src_cli_bin_knip_ts
   module_src_cli_bin_knip_ts --> module_src_cli_runStandaloneTool_ts
@@ -66,6 +70,11 @@ graph TD
   module_src_cli_commands_externalToolCommands_ts["src/cli/commands/externalToolCommands.ts"]
   package__ankhorage_devtools -.-> module_src_cli_commands_externalToolCommands_ts
   module_src_cli_commands_externalToolCommands_ts --> module_src_cli_commands_ts
+  module_src_cli_commands_fallow_runFallowCheckAsync_ts["src/cli/commands/fallow/runFallowCheckAsync.ts"]
+  package__ankhorage_devtools -.-> module_src_cli_commands_fallow_runFallowCheckAsync_ts
+  module_src_cli_commands_fallow_runFallowCheckAsync_ts --> module_src_cli_commands_ts
+  module_src_cli_commands_fallow_runFallowCheckAsync_ts --> module_src_cli_runExternalTool_ts
+  module_src_cli_commands_fallow_runFallowCheckAsync_ts --> module_src_types_provider_command_ts
   module_src_cli_commands_findDevtoolsCommandByPath_ts["src/cli/commands/findDevtoolsCommandByPath.ts"]
   package__ankhorage_devtools -.-> module_src_cli_commands_findDevtoolsCommandByPath_ts
   module_src_cli_commands_findDevtoolsCommandByPath_ts --> module_src_cli_commands_ts
@@ -159,6 +168,7 @@ graph TD
   module_src_cli_runProviderCommand_ts --> module_src_cli_commands_ts
   module_src_cli_runProviderCommand_ts --> module_src_cli_commands_apm_sync_ts
   module_src_cli_runProviderCommand_ts --> module_src_cli_commands_apm_validate_ts
+  module_src_cli_runProviderCommand_ts --> module_src_cli_commands_fallow_runFallowCheckAsync_ts
   module_src_cli_runProviderCommand_ts --> module_src_cli_commands_init_ts
   module_src_cli_runProviderCommand_ts --> module_src_cli_commands_metadata_runMetadataCommandAsync_ts
   module_src_cli_runProviderCommand_ts --> module_src_cli_commands_structure_build_ts
