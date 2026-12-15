@@ -1,5 +1,12 @@
 # Changelog
 
+## 3.2.2
+
+### Patch Changes
+
+- 5e14e7f: Update Devtools-owned dependencies: `@ankhorage/templates`.
+- ffea105: Update Devtools-owned dependencies: `@ankhorage/apm`.
+
 ## 3.2.1
 
 ### Patch Changes
