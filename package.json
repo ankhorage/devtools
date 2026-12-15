@@ -593,7 +593,7 @@
     "yaml": "^2.9.1"
   },
   "devDependencies": {
-    "@ankhorage/ankh": "^0.13.11",
+    "@ankhorage/ankh": "^0.13.12",
     "@ankhorage/doctor": "0.16.0",
     "@ankhorage/paradox": "^0.7.7",
     "@techstark/opencv-js": "^5.0.0-release.1",
