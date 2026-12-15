@@ -1,5 +1,11 @@
 # Changelog
 
+## 3.2.1
+
+### Patch Changes
+
+- 87ca8db: Preserve the canonical Atlas audit workflow policy during Renovate owner synchronization.
+
 ## 3.2.0
 
 ### Minor Changes

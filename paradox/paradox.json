@@ -18,7 +18,7 @@
     {
       "id": "npm",
       "label": "npm",
-      "value": "v3.2.0",
+      "value": "v3.2.1",
       "color": "cb3837"
     },
     {
@@ -1063,6 +1063,7 @@
         "src/features/apm-release-validation/adapters/outbound/resolveApmReleaseCommandAsync.ts",
         "src/features/structure-descriptor-generation/adapters/outbound/resolveStructureReleaseCommandAsync.ts",
         "src/policy/applyBunRuntimePolicy.ts",
+        "src/policy/resolveAtlasAuditPolicyAsync.ts",
         "src/tools/package/refreshAnkhorageBunResolutionsAsync.ts",
         "src/tools/workflows/readCurrentDoctorVersion.ts",
         "src/tools/workflows/renderRenovateWorkflowAsync.ts",
@@ -6008,7 +6009,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/owner/synchronizeRenovateOwnerAsync.ts",
-        "line": 20,
+        "line": 21,
         "column": 1
       }
     },
@@ -6019,7 +6020,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/owner/synchronizeRenovateOwnerAsync.ts",
-        "line": 55,
+        "line": 56,
         "column": 1
       }
     },
@@ -6030,7 +6031,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/owner/synchronizeRenovateOwnerAsync.ts",
-        "line": 65,
+        "line": 66,
         "column": 1
       }
     },
@@ -6041,7 +6042,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/owner/synchronizeRenovateOwnerAsync.ts",
-        "line": 115,
+        "line": 116,
         "column": 1
       }
     },
@@ -6052,7 +6053,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/owner/synchronizeRenovateOwnerAsync.ts",
-        "line": 126,
+        "line": 128,
         "column": 1
       }
     },
@@ -6063,7 +6064,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/owner/synchronizeRenovateOwnerAsync.ts",
-        "line": 145,
+        "line": 147,
         "column": 1
       }
     },
@@ -6074,7 +6075,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/owner/synchronizeRenovateOwnerAsync.ts",
-        "line": 153,
+        "line": 155,
         "column": 1
       }
     },
@@ -6085,7 +6086,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/owner/synchronizeRenovateOwnerAsync.ts",
-        "line": 158,
+        "line": 160,
         "column": 1
       }
     },
@@ -8681,6 +8682,11 @@
       },
       {
         "fromPath": "src/owner/synchronizeRenovateOwnerAsync.ts",
+        "toPath": "src/policy/resolveAtlasAuditPolicyAsync.ts",
+        "sourcePath": "src/owner/synchronizeRenovateOwnerAsync.ts"
+      },
+      {
+        "fromPath": "src/owner/synchronizeRenovateOwnerAsync.ts",
         "toPath": "src/tools/package/refreshAnkhorageBunResolutionsAsync.ts",
         "sourcePath": "src/owner/synchronizeRenovateOwnerAsync.ts"
       },
@@ -10451,6 +10457,12 @@
         "fromSymbol": "createWorkflowPolicyAsync",
         "toSymbol": "resolveApmReleaseCommandAsync",
         "callExpression": "resolveApmReleaseCommandAsync",
+        "sourcePath": "src/owner/synchronizeRenovateOwnerAsync.ts"
+      },
+      {
+        "fromSymbol": "createWorkflowPolicyAsync",
+        "toSymbol": "resolveAtlasAuditPolicyAsync",
+        "callExpression": "resolveAtlasAuditPolicyAsync",
         "sourcePath": "src/owner/synchronizeRenovateOwnerAsync.ts"
       },
       {
