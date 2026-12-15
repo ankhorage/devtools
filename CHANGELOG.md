@@ -1,5 +1,15 @@
 # Changelog
 
+## 3.2.0
+
+### Minor Changes
+
+- 9a5a5a1: Add an opt-in ESLint immutability policy for TypeScript and JavaScript source scopes.
+
+### Patch Changes
+
+- 0ef516c: Emit a Prettier-stable managed examples ESLint configuration.
+
 ## 3.1.1
 
 ### Patch Changes

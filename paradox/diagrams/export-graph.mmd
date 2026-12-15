@@ -161,6 +161,7 @@ graph LR
   module_src_tools_eslint_types_ts --> export_DevtoolsConfigOptions
   export_DevtoolsConfigOptions -.-> export_DevtoolsEslintProfile
   export_DevtoolsConfigOptions -.-> export_FlatConfigItem
+  export_DevtoolsConfigOptions -.-> export_ImmutabilityPolicy
   export_DevtoolsConfigOptions -.-> export_RestrictedImport
   export_DevtoolsEslintProfile["DevtoolsEslintProfile"]
   module_src_tools_eslint_types_ts --> export_DevtoolsEslintProfile
@@ -174,6 +175,8 @@ graph LR
   module_src_tools_knip_index_ts --> export_DevtoolsKnipWorkspaceConfigOptions
   export_FlatConfigItem["FlatConfigItem"]
   module_src_tools_eslint_types_ts --> export_FlatConfigItem
+  export_ImmutabilityPolicy["ImmutabilityPolicy"]
+  module_src_tools_eslint_types_ts --> export_ImmutabilityPolicy
   export_provider["provider"]
   module_src_cli_index_ts --> export_provider
   export_ResolvedDevtoolsEslintProfile["ResolvedDevtoolsEslintProfile"]
