@@ -1,8 +1,8 @@
+import { expect, it } from 'bun:test';
 import { mkdir, mkdtemp, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
 
-import { expect, it } from 'bun:test';
 import { ESLint } from 'eslint';
 
 import type { DevtoolsEslintProfile } from './types.js';

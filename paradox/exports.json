@@ -201,7 +201,7 @@
     "modulePath": "src/tools/eslint/index.ts",
     "sourceLocation": {
       "filePath": "src/tools/eslint/index.ts",
-      "line": 85,
+      "line": 103,
       "column": 1
     },
     "exportPaths": [
@@ -315,7 +315,7 @@
     "modulePath": "src/tools/eslint/index.ts",
     "sourceLocation": {
       "filePath": "src/tools/eslint/index.ts",
-      "line": 49,
+      "line": 66,
       "column": 14
     },
     "exportPaths": [
@@ -337,7 +337,7 @@
     "modulePath": "src/tools/eslint/index.ts",
     "sourceLocation": {
       "filePath": "src/tools/eslint/index.ts",
-      "line": 65,
+      "line": 82,
       "column": 14
     },
     "exportPaths": [
@@ -359,7 +359,7 @@
     "modulePath": "src/tools/eslint/types.ts",
     "sourceLocation": {
       "filePath": "src/tools/eslint/types.ts",
-      "line": 13,
+      "line": 19,
       "column": 1
     },
     "exportPaths": [
@@ -368,6 +368,7 @@
     "relatedSymbols": [
       "DevtoolsEslintProfile",
       "FlatConfigItem",
+      "ImmutabilityPolicy",
       "RestrictedImport"
     ],
     "signatures": [],
@@ -391,6 +392,13 @@
         "kind": "property",
         "type": "string[]",
         "required": true,
+        "description": null
+      },
+      {
+        "name": "immutability",
+        "kind": "property",
+        "type": "ImmutabilityPolicy | undefined",
+        "required": false,
         "description": null
       },
       {
@@ -689,6 +697,36 @@
     "structuredRows": []
   },
   {
+    "name": "ImmutabilityPolicy",
+    "title": null,
+    "description": null,
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "type",
+    "modulePath": "src/tools/eslint/types.ts",
+    "sourceLocation": {
+      "filePath": "src/tools/eslint/types.ts",
+      "line": 14,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/tools/eslint/index.ts"
+    ],
+    "relatedSymbols": [],
+    "signatures": [],
+    "members": [
+      {
+        "name": "files",
+        "kind": "property",
+        "type": "string[] | undefined",
+        "required": false,
+        "description": null
+      }
+    ],
+    "structuredRows": []
+  },
+  {
     "name": "provider",
     "title": null,
     "description": null,
@@ -699,7 +737,7 @@
     "modulePath": "src/cli/index.ts",
     "sourceLocation": {
       "filePath": "src/cli/index.ts",
-      "line": 50,
+      "line": 49,
       "column": 7
     },
     "exportPaths": [

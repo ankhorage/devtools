@@ -3,6 +3,7 @@ import type { DevtoolsProviderCommandContext } from '../types/provider-command.j
 import type { DevtoolsCommandDefinition } from './commands.js';
 import { sync } from './commands/apm/sync.js';
 import { validate } from './commands/apm/validate.js';
+import { runFallowCheckAsync } from './commands/fallow/runFallowCheckAsync.js';
 import { init } from './commands/init.js';
 import { runMetadataCommandAsync } from './commands/metadata/runMetadataCommandAsync.js';
 import { build } from './commands/structure/build.js';
@@ -27,6 +28,7 @@ export async function runProviderCommand(
     return await runMetadataCommandAsync(command.operation, argv, context);
   }
   if (command.kind === 'external') {
+    if (command.toolName === 'fallow') return await runFallowCheckAsync(argv, context);
     const toolArgs = [...command.defaultArgs, ...argv];
     if (command.toolName === 'changeset') return await runChangesetAsync(toolArgs);
     return await runExternalTool(command, toolArgs, {

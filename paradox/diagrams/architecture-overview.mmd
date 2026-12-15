@@ -21,13 +21,17 @@ graph TD
   module_src_cli_bin_apm_release_ts --> module_src_cli_createCliProcessContext_ts
   module_src_cli_bin_changeset_ts["src/cli/bin/changeset.ts"]
   package__ankhorage_devtools -.-> module_src_cli_bin_changeset_ts
-  module_src_cli_bin_changeset_ts --> module_src_cli_runChangesetAsync_ts
+  module_src_cli_bin_changeset_ts --> module_src_cli_runStandaloneTool_ts
   module_src_cli_bin_ci_impact_ts["src/cli/bin/ci-impact.ts"]
   package__ankhorage_devtools -.-> module_src_cli_bin_ci_impact_ts
   module_src_cli_bin_ci_impact_ts --> module_src_ci_impact_ts
   module_src_cli_bin_eslint_ts["src/cli/bin/eslint.ts"]
   package__ankhorage_devtools -.-> module_src_cli_bin_eslint_ts
   module_src_cli_bin_eslint_ts --> module_src_cli_runStandaloneTool_ts
+  module_src_cli_bin_fallow_ts["src/cli/bin/fallow.ts"]
+  package__ankhorage_devtools -.-> module_src_cli_bin_fallow_ts
+  module_src_cli_bin_fallow_ts --> module_src_cli_commands_fallow_runFallowCheckAsync_ts
+  module_src_cli_bin_fallow_ts --> module_src_cli_createCliProcessContext_ts
   module_src_cli_bin_knip_ts["src/cli/bin/knip.ts"]
   package__ankhorage_devtools -.-> module_src_cli_bin_knip_ts
   module_src_cli_bin_knip_ts --> module_src_cli_runStandaloneTool_ts
@@ -66,6 +70,11 @@ graph TD
   module_src_cli_commands_externalToolCommands_ts["src/cli/commands/externalToolCommands.ts"]
   package__ankhorage_devtools -.-> module_src_cli_commands_externalToolCommands_ts
   module_src_cli_commands_externalToolCommands_ts --> module_src_cli_commands_ts
+  module_src_cli_commands_fallow_runFallowCheckAsync_ts["src/cli/commands/fallow/runFallowCheckAsync.ts"]
+  package__ankhorage_devtools -.-> module_src_cli_commands_fallow_runFallowCheckAsync_ts
+  module_src_cli_commands_fallow_runFallowCheckAsync_ts --> module_src_cli_commands_ts
+  module_src_cli_commands_fallow_runFallowCheckAsync_ts --> module_src_cli_runExternalTool_ts
+  module_src_cli_commands_fallow_runFallowCheckAsync_ts --> module_src_types_provider_command_ts
   module_src_cli_commands_findDevtoolsCommandByPath_ts["src/cli/commands/findDevtoolsCommandByPath.ts"]
   package__ankhorage_devtools -.-> module_src_cli_commands_findDevtoolsCommandByPath_ts
   module_src_cli_commands_findDevtoolsCommandByPath_ts --> module_src_cli_commands_ts
@@ -159,6 +168,7 @@ graph TD
   module_src_cli_runProviderCommand_ts --> module_src_cli_commands_ts
   module_src_cli_runProviderCommand_ts --> module_src_cli_commands_apm_sync_ts
   module_src_cli_runProviderCommand_ts --> module_src_cli_commands_apm_validate_ts
+  module_src_cli_runProviderCommand_ts --> module_src_cli_commands_fallow_runFallowCheckAsync_ts
   module_src_cli_runProviderCommand_ts --> module_src_cli_commands_init_ts
   module_src_cli_runProviderCommand_ts --> module_src_cli_commands_metadata_runMetadataCommandAsync_ts
   module_src_cli_runProviderCommand_ts --> module_src_cli_commands_structure_build_ts
@@ -189,6 +199,7 @@ graph TD
   module_src_cli_runStandaloneTool_ts["src/cli/runStandaloneTool.ts"]
   package__ankhorage_devtools -.-> module_src_cli_runStandaloneTool_ts
   module_src_cli_runStandaloneTool_ts --> module_src_cli_commands_ts
+  module_src_cli_runStandaloneTool_ts --> module_src_cli_runChangesetAsync_ts
   module_src_cli_runStandaloneTool_ts --> module_src_cli_runExternalTool_ts
   module_src_constants_eslint_ts["src/constants/eslint.ts"]
   package__ankhorage_devtools -.-> module_src_constants_eslint_ts
@@ -345,6 +356,7 @@ graph TD
   module_src_owner_synchronizeRenovateOwnerAsync_ts --> module_src_features_apm_release_validation_adapters_outbound_resolveApmReleaseCommandAsync_ts
   module_src_owner_synchronizeRenovateOwnerAsync_ts --> module_src_features_structure_descriptor_generation_adapters_outbound_resolveStructureReleaseCommandAsync_ts
   module_src_owner_synchronizeRenovateOwnerAsync_ts --> module_src_policy_applyBunRuntimePolicy_ts
+  module_src_owner_synchronizeRenovateOwnerAsync_ts --> module_src_policy_resolveAtlasAuditPolicyAsync_ts
   module_src_owner_synchronizeRenovateOwnerAsync_ts --> module_src_tools_package_refreshAnkhorageBunResolutionsAsync_ts
   module_src_owner_synchronizeRenovateOwnerAsync_ts --> module_src_tools_workflows_readCurrentDoctorVersion_ts
   module_src_owner_synchronizeRenovateOwnerAsync_ts --> module_src_tools_workflows_renderRenovateWorkflowAsync_ts
@@ -406,8 +418,9 @@ graph TD
   module_src_tools_package_index_ts --> module_src_features_managed_files_managedFiles_ts
   module_src_tools_package_index_ts --> module_src_policy_applyBunRuntimePolicy_ts
   module_src_tools_package_index_ts --> module_src_tools_package_assertToolchainVersions_ts
+  module_src_tools_package_index_ts --> module_src_tools_package_isChangesetsEnabled_ts
   module_src_tools_package_index_ts --> module_src_tools_package_isCompatibleDevtoolsRange_ts
-  module_src_tools_package_index_ts --> module_src_tools_package_isPublicPublishingPackage_ts
+  module_src_tools_package_index_ts --> module_src_tools_package_migrateLegacyDevtoolsScripts_ts
   module_src_tools_package_index_ts --> module_src_tools_package_readPackageManifestAsync_ts
   module_src_tools_package_index_ts --> module_src_tools_package_resolvePackageCapabilitiesAsync_ts
   module_src_tools_package_index_ts --> module_src_tools_package_sortScripts_ts
@@ -417,10 +430,15 @@ graph TD
   module_src_tools_package_inspectMissingPackageScriptsAsync_ts --> module_src_features_managed_files_managedFiles_ts
   module_src_tools_package_inspectMissingPackageScriptsAsync_ts --> module_src_tools_package_isPublicPublishingPackage_ts
   module_src_tools_package_inspectMissingPackageScriptsAsync_ts --> module_src_tools_package_readPackageManifestAsync_ts
+  module_src_tools_package_isChangesetsEnabled_ts["src/tools/package/isChangesetsEnabled.ts"]
+  package__ankhorage_devtools -.-> module_src_tools_package_isChangesetsEnabled_ts
+  module_src_tools_package_isChangesetsEnabled_ts --> module_src_tools_package_isPublicPublishingPackage_ts
   module_src_tools_package_isCompatibleDevtoolsRange_ts["src/tools/package/isCompatibleDevtoolsRange.ts"]
   package__ankhorage_devtools -.-> module_src_tools_package_isCompatibleDevtoolsRange_ts
   module_src_tools_package_isPublicPublishingPackage_ts["src/tools/package/isPublicPublishingPackage.ts"]
   package__ankhorage_devtools -.-> module_src_tools_package_isPublicPublishingPackage_ts
+  module_src_tools_package_migrateLegacyDevtoolsScripts_ts["src/tools/package/migrateLegacyDevtoolsScripts.ts"]
+  package__ankhorage_devtools -.-> module_src_tools_package_migrateLegacyDevtoolsScripts_ts
   module_src_tools_package_readPackageManifestAsync_ts["src/tools/package/readPackageManifestAsync.ts"]
   package__ankhorage_devtools -.-> module_src_tools_package_readPackageManifestAsync_ts
   module_src_tools_package_refreshAnkhorageBunResolutionsAsync_ts["src/tools/package/refreshAnkhorageBunResolutionsAsync.ts"]

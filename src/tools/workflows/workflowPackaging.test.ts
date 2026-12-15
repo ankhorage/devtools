@@ -1,9 +1,8 @@
+import { expect, test } from 'bun:test';
 import { execFileSync } from 'node:child_process';
 import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
-
-import { expect, test } from 'bun:test';
 
 test('packs managed assets at canonical paths when TypeScript already emitted workflow files', () => {
   const manifest = JSON.parse(

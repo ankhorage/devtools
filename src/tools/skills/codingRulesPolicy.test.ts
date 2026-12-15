@@ -1,6 +1,5 @@
-import { readFile } from 'node:fs/promises';
-
 import { expect, test } from 'bun:test';
+import { readFile } from 'node:fs/promises';
 
 const canonicalSkillUrl = new URL('./assets/ankhorage-coding-rules/SKILL.md', import.meta.url);
 

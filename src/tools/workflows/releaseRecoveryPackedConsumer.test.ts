@@ -1,8 +1,7 @@
+import { afterEach, expect, test } from 'bun:test';
 import { execFileSync } from 'node:child_process';
 import { readFile, rm, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
-
-import { afterEach, expect, test } from 'bun:test';
 
 import { createPackedDevtoolsConsumerAsync } from './createPackedDevtoolsConsumerAsync.test.js';
 
@@ -16,7 +15,7 @@ afterEach(async () => {
       .splice(0)
       .map(async (directory) => rm(directory, { force: true, recursive: true })),
   );
-});
+}, 60_000);
 
 test('executes release-candidate recovery selection with a frozen packed Devtools consumer', async () => {
   const release = await workflowManagedFiles[1].render?.('.');

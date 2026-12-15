@@ -1,6 +1,5 @@
-import { EventEmitter } from 'node:events';
-
 import { describe, expect, it } from 'bun:test';
+import { EventEmitter } from 'node:events';
 
 import { getDevtoolsToolCommand } from './commands.js';
 import { runExternalToolWithDependencies } from './runExternalTool.js';
@@ -17,7 +16,7 @@ describe('runExternalTool', () => {
   it('preserves argv, cwd, env, and returns the child exit code', async () => {
     const spawnCalls: unknown[] = [];
     const result = await runExternalToolWithDependencies(
-      getDevtoolsToolCommand('lint'),
+      getDevtoolsToolCommand('lint', 'check'),
       ['--max-warnings=0', 'src'],
       { cwd: '/tmp/devtools-fixture', env: { FOO: 'bar' } },
       {
@@ -51,7 +50,7 @@ describe('runExternalTool', () => {
   it('fails cleanly when command resolution fails', async () => {
     const messages: string[] = [];
     const result = await runExternalToolWithDependencies(
-      getDevtoolsToolCommand('lint'),
+      getDevtoolsToolCommand('lint', 'check'),
       ['.'],
       undefined,
       {

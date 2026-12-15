@@ -101,22 +101,20 @@ ankh devtools ...
 ## Tool commands
 
 ```bash
-ankh devtools changeset -- status --since=origin/main
-ankh devtools lint -- --max-warnings=0 .
-ankh devtools format -- --check .
-ankh devtools knip -- --production
+ankh devtools changeset status
+ankh devtools lint check
+ankh devtools format check
+ankh devtools knip check
 ```
 
-These existing commands remain available throughout the staged migration and delegate to the same
-bundled tools as the package binaries:
+These canonical commands delegate to the same bundled tools as the package binaries:
 
-- `ankh devtools changeset` → `ankhorage-changeset`
-- `ankh devtools lint` → `ankhorage-eslint`
-- `ankh devtools format` → `ankhorage-prettier`
-- `ankh devtools knip` → `ankhorage-knip`
+- `ankh devtools changeset <create|status|version|publish>` → `ankhorage-changeset`
+- `ankh devtools lint <check|apply>` → `ankhorage-eslint`
+- `ankh devtools format <check|apply>` → `ankhorage-prettier`
+- `ankh devtools knip check` → `ankhorage-knip`
 
-The additive operation commands own the canonical defaults for the eventual managed-script
-migration:
+Operation commands own the canonical defaults for managed scripts:
 
 ```bash
 ankh devtools changeset create
@@ -168,14 +166,15 @@ The synchronized package scripts are:
 ```json
 {
   "scripts": {
-    "changeset": "ankhorage-changeset",
-    "changeset:status": "ankhorage-changeset status --since=origin/main",
-    "lint": "ankhorage-eslint . --max-warnings=0",
-    "lint:fix": "ankhorage-eslint . --fix --max-warnings=0",
-    "format": "ankhorage-prettier --write .",
-    "format:check": "ankhorage-prettier --check .",
-    "knip:check": "ankhorage-knip",
-    "version-packages": "ankhorage-changeset version"
+    "devtools:changeset:create": "ankh devtools changeset create",
+    "devtools:changeset:status": "ankh devtools changeset status",
+    "devtools:changeset:version": "ankh devtools changeset version",
+    "devtools:lint:check": "ankh devtools lint check",
+    "devtools:lint:apply": "ankh devtools lint apply",
+    "devtools:format:check": "ankh devtools format check",
+    "devtools:format:apply": "ankh devtools format apply",
+    "devtools:fallow:check": "ankh devtools fallow check",
+    "devtools:knip:check": "ankh devtools knip check"
   }
 }
 ```
@@ -312,6 +311,24 @@ The base profile enforces the shared TypeScript policy plus:
 
 The React profile adds React and React Hooks correctness rules. The React Native profile composes the React profile and adds the selected React Native style rules.
 
+### Opt-in immutability
+
+The default configuration does not add functional-programming immutability errors. A repository can opt into mutation and reassignment enforcement with `immutability`. The policy applies `functional/immutable-data` and `functional/no-let` to TypeScript. It applies `functional/no-let` plus native direct-write and standard array, Map, and Set mutator checks to non-type-aware JavaScript; the plugin requires TypeScript services to classify JavaScript mutating method calls, so the native checks retain that protection without parser failures. TypeScript already keeps its canonical `@typescript-eslint/prefer-readonly` rule; `functional/readonly-type` is intentionally excluded because it only selects a readonly syntax style rather than enforcing immutable data.
+
+Without `files`, the policy covers every configured TypeScript and JavaScript source glob:
+
+```js
+export default createConfig({
+  files: ['src/**/*.{ts,tsx}'],
+  immutability: {},
+  javascriptFiles: ['src/**/*.{js,jsx}'],
+  project: ['./tsconfig.json'],
+  tsconfigRootDir: import.meta.dirname,
+});
+```
+
+Use `immutability.files` to apply the policy only to mutation-free domain or application paths. Its scope is always intersected with the configured TypeScript and JavaScript source globs. Keep provider adapters, UI/framework boundaries, and verified performance-critical mutation outside that list; this leaves every other canonical ESLint rule in force.
+
 ### Managed ESLint setup and local overrides
 
 `ankh devtools eslint sync` centrally owns `eslint.config.mjs` and creates `eslint.local.config.mjs` once. Synchronization owns `eslint.examples.config.mjs` only while the root `examples/` tree contains repository-owned `.ts` or `.tsx` source. Declaration files and standard ignored trees such as `node_modules`, `dist`, and `build` do not make the wrapper applicable; JSON-only or otherwise non-TypeScript examples do not receive it, and synchronization removes the managed wrapper when the last applicable source disappears.
@@ -396,18 +413,19 @@ It owns:
 - removal of direct consumer `@changesets/cli` dependencies
 - `packageManager` according to the managed Bun runtime policy
 - the `@types/bun` development dependency according to the managed Bun runtime policy
-- `lint`
-- `lint:fix`
-- `format`
-- `format:check`
-- `knip:check`
-- `changeset`, `changeset:status`, and `version-packages` for Changesets-enabled repositories
+- `devtools:lint:check`
+- `devtools:lint:apply`
+- `devtools:format:check`
+- `devtools:format:apply`
+- `devtools:fallow:check`
+- `devtools:knip:check`
+- `devtools:changeset:create`, `devtools:changeset:status`, and `devtools:changeset:version` for Changesets-enabled repositories
 
 For normal consumers, `@ankhorage/devtools` is a devDependency. `@ankhorage/ankh` keeps devtools as a runtime dependency because it loads the provider. Devtools itself participates in the Bun runtime policy without attempting to install itself as a consumer dependency.
 
 When this managed package contract changes, synchronization runs `bun install`. This updates installed dependencies and `bun.lock` before sync completes. It also removes direct dependencies for Changesets and direct devDependencies for tools and ESLint plugins already provided by `@ankhorage/devtools`. Unrelated scripts, dependencies, metadata, and repository-specific configuration remain unchanged.
 
-A repository participates in Changesets synchronization when `.changeset/config.json` exists or any of the canonical `changeset`, `changeset:status`, or `version-packages` script keys is present. This explicit rule migrates partially configured repositories while ensuring repositories without Changesets do not acquire release tooling. The repository continues to own `.changeset/config.json`, pending `.changeset/*.md` files, and its package release semantics. Direct `@changesets/cli` declarations, ambient `changeset` scripts, and `bunx changeset` workflow commands are not supported consumer forms.
+A repository participates in Changesets synchronization when `.changeset/config.json` exists or a canonical or replaced Changesets script key is present. This explicit rule migrates partially configured repositories while ensuring repositories without Changesets do not acquire release tooling. The repository continues to own `.changeset/config.json`, pending `.changeset/*.md` files, and its package release semantics. Direct `@changesets/cli` declarations, ambient `changeset` scripts, and `bunx changeset` workflow commands are not supported consumer forms.
 
 ## Managed GitHub Actions workflows
 
@@ -419,7 +437,7 @@ A repository participates in Changesets synchronization when `.changeset/config.
 .github/workflows/release.yml
 ```
 
-CI and Release render their `bun-version` from `@ankhorage/rules-repository`, the same repository-rule metadata used for `package.json`. They also render Changesets status, version, and publish commands from that central policy. The CI workflow installs that Bun version with the frozen lockfile, rejects pull-request `package.json` version rollbacks against the base revision, builds before repository-provider validation, runs `bunx @ankhorage/ankh doctor validate .`, and conditionally runs lint, formatting, Knip, tests, typecheck, and the strict `changeset:status --since=origin/main` guard for pull requests. After a green change reaches `main`, Release compares the candidate with the highest stable npm publication before and after Changesets versioning, uses the scoped Ankhorage Renovate Sync App token to apply only a strictly greater version directly to `main` in a `chore(release)` `[skip ci]` commit, and publishes without creating a second Version Packages pull request. Release publishing calls the Devtools-owned runner through the synchronized package script; it never resolves an ambient or mutable Changesets executable. Changesets v3 creates the local release tags; the managed workflow pushes those exact tags and creates any missing GitHub Releases directly, without parsing Changesets’ human-readable publish output.
+CI and Release render their `bun-version` from `@ankhorage/rules-repository`, the same repository-rule metadata used for `package.json`. They also render Changesets status, version, and publish commands from that central policy. The CI workflow installs that Bun version with the frozen lockfile, rejects pull-request `package.json` version rollbacks against the base revision, builds before repository-provider validation, runs `bunx @ankhorage/ankh doctor validate .`, and conditionally runs the Devtools lint, formatting, Knip, tests, typecheck, and strict `devtools:changeset:status` guard for pull requests. After a green change reaches `main`, Release compares the candidate with the highest stable npm publication before and after Changesets versioning, uses the scoped Ankhorage Renovate Sync App token to apply only a strictly greater version directly to `main` in a `chore(release)` `[skip ci]` commit, and publishes without creating a second Version Packages pull request. Release publishing calls the Devtools-owned runner through the synchronized package script; it never resolves an ambient or mutable Changesets executable. Changesets v3 creates the local release tags; the managed workflow pushes those exact tags and creates any missing GitHub Releases directly, without parsing Changesets’ human-readable publish output.
 
 For the **first npm publication** of a new `@ankhorage/*` package, the organization publishing credential must be able to create/publish packages in the `@ankhorage` scope. With a granular npm token, grant package permission **Read and write (publish and stage)** to the `@ankhorage` scope or **All Packages**. If initial publication fails after Changesets has already pushed the release commit, correct the npm credential and rerun Release; the current unpublished version is reused and must not be bumped again. The managed workflow diagnoses this first-publish state separately from registry/network failures.
 

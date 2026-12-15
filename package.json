@@ -1,6 +1,6 @@
 {
   "name": "@ankhorage/devtools",
-  "version": "2.20.1",
+  "version": "3.2.1",
   "description": "Shared tooling, repository automation, and agent standards for Ankhorage TypeScript projects",
   "keywords": [
     "ankhorage",
@@ -189,6 +189,21 @@
         },
         "label": "Run Changesets",
         "description": "Run the shared Changesets toolchain."
+      },
+      {
+        "id": "devtools.fallow",
+        "owner": "@ankhorage/devtools",
+        "access": [
+          "invoke"
+        ],
+        "binding": {
+          "kind": "action",
+          "bindableAs": [
+            "target"
+          ]
+        },
+        "label": "Check duplicate code",
+        "description": "Check duplicate code with Fallow."
       },
       {
         "id": "devtools.lint",
@@ -524,21 +539,22 @@
   },
   "scripts": {
     "build": "rm -rf dist tsconfig.tsbuildinfo && tsc && mkdir -p dist/tools/prettier dist/tools/workflows/files dist/tools/vscode dist/tools/skills && cp src/tools/prettier/index.cjs dist/tools/prettier/index.cjs && cp -R src/tools/workflows/files/. dist/tools/workflows/files/ && cp -R src/tools/vscode/files dist/tools/vscode/files && cp -R src/tools/skills/assets dist/tools/skills/assets",
-    "changeset": "bun src/cli/bin/changeset.ts",
-    "changeset:status": "bun src/cli/bin/changeset.ts status --since=origin/main",
     "check-types": "bun x tsc --noEmit -p tsconfig.test.json",
+    "devtools:changeset:create": "bun src/cli/bin/changeset.ts create",
+    "devtools:changeset:status": "bun src/cli/bin/changeset.ts status",
+    "devtools:changeset:version": "bun src/cli/bin/changeset.ts version",
+    "devtools:fallow:check": "bun src/cli/bin/fallow.ts check",
+    "devtools:format:apply": "bun src/cli/bin/prettier.ts apply",
+    "devtools:format:check": "bun src/cli/bin/prettier.ts check",
+    "devtools:knip:check": "bun src/cli/bin/knip.ts check",
+    "devtools:lint:apply": "bun src/cli/bin/eslint.ts apply",
+    "devtools:lint:check": "bun src/cli/bin/eslint.ts check",
     "docs": "paradox && bun run docs:check",
     "docs:check": "bun scripts/check-docs.ts",
     "doctor": "ankhorage-doctor validate .",
-    "format": "prettier --write .",
-    "format:check": "prettier --check .",
-    "knip:check": "knip",
-    "lint": "eslint .",
-    "lint:fix": "eslint . --fix --max-warnings=0",
     "test": "bun test",
     "test:standalone": "bun test src/tools/agents/index.test.ts src/features/managed-files/managedFiles.test.ts",
-    "typecheck": "bun run check-types",
-    "version-packages": "bun src/cli/bin/changeset.ts version"
+    "typecheck": "bun run check-types"
   },
   "dependencies": {
     "@ankhorage/apm": "^0.8.20",
@@ -548,7 +564,7 @@
     "@ankhorage/project-detector": "^0.3.6",
     "@ankhorage/projects": "^0.11.5",
     "@ankhorage/repository": "^0.14.11",
-    "@ankhorage/rules-repository": "^0.7.0",
+    "@ankhorage/rules-repository": "^0.9.0",
     "@ankhorage/templates": "13.2.11",
     "@ankhorage/utility": "^0.5.5",
     "@changesets/cli": "^3.2.0",
@@ -557,6 +573,7 @@
     "@next/eslint-plugin-next": "^16.5.1",
     "eslint": "^10.17.0",
     "eslint-config-prettier": "^10.2.0",
+    "eslint-plugin-functional": "^10.0.1",
     "eslint-plugin-import": "^2.32.0",
     "eslint-plugin-jsonc": "^3.4.2",
     "eslint-plugin-perfectionist": "^5.14.0",
@@ -566,6 +583,7 @@
     "eslint-plugin-react-native": "^5.0.0",
     "eslint-plugin-security": "^4.2.1",
     "eslint-plugin-unused-imports": "^4.4.1",
+    "fallow": "^3.58.0",
     "jsonc-eslint-parser": "^3.3.2",
     "knip": "^6.55.0",
     "prettier": "^3.10.2",
@@ -576,7 +594,7 @@
   },
   "devDependencies": {
     "@ankhorage/ankh": "^0.13.11",
-    "@ankhorage/doctor": "0.15.40",
+    "@ankhorage/doctor": "0.16.0",
     "@ankhorage/paradox": "^0.7.7",
     "@techstark/opencv-js": "^5.0.0-release.1",
     "@types/bun": "^1.4.5",

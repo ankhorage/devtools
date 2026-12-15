@@ -1,10 +1,9 @@
 /***
  * Run and synchronize the shared development toolchain through the Ankh CLI.
  *
- * Existing `ankh devtools changeset`, `ankh devtools lint`, `ankh devtools format`, and
- * `ankh devtools knip` commands remain available during the staged script migration. Operation
- * commands provide canonical defaults: `changeset <create|status|version|publish>`,
- * `lint <check|apply>`, `format <check|apply>`, and `knip check`.
+ * Operation commands provide canonical defaults: `ankh devtools changeset <create|status|version|publish>`,
+ * `ankh devtools lint <check|apply>`, `ankh devtools format <check|apply>`, and
+ * `ankh devtools knip check`.
  * Repository synchronization is available through
  * `ankh devtools sync` and `ankh devtools status`, with focused `agents`, `skills`, `eslint`,
  * `prettier`, `knip`, `package`, `workflows`, and `vscode` sync/status subcommands.

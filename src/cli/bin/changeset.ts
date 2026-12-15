@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 
-import { runChangesetAsync } from '../runChangesetAsync.js';
+import { runStandaloneTool } from '../runStandaloneTool.js';
 
-const result = await runChangesetAsync(process.argv.slice(2));
+const result = await runStandaloneTool('changeset', process.argv.slice(2));
 process.exit(result.exitCode);

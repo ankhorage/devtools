@@ -18,7 +18,7 @@
     {
       "id": "npm",
       "label": "npm",
-      "value": "v2.20.1",
+      "value": "v3.2.1",
       "color": "cb3837"
     },
     {
@@ -36,14 +36,14 @@
     {
       "id": "eslint",
       "label": "eslint",
-      "value": "checked",
-      "color": "0a7f3f"
+      "value": "configured",
+      "color": "2563eb"
     },
     {
       "id": "prettier",
       "label": "prettier",
-      "value": "checked",
-      "color": "0a7f3f"
+      "value": "configured",
+      "color": "2563eb"
     },
     {
       "id": "build",
@@ -88,7 +88,7 @@
       "severity": "warning",
       "message": "Exported function createConfig has no documentation description.",
       "sourcePath": "src/tools/eslint/index.ts",
-      "line": 85
+      "line": 103
     }
   ],
   "config": null,
@@ -152,7 +152,7 @@
       "path": "src/cli/bin/changeset.ts",
       "isEntrypoint": false,
       "dependencies": [
-        "src/cli/runChangesetAsync.ts"
+        "src/cli/runStandaloneTool.ts"
       ],
       "exports": []
     },
@@ -169,6 +169,15 @@
       "isEntrypoint": false,
       "dependencies": [
         "src/cli/runStandaloneTool.ts"
+      ],
+      "exports": []
+    },
+    {
+      "path": "src/cli/bin/fallow.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/cli/commands/fallow/runFallowCheckAsync.ts",
+        "src/cli/createCliProcessContext.ts"
       ],
       "exports": []
     },
@@ -276,6 +285,18 @@
       ],
       "exports": [
         "externalToolCommands"
+      ]
+    },
+    {
+      "path": "src/cli/commands/fallow/runFallowCheckAsync.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/cli/commands.ts",
+        "src/cli/runExternalTool.ts",
+        "src/types/provider-command.ts"
+      ],
+      "exports": [
+        "runFallowCheckAsync"
       ]
     },
     {
@@ -511,8 +532,10 @@
         "src/cli/formatCliError.ts"
       ],
       "exports": [
+        "DevtoolsCapturedRunResult",
         "DevtoolsRunResult",
         "runExternalTool",
+        "runExternalToolCapturingOutput",
         "runExternalToolWithDependencies"
       ]
     },
@@ -523,6 +546,7 @@
         "src/cli/commands.ts",
         "src/cli/commands/apm/sync.ts",
         "src/cli/commands/apm/validate.ts",
+        "src/cli/commands/fallow/runFallowCheckAsync.ts",
         "src/cli/commands/init.ts",
         "src/cli/commands/metadata/runMetadataCommandAsync.ts",
         "src/cli/commands/structure/build.ts",
@@ -569,6 +593,7 @@
       "isEntrypoint": false,
       "dependencies": [
         "src/cli/commands.ts",
+        "src/cli/runChangesetAsync.ts",
         "src/cli/runExternalTool.ts"
       ],
       "exports": [
@@ -1038,6 +1063,7 @@
         "src/features/apm-release-validation/adapters/outbound/resolveApmReleaseCommandAsync.ts",
         "src/features/structure-descriptor-generation/adapters/outbound/resolveStructureReleaseCommandAsync.ts",
         "src/policy/applyBunRuntimePolicy.ts",
+        "src/policy/resolveAtlasAuditPolicyAsync.ts",
         "src/tools/package/refreshAnkhorageBunResolutionsAsync.ts",
         "src/tools/workflows/readCurrentDoctorVersion.ts",
         "src/tools/workflows/renderRenovateWorkflowAsync.ts",
@@ -1117,6 +1143,7 @@
         "DevtoolsConfigOptions",
         "DevtoolsEslintProfile",
         "FlatConfigItem",
+        "ImmutabilityPolicy",
         "ResolvedDevtoolsEslintProfile",
         "RestrictedImport"
       ]
@@ -1183,6 +1210,7 @@
         "DevtoolsConfigOptions",
         "DevtoolsEslintProfile",
         "FlatConfigItem",
+        "ImmutabilityPolicy",
         "ResolvedDevtoolsEslintProfile",
         "RestrictedImport"
       ]
@@ -1236,8 +1264,9 @@
         "src/features/managed-files/managedFiles.ts",
         "src/policy/applyBunRuntimePolicy.ts",
         "src/tools/package/assertToolchainVersions.ts",
+        "src/tools/package/isChangesetsEnabled.ts",
         "src/tools/package/isCompatibleDevtoolsRange.ts",
-        "src/tools/package/isPublicPublishingPackage.ts",
+        "src/tools/package/migrateLegacyDevtoolsScripts.ts",
         "src/tools/package/readPackageManifestAsync.ts",
         "src/tools/package/resolvePackageCapabilitiesAsync.ts",
         "src/tools/package/sortScripts.ts",
@@ -1265,6 +1294,16 @@
       ]
     },
     {
+      "path": "src/tools/package/isChangesetsEnabled.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/tools/package/isPublicPublishingPackage.ts"
+      ],
+      "exports": [
+        "isChangesetsEnabled"
+      ]
+    },
+    {
       "path": "src/tools/package/isCompatibleDevtoolsRange.ts",
       "isEntrypoint": false,
       "dependencies": [],
@@ -1278,6 +1317,14 @@
       "dependencies": [],
       "exports": [
         "isPublicPublishingPackage"
+      ]
+    },
+    {
+      "path": "src/tools/package/migrateLegacyDevtoolsScripts.ts",
+      "isEntrypoint": false,
+      "dependencies": [],
+      "exports": [
+        "migrateLegacyDevtoolsScripts"
       ]
     },
     {
@@ -1798,7 +1845,7 @@
       "modulePath": "src/tools/eslint/index.ts",
       "sourceLocation": {
         "filePath": "src/tools/eslint/index.ts",
-        "line": 85,
+        "line": 103,
         "column": 1
       },
       "exportPaths": [
@@ -1912,7 +1959,7 @@
       "modulePath": "src/tools/eslint/index.ts",
       "sourceLocation": {
         "filePath": "src/tools/eslint/index.ts",
-        "line": 49,
+        "line": 66,
         "column": 14
       },
       "exportPaths": [
@@ -1934,7 +1981,7 @@
       "modulePath": "src/tools/eslint/index.ts",
       "sourceLocation": {
         "filePath": "src/tools/eslint/index.ts",
-        "line": 65,
+        "line": 82,
         "column": 14
       },
       "exportPaths": [
@@ -1956,7 +2003,7 @@
       "modulePath": "src/tools/eslint/types.ts",
       "sourceLocation": {
         "filePath": "src/tools/eslint/types.ts",
-        "line": 13,
+        "line": 19,
         "column": 1
       },
       "exportPaths": [
@@ -1965,6 +2012,7 @@
       "relatedSymbols": [
         "DevtoolsEslintProfile",
         "FlatConfigItem",
+        "ImmutabilityPolicy",
         "RestrictedImport"
       ],
       "signatures": [],
@@ -1988,6 +2036,13 @@
           "kind": "property",
           "type": "string[]",
           "required": true,
+          "description": null
+        },
+        {
+          "name": "immutability",
+          "kind": "property",
+          "type": "ImmutabilityPolicy | undefined",
+          "required": false,
           "description": null
         },
         {
@@ -2286,6 +2341,36 @@
       "structuredRows": []
     },
     {
+      "name": "ImmutabilityPolicy",
+      "title": null,
+      "description": null,
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "type",
+      "modulePath": "src/tools/eslint/types.ts",
+      "sourceLocation": {
+        "filePath": "src/tools/eslint/types.ts",
+        "line": 14,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/tools/eslint/index.ts"
+      ],
+      "relatedSymbols": [],
+      "signatures": [],
+      "members": [
+        {
+          "name": "files",
+          "kind": "property",
+          "type": "string[] | undefined",
+          "required": false,
+          "description": null
+        }
+      ],
+      "structuredRows": []
+    },
+    {
       "name": "provider",
       "title": null,
       "description": null,
@@ -2296,7 +2381,7 @@
       "modulePath": "src/cli/index.ts",
       "sourceLocation": {
         "filePath": "src/cli/index.ts",
-        "line": 50,
+        "line": 49,
         "column": 7
       },
       "exportPaths": [
@@ -2596,6 +2681,50 @@
       }
     },
     {
+      "name": "runFallowCheckAsync",
+      "description": "Validate effective Fallow configuration before enforcing its duplicate-code gate.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/cli/commands/fallow/runFallowCheckAsync.ts",
+        "line": 35,
+        "column": 1
+      }
+    },
+    {
+      "name": "writeConfigurationFailure",
+      "description": "Preserve Fallow's own configuration diagnostics when validation rejects repository input.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/cli/commands/fallow/runFallowCheckAsync.ts",
+        "line": 65,
+        "column": 1
+      }
+    },
+    {
+      "name": "parseDuplicatesEnabled",
+      "description": "Read the required duplicate-analysis switch from Fallow's resolved configuration output.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/cli/commands/fallow/runFallowCheckAsync.ts",
+        "line": 80,
+        "column": 1
+      }
+    },
+    {
+      "name": "isRecord",
+      "description": "Distinguish a JSON object from parsed scalar configuration output.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/cli/commands/fallow/runFallowCheckAsync.ts",
+        "line": 91,
+        "column": 1
+      }
+    },
+    {
       "name": "findDevtoolsCommandByPath",
       "description": "Find one provider command from its complete CLI path.",
       "see": [],
@@ -2608,7 +2737,7 @@
     },
     {
       "name": "findExternalToolCommand",
-      "description": "Find an external-tool command by its tool and optional operation names.",
+      "description": "Find an external-tool command by its tool and operation names.",
       "see": [],
       "security": [],
       "sourceLocation": {
@@ -3207,7 +3336,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/cli/index.ts",
-        "line": 70,
+        "line": 69,
         "column": 1
       }
     },
@@ -3218,7 +3347,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/cli/index.ts",
-        "line": 82,
+        "line": 81,
         "column": 1
       }
     },
@@ -3229,7 +3358,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/cli/index.ts",
-        "line": 86,
+        "line": 85,
         "column": 1
       }
     },
@@ -3350,7 +3479,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/cli/runExternalTool.ts",
-        "line": 62,
+        "line": 70,
         "column": 1
       }
     },
@@ -3361,7 +3490,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/cli/runExternalTool.ts",
-        "line": 70,
+        "line": 78,
         "column": 1
       }
     },
@@ -3372,8 +3501,19 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/cli/runExternalTool.ts",
-        "line": 91,
+        "line": 99,
         "column": 11
+      }
+    },
+    {
+      "name": "runExternalToolCapturingOutput",
+      "description": "Run one bundled external tool while retaining its output for Devtools-owned orchestration.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/cli/runExternalTool.ts",
+        "line": 137,
+        "column": 1
       }
     },
     {
@@ -3383,7 +3523,18 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/cli/runExternalTool.ts",
-        "line": 128,
+        "line": 161,
+        "column": 1
+      }
+    },
+    {
+      "name": "isExecutionError",
+      "description": "Identify the process error shape emitted when a captured external tool exits unsuccessfully.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/cli/runExternalTool.ts",
+        "line": 181,
         "column": 1
       }
     },
@@ -3394,7 +3545,18 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/cli/runExternalTool.ts",
-        "line": 147,
+        "line": 194,
+        "column": 1
+      }
+    },
+    {
+      "name": "resolvePackageEntry",
+      "description": "Resolve a package root when available, otherwise use its explicitly exported metadata entrypoint.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/cli/runExternalTool.ts",
+        "line": 211,
         "column": 1
       }
     },
@@ -3405,7 +3567,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/cli/runExternalTool.ts",
-        "line": 163,
+        "line": 219,
         "column": 1
       }
     },
@@ -3416,7 +3578,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/cli/runExternalTool.ts",
-        "line": 190,
+        "line": 246,
         "column": 1
       }
     },
@@ -3427,7 +3589,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/cli/runExternalTool.ts",
-        "line": 200,
+        "line": 256,
         "column": 1
       }
     },
@@ -3438,7 +3600,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/cli/runProviderCommand.ts",
-        "line": 14,
+        "line": 15,
         "column": 1
       }
     },
@@ -3603,7 +3765,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/cli/runStandaloneTool.ts",
-        "line": 4,
+        "line": 5,
         "column": 1
       }
     },
@@ -5847,7 +6009,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/owner/synchronizeRenovateOwnerAsync.ts",
-        "line": 20,
+        "line": 21,
         "column": 1
       }
     },
@@ -5858,7 +6020,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/owner/synchronizeRenovateOwnerAsync.ts",
-        "line": 55,
+        "line": 56,
         "column": 1
       }
     },
@@ -5869,7 +6031,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/owner/synchronizeRenovateOwnerAsync.ts",
-        "line": 65,
+        "line": 66,
         "column": 1
       }
     },
@@ -5880,7 +6042,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/owner/synchronizeRenovateOwnerAsync.ts",
-        "line": 115,
+        "line": 116,
         "column": 1
       }
     },
@@ -5891,7 +6053,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/owner/synchronizeRenovateOwnerAsync.ts",
-        "line": 126,
+        "line": 128,
         "column": 1
       }
     },
@@ -5902,7 +6064,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/owner/synchronizeRenovateOwnerAsync.ts",
-        "line": 145,
+        "line": 147,
         "column": 1
       }
     },
@@ -5913,7 +6075,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/owner/synchronizeRenovateOwnerAsync.ts",
-        "line": 153,
+        "line": 155,
         "column": 1
       }
     },
@@ -5924,7 +6086,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/owner/synchronizeRenovateOwnerAsync.ts",
-        "line": 158,
+        "line": 160,
         "column": 1
       }
     },
@@ -6276,7 +6438,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/tools/eslint/index.ts",
-        "line": 85,
+        "line": 103,
         "column": 1
       }
     },
@@ -6287,7 +6449,18 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/tools/eslint/index.ts",
-        "line": 102,
+        "line": 121,
+        "column": 1
+      }
+    },
+    {
+      "name": "createImmutabilityConfigs",
+      "description": null,
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/tools/eslint/index.ts",
+        "line": 140,
         "column": 1
       }
     },
@@ -6298,7 +6471,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/tools/eslint/index.ts",
-        "line": 116,
+        "line": 167,
         "column": 1
       }
     },
@@ -6309,7 +6482,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/tools/eslint/index.ts",
-        "line": 124,
+        "line": 175,
         "column": 1
       }
     },
@@ -6320,7 +6493,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/tools/eslint/index.ts",
-        "line": 152,
+        "line": 203,
         "column": 1
       }
     },
@@ -6331,7 +6504,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/tools/eslint/index.ts",
-        "line": 172,
+        "line": 223,
         "column": 1
       }
     },
@@ -6342,7 +6515,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/tools/eslint/index.ts",
-        "line": 191,
+        "line": 242,
         "column": 1
       }
     },
@@ -6353,7 +6526,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/tools/eslint/index.ts",
-        "line": 209,
+        "line": 260,
         "column": 1
       }
     },
@@ -6364,7 +6537,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/tools/eslint/index.ts",
-        "line": 217,
+        "line": 268,
         "column": 1
       }
     },
@@ -6375,7 +6548,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/tools/eslint/index.ts",
-        "line": 224,
+        "line": 275,
         "column": 1
       }
     },
@@ -6386,7 +6559,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/tools/eslint/index.ts",
-        "line": 236,
+        "line": 287,
         "column": 1
       }
     },
@@ -6397,7 +6570,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/tools/eslint/index.ts",
-        "line": 259,
+        "line": 310,
         "column": 1
       }
     },
@@ -6408,7 +6581,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/tools/eslint/index.ts",
-        "line": 270,
+        "line": 321,
         "column": 1
       }
     },
@@ -6441,7 +6614,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/tools/eslint/managed.ts",
-        "line": 124,
+        "line": 126,
         "column": 1
       }
     },
@@ -6452,7 +6625,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/tools/eslint/managed.ts",
-        "line": 131,
+        "line": 133,
         "column": 1
       }
     },
@@ -6463,7 +6636,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/tools/eslint/managed.ts",
-        "line": 136,
+        "line": 138,
         "column": 1
       }
     },
@@ -6474,7 +6647,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/tools/eslint/managed.ts",
-        "line": 146,
+        "line": 148,
         "column": 1
       }
     },
@@ -6485,7 +6658,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/tools/eslint/managed.ts",
-        "line": 154,
+        "line": 156,
         "column": 1
       }
     },
@@ -6496,7 +6669,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/tools/eslint/managed.ts",
-        "line": 160,
+        "line": 162,
         "column": 1
       }
     },
@@ -6507,7 +6680,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/tools/eslint/managed.ts",
-        "line": 181,
+        "line": 183,
         "column": 1
       }
     },
@@ -6518,7 +6691,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/tools/eslint/managed.ts",
-        "line": 186,
+        "line": 188,
         "column": 1
       }
     },
@@ -6683,7 +6856,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/tools/gitignore/index.ts",
-        "line": 16,
+        "line": 17,
         "column": 1
       }
     },
@@ -6694,7 +6867,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/tools/gitignore/index.ts",
-        "line": 25,
+        "line": 30,
         "column": 1
       }
     },
@@ -6705,7 +6878,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/tools/gitignore/index.ts",
-        "line": 35,
+        "line": 40,
         "column": 1
       }
     },
@@ -6903,7 +7076,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/tools/package/index.ts",
-        "line": 73,
+        "line": 75,
         "column": 1
       }
     },
@@ -6914,7 +7087,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/tools/package/index.ts",
-        "line": 96,
+        "line": 98,
         "column": 1
       }
     },
@@ -6925,7 +7098,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/tools/package/index.ts",
-        "line": 146,
+        "line": 149,
         "column": 1
       }
     },
@@ -6936,7 +7109,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/tools/package/index.ts",
-        "line": 183,
+        "line": 185,
         "column": 1
       }
     },
@@ -6947,7 +7120,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/tools/package/index.ts",
-        "line": 192,
+        "line": 194,
         "column": 1
       }
     },
@@ -6958,7 +7131,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/tools/package/index.ts",
-        "line": 223,
+        "line": 225,
         "column": 1
       }
     },
@@ -6969,7 +7142,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/tools/package/index.ts",
-        "line": 243,
+        "line": 245,
         "column": 1
       }
     },
@@ -6980,7 +7153,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/tools/package/index.ts",
-        "line": 254,
+        "line": 256,
         "column": 1
       }
     },
@@ -6991,7 +7164,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/tools/package/index.ts",
-        "line": 264,
+        "line": 266,
         "column": 1
       }
     },
@@ -7002,7 +7175,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/tools/package/index.ts",
-        "line": 273,
+        "line": 275,
         "column": 1
       }
     },
@@ -7013,7 +7186,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/tools/package/index.ts",
-        "line": 283,
+        "line": 285,
         "column": 1
       }
     },
@@ -7024,7 +7197,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/tools/package/index.ts",
-        "line": 295,
+        "line": 297,
         "column": 1
       }
     },
@@ -7035,7 +7208,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/tools/package/index.ts",
-        "line": 305,
+        "line": 307,
         "column": 1
       }
     },
@@ -7046,18 +7219,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/tools/package/index.ts",
-        "line": 315,
-        "column": 1
-      }
-    },
-    {
-      "name": "isChangesetsEnabled",
-      "description": "Determine whether the repository participates in Changesets synchronization.",
-      "see": [],
-      "security": [],
-      "sourceLocation": {
-        "filePath": "src/tools/package/index.ts",
-        "line": 328,
+        "line": 317,
         "column": 1
       }
     },
@@ -7068,7 +7230,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/tools/package/index.ts",
-        "line": 343,
+        "line": 330,
         "column": 1
       }
     },
@@ -7079,7 +7241,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/tools/package/index.ts",
-        "line": 353,
+        "line": 340,
         "column": 1
       }
     },
@@ -7090,7 +7252,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/tools/package/index.ts",
-        "line": 357,
+        "line": 344,
         "column": 1
       }
     },
@@ -7102,6 +7264,28 @@
       "sourceLocation": {
         "filePath": "src/tools/package/inspectMissingPackageScriptsAsync.ts",
         "line": 10,
+        "column": 1
+      }
+    },
+    {
+      "name": "isChangesetsEnabled",
+      "description": "Determine whether a repository participates in canonical Changesets synchronization.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/tools/package/isChangesetsEnabled.ts",
+        "line": 8,
+        "column": 1
+      }
+    },
+    {
+      "name": "toRecord",
+      "description": "Narrow an unknown JSON-like value to a non-array record.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/tools/package/isChangesetsEnabled.ts",
+        "line": 24,
         "column": 1
       }
     },
@@ -7146,6 +7330,17 @@
       "sourceLocation": {
         "filePath": "src/tools/package/isPublicPublishingPackage.ts",
         "line": 4,
+        "column": 1
+      }
+    },
+    {
+      "name": "migrateLegacyDevtoolsScripts",
+      "description": "Remove known Devtools delegates without deleting authored repository scripts.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/tools/package/migrateLegacyDevtoolsScripts.ts",
+        "line": 29,
         "column": 1
       }
     },
@@ -8332,6 +8527,11 @@
       },
       {
         "fromPath": "src/cli/runProviderCommand.ts",
+        "toPath": "src/cli/commands/fallow/runFallowCheckAsync.ts",
+        "sourcePath": "src/cli/runProviderCommand.ts"
+      },
+      {
+        "fromPath": "src/cli/runProviderCommand.ts",
         "toPath": "src/cli/commands/init.ts",
         "sourcePath": "src/cli/runProviderCommand.ts"
       },
@@ -8457,6 +8657,11 @@
       },
       {
         "fromPath": "src/cli/runStandaloneTool.ts",
+        "toPath": "src/cli/runChangesetAsync.ts",
+        "sourcePath": "src/cli/runStandaloneTool.ts"
+      },
+      {
+        "fromPath": "src/cli/runStandaloneTool.ts",
         "toPath": "src/cli/runExternalTool.ts",
         "sourcePath": "src/cli/runStandaloneTool.ts"
       },
@@ -8473,6 +8678,11 @@
       {
         "fromPath": "src/owner/synchronizeRenovateOwnerAsync.ts",
         "toPath": "src/policy/applyBunRuntimePolicy.ts",
+        "sourcePath": "src/owner/synchronizeRenovateOwnerAsync.ts"
+      },
+      {
+        "fromPath": "src/owner/synchronizeRenovateOwnerAsync.ts",
+        "toPath": "src/policy/resolveAtlasAuditPolicyAsync.ts",
         "sourcePath": "src/owner/synchronizeRenovateOwnerAsync.ts"
       },
       {
@@ -8517,7 +8727,7 @@
       },
       {
         "fromPath": "src/cli/bin/changeset.ts",
-        "toPath": "src/cli/runChangesetAsync.ts",
+        "toPath": "src/cli/runStandaloneTool.ts",
         "sourcePath": "src/cli/bin/changeset.ts"
       },
       {
@@ -8529,6 +8739,16 @@
         "fromPath": "src/cli/bin/eslint.ts",
         "toPath": "src/cli/runStandaloneTool.ts",
         "sourcePath": "src/cli/bin/eslint.ts"
+      },
+      {
+        "fromPath": "src/cli/bin/fallow.ts",
+        "toPath": "src/cli/commands/fallow/runFallowCheckAsync.ts",
+        "sourcePath": "src/cli/bin/fallow.ts"
+      },
+      {
+        "fromPath": "src/cli/bin/fallow.ts",
+        "toPath": "src/cli/createCliProcessContext.ts",
+        "sourcePath": "src/cli/bin/fallow.ts"
       },
       {
         "fromPath": "src/cli/bin/knip.ts",
@@ -8907,12 +9127,17 @@
       },
       {
         "fromPath": "src/tools/package/index.ts",
+        "toPath": "src/tools/package/isChangesetsEnabled.ts",
+        "sourcePath": "src/tools/package/index.ts"
+      },
+      {
+        "fromPath": "src/tools/package/index.ts",
         "toPath": "src/tools/package/isCompatibleDevtoolsRange.ts",
         "sourcePath": "src/tools/package/index.ts"
       },
       {
         "fromPath": "src/tools/package/index.ts",
-        "toPath": "src/tools/package/isPublicPublishingPackage.ts",
+        "toPath": "src/tools/package/migrateLegacyDevtoolsScripts.ts",
         "sourcePath": "src/tools/package/index.ts"
       },
       {
@@ -8949,6 +9174,11 @@
         "fromPath": "src/tools/package/inspectMissingPackageScriptsAsync.ts",
         "toPath": "src/tools/package/readPackageManifestAsync.ts",
         "sourcePath": "src/tools/package/inspectMissingPackageScriptsAsync.ts"
+      },
+      {
+        "fromPath": "src/tools/package/isChangesetsEnabled.ts",
+        "toPath": "src/tools/package/isPublicPublishingPackage.ts",
+        "sourcePath": "src/tools/package/isChangesetsEnabled.ts"
       },
       {
         "fromPath": "src/tools/package/refreshAnkhorageBunResolutionsAsync.ts",
@@ -9104,6 +9334,21 @@
         "fromPath": "src/cli/commands/apm/validate.ts",
         "toPath": "src/cli/commands/apm/runApmReleaseCommandAsync.ts",
         "sourcePath": "src/cli/commands/apm/validate.ts"
+      },
+      {
+        "fromPath": "src/cli/commands/fallow/runFallowCheckAsync.ts",
+        "toPath": "src/types/provider-command.ts",
+        "sourcePath": "src/cli/commands/fallow/runFallowCheckAsync.ts"
+      },
+      {
+        "fromPath": "src/cli/commands/fallow/runFallowCheckAsync.ts",
+        "toPath": "src/cli/commands.ts",
+        "sourcePath": "src/cli/commands/fallow/runFallowCheckAsync.ts"
+      },
+      {
+        "fromPath": "src/cli/commands/fallow/runFallowCheckAsync.ts",
+        "toPath": "src/cli/runExternalTool.ts",
+        "sourcePath": "src/cli/commands/fallow/runFallowCheckAsync.ts"
       },
       {
         "fromPath": "src/cli/commands/init/applyFreshBootstrapDefaults.ts",
@@ -9633,6 +9878,12 @@
         "sourcePath": "src/cli/runExternalTool.ts"
       },
       {
+        "fromSymbol": "src/cli/runExternalTool.ts",
+        "toSymbol": "promisify",
+        "callExpression": "promisify",
+        "sourcePath": "src/cli/runExternalTool.ts"
+      },
+      {
         "fromSymbol": "spawnProcess",
         "toSymbol": "spawn",
         "callExpression": "spawn",
@@ -9699,6 +9950,24 @@
         "sourcePath": "src/cli/runExternalTool.ts"
       },
       {
+        "fromSymbol": "runExternalToolCapturingOutput",
+        "toSymbol": "resolveExecutionTarget",
+        "callExpression": "resolveExecutionTarget",
+        "sourcePath": "src/cli/runExternalTool.ts"
+      },
+      {
+        "fromSymbol": "runExternalToolCapturingOutput",
+        "toSymbol": "executeFileAsync",
+        "callExpression": "executeFileAsync",
+        "sourcePath": "src/cli/runExternalTool.ts"
+      },
+      {
+        "fromSymbol": "runExternalToolCapturingOutput",
+        "toSymbol": "isExecutionError",
+        "callExpression": "isExecutionError",
+        "sourcePath": "src/cli/runExternalTool.ts"
+      },
+      {
         "fromSymbol": "resolveExecutionTarget",
         "toSymbol": "readPackageBinPath",
         "callExpression": "readPackageBinPath",
@@ -9714,6 +9983,12 @@
         "fromSymbol": "findPackageJsonPath",
         "toSymbol": "dirname",
         "callExpression": "dirname",
+        "sourcePath": "src/cli/runExternalTool.ts"
+      },
+      {
+        "fromSymbol": "findPackageJsonPath",
+        "toSymbol": "resolvePackageEntry",
+        "callExpression": "resolvePackageEntry",
         "sourcePath": "src/cli/runExternalTool.ts"
       },
       {
@@ -9804,6 +10079,12 @@
         "fromSymbol": "runProviderCommand",
         "toSymbol": "runMetadataCommandAsync",
         "callExpression": "runMetadataCommandAsync",
+        "sourcePath": "src/cli/runProviderCommand.ts"
+      },
+      {
+        "fromSymbol": "runProviderCommand",
+        "toSymbol": "runFallowCheckAsync",
+        "callExpression": "runFallowCheckAsync",
         "sourcePath": "src/cli/runProviderCommand.ts"
       },
       {
@@ -10054,14 +10335,20 @@
       },
       {
         "fromSymbol": "runStandaloneTool",
-        "toSymbol": "runExternalTool",
-        "callExpression": "runExternalTool",
+        "toSymbol": "getDevtoolsToolCommand",
+        "callExpression": "getDevtoolsToolCommand",
         "sourcePath": "src/cli/runStandaloneTool.ts"
       },
       {
         "fromSymbol": "runStandaloneTool",
-        "toSymbol": "getDevtoolsToolCommand",
-        "callExpression": "getDevtoolsToolCommand",
+        "toSymbol": "runChangesetAsync",
+        "callExpression": "runChangesetAsync",
+        "sourcePath": "src/cli/runStandaloneTool.ts"
+      },
+      {
+        "fromSymbol": "runStandaloneTool",
+        "toSymbol": "runExternalTool",
+        "callExpression": "runExternalTool",
         "sourcePath": "src/cli/runStandaloneTool.ts"
       },
       {
@@ -10170,6 +10457,12 @@
         "fromSymbol": "createWorkflowPolicyAsync",
         "toSymbol": "resolveApmReleaseCommandAsync",
         "callExpression": "resolveApmReleaseCommandAsync",
+        "sourcePath": "src/owner/synchronizeRenovateOwnerAsync.ts"
+      },
+      {
+        "fromSymbol": "createWorkflowPolicyAsync",
+        "toSymbol": "resolveAtlasAuditPolicyAsync",
+        "callExpression": "resolveAtlasAuditPolicyAsync",
         "sourcePath": "src/owner/synchronizeRenovateOwnerAsync.ts"
       },
       {
@@ -10294,8 +10587,8 @@
       },
       {
         "fromSymbol": "src/cli/bin/changeset.ts",
-        "toSymbol": "runChangesetAsync",
-        "callExpression": "runChangesetAsync",
+        "toSymbol": "runStandaloneTool",
+        "callExpression": "runStandaloneTool",
         "sourcePath": "src/cli/bin/changeset.ts"
       },
       {
@@ -10309,6 +10602,18 @@
         "toSymbol": "runStandaloneTool",
         "callExpression": "runStandaloneTool",
         "sourcePath": "src/cli/bin/eslint.ts"
+      },
+      {
+        "fromSymbol": "src/cli/bin/fallow.ts",
+        "toSymbol": "runFallowCheckAsync",
+        "callExpression": "runFallowCheckAsync",
+        "sourcePath": "src/cli/bin/fallow.ts"
+      },
+      {
+        "fromSymbol": "src/cli/bin/fallow.ts",
+        "toSymbol": "createCliProcessContext",
+        "callExpression": "createCliProcessContext",
+        "sourcePath": "src/cli/bin/fallow.ts"
       },
       {
         "fromSymbol": "src/cli/bin/knip.ts",
@@ -11752,6 +12057,12 @@
       },
       {
         "fromSymbol": "createConfig",
+        "toSymbol": "createImmutabilityConfigs",
+        "callExpression": "createImmutabilityConfigs",
+        "sourcePath": "src/tools/eslint/index.ts"
+      },
+      {
+        "fromSymbol": "createConfig",
         "toSymbol": "createEslintSortingConfigs",
         "callExpression": "createEslintSortingConfigs",
         "sourcePath": "src/tools/eslint/index.ts"
@@ -12352,6 +12663,18 @@
       },
       {
         "fromSymbol": "syncPackageManifest",
+        "toSymbol": "migrateLegacyDevtoolsScripts",
+        "callExpression": "migrateLegacyDevtoolsScripts",
+        "sourcePath": "src/tools/package/index.ts"
+      },
+      {
+        "fromSymbol": "syncPackageManifest",
+        "toSymbol": "toRecord",
+        "callExpression": "toRecord",
+        "sourcePath": "src/tools/package/index.ts"
+      },
+      {
+        "fromSymbol": "syncPackageManifest",
         "toSymbol": "isManagedPackageContractCurrentAsync",
         "callExpression": "isManagedPackageContractCurrentAsync",
         "sourcePath": "src/tools/package/index.ts"
@@ -12394,12 +12717,6 @@
       },
       {
         "fromSymbol": "syncPackageManifest",
-        "toSymbol": "toRecord",
-        "callExpression": "toRecord",
-        "sourcePath": "src/tools/package/index.ts"
-      },
-      {
-        "fromSymbol": "syncPackageManifest",
         "toSymbol": "writeFile",
         "callExpression": "writeFile",
         "sourcePath": "src/tools/package/index.ts"
@@ -12408,6 +12725,12 @@
         "fromSymbol": "applyManagedPackageContract",
         "toSymbol": "applyBunRuntimePolicy",
         "callExpression": "applyBunRuntimePolicy",
+        "sourcePath": "src/tools/package/index.ts"
+      },
+      {
+        "fromSymbol": "applyManagedPackageContract",
+        "toSymbol": "migrateLegacyDevtoolsScripts",
+        "callExpression": "migrateLegacyDevtoolsScripts",
         "sourcePath": "src/tools/package/index.ts"
       },
       {
@@ -12549,15 +12872,9 @@
         "sourcePath": "src/tools/package/index.ts"
       },
       {
-        "fromSymbol": "isChangesetsEnabled",
-        "toSymbol": "toRecord",
-        "callExpression": "toRecord",
-        "sourcePath": "src/tools/package/index.ts"
-      },
-      {
-        "fromSymbol": "isChangesetsEnabled",
-        "toSymbol": "isPublicPublishingPackage",
-        "callExpression": "isPublicPublishingPackage",
+        "fromSymbol": "hasStandardScripts",
+        "toSymbol": "migrateLegacyDevtoolsScripts",
+        "callExpression": "migrateLegacyDevtoolsScripts",
         "sourcePath": "src/tools/package/index.ts"
       },
       {
@@ -12595,6 +12912,18 @@
         "toSymbol": "isRecord",
         "callExpression": "isRecord",
         "sourcePath": "src/tools/package/inspectMissingPackageScriptsAsync.ts"
+      },
+      {
+        "fromSymbol": "isChangesetsEnabled",
+        "toSymbol": "toRecord",
+        "callExpression": "toRecord",
+        "sourcePath": "src/tools/package/isChangesetsEnabled.ts"
+      },
+      {
+        "fromSymbol": "isChangesetsEnabled",
+        "toSymbol": "isPublicPublishingPackage",
+        "callExpression": "isPublicPublishingPackage",
+        "sourcePath": "src/tools/package/isChangesetsEnabled.ts"
       },
       {
         "fromSymbol": "isCompatibleDevtoolsRange",
@@ -13789,6 +14118,78 @@
         "toSymbol": "runApmReleaseCommandAsync",
         "callExpression": "runApmReleaseCommandAsync",
         "sourcePath": "src/cli/commands/apm/validate.ts"
+      },
+      {
+        "fromSymbol": "readConfiguration",
+        "toSymbol": "runExternalToolCapturingOutput",
+        "callExpression": "runExternalToolCapturingOutput",
+        "sourcePath": "src/cli/commands/fallow/runFallowCheckAsync.ts"
+      },
+      {
+        "fromSymbol": "readConfiguration",
+        "toSymbol": "getDevtoolsToolCommand",
+        "callExpression": "getDevtoolsToolCommand",
+        "sourcePath": "src/cli/commands/fallow/runFallowCheckAsync.ts"
+      },
+      {
+        "fromSymbol": "runDuplicateCheck",
+        "toSymbol": "runExternalTool",
+        "callExpression": "runExternalTool",
+        "sourcePath": "src/cli/commands/fallow/runFallowCheckAsync.ts"
+      },
+      {
+        "fromSymbol": "runDuplicateCheck",
+        "toSymbol": "getDevtoolsToolCommand",
+        "callExpression": "getDevtoolsToolCommand",
+        "sourcePath": "src/cli/commands/fallow/runFallowCheckAsync.ts"
+      },
+      {
+        "fromSymbol": "runFallowCheckAsync",
+        "toSymbol": "writeStderr",
+        "callExpression": "context.writeStderr",
+        "sourcePath": "src/cli/commands/fallow/runFallowCheckAsync.ts"
+      },
+      {
+        "fromSymbol": "runFallowCheckAsync",
+        "toSymbol": "readConfiguration",
+        "callExpression": "dependencies.readConfiguration",
+        "sourcePath": "src/cli/commands/fallow/runFallowCheckAsync.ts"
+      },
+      {
+        "fromSymbol": "runFallowCheckAsync",
+        "toSymbol": "writeConfigurationFailure",
+        "callExpression": "writeConfigurationFailure",
+        "sourcePath": "src/cli/commands/fallow/runFallowCheckAsync.ts"
+      },
+      {
+        "fromSymbol": "runFallowCheckAsync",
+        "toSymbol": "parseDuplicatesEnabled",
+        "callExpression": "parseDuplicatesEnabled",
+        "sourcePath": "src/cli/commands/fallow/runFallowCheckAsync.ts"
+      },
+      {
+        "fromSymbol": "runFallowCheckAsync",
+        "toSymbol": "writeStdout",
+        "callExpression": "context.writeStdout",
+        "sourcePath": "src/cli/commands/fallow/runFallowCheckAsync.ts"
+      },
+      {
+        "fromSymbol": "runFallowCheckAsync",
+        "toSymbol": "runDuplicateCheck",
+        "callExpression": "dependencies.runDuplicateCheck",
+        "sourcePath": "src/cli/commands/fallow/runFallowCheckAsync.ts"
+      },
+      {
+        "fromSymbol": "writeConfigurationFailure",
+        "toSymbol": "writeStderr",
+        "callExpression": "context.writeStderr",
+        "sourcePath": "src/cli/commands/fallow/runFallowCheckAsync.ts"
+      },
+      {
+        "fromSymbol": "parseDuplicatesEnabled",
+        "toSymbol": "isRecord",
+        "callExpression": "isRecord",
+        "sourcePath": "src/cli/commands/fallow/runFallowCheckAsync.ts"
       },
       {
         "fromSymbol": "applyFreshBootstrapDefaults",
@@ -15884,6 +16285,11 @@
       {
         "fromSymbol": "DevtoolsConfigOptions",
         "toType": "FlatConfigItem",
+        "sourcePath": "src/tools/eslint/types.ts"
+      },
+      {
+        "fromSymbol": "DevtoolsConfigOptions",
+        "toType": "ImmutabilityPolicy",
         "sourcePath": "src/tools/eslint/types.ts"
       },
       {

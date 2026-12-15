@@ -1,6 +1,5 @@
-import { readFile } from 'node:fs/promises';
-
 import { expect, test } from 'bun:test';
+import { readFile } from 'node:fs/promises';
 
 test('opted-in releases validate and publish the same archive after versioning and rebuilding', async () => {
   const release = await readFile(new URL('./files/release.yml', import.meta.url), 'utf8');
@@ -22,7 +21,10 @@ test('opted-in releases validate and publish the same archive after versioning a
   expect(validate).toBeGreaterThan(tests);
   expect(publish).toBeGreaterThan(validate);
   expect(release).toContain("p.error?.code !== 'E404'");
-  expect(release).toContain('__ANKH_CHANGESETS_PUBLISH_COMMAND__');
+  expect(release).toContain('publish_command=(bun ./dist/cli/bin/changeset.js publish)');
+  expect(release).toContain(
+    'publish_command=(bun ./node_modules/.bin/ankh devtools changeset publish)',
+  );
 });
 
 test('CI requires owner transition tests as well as packed artifact validation', async () => {

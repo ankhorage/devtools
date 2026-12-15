@@ -1,7 +1,7 @@
+import { afterEach, expect, test } from 'bun:test';
 import { mkdir, mkdtemp, readFile, realpath, rm, symlink, writeFile } from 'node:fs/promises';
 import { join, resolve } from 'node:path';
 
-import { afterEach, expect, test } from 'bun:test';
 import { ESLint } from 'eslint';
 
 import { syncManagedFiles } from '../../features/managed-files/managedFiles.js';

@@ -60,7 +60,7 @@ Evidence for one exact packed release; inapplicable never means migration-safe.
 
 Kind: `function`
 Module: `src/tools/eslint/index.ts`
-Source: `src/tools/eslint/index.ts:85:1`
+Source: `src/tools/eslint/index.ts:103:1`
 
 ### Signatures
 
@@ -100,19 +100,19 @@ Build shared monorepo Knip configuration.
 
 Kind: `value`
 Module: `src/tools/eslint/index.ts`
-Source: `src/tools/eslint/index.ts:49:14`
+Source: `src/tools/eslint/index.ts:66:14`
 
 ## defaultRestrictedImports
 
 Kind: `value`
 Module: `src/tools/eslint/index.ts`
-Source: `src/tools/eslint/index.ts:65:14`
+Source: `src/tools/eslint/index.ts:82:14`
 
 ## DevtoolsConfigOptions
 
 Kind: `type`
 Module: `src/tools/eslint/types.ts`
-Source: `src/tools/eslint/types.ts:13:1`
+Source: `src/tools/eslint/types.ts:19:1`
 
 ### Members
 
@@ -121,6 +121,7 @@ Source: `src/tools/eslint/types.ts:13:1`
 | additionalIgnores | property | `string[] \| undefined` | no |  |
 | allowDefaultProject | property | `string[] \| undefined` | no |  |
 | files | property | `string[]` | yes |  |
+| immutability | property | `ImmutabilityPolicy \| undefined` | no |  |
 | includePrettier | property | `boolean \| undefined` | no |  |
 | javascriptFiles | property | `string[] \| undefined` | no |  |
 | overrides | property | `FlatConfigItem[] \| undefined` | no |  |
@@ -192,11 +193,23 @@ Kind: `unknown`
 Module: `src/tools/eslint/types.ts`
 Source: `src/tools/eslint/types.ts:3:1`
 
+## ImmutabilityPolicy
+
+Kind: `type`
+Module: `src/tools/eslint/types.ts`
+Source: `src/tools/eslint/types.ts:14:1`
+
+### Members
+
+| Name | Kind | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| files | property | `string[] \| undefined` | no |  |
+
 ## provider
 
 Kind: `value`
 Module: `src/cli/index.ts`
-Source: `src/cli/index.ts:50:7`
+Source: `src/cli/index.ts:49:7`
 
 ## ResolvedDevtoolsEslintProfile
 

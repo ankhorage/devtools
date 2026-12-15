@@ -1,7 +1,6 @@
+import { afterEach, describe, expect, test } from 'bun:test';
 import { mkdir, mkdtemp, rm } from 'node:fs/promises';
 import { join } from 'node:path';
-
-import { afterEach, describe, expect, test } from 'bun:test';
 
 import { REPOSITORY_RULE_METADATA } from '@ankhorage/rules-repository';
 

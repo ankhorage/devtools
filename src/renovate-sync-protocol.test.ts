@@ -1,6 +1,5 @@
-import { readFileSync } from 'node:fs';
-
 import { describe, expect, test } from 'bun:test';
+import { readFileSync } from 'node:fs';
 
 describe('Renovate sync protocol release metadata', () => {
   test('publishes one positive integer protocol requirement', () => {

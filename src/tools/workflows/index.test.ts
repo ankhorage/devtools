@@ -1,7 +1,6 @@
+import { afterEach, describe, expect, test } from 'bun:test';
 import { mkdir, mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
-
-import { afterEach, describe, expect, test } from 'bun:test';
 
 import { REPOSITORY_RULE_METADATA } from '@ankhorage/rules-repository';
 
@@ -135,9 +134,7 @@ test('diagnoses npm scope authorization when an initial package publish fails', 
   expect(release).toContain('package_absent=false');
   expect(release).toContain('npm view "$package_name" version --json > "$registry_evidence"');
   expect(release).toContain("p.error?.code !== 'E404'");
-  expect(release).toContain(
-    `if ! ${REPOSITORY_RULE_METADATA.changesets.workflowCommands.publish}; then`,
-  );
+  expect(release).toContain('if ! "${publish_command[@]}"; then');
   expect(release).toContain('npm scope publish access required');
   expect(release).toContain('Read and write (publish and stage) access to the @ankhorage scope');
   expect(release).toContain('The already-versioned release commit on main is reusable');
@@ -213,8 +210,8 @@ describe('managed CI Changesets contract', () => {
     expect(ci).toContain('Empty Changesets are not supported. Remove ');
     expect(ci).toContain('git branch --force main "$base_sha"');
     expect(ci).toContain(REPOSITORY_RULE_METADATA.changesets.workflowCommands.status);
-    expect(REPOSITORY_RULE_METADATA.changesets.packageScripts['changeset:status']).toContain(
-      '--since=origin/main',
+    expect(REPOSITORY_RULE_METADATA.changesets.workflowCommands.status).toBe(
+      'bun run devtools:changeset:status',
     );
   });
 });

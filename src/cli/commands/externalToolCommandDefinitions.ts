@@ -2,28 +2,8 @@ import type { DevtoolsExternalCommandDefinition } from '../commands.js';
 
 import { externalToolCommands } from './externalToolCommands.js';
 
-const legacyExternalToolCommandDefinitions = [
-  externalToolCommands(
-    ['changeset'],
-    'changeset',
-    'devtools.changeset',
-    'Run the shared Changesets toolchain.',
-    [],
-  ),
-  externalToolCommands(['lint'], 'lint', 'devtools.lint', 'Run the shared ESLint toolchain.', []),
-  externalToolCommands(
-    ['format'],
-    'format',
-    'devtools.format',
-    'Run the shared Prettier toolchain.',
-    [],
-  ),
-  externalToolCommands(['knip'], 'knip', 'devtools.knip', 'Run the shared Knip toolchain.', []),
-] as const satisfies readonly DevtoolsExternalCommandDefinition[];
-
-/*** Define legacy and operation-based commands during the script-contract transition. */
+/*** Define the operation-based commands that own canonical tool defaults. */
 export const externalToolCommandDefinitions = [
-  ...legacyExternalToolCommandDefinitions,
   externalToolCommands(
     ['changeset', 'create'],
     'changeset',
@@ -51,6 +31,13 @@ export const externalToolCommandDefinitions = [
     'devtools.changeset',
     'Publish the Changeset release.',
     ['publish'],
+  ),
+  externalToolCommands(
+    ['fallow', 'check'],
+    'fallow',
+    'devtools.fallow',
+    'Check duplicate code with Fallow.',
+    [],
   ),
   externalToolCommands(
     ['lint', 'check'],

@@ -1,10 +1,11 @@
-import { mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
+import { afterEach, describe, expect, test } from 'bun:test';
+import { mkdir, mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 
-import { afterEach, describe, expect, test } from 'bun:test';
-
 import { REPOSITORY_RULE_METADATA } from '@ankhorage/rules-repository';
+
+import { workflowManagedFiles } from '../tools/workflows/index.js';
 
 import { synchronizeRenovateOwnerAsync } from './synchronizeRenovateOwnerAsync.js';
 
@@ -32,23 +33,7 @@ describe('Devtools Renovate owner synchronization', () => {
     await synchronizeRenovateOwnerAsync('sync', target, { runLockfileAsync });
     const first = await readManagedContents(target);
 
-    expect(JSON.parse(first.packageJson)).toMatchObject({
-      devDependencies: {
-        '@types/bun': REPOSITORY_RULE_METADATA.runtime.bun.typesRange,
-        typescript: '^5.9.3',
-      },
-      packageManager: REPOSITORY_RULE_METADATA.runtime.bun.packageManager,
-    });
-    expect(first.ci).toContain(`bun-version: '${REPOSITORY_RULE_METADATA.runtime.bun.version}'`);
-    expect(first.ci).toContain('node ./dist/cli/bin/apm-release.js validate . --allow-owner-code');
-    expect(first.release).toContain(
-      `bun-version: '${REPOSITORY_RULE_METADATA.runtime.bun.version}'`,
-    );
-    expect(first.release).toContain('node ./dist/cli/bin/apm-release.js sync .');
-    expect(first.release).toContain('node ./dist/cli/bin/structure.js build .');
-    expect(first.renovate).toMatch(
-      /changeset\.yml@[0-9a-f]{40} # renovate: workflow=v\d+\.\d+\.\d+/u,
-    );
+    await assertManagedWorkflowPolicy(target, first);
     expect(await readFile(unrelatedPath, 'utf8')).toBe('leave me alone\n');
 
     await synchronizeRenovateOwnerAsync('sync', target, { runLockfileAsync });
@@ -113,7 +98,49 @@ async function createTarget(): Promise<string> {
       2,
     )}\n`,
   );
+  await mkdir(join(target, 'src'));
   return target;
+}
+
+async function assertCanonicalCiParity(target: string, ci: string): Promise<void> {
+  const canonicalCiDefinition = workflowManagedFiles.find(
+    ({ relativePath }) => relativePath === '.github/workflows/ci.yml',
+  );
+  if (canonicalCiDefinition?.render === undefined) {
+    throw new Error('The canonical CI workflow definition must be renderable.');
+  }
+
+  expect(ci).toBe(await canonicalCiDefinition.render(target));
+  expect(ci).toContain(REPOSITORY_RULE_METADATA.atlasAudit.command);
+  expect(ci).toContain(
+    `if: always() && hashFiles('${REPOSITORY_RULE_METADATA.atlasAudit.artifactPath}') != ''`,
+  );
+  expect(ci).toContain(`name: ${REPOSITORY_RULE_METADATA.atlasAudit.artifactName}`);
+  expect(ci).toContain(`path: ${REPOSITORY_RULE_METADATA.atlasAudit.artifactPath}`);
+}
+
+async function assertManagedWorkflowPolicy(
+  target: string,
+  contents: Awaited<ReturnType<typeof readManagedContents>>,
+): Promise<void> {
+  expect(JSON.parse(contents.packageJson)).toMatchObject({
+    devDependencies: {
+      '@types/bun': REPOSITORY_RULE_METADATA.runtime.bun.typesRange,
+      typescript: '^5.9.3',
+    },
+    packageManager: REPOSITORY_RULE_METADATA.runtime.bun.packageManager,
+  });
+  expect(contents.ci).toContain(`bun-version: '${REPOSITORY_RULE_METADATA.runtime.bun.version}'`);
+  await assertCanonicalCiParity(target, contents.ci);
+  expect(contents.ci).toContain('node ./dist/cli/bin/apm-release.js validate . --allow-owner-code');
+  expect(contents.release).toContain(
+    `bun-version: '${REPOSITORY_RULE_METADATA.runtime.bun.version}'`,
+  );
+  expect(contents.release).toContain('node ./dist/cli/bin/apm-release.js sync .');
+  expect(contents.release).toContain('node ./dist/cli/bin/structure.js build .');
+  expect(contents.renovate).toMatch(
+    /changeset\.yml@[0-9a-f]{40} # renovate: workflow=v\d+\.\d+\.\d+/u,
+  );
 }
 
 async function readManagedContents(target: string): Promise<{

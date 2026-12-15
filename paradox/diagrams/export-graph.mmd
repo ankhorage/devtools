@@ -6,6 +6,7 @@ graph LR
   module_src_cli_bin_changeset_ts["src/cli/bin/changeset.ts"]
   module_src_cli_bin_ci_impact_ts["src/cli/bin/ci-impact.ts"]
   module_src_cli_bin_eslint_ts["src/cli/bin/eslint.ts"]
+  module_src_cli_bin_fallow_ts["src/cli/bin/fallow.ts"]
   module_src_cli_bin_knip_ts["src/cli/bin/knip.ts"]
   module_src_cli_bin_prettier_ts["src/cli/bin/prettier.ts"]
   module_src_cli_bin_repository_ts["src/cli/bin/repository.ts"]
@@ -16,6 +17,7 @@ graph LR
   module_src_cli_commands_apm_validate_ts["src/cli/commands/apm/validate.ts"]
   module_src_cli_commands_externalToolCommandDefinitions_ts["src/cli/commands/externalToolCommandDefinitions.ts"]
   module_src_cli_commands_externalToolCommands_ts["src/cli/commands/externalToolCommands.ts"]
+  module_src_cli_commands_fallow_runFallowCheckAsync_ts["src/cli/commands/fallow/runFallowCheckAsync.ts"]
   module_src_cli_commands_findDevtoolsCommandByPath_ts["src/cli/commands/findDevtoolsCommandByPath.ts"]
   module_src_cli_commands_findExternalToolCommand_ts["src/cli/commands/findExternalToolCommand.ts"]
   module_src_cli_commands_init_ts["src/cli/commands/init.ts"]
@@ -102,8 +104,10 @@ graph LR
   module_src_tools_package_assertToolchainVersions_ts["src/tools/package/assertToolchainVersions.ts"]
   module_src_tools_package_index_ts["src/tools/package/index.ts"]
   module_src_tools_package_inspectMissingPackageScriptsAsync_ts["src/tools/package/inspectMissingPackageScriptsAsync.ts"]
+  module_src_tools_package_isChangesetsEnabled_ts["src/tools/package/isChangesetsEnabled.ts"]
   module_src_tools_package_isCompatibleDevtoolsRange_ts["src/tools/package/isCompatibleDevtoolsRange.ts"]
   module_src_tools_package_isPublicPublishingPackage_ts["src/tools/package/isPublicPublishingPackage.ts"]
+  module_src_tools_package_migrateLegacyDevtoolsScripts_ts["src/tools/package/migrateLegacyDevtoolsScripts.ts"]
   module_src_tools_package_readPackageManifestAsync_ts["src/tools/package/readPackageManifestAsync.ts"]
   module_src_tools_package_refreshAnkhorageBunResolutionsAsync_ts["src/tools/package/refreshAnkhorageBunResolutionsAsync.ts"]
   module_src_tools_package_resolvePackageCapabilitiesAsync_ts["src/tools/package/resolvePackageCapabilitiesAsync.ts"]
@@ -157,6 +161,7 @@ graph LR
   module_src_tools_eslint_types_ts --> export_DevtoolsConfigOptions
   export_DevtoolsConfigOptions -.-> export_DevtoolsEslintProfile
   export_DevtoolsConfigOptions -.-> export_FlatConfigItem
+  export_DevtoolsConfigOptions -.-> export_ImmutabilityPolicy
   export_DevtoolsConfigOptions -.-> export_RestrictedImport
   export_DevtoolsEslintProfile["DevtoolsEslintProfile"]
   module_src_tools_eslint_types_ts --> export_DevtoolsEslintProfile
@@ -170,6 +175,8 @@ graph LR
   module_src_tools_knip_index_ts --> export_DevtoolsKnipWorkspaceConfigOptions
   export_FlatConfigItem["FlatConfigItem"]
   module_src_tools_eslint_types_ts --> export_FlatConfigItem
+  export_ImmutabilityPolicy["ImmutabilityPolicy"]
+  module_src_tools_eslint_types_ts --> export_ImmutabilityPolicy
   export_provider["provider"]
   module_src_cli_index_ts --> export_provider
   export_ResolvedDevtoolsEslintProfile["ResolvedDevtoolsEslintProfile"]

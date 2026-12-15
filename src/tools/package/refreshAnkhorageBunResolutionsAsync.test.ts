@@ -1,7 +1,6 @@
+import { afterEach, expect, test } from 'bun:test';
 import { mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
 import path from 'node:path';
-
-import { afterEach, expect, test } from 'bun:test';
 
 import { isRecord } from '@ankhorage/utility/object';
 

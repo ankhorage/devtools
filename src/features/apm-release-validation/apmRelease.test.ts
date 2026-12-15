@@ -1,9 +1,8 @@
+import { afterEach, expect, test } from 'bun:test';
 import { createHash } from 'node:crypto';
 import { access, mkdir, mkdtemp, readFile, rm, symlink, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
-
-import { afterEach, expect, test } from 'bun:test';
 
 import type { ApmUpdateDescriptor } from '@ankhorage/apm/types';
 

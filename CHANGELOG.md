@@ -1,5 +1,39 @@
 # Changelog
 
+## 3.2.1
+
+### Patch Changes
+
+- 87ca8db: Preserve the canonical Atlas audit workflow policy during Renovate owner synchronization.
+
+## 3.2.0
+
+### Minor Changes
+
+- 9a5a5a1: Add an opt-in ESLint immutability policy for TypeScript and JavaScript source scopes.
+
+### Patch Changes
+
+- 0ef516c: Emit a Prettier-stable managed examples ESLint configuration.
+
+## 3.1.1
+
+### Patch Changes
+
+- 09e25ad: Permit the managed CI documentation gate to accept an initial generated README addition while continuing to reject later generated documentation edits.
+
+## 3.1.0
+
+### Minor Changes
+
+- 7f77389: Add the managed Fallow duplicate-code gate with repository-owned opt-out configuration.
+
+## 3.0.0
+
+### Major Changes
+
+- 9c41dc3: Unify managed Devtools tool scripts under the `devtools:*` namespace and add cached check/apply CLI commands.
+
 ## 2.20.1
 
 ### Patch Changes

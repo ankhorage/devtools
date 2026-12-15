@@ -23,7 +23,7 @@ const defaultRunChangesetDependencies: RunChangesetDependencies = {
   readGitFileAsync,
   readCurrentPackageManifestAsync: async () => await readFile('package.json', 'utf8'),
   runExternalToolAsync: async (argv) =>
-    await runExternalTool(getDevtoolsToolCommand('changeset'), argv),
+    await runExternalTool(getDevtoolsToolCommand('changeset', 'create'), argv),
 };
 
 /*** Run Changesets with rename-aware status validation for a renamed root package. */

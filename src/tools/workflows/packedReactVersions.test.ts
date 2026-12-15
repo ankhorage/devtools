@@ -1,7 +1,6 @@
+import { expect, test } from 'bun:test';
 import { readFile } from 'node:fs/promises';
 import { join } from 'node:path';
-
-import { expect, test } from 'bun:test';
 
 test('managed standalone release installs a matching React DOM for its actual React peer', async () => {
   const [source, deployed] = await Promise.all([

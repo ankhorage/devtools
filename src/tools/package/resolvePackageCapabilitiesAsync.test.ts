@@ -1,8 +1,7 @@
+import { afterEach, expect, test } from 'bun:test';
 import { mkdir, mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { pathToFileURL } from 'node:url';
-
-import { afterEach, expect, test } from 'bun:test';
 
 import type { Capability } from '@ankhorage/contracts/capability';
 

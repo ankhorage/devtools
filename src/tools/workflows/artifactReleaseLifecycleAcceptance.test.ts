@@ -1,8 +1,7 @@
+import { afterEach, expect, test } from 'bun:test';
 import { execFileSync } from 'node:child_process';
 import { copyFile, mkdir, mkdtemp, readdir, readFile, rm, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
-
-import { afterEach, expect, test } from 'bun:test';
 
 import {
   artifactReleaseDescriptor,
