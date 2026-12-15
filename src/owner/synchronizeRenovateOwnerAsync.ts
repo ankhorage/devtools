@@ -8,6 +8,7 @@ import { isRecord } from '@ankhorage/utility/object';
 import { resolveApmReleaseCommandAsync } from '../features/apm-release-validation/adapters/outbound/resolveApmReleaseCommandAsync.js';
 import { resolveStructureReleaseCommandAsync } from '../features/structure-descriptor-generation/adapters/outbound/resolveStructureReleaseCommandAsync.js';
 import { applyBunRuntimePolicy } from '../policy/applyBunRuntimePolicy.js';
+import { resolveAtlasAuditPolicyAsync } from '../policy/resolveAtlasAuditPolicyAsync.js';
 import { refreshAnkhorageBunResolutionsAsync } from '../tools/package/refreshAnkhorageBunResolutionsAsync.js';
 import { readCurrentDoctorVersion } from '../tools/workflows/readCurrentDoctorVersion.js';
 import { renderRenovateWorkflowAsync } from '../tools/workflows/renderRenovateWorkflowAsync.js';
@@ -115,6 +116,7 @@ async function createManagedDefinitionsAsync(
 async function createWorkflowPolicyAsync(targetDirectory: string): Promise<WorkflowPolicy> {
   return {
     apmReleaseCommand: await resolveApmReleaseCommandAsync(targetDirectory),
+    atlasAudit: await resolveAtlasAuditPolicyAsync(targetDirectory),
     bunVersion: REPOSITORY_RULE_METADATA.runtime.bun.version,
     doctorVersion: readCurrentDoctorVersion(),
     nodeVersion: REPOSITORY_RULE_METADATA.runtime.node.setupVersion,
