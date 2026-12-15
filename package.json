@@ -557,7 +557,7 @@
     "typecheck": "bun run check-types"
   },
   "dependencies": {
-    "@ankhorage/apm": "^0.8.16",
+    "@ankhorage/apm": "^0.8.20",
     "@ankhorage/capability": "^0.2.3",
     "@ankhorage/contracts": "^28.7.1",
     "@ankhorage/infra": "^7.8.1",
