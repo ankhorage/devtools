@@ -1,5 +1,11 @@
 # Changelog
 
+## 3.1.1
+
+### Patch Changes
+
+- 09e25ad: Permit the managed CI documentation gate to accept an initial generated README addition while continuing to reject later generated documentation edits.
+
 ## 3.1.0
 
 ### Minor Changes
