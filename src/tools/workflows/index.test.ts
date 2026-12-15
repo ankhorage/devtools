@@ -134,9 +134,7 @@ test('diagnoses npm scope authorization when an initial package publish fails', 
   expect(release).toContain('package_absent=false');
   expect(release).toContain('npm view "$package_name" version --json > "$registry_evidence"');
   expect(release).toContain("p.error?.code !== 'E404'");
-  expect(release).toContain(
-    `if ! ${REPOSITORY_RULE_METADATA.changesets.workflowCommands.publish}; then`,
-  );
+  expect(release).toContain('if ! "${publish_command[@]}"; then');
   expect(release).toContain('npm scope publish access required');
   expect(release).toContain('Read and write (publish and stage) access to the @ankhorage scope');
   expect(release).toContain('The already-versioned release commit on main is reusable');
