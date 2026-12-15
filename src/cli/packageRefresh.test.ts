@@ -21,7 +21,7 @@ test('keeps a fresh package status current after a compatible Devtools patch ref
   const target = await mkdtemp('/tmp/devtools-package-refresh-');
   temporaryDirectories.push(target);
   await writeFile(join(target, 'package.json'), '{"name":"fixture","type":"module"}\n');
-  await syncPackageManifest(target, '2.3.13', { dryRun: false });
+  await syncPackageManifest(target, await readDevtoolsVersionAsync(), { dryRun: false });
   const beforeRefresh = await readFile(join(target, 'package.json'), 'utf8');
   const sync = getRepositoryCommand(['package', 'sync']);
   const status = getRepositoryCommand(['package', 'status']);
@@ -30,6 +30,16 @@ test('keeps a fresh package status current after a compatible Devtools patch ref
   expect(await readFile(join(target, 'package.json'), 'utf8')).toBe(beforeRefresh);
   expect((await runRepositoryCommand(status, [], createContext(target))).exitCode).toBe(0);
 });
+
+/*** Read the current package version so the fixture models a compatible patch refresh. */
+async function readDevtoolsVersionAsync(): Promise<string> {
+  const packageJson = JSON.parse(
+    await readFile(new URL('../../package.json', import.meta.url), 'utf8'),
+  ) as { readonly version?: unknown };
+  if (typeof packageJson.version !== 'string')
+    throw new Error('Expected a Devtools package version.');
+  return packageJson.version;
+}
 
 /*** Resolve one repository command through the public command registry. */
 function getRepositoryCommand(path: readonly string[]) {

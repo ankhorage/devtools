@@ -30,6 +30,8 @@ function toolDetails(
       return { binName: 'changeset', packageName: '@changesets/cli' };
     case 'format':
       return { binName: 'prettier', packageName: 'prettier' };
+    case 'fallow':
+      return { binName: 'fallow', packageName: 'fallow' };
     case 'knip':
       return { binName: 'knip', packageName: 'knip' };
     case 'lint':

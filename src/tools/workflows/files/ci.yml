@@ -160,7 +160,7 @@ jobs:
           fi
 
       - name: Check duplicate code
-        run: bunx fallow dupes --fail-on-issues
+        run: bun run devtools:fallow:check
 
       - name: Run unit tests
         if: steps.impact.outputs.unit != 'skip' && steps.impact.outputs.reuse_unit != 'true'
