@@ -160,12 +160,7 @@ jobs:
           fi
 
       - name: Check duplicate code
-        run: |
-          if node -e "const p=require('./package.json'); process.exit(p.scripts?.['devtools:fallow:check'] ? 0 : 1)"; then
-            bun run devtools:fallow:check
-          else
-            echo "No devtools:fallow:check script found; skipping."
-          fi
+        run: bun run devtools:fallow:check
 
       - name: Run unit tests
         if: steps.impact.outputs.unit != 'skip' && steps.impact.outputs.reuse_unit != 'true'
