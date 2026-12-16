@@ -18,7 +18,7 @@
     {
       "id": "npm",
       "label": "npm",
-      "value": "v3.4.2",
+      "value": "v3.4.3",
       "color": "cb3837"
     },
     {
@@ -1509,7 +1509,8 @@
       "isEntrypoint": false,
       "dependencies": [],
       "exports": [
-        "readCurrentDoctorVersion"
+        "readCurrentDoctorVersion",
+        "readDoctorVersionFromManifest"
       ]
     },
     {
@@ -5571,7 +5572,7 @@
     },
     {
       "name": "createWorkflowPolicyAsync",
-      "description": "Build the self-hosted workflow policy used by Devtools owner synchronization.",
+      "description": "Build the self-hosted workflow policy from the target manifest, which is the owner of the Doctor pin being synchronized.",
       "see": [],
       "security": [],
       "sourceLocation": {
@@ -5587,7 +5588,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/owner/synchronizeRenovateOwnerAsync.ts",
-        "line": 128,
+        "line": 131,
         "column": 1
       }
     },
@@ -5598,7 +5599,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/owner/synchronizeRenovateOwnerAsync.ts",
-        "line": 147,
+        "line": 150,
         "column": 1
       }
     },
@@ -5609,7 +5610,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/owner/synchronizeRenovateOwnerAsync.ts",
-        "line": 155,
+        "line": 158,
         "column": 1
       }
     },
@@ -5620,7 +5621,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/owner/synchronizeRenovateOwnerAsync.ts",
-        "line": 160,
+        "line": 163,
         "column": 1
       }
     },
@@ -7568,6 +7569,17 @@
       "sourceLocation": {
         "filePath": "src/tools/workflows/readCurrentDoctorVersion.ts",
         "line": 8,
+        "column": 1
+      }
+    },
+    {
+      "name": "readDoctorVersionFromManifest",
+      "description": "Read the exact Doctor version pinned by a Devtools package manifest.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/tools/workflows/readCurrentDoctorVersion.ts",
+        "line": 15,
         "column": 1
       }
     },
@@ -9961,8 +9973,8 @@
       },
       {
         "fromSymbol": "createWorkflowPolicyAsync",
-        "toSymbol": "readCurrentDoctorVersion",
-        "callExpression": "readCurrentDoctorVersion",
+        "toSymbol": "readDoctorVersionFromManifest",
+        "callExpression": "readDoctorVersionFromManifest",
         "sourcePath": "src/owner/synchronizeRenovateOwnerAsync.ts"
       },
       {
@@ -13273,12 +13285,18 @@
       },
       {
         "fromSymbol": "readCurrentDoctorVersion",
+        "toSymbol": "readDoctorVersionFromManifest",
+        "callExpression": "readDoctorVersionFromManifest",
+        "sourcePath": "src/tools/workflows/readCurrentDoctorVersion.ts"
+      },
+      {
+        "fromSymbol": "readCurrentDoctorVersion",
         "toSymbol": "readFileSync",
         "callExpression": "readFileSync",
         "sourcePath": "src/tools/workflows/readCurrentDoctorVersion.ts"
       },
       {
-        "fromSymbol": "readCurrentDoctorVersion",
+        "fromSymbol": "readDoctorVersionFromManifest",
         "toSymbol": "isRecord",
         "callExpression": "isRecord",
         "sourcePath": "src/tools/workflows/readCurrentDoctorVersion.ts"

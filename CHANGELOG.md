@@ -1,5 +1,11 @@
 # Changelog
 
+## 3.4.3
+
+### Patch Changes
+
+- 0df6f7c: Render the Doctor pin in Devtools-owned workflows from the synchronized repository manifest during Renovate owner synchronization, so owner synchronization and CI status agree after a Doctor update.
+
 ## 3.4.2
 
 ### Patch Changes
