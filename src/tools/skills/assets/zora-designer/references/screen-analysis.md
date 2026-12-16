@@ -51,8 +51,9 @@ target repository root.
 ```
 
 OCR is supplementary. Enable it only when text evidence helps distinguish visually similar
-components. `language` selects the Tesseract language and the optional `langPath` loads trained data
-from a local directory (resolved against the target repository) instead of Image's default source.
+components. When `ocr` is given, `langPath` is required: it points to a local directory of trained
+data (resolved against the target repository), and no trained data is ever fetched remotely.
+`language` optionally selects the Tesseract language.
 The whole screen is read with automatic page segmentation and regional crops with single-line
 segmentation, both from the normalized screen bytes that also define the geometry:
 

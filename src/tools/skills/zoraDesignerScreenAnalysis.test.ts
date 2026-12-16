@@ -75,6 +75,22 @@ it('uses core Tabletop metadata when OCR is not requested', async () => {
   expect(output.owners.zora).toBe(OWNER_RELEASES.zora.minimumVersion);
 });
 
+it('requires ocr.langPath whenever OCR is enabled', async () => {
+  const target = await createOwnerFixture();
+  await linkDevtoolsSource(target);
+  const inputPath = await writeScreenAnalysisInput(
+    target,
+    { id: 'home', name: 'Home' },
+    {
+      language: 'eng',
+    },
+  );
+
+  const result = await runScript([inputPath], target);
+  expect(result.exitCode).toBe(1);
+  expect(result.stderr).toContain('ocr.langPath');
+});
+
 it('fails clearly when the target does not have Devtools installed', async () => {
   const target = await createOwnerFixture();
   const inputPath = await writeScreenAnalysisInput(target, { id: 'home', name: 'Home' });
@@ -156,12 +172,14 @@ async function linkDevtoolsSource(target: string): Promise<void> {
 async function writeScreenAnalysisInput(
   target: string,
   screen: { id: string; name: string; title?: string },
+  ocr?: Record<string, unknown>,
 ): Promise<string> {
   const imagePath = await createScreenImage(target);
   const inputPath = join(target, 'screen-analysis-input.json');
   await writeJson(inputPath, {
     image: imagePath,
     screen,
+    ...(ocr ? { ocr } : {}),
   });
   return inputPath;
 }

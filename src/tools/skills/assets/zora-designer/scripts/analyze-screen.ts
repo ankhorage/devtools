@@ -200,15 +200,15 @@ function readMinConfidence(value: unknown): number | undefined {
   return value;
 }
 
-/*** Read optional local OCR configuration without making OCR a geometry prerequisite. */
+/*** Read optional local OCR configuration; enabling OCR requires offline trained data via `langPath`. */
 function readOcrOptions(value: unknown, targetDirectory: string): AnalyzeScreenInput['ocr'] {
   if (value === undefined) return undefined;
   assertRecord(value, 'ocr');
   assertOptionalString(value.language, 'ocr.language');
-  assertOptionalString(value.langPath, 'ocr.langPath');
+  assertNonEmptyString(value.langPath, 'ocr.langPath');
   return {
+    langPath: resolve(targetDirectory, value.langPath),
     ...(value.language === undefined ? {} : { lang: value.language }),
-    ...(value.langPath === undefined ? {} : { langPath: resolve(targetDirectory, value.langPath) }),
   };
 }
 

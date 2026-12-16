@@ -74,7 +74,7 @@ describe('createScreenOcr', () => {
     ]);
   });
 
-  it('omits unset engine options', async () => {
+  it('passes only the required langPath when no language is set', async () => {
     const seen: object[] = [];
     const ocr = createScreenOcr(
       {
@@ -84,9 +84,12 @@ describe('createScreenOcr', () => {
         },
       },
       Uint8Array.from([1]),
+      { langPath: '/data/tessdata' },
     );
     await ocr.recognizeScreenAsync();
-    expect(seen).toEqual([{ input: Uint8Array.from([1]), mode: 'auto' }]);
+    expect(seen).toEqual([
+      { input: Uint8Array.from([1]), langPath: '/data/tessdata', mode: 'auto' },
+    ]);
   });
 });
 
@@ -120,7 +123,7 @@ describe('analyzeScreenImageAsync', () => {
       '/screens/home.png',
       {
         components: [SCREEN, TEXT, MISSING],
-        ocr: {},
+        ocr: { langPath: '/data/tessdata' },
         screen: { id: 'home', name: 'Home' },
         unresolvedComponentName: 'MissingElement',
       },

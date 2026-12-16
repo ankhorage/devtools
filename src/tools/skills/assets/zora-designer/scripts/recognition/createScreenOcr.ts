@@ -14,11 +14,11 @@ import { toScreenTextObservations } from './toScreenTextObservations.ts';
 export function createScreenOcr(
   api: Pick<ImageRecognitionApi, 'recognizeTextAsync'>,
   screen: Uint8Array,
-  options: ScreenOcrOptions = {},
+  options: ScreenOcrOptions,
 ): ScreenOcr {
   const engine = {
     ...(options.lang === undefined ? {} : { lang: options.lang }),
-    ...(options.langPath === undefined ? {} : { langPath: options.langPath }),
+    langPath: options.langPath,
   };
   return {
     recognizeAsync: async (image) =>
