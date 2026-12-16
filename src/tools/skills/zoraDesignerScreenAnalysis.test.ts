@@ -91,6 +91,28 @@ it('requires ocr.langPath whenever OCR is enabled', async () => {
   expect(result.stderr).toContain('ocr.langPath');
 });
 
+it('completes geometry recognition with an OCR diagnostic when local trained data is unavailable', async () => {
+  const target = await createOwnerFixture();
+  await linkDevtoolsSource(target);
+  const inputPath = await writeScreenAnalysisInput(
+    target,
+    { id: 'home', name: 'Home' },
+    { langPath: join(target, 'missing-tessdata'), language: 'eng' },
+  );
+
+  const result = await runScript([inputPath], target);
+  expect(result.exitCode).toBe(0);
+  const output = JSON.parse(result.stdout) as {
+    diagnostics: { kind: string; message: string }[];
+    graph: { root: { children: unknown[] } };
+    screen: { root: { type: string } };
+  };
+  expect(output.graph.root.children.length).toBeGreaterThan(0);
+  expect(output.screen.root.type).toBe('Screen');
+  const ocrDiagnostic = output.diagnostics.find((diagnostic) => diagnostic.kind === 'ocr');
+  expect(ocrDiagnostic?.message).toContain('OCR evidence was unavailable');
+});
+
 it('fails clearly when the target does not have Devtools installed', async () => {
   const target = await createOwnerFixture();
   const inputPath = await writeScreenAnalysisInput(target, { id: 'home', name: 'Home' });
