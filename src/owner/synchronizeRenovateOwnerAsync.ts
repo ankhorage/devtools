@@ -10,7 +10,7 @@ import { resolveStructureReleaseCommandAsync } from '../features/structure-descr
 import { applyBunRuntimePolicy } from '../policy/applyBunRuntimePolicy.js';
 import { resolveAtlasAuditPolicyAsync } from '../policy/resolveAtlasAuditPolicyAsync.js';
 import { refreshAnkhorageBunResolutionsAsync } from '../tools/package/refreshAnkhorageBunResolutionsAsync.js';
-import { readCurrentDoctorVersion } from '../tools/workflows/readCurrentDoctorVersion.js';
+import { readDoctorVersionFromManifest } from '../tools/workflows/readCurrentDoctorVersion.js';
 import { renderRenovateWorkflowAsync } from '../tools/workflows/renderRenovateWorkflowAsync.js';
 import {
   renderWorkflowAsync,
@@ -73,7 +73,7 @@ async function createManagedDefinitionsAsync(
     throw new Error('Devtools package.json must contain a JSON object.');
   }
 
-  const workflowPolicy = await createWorkflowPolicyAsync(targetDirectory);
+  const workflowPolicy = await createWorkflowPolicyAsync(targetDirectory, manifest);
 
   return [
     {
@@ -112,13 +112,16 @@ async function createManagedDefinitionsAsync(
   ];
 }
 
-/*** Build the self-hosted workflow policy used by Devtools owner synchronization. */
-async function createWorkflowPolicyAsync(targetDirectory: string): Promise<WorkflowPolicy> {
+/*** Build the self-hosted workflow policy from the target manifest, which is the owner of the Doctor pin being synchronized. */
+async function createWorkflowPolicyAsync(
+  targetDirectory: string,
+  targetManifest: Record<string, unknown>,
+): Promise<WorkflowPolicy> {
   return {
     apmReleaseCommand: await resolveApmReleaseCommandAsync(targetDirectory),
     atlasAudit: await resolveAtlasAuditPolicyAsync(targetDirectory),
     bunVersion: REPOSITORY_RULE_METADATA.runtime.bun.version,
-    doctorVersion: readCurrentDoctorVersion(),
+    doctorVersion: readDoctorVersionFromManifest(targetManifest),
     nodeVersion: REPOSITORY_RULE_METADATA.runtime.node.setupVersion,
     structureReleaseCommand: await resolveStructureReleaseCommandAsync(targetDirectory),
   };

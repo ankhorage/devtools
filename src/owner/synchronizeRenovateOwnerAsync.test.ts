@@ -6,6 +6,7 @@ import { join } from 'node:path';
 import { REPOSITORY_RULE_METADATA } from '@ankhorage/rules-repository';
 
 import { workflowManagedFiles } from '../tools/workflows/index.js';
+import { readCurrentDoctorVersion } from '../tools/workflows/readCurrentDoctorVersion.js';
 
 import { synchronizeRenovateOwnerAsync } from './synchronizeRenovateOwnerAsync.js';
 
@@ -44,7 +45,13 @@ describe('Devtools Renovate owner synchronization', () => {
   test('status rejects stale owner artifacts', async () => {
     const target = await createTarget();
     await synchronizeRenovateOwnerAsync('sync', target, { runLockfileAsync });
-    await writeFile(join(target, 'package.json'), '{"name":"@ankhorage/devtools"}\n');
+    await writeFile(
+      join(target, 'package.json'),
+      `${JSON.stringify({
+        devDependencies: { '@ankhorage/doctor': readCurrentDoctorVersion() },
+        name: '@ankhorage/devtools',
+      })}\n`,
+    );
 
     expect(synchronizeRenovateOwnerAsync('status', target, { runLockfileAsync })).rejects.toThrow(
       'Stale Devtools owner policy artifacts: package.json',
@@ -83,14 +90,31 @@ test('preserves the Renovate-managed workflow release during owner synchronizati
   expect(await readFile(workflowPath, 'utf8')).toContain(`changeset.yml@${preservedDigest}`);
 });
 
-async function createTarget(): Promise<string> {
+test('renders the Doctor pin from the synchronized target manifest', async () => {
+  const target = await createTarget('9.8.7');
+
+  await synchronizeRenovateOwnerAsync('sync', target, { runLockfileAsync });
+  const { ci, release } = await readManagedContents(target);
+
+  for (const workflow of [ci, release]) {
+    expect(workflow).toContain('@ankhorage/doctor@9.8.7 validate');
+    expect(workflow).not.toContain(`@ankhorage/doctor@${readCurrentDoctorVersion()} validate`);
+  }
+  await synchronizeRenovateOwnerAsync('status', target, { runLockfileAsync });
+});
+
+async function createTarget(doctorVersion = readCurrentDoctorVersion()): Promise<string> {
   const target = await mkdtemp(join(tmpdir(), 'devtools-owner-'));
   temporaryDirectories.push(target);
   await writeFile(
     join(target, 'package.json'),
     `${JSON.stringify(
       {
-        devDependencies: { '@types/bun': '^0.0.0', typescript: '^5.9.3' },
+        devDependencies: {
+          '@ankhorage/doctor': doctorVersion,
+          '@types/bun': '^0.0.0',
+          typescript: '^5.9.3',
+        },
         name: '@ankhorage/devtools',
         packageManager: 'bun@0.0.0',
       },
