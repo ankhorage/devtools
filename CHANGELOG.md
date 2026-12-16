@@ -1,5 +1,11 @@
 # Changelog
 
+## 3.4.2
+
+### Patch Changes
+
+- cd4035b: Update Devtools-owned dependencies: `@ankhorage/templates`.
+
 ## 3.4.1
 
 ### Patch Changes
