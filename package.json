@@ -566,7 +566,7 @@
     "@ankhorage/projects": "^0.11.5",
     "@ankhorage/repository": "^0.14.12",
     "@ankhorage/rules-repository": "^0.9.0",
-    "@ankhorage/structure": "^0.2.0",
+    "@ankhorage/structure": "^0.3.0",
     "@ankhorage/templates": "13.4.14",
     "@ankhorage/utility": "^1.14.0",
     "@changesets/cli": "^3.2.0",
