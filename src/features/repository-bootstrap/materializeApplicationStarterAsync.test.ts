@@ -1,5 +1,5 @@
 import { expect, test } from 'bun:test';
-import { mkdtemp, readFile, rm } from 'node:fs/promises';
+import { mkdtemp, readdir, readFile, rm } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 
@@ -60,3 +60,30 @@ test('materializes validated infrastructure and returns exact provider package i
     await rm(targetDirectory, { force: true, recursive: true });
   }
 });
+
+test('materializes the ZORA application through the local Projects repository and cleans up its workspace', async () => {
+  const targetDirectory = await mkdtemp(join(tmpdir(), 'devtools-starter-zora-'));
+  const workspacesBefore = await listProjectWorkspacesAsync();
+  try {
+    const materialized = await materializeApplicationStarterAsync({
+      infrastructure: planApplicationInfrastructure(undefined),
+      name: '@example/zora-application',
+      projectSlug: 'zora-application',
+      resolvePackageVersionAsync: () => Promise.resolve('1.2.3'),
+      targetDirectory,
+      uiFramework: 'zora',
+      version: '0.1.0',
+    });
+
+    expect(materialized.files.length).toBeGreaterThan(0);
+    expect(await listProjectWorkspacesAsync()).toEqual(workspacesBefore);
+  } finally {
+    await rm(targetDirectory, { force: true, recursive: true });
+  }
+});
+
+/*** List temporary Projects workspaces so tests can prove cleanup. */
+async function listProjectWorkspacesAsync(): Promise<readonly string[]> {
+  const entries = await readdir(tmpdir());
+  return entries.filter((entry) => entry.startsWith('ankhorage-devtools-projects-')).sort();
+}

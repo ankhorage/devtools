@@ -4,6 +4,11 @@ import { join } from 'node:path';
 
 import { artifactReleaseDescriptor } from './createArtifactReleaseLifecycleFixtureAsync.test.js';
 
+/*** Upper bound for the packed Devtools install; it stays below the consuming test timeout so diagnostics are reported before the test is killed. */
+const packedConsumerInstallTimeoutMs = 100_000;
+
+const diagnosticTailLength = 4_000;
+
 /*** Install a packed Devtools artifact and generate the consumer workflow through its public CLI. */
 export async function createPackedArtifactConsumerAsync(): Promise<{
   readonly consumer: string;
@@ -34,7 +39,7 @@ export async function createPackedArtifactConsumerAsync(): Promise<{
     disposeAsync: async () => {
       await Promise.all([
         rm(join(consumer, 'node_modules'), { force: true, recursive: true }),
-        rm(join(directory, 'npm-cache'), { force: true, recursive: true }),
+        rm(join(directory, 'bun-cache'), { force: true, recursive: true }),
       ]);
     },
   };
@@ -42,11 +47,40 @@ export async function createPackedArtifactConsumerAsync(): Promise<{
 
 /*** Install the exact packed archive in an isolated consumer without lifecycle scripts. */
 function installArchive(consumer: string, archive: string, directory: string): void {
-  execFileSync('npm', ['install', '--ignore-scripts', '--no-save', archive], {
-    cwd: consumer,
-    encoding: 'utf8',
-    env: { ...process.env, npm_config_cache: join(directory, 'npm-cache') },
-  });
+  try {
+    execFileSync('bun', ['add', '--ignore-scripts', '--no-save', archive], {
+      cwd: consumer,
+      encoding: 'utf8',
+      env: { ...process.env, BUN_INSTALL_CACHE_DIR: join(directory, 'bun-cache') },
+      stdio: 'pipe',
+      timeout: packedConsumerInstallTimeoutMs,
+    });
+  } catch (error) {
+    throw new Error(describeInstallFailure(error), { cause: error });
+  }
+}
+
+/*** Preserve the package manager output when the packed consumer install fails or times out. */
+function describeInstallFailure(error: unknown): string {
+  const failure = error as {
+    readonly code?: string;
+    readonly stderr?: string;
+    readonly stdout?: string;
+  };
+  const reason =
+    failure.code === 'ETIMEDOUT'
+      ? `bun add exceeded ${packedConsumerInstallTimeoutMs}ms`
+      : 'bun add failed';
+  return [
+    `${reason} while installing the packed Devtools consumer.`,
+    `stdout:\n${tail(failure.stdout ?? '')}`,
+    `stderr:\n${tail(failure.stderr ?? '')}`,
+  ].join('\n');
+}
+
+/*** Keep the end of a diagnostic stream, where the package manager reports the failing step. */
+function tail(value: string): string {
+  return value.length > diagnosticTailLength ? value.slice(-diagnosticTailLength) : value;
 }
 
 /*** Invoke only the installed public CLI to create managed consumer files. */
