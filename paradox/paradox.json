@@ -18,7 +18,7 @@
     {
       "id": "npm",
       "label": "npm",
-      "value": "v3.4.4",
+      "value": "v3.4.5",
       "color": "cb3837"
     },
     {
@@ -11077,8 +11077,8 @@
       },
       {
         "fromSymbol": "materializeZoraApplicationAsync",
-        "toSymbol": "createProjectRepositoryFileSystemAsync",
-        "callExpression": "createProjectRepositoryFileSystemAsync",
+        "toSymbol": "createProjectRepositoryLocalAsync",
+        "callExpression": "createProjectRepositoryLocalAsync",
         "sourcePath": "src/features/repository-bootstrap/materializeApplicationStarterAsync.ts"
       },
       {

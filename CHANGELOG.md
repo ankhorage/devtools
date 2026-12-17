@@ -1,5 +1,11 @@
 # Changelog
 
+## 3.4.5
+
+### Patch Changes
+
+- 91fa0ed: Adopt `@ankhorage/projects` 1.0.0 and materialize the ZORA application starter through `createProjectRepositoryLocalAsync`.
+
 ## 3.4.4
 
 ### Patch Changes
