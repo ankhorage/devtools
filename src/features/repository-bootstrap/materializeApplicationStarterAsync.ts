@@ -12,7 +12,7 @@ import {
 } from '@ankhorage/infra';
 import {
   createExpoProjectMaterializer,
-  createProjectRepositoryFileSystemAsync,
+  createProjectRepositoryLocalAsync,
   materializePlainExpoAppAsync,
   projects,
 } from '@ankhorage/projects';
@@ -99,7 +99,7 @@ async function materializeZoraApplicationAsync(
   };
   const projectStore = await mkdtemp(join(tmpdir(), 'ankhorage-devtools-projects-'));
   try {
-    const repository = await createProjectRepositoryFileSystemAsync({ directory: projectStore });
+    const repository = await createProjectRepositoryLocalAsync({ directory: projectStore });
     const created = await projects.create(repository, { name: input.name });
     const saved = await projects.save(repository, {
       expectedRevisionId: null,
