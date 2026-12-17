@@ -1,8 +1,14 @@
 import { execFileSync } from 'node:child_process';
+import { readdirSync, readFileSync } from 'node:fs';
 import { mkdir, mkdtemp, readdir, rm, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 
 import { artifactReleaseDescriptor } from './createArtifactReleaseLifecycleFixtureAsync.test.js';
+
+/*** Upper bound for the packed Devtools dependency tree install; it stays below the consuming test timeout so npm diagnostics are reported before the test is killed. */
+const packedConsumerInstallTimeoutMs = 200_000;
+
+const diagnosticTailLength = 4_000;
 
 /*** Install a packed Devtools artifact and generate the consumer workflow through its public CLI. */
 export async function createPackedArtifactConsumerAsync(): Promise<{
@@ -42,11 +48,53 @@ export async function createPackedArtifactConsumerAsync(): Promise<{
 
 /*** Install the exact packed archive in an isolated consumer without lifecycle scripts. */
 function installArchive(consumer: string, archive: string, directory: string): void {
-  execFileSync('npm', ['install', '--ignore-scripts', '--no-save', archive], {
-    cwd: consumer,
-    encoding: 'utf8',
-    env: { ...process.env, npm_config_cache: join(directory, 'npm-cache') },
-  });
+  const cache = join(directory, 'npm-cache');
+  try {
+    execFileSync('npm', ['install', '--ignore-scripts', '--no-save', archive], {
+      cwd: consumer,
+      encoding: 'utf8',
+      env: { ...process.env, npm_config_cache: cache },
+      stdio: 'pipe',
+      timeout: packedConsumerInstallTimeoutMs,
+    });
+  } catch (error) {
+    throw new Error(describeInstallFailure(error, cache), { cause: error });
+  }
+}
+
+/*** Preserve npm output and the latest npm debug log when the packed consumer install fails or times out. */
+function describeInstallFailure(error: unknown, cache: string): string {
+  const failure = error as {
+    readonly code?: string;
+    readonly stderr?: string;
+    readonly stdout?: string;
+  };
+  const reason =
+    failure.code === 'ETIMEDOUT'
+      ? `npm install exceeded ${packedConsumerInstallTimeoutMs}ms`
+      : 'npm install failed';
+  return [
+    `${reason} while installing the packed Devtools consumer.`,
+    `stdout:\n${tail(failure.stdout ?? '')}`,
+    `stderr:\n${tail(failure.stderr ?? '')}`,
+    `npm debug log:\n${tail(readLatestNpmLog(cache))}`,
+  ].join('\n');
+}
+
+/*** Read the most recent npm debug log from the isolated npm cache, if npm wrote one. */
+function readLatestNpmLog(cache: string): string {
+  try {
+    const logs = join(cache, '_logs');
+    const latest = readdirSync(logs).sort().at(-1);
+    return latest === undefined ? '' : readFileSync(join(logs, latest), 'utf8');
+  } catch {
+    return '';
+  }
+}
+
+/*** Keep the end of a diagnostic stream, where npm reports the failing step. */
+function tail(value: string): string {
+  return value.length > diagnosticTailLength ? value.slice(-diagnosticTailLength) : value;
 }
 
 /*** Invoke only the installed public CLI to create managed consumer files. */

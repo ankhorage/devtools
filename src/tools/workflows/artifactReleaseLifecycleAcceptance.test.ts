@@ -163,7 +163,7 @@ test('generates and executes the artifact lifecycle from an installed packed Dev
   } finally {
     await packed.disposeAsync();
   }
-}, 120_000);
+}, 240_000);
 
 test.each(['404', '403', '500', 'duplicate'] as const)(
   'fails closed when the release assets API is %s',
