@@ -18,7 +18,7 @@
     {
       "id": "npm",
       "label": "npm",
-      "value": "v3.4.5",
+      "value": "v3.4.6",
       "color": "cb3837"
     },
     {
@@ -5643,7 +5643,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/policy/applyBunRuntimePolicy.ts",
-        "line": 16,
+        "line": 24,
         "column": 1
       }
     },
@@ -5654,7 +5654,18 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/policy/applyBunRuntimePolicy.ts",
-        "line": 21,
+        "line": 29,
+        "column": 1
+      }
+    },
+    {
+      "name": "insertPropertyBefore",
+      "description": "Insert or replace a manifest property immediately before a canonical successor when present.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/policy/applyBunRuntimePolicy.ts",
+        "line": 34,
         "column": 1
       }
     },
@@ -10036,6 +10047,12 @@
         "toSymbol": "writeFile",
         "callExpression": "writeFile",
         "sourcePath": "src/owner/synchronizeRenovateOwnerAsync.ts"
+      },
+      {
+        "fromSymbol": "applyBunRuntimePolicy",
+        "toSymbol": "insertPropertyBefore",
+        "callExpression": "insertPropertyBefore",
+        "sourcePath": "src/policy/applyBunRuntimePolicy.ts"
       },
       {
         "fromSymbol": "applyBunRuntimePolicy",

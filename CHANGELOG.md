@@ -1,5 +1,11 @@
 # Changelog
 
+## 3.4.6
+
+### Patch Changes
+
+- 0b43ff4: Preserve canonical package manifest ordering when synchronizing Bun runtime fields.
+
 ## 3.4.5
 
 ### Patch Changes
