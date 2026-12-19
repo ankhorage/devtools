@@ -64,6 +64,38 @@ test('orders standalone TypeScript scripts after complete manifest synchronizati
   expect(await inspectPackageManifest(target, '2.3.4')).toMatchObject({ state: 'current' });
 });
 
+test('places Bun runtime fields in the canonical manifest order', async () => {
+  const target = await mkdtemp('/tmp/devtools-package-manifest-runtime-order-');
+  temporaryDirectories.push(target);
+  await writeFile(
+    join(target, 'package.json'),
+    `${JSON.stringify(
+      {
+        devDependencies: { typescript: '^6.0.0' },
+        main: './dist/index.js',
+        name: 'fixture',
+      },
+      null,
+      2,
+    )}\n`,
+  );
+
+  await syncPackageManifest(target, '2.3.4', { dryRun: false });
+
+  const manifest = JSON.parse(await readFile(join(target, 'package.json'), 'utf8')) as Record<
+    string,
+    unknown
+  >;
+  const manifestKeys = Object.keys(manifest);
+  const developmentDependencyKeys = Object.keys(
+    manifest.devDependencies as Record<string, unknown>,
+  );
+  expect(manifestKeys.indexOf('packageManager')).toBe(manifestKeys.indexOf('main') - 1);
+  expect(developmentDependencyKeys.indexOf('@types/bun')).toBe(
+    developmentDependencyKeys.indexOf('typescript') - 1,
+  );
+});
+
 test('reports a repository-owned namespace conflict before writing the manifest', async () => {
   const target = await mkdtemp('/tmp/devtools-package-manifest-conflict-');
   temporaryDirectories.push(target);
