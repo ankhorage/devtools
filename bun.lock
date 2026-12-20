@@ -14,7 +14,7 @@
         "@ankhorage/projects": "^1.0.0",
         "@ankhorage/repository": "^0.14.12",
         "@ankhorage/rules-repository": "^0.9.0",
-        "@ankhorage/structure": "^0.2.0",
+        "@ankhorage/structure": "^0.4.0",
         "@ankhorage/templates": "13.4.14",
         "@ankhorage/utility": "^1.14.0",
         "@changesets/cli": "^3.2.0",
@@ -134,7 +134,7 @@
 
     "@ankhorage/store": ["@ankhorage/store@0.2.0", "", {}, "sha512-p3zQLumqfHoJn8cvmZvbKz1yANkxfV4/LFdi64j5bcOkJt41DEpIlUN0JL6KHZWd7Ifuacgxtz8kvdlRmh3V6A=="],
 
-    "@ankhorage/structure": ["@ankhorage/structure@0.2.0", "", { "dependencies": { "@ankhorage/utility": "^1.14.0" }, "peerDependencies": { "typescript": "^6.0.3" }, "optionalPeers": ["typescript"] }, "sha512-r9+nkH+JAQIRGYVp3j+AOotyArMYRej9aWR6+on9//7RkJim80/L5n5mvPA+DTIoQMWRpAcrMM85me+e+ilQOA=="],
+    "@ankhorage/structure": ["@ankhorage/structure@0.4.0", "", { "dependencies": { "@ankhorage/utility": "^1.14.0" }, "peerDependencies": { "typescript": "^6.0.3" }, "optionalPeers": ["typescript"] }, "sha512-YuCyOS2CwBQK7L9Nn8L5wQrB6Uzzw13rzkr6cHxlMPK+Xc0dgwCxgdm67svW9aR7G9/tYBEMGK6N5cc++6gYpg=="],
 
     "@ankhorage/studio-authoring": ["@ankhorage/studio-authoring@0.16.0", "", { "dependencies": { "@ankhorage/utility": "^1.10.0" }, "peerDependencies": { "@ankhorage/zora": "^29.0.0", "react": "19.2.3 || 19.3.x", "react-native": "0.86.x || 0.88.x" }, "optionalPeers": ["@ankhorage/zora", "react", "react-native"] }, "sha512-YhTRXkfRsARfGlD9LILZcnL1ZvZHXMMPMJel0cGppdR9TyhohS/LjrReTs57Nc8kr0UJyNbjQr2sodkC11qntg=="],
 
