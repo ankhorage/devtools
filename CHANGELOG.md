@@ -1,5 +1,11 @@
 # Changelog
 
+## 3.4.7
+
+### Patch Changes
+
+- 14c80f9: Use the Structure 0.4 compiler for canonical descriptor generation.
+
 ## 3.4.6
 
 ### Patch Changes
