@@ -29,6 +29,8 @@ test('generates deterministic structural semantics from explicit public type roo
   expect(generated).toContain('"kind": "value-map"');
   expect(generated).toContain('"kind": "set"');
   expect(generated).toContain('"kind": "ordered-list"');
+  expect(generated).toContain('"kind": "constrained-string"');
+  expect(generated).toContain('"kind": "opaque"');
   expect(generated).toContain('"discriminator": "kind"');
   expect(generated).toContain('"packageName": "@example/owner"');
   expect(generated).toContain("from '@ankhorage/structure'");
@@ -161,6 +163,7 @@ export interface Item {
 export type ItemRegistry = EntityRegistry<string, Item, 'id'>;
 export type NumericValues = ValueMap<string, number>;
 export type Membership = SerializableSet<'camera' | 'microphone'>;
+export type CapabilityId = \`\${string}.\${string}\`;
 
 export interface Tree {
   readonly label: string;
@@ -180,7 +183,9 @@ export interface StateSource {
 export type Source = LiteralSource | StateSource;
 
 export interface AppRoot {
+  readonly capabilityId: CapabilityId;
   readonly mode: Mode;
+  readonly metadata: unknown;
   readonly items: ItemRegistry;
   readonly values: NumericValues;
   readonly membership: Membership;
