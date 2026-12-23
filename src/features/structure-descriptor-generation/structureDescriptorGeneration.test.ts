@@ -64,6 +64,20 @@ test('public semantic changes alter the descriptor fingerprint', async () => {
   expect(second.fingerprint).not.toBe(first.fingerprint);
 });
 
+test('keeps the boolean domain intact inside mixed unions', async () => {
+  const target = await createFixtureProject();
+  await writeFile(
+    join(target, 'src/public.ts'),
+    "export interface AppRoot { readonly value: boolean | 'auto'; }\n",
+  );
+
+  await synchronizeStructureArtifactForDirectoryAsync('build', target);
+  const generated = await readFile(join(target, 'src/generated/structure.ts'), 'utf8');
+
+  expect(generated).toContain('"type": "boolean"');
+  expect(generated).not.toContain('false');
+});
+
 test('check reports stale evidence without mutating it', async () => {
   const target = await createFixtureProject();
   await synchronizeStructureArtifactForDirectoryAsync('build', target);
