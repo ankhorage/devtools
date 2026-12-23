@@ -1,5 +1,11 @@
 # Changelog
 
+## 3.4.9
+
+### Patch Changes
+
+- e431791: Update `@ankhorage/structure` to 0.5.1 so structure generation keeps the boolean domain intact in mixed unions.
+
 ## 3.4.8
 
 ### Patch Changes
