@@ -52,7 +52,10 @@ function insertPropertyBefore(
   successors: readonly string[],
 ): Record<string, unknown> {
   const entries = Object.entries(record).filter(([key]) => key !== property);
-  const successorIndex = entries.findIndex(([key]) => successors.includes(key));
+  const successorIndex =
+    successors
+      .map((successor) => entries.findIndex(([key]) => key === successor))
+      .find((index) => index !== -1) ?? -1;
   if (successorIndex === -1) return Object.fromEntries([...entries, [property, value]]);
   return Object.fromEntries([
     ...entries.slice(0, successorIndex),
