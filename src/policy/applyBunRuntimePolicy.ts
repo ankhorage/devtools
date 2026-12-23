@@ -6,7 +6,7 @@ export function applyBunRuntimePolicy(manifest: Record<string, unknown>): Record
     toRecord(manifest.devDependencies),
     '@types/bun',
     REPOSITORY_RULE_METADATA.runtime.bun.typesRange,
-    'typescript',
+    ['@types/node', 'typescript'],
   );
 
   return insertPropertyBefore(
@@ -16,7 +16,21 @@ export function applyBunRuntimePolicy(manifest: Record<string, unknown>): Record
     },
     'packageManager',
     REPOSITORY_RULE_METADATA.runtime.bun.packageManager,
-    'main',
+    [
+      'publishConfig',
+      'sideEffects',
+      'main',
+      'module',
+      'types',
+      'exports',
+      'imports',
+      'bin',
+      'files',
+      'ankh',
+      'scripts',
+      'dependencies',
+      'devDependencies',
+    ],
   );
 }
 
@@ -35,10 +49,13 @@ function insertPropertyBefore(
   record: Record<string, unknown>,
   property: string,
   value: unknown,
-  successor: string,
+  successors: readonly string[],
 ): Record<string, unknown> {
   const entries = Object.entries(record).filter(([key]) => key !== property);
-  const successorIndex = entries.findIndex(([key]) => key === successor);
+  const successorIndex =
+    successors
+      .map((successor) => entries.findIndex(([key]) => key === successor))
+      .find((index) => index !== -1) ?? -1;
   if (successorIndex === -1) return Object.fromEntries([...entries, [property, value]]);
   return Object.fromEntries([
     ...entries.slice(0, successorIndex),
