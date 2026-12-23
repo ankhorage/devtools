@@ -1,5 +1,11 @@
 # Changelog
 
+## 3.4.8
+
+### Patch Changes
+
+- 8420722: Sort Bun built-ins alongside Node built-ins whether ESLint runs under Node or Bun. This keeps `bun:test` before `node:vm` in both environments.
+
 ## 3.4.7
 
 ### Patch Changes
