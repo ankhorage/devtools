@@ -170,6 +170,7 @@ const naturalAscending = { order: 'asc', type: 'natural' } as const;
 const importOrder = {
   ...naturalAscending,
   customGroups: [{ elementNamePattern: '^@ankhorage(?:/|$)', groupName: 'ankhorage' }],
+  environment: 'bun',
   groups: [
     ['value-builtin', 'type-builtin'],
     ['value-external', 'type-external'],
