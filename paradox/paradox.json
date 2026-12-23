@@ -18,7 +18,7 @@
     {
       "id": "npm",
       "label": "npm",
-      "value": "v3.4.10",
+      "value": "v3.4.11",
       "color": "cb3837"
     },
     {
@@ -5666,7 +5666,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/policy/applyBunRuntimePolicy.ts",
-        "line": 24,
+        "line": 38,
         "column": 1
       }
     },
@@ -5677,7 +5677,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/policy/applyBunRuntimePolicy.ts",
-        "line": 29,
+        "line": 43,
         "column": 1
       }
     },
@@ -5688,7 +5688,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/policy/applyBunRuntimePolicy.ts",
-        "line": 34,
+        "line": 48,
         "column": 1
       }
     },

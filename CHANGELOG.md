@@ -1,5 +1,11 @@
 # Changelog
 
+## 3.4.11
+
+### Patch Changes
+
+- 1853917: Keep existing Bun runtime fields in their canonical positions when synchronizing package metadata.
+
 ## 3.4.10
 
 ### Patch Changes
