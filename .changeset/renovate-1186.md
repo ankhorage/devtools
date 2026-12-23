@@ -2,4 +2,4 @@
 '@ankhorage/devtools': patch
 ---
 
-Update Devtools-owned dependencies: `@ankhorage/structure`.
+Update `@ankhorage/structure` to 0.5.1 so structure generation keeps the boolean domain intact in mixed unions.
