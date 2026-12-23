@@ -6,6 +6,8 @@ import { promisify } from 'node:util';
 
 import { isRecord } from '@ankhorage/utility/object';
 
+import { syncManagedSkills } from '../tools/skills/managed.js';
+
 import { getDevtoolsToolCommand } from './commands.js';
 import { formatCliError } from './formatCliError.js';
 import type { DevtoolsRunResult } from './runExternalTool.js';
@@ -17,10 +19,12 @@ interface RunChangesetDependencies {
   readonly readCurrentPackageManifestAsync: () => Promise<string>;
   readonly readGitFileAsync: (baseReference: string) => Promise<string>;
   readonly runExternalToolAsync: (argv: readonly string[]) => Promise<DevtoolsRunResult>;
+  readonly synchronizeSkillsAsync?: (version: string) => Promise<void>;
 }
 
 const defaultRunChangesetDependencies: RunChangesetDependencies = {
   readGitFileAsync,
+  synchronizeSkillsAsync: synchronizeSkillsAsync,
   readCurrentPackageManifestAsync: async () => await readFile('package.json', 'utf8'),
   runExternalToolAsync: async (argv) =>
     await runExternalTool(getDevtoolsToolCommand('changeset', 'create'), argv),
@@ -33,13 +37,34 @@ export async function runChangesetAsync(
 ): Promise<DevtoolsRunResult> {
   const invocation = await resolveChangesetInvocationAsync(argv, dependencies);
   if (invocation.renamedPackageName === undefined) {
-    return await dependencies.runExternalToolAsync(invocation.argv);
+    const result = await dependencies.runExternalToolAsync(invocation.argv);
+    if (result.exitCode === 0 && argv[0] === 'version') {
+      await synchronizeDevtoolsSkillsAsync(dependencies);
+    }
+    return result;
   }
 
   return await runRenamedPackageStatusAsync(
     { argv: invocation.argv, renamedPackageName: invocation.renamedPackageName },
     dependencies,
   );
+}
+
+/*** Synchronize the current repository's managed skills through their canonical owner. */
+async function synchronizeSkillsAsync(version: string): Promise<void> {
+  await syncManagedSkills(process.cwd(), version, { dryRun: false });
+}
+
+/*** Keep the Devtools owner's managed skills manifest aligned with its new release version. */
+async function synchronizeDevtoolsSkillsAsync(
+  dependencies: RunChangesetDependencies,
+): Promise<void> {
+  const manifest: unknown = JSON.parse(await dependencies.readCurrentPackageManifestAsync());
+  if (isRecord(manifest) && manifest.name === '@ankhorage/devtools') {
+    if (typeof manifest.version !== 'string')
+      throw new Error('Devtools package version is missing.');
+    await (dependencies.synchronizeSkillsAsync ?? synchronizeSkillsAsync)(manifest.version);
+  }
 }
 
 /*** Omit the base comparison only when it compares a renamed root package identity. */
