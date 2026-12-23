@@ -1,5 +1,11 @@
 # Changelog
 
+## 3.4.10
+
+### Patch Changes
+
+- b156f83: Keep the managed skills manifest synchronized when versioning Devtools for release.
+
 ## 3.4.9
 
 ### Patch Changes

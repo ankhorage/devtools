@@ -18,7 +18,7 @@
     {
       "id": "npm",
       "label": "npm",
-      "value": "v3.4.9",
+      "value": "v3.4.10",
       "color": "cb3837"
     },
     {
@@ -518,7 +518,8 @@
       "dependencies": [
         "src/cli/commands.ts",
         "src/cli/formatCliError.ts",
-        "src/cli/runExternalTool.ts"
+        "src/cli/runExternalTool.ts",
+        "src/tools/skills/managed.ts"
       ],
       "exports": [
         "runChangesetAsync"
@@ -3333,7 +3334,29 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/cli/runChangesetAsync.ts",
-        "line": 30,
+        "line": 34,
+        "column": 1
+      }
+    },
+    {
+      "name": "synchronizeSkillsAsync",
+      "description": "Synchronize the current repository's managed skills through their canonical owner.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/cli/runChangesetAsync.ts",
+        "line": 54,
+        "column": 1
+      }
+    },
+    {
+      "name": "synchronizeDevtoolsSkillsAsync",
+      "description": "Keep the Devtools owner's managed skills manifest aligned with its new release version.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/cli/runChangesetAsync.ts",
+        "line": 59,
         "column": 1
       }
     },
@@ -3344,7 +3367,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/cli/runChangesetAsync.ts",
-        "line": 46,
+        "line": 71,
         "column": 1
       }
     },
@@ -3355,7 +3378,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/cli/runChangesetAsync.ts",
-        "line": 63,
+        "line": 88,
         "column": 1
       }
     },
@@ -3366,7 +3389,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/cli/runChangesetAsync.ts",
-        "line": 94,
+        "line": 119,
         "column": 1
       }
     },
@@ -3377,7 +3400,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/cli/runChangesetAsync.ts",
-        "line": 108,
+        "line": 133,
         "column": 1
       }
     },
@@ -3388,7 +3411,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/cli/runChangesetAsync.ts",
-        "line": 117,
+        "line": 142,
         "column": 1
       }
     },
@@ -3399,7 +3422,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/cli/runChangesetAsync.ts",
-        "line": 123,
+        "line": 148,
         "column": 1
       }
     },
@@ -3410,7 +3433,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/cli/runChangesetAsync.ts",
-        "line": 134,
+        "line": 159,
         "column": 1
       }
     },
@@ -3421,7 +3444,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/cli/runChangesetAsync.ts",
-        "line": 142,
+        "line": 167,
         "column": 1
       }
     },
@@ -3432,7 +3455,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/cli/runChangesetAsync.ts",
-        "line": 152,
+        "line": 177,
         "column": 1
       }
     },
@@ -8039,6 +8062,11 @@
       },
       {
         "fromPath": "src/cli/runChangesetAsync.ts",
+        "toPath": "src/tools/skills/managed.ts",
+        "sourcePath": "src/cli/runChangesetAsync.ts"
+      },
+      {
+        "fromPath": "src/cli/runChangesetAsync.ts",
         "toPath": "src/cli/commands.ts",
         "sourcePath": "src/cli/runChangesetAsync.ts"
       },
@@ -9270,8 +9298,38 @@
       },
       {
         "fromSymbol": "runChangesetAsync",
+        "toSymbol": "synchronizeDevtoolsSkillsAsync",
+        "callExpression": "synchronizeDevtoolsSkillsAsync",
+        "sourcePath": "src/cli/runChangesetAsync.ts"
+      },
+      {
+        "fromSymbol": "runChangesetAsync",
         "toSymbol": "runRenamedPackageStatusAsync",
         "callExpression": "runRenamedPackageStatusAsync",
+        "sourcePath": "src/cli/runChangesetAsync.ts"
+      },
+      {
+        "fromSymbol": "synchronizeSkillsAsync",
+        "toSymbol": "syncManagedSkills",
+        "callExpression": "syncManagedSkills",
+        "sourcePath": "src/cli/runChangesetAsync.ts"
+      },
+      {
+        "fromSymbol": "synchronizeDevtoolsSkillsAsync",
+        "toSymbol": "readCurrentPackageManifestAsync",
+        "callExpression": "dependencies.readCurrentPackageManifestAsync",
+        "sourcePath": "src/cli/runChangesetAsync.ts"
+      },
+      {
+        "fromSymbol": "synchronizeDevtoolsSkillsAsync",
+        "toSymbol": "isRecord",
+        "callExpression": "isRecord",
+        "sourcePath": "src/cli/runChangesetAsync.ts"
+      },
+      {
+        "fromSymbol": "synchronizeDevtoolsSkillsAsync",
+        "toSymbol": "__type",
+        "callExpression": "(dependencies.synchronizeSkillsAsync ?? synchronizeSkillsAsync)",
         "sourcePath": "src/cli/runChangesetAsync.ts"
       },
       {

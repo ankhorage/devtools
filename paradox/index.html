@@ -250,7 +250,7 @@
   </li><li>
     <button class="nav-button" type="button" data-target="src/cli/runChangesetAsync.ts">
       src/cli/runChangesetAsync.ts
-      <small>10 functions</small>
+      <small>12 functions</small>
     </button>
   </li><li>
     <button class="nav-button" type="button" data-target="src/cli/runExternalTool.ts">
@@ -926,10 +926,10 @@
     <p class="muted">Configured entrypoint</p>
     <p><strong>Dependencies:</strong> <code>src/capabilities/index.ts</code>, <code>src/cli/commands.ts</code>, <code>src/cli/runProviderCommand.ts</code></p>
     <p><strong>Exports:</strong> <code>default</code></p>
-  </article><article class="item" data-search="src/cli/runChangesetAsync.ts src/cli/commands.ts src/cli/formatCliError.ts src/cli/runExternalTool.ts runChangesetAsync">
+  </article><article class="item" data-search="src/cli/runChangesetAsync.ts src/cli/commands.ts src/cli/formatCliError.ts src/cli/runExternalTool.ts src/tools/skills/managed.ts runChangesetAsync">
     <h3>src/cli/runChangesetAsync.ts</h3>
     <p class="muted">Referenced module</p>
-    <p><strong>Dependencies:</strong> <code>src/cli/commands.ts</code>, <code>src/cli/formatCliError.ts</code>, <code>src/cli/runExternalTool.ts</code></p>
+    <p><strong>Dependencies:</strong> <code>src/cli/commands.ts</code>, <code>src/cli/formatCliError.ts</code>, <code>src/cli/runExternalTool.ts</code>, <code>src/tools/skills/managed.ts</code></p>
     <p><strong>Exports:</strong> <code>runChangesetAsync</code></p>
   </article><article class="item" data-search="src/cli/runExternalTool.ts src/cli/commands.ts src/cli/formatCliError.ts DevtoolsCapturedRunResult DevtoolsRunResult runExternalTool runExternalToolCapturingOutput runExternalToolWithDependencies">
     <h3>src/cli/runExternalTool.ts</h3>
@@ -2291,6 +2291,7 @@ lifecycle scripts. expectedIntegrity rejects a stale candidate before any owner 
   module_src_cli_runChangesetAsync_ts --&gt; module_src_cli_commands_ts
   module_src_cli_runChangesetAsync_ts --&gt; module_src_cli_formatCliError_ts
   module_src_cli_runChangesetAsync_ts --&gt; module_src_cli_runExternalTool_ts
+  module_src_cli_runChangesetAsync_ts --&gt; module_src_tools_skills_managed_ts
   module_src_cli_runExternalTool_ts[&quot;src/cli/runExternalTool.ts&quot;]
   package__ankhorage_devtools -.-&gt; module_src_cli_runExternalTool_ts
   module_src_cli_runExternalTool_ts --&gt; module_src_cli_commands_ts
@@ -2806,6 +2807,7 @@ lifecycle scripts. expectedIntegrity rejects a stale candidate before any owner 
   module_src_cli_runChangesetAsync_ts --&gt; module_src_cli_commands_ts
   module_src_cli_runChangesetAsync_ts --&gt; module_src_cli_formatCliError_ts
   module_src_cli_runChangesetAsync_ts --&gt; module_src_cli_runExternalTool_ts
+  module_src_cli_runChangesetAsync_ts --&gt; module_src_tools_skills_managed_ts
   module_src_cli_runExternalTool_ts[&quot;src/cli/runExternalTool.ts&quot;]
   package__ankhorage_devtools -.-&gt; module_src_cli_runExternalTool_ts
   module_src_cli_runExternalTool_ts --&gt; module_src_cli_commands_ts
@@ -3374,6 +3376,7 @@ lifecycle scripts. expectedIntegrity rejects a stale candidate before any owner 
   module_src_cli_runChangesetAsync_ts --&gt; module_src_cli_commands_ts
   module_src_cli_runChangesetAsync_ts --&gt; module_src_cli_formatCliError_ts
   module_src_cli_runChangesetAsync_ts --&gt; module_src_cli_runExternalTool_ts
+  module_src_cli_runChangesetAsync_ts --&gt; module_src_tools_skills_managed_ts
   module_src_cli_runExternalTool_ts --&gt; module_src_cli_commands_ts
   module_src_cli_runExternalTool_ts --&gt; module_src_cli_formatCliError_ts
   module_src_cli_runProviderCommand_ts --&gt; module_src_cli_commands_ts
@@ -3747,6 +3750,7 @@ lifecycle scripts. expectedIntegrity rejects a stale candidate before any owner 
   module_src_cli_runChangesetAsync_ts --&gt; module_src_cli_commands_ts
   module_src_cli_runChangesetAsync_ts --&gt; module_src_cli_formatCliError_ts
   module_src_cli_runChangesetAsync_ts --&gt; module_src_cli_runExternalTool_ts
+  module_src_cli_runChangesetAsync_ts --&gt; module_src_tools_skills_managed_ts
   module_src_cli_runExternalTool_ts --&gt; module_src_cli_commands_ts
   module_src_cli_runExternalTool_ts --&gt; module_src_cli_formatCliError_ts
   module_src_cli_runProviderCommand_ts --&gt; module_src_cli_commands_ts
@@ -4718,43 +4722,51 @@ lifecycle scripts. expectedIntegrity rejects a stale candidate before any owner 
       <h2>src/cli/runChangesetAsync.ts</h2>
       <article class="item" data-search="runChangesetAsync src/cli/runChangesetAsync.ts Run Changesets with rename-aware status validation for a renamed root package.">
     <h3>runChangesetAsync</h3>
-    <p class="muted"><code>src/cli/runChangesetAsync.ts:30:1</code></p>
+    <p class="muted"><code>src/cli/runChangesetAsync.ts:34:1</code></p>
     <p>Run Changesets with rename-aware status validation for a renamed root package.</p>
+</article><article class="item" data-search="synchronizeSkillsAsync src/cli/runChangesetAsync.ts Synchronize the current repository&#39;s managed skills through their canonical owner.">
+    <h3>synchronizeSkillsAsync</h3>
+    <p class="muted"><code>src/cli/runChangesetAsync.ts:54:1</code></p>
+    <p>Synchronize the current repository&#39;s managed skills through their canonical owner.</p>
+</article><article class="item" data-search="synchronizeDevtoolsSkillsAsync src/cli/runChangesetAsync.ts Keep the Devtools owner&#39;s managed skills manifest aligned with its new release version.">
+    <h3>synchronizeDevtoolsSkillsAsync</h3>
+    <p class="muted"><code>src/cli/runChangesetAsync.ts:59:1</code></p>
+    <p>Keep the Devtools owner&#39;s managed skills manifest aligned with its new release version.</p>
 </article><article class="item" data-search="resolveChangesetInvocationAsync src/cli/runChangesetAsync.ts Omit the base comparison only when it compares a renamed root package identity.">
     <h3>resolveChangesetInvocationAsync</h3>
-    <p class="muted"><code>src/cli/runChangesetAsync.ts:46:1</code></p>
+    <p class="muted"><code>src/cli/runChangesetAsync.ts:71:1</code></p>
     <p>Omit the base comparison only when it compares a renamed root package identity.</p>
 </article><article class="item" data-search="runRenamedPackageStatusAsync src/cli/runChangesetAsync.ts Run renamed-package status with a release-plan check for the current identity.">
     <h3>runRenamedPackageStatusAsync</h3>
-    <p class="muted"><code>src/cli/runChangesetAsync.ts:63:1</code></p>
+    <p class="muted"><code>src/cli/runChangesetAsync.ts:88:1</code></p>
     <p>Run renamed-package status with a release-plan check for the current identity.</p>
 </article><article class="item" data-search="readPackageNamesAsync src/cli/runChangesetAsync.ts Read the package identities being compared by a Changesets status command.">
     <h3>readPackageNamesAsync</h3>
-    <p class="muted"><code>src/cli/runChangesetAsync.ts:94:1</code></p>
+    <p class="muted"><code>src/cli/runChangesetAsync.ts:119:1</code></p>
     <p>Read the package identities being compared by a Changesets status command.</p>
 </article><article class="item" data-search="readPackageName src/cli/runChangesetAsync.ts Read one package name from a package manifest.">
     <h3>readPackageName</h3>
-    <p class="muted"><code>src/cli/runChangesetAsync.ts:108:1</code></p>
+    <p class="muted"><code>src/cli/runChangesetAsync.ts:133:1</code></p>
     <p>Read one package name from a package manifest.</p>
 </article><article class="item" data-search="readGitFileAsync src/cli/runChangesetAsync.ts Read the base revision package manifest through Git.">
     <h3>readGitFileAsync</h3>
-    <p class="muted"><code>src/cli/runChangesetAsync.ts:117:1</code></p>
+    <p class="muted"><code>src/cli/runChangesetAsync.ts:142:1</code></p>
     <p>Read the base revision package manifest through Git.</p>
 </article><article class="item" data-search="getStatusBaseReference src/cli/runChangesetAsync.ts Return the comparison ref from a Changesets status invocation.">
     <h3>getStatusBaseReference</h3>
-    <p class="muted"><code>src/cli/runChangesetAsync.ts:123:1</code></p>
+    <p class="muted"><code>src/cli/runChangesetAsync.ts:148:1</code></p>
     <p>Return the comparison ref from a Changesets status invocation.</p>
 </article><article class="item" data-search="removeStatusBaseReference src/cli/runChangesetAsync.ts Remove the base comparison arguments after verifying the root package identity changed.">
     <h3>removeStatusBaseReference</h3>
-    <p class="muted"><code>src/cli/runChangesetAsync.ts:134:1</code></p>
+    <p class="muted"><code>src/cli/runChangesetAsync.ts:159:1</code></p>
     <p>Remove the base comparison arguments after verifying the root package identity changed.</p>
 </article><article class="item" data-search="withoutStatusOutput src/cli/runChangesetAsync.ts Remove user output arguments before reserving the status-plan output path.">
     <h3>withoutStatusOutput</h3>
-    <p class="muted"><code>src/cli/runChangesetAsync.ts:142:1</code></p>
+    <p class="muted"><code>src/cli/runChangesetAsync.ts:167:1</code></p>
     <p>Remove user output arguments before reserving the status-plan output path.</p>
 </article><article class="item" data-search="hasReleaseForPackage src/cli/runChangesetAsync.ts Confirm that Changesets planned a release for the current renamed root package.">
     <h3>hasReleaseForPackage</h3>
-    <p class="muted"><code>src/cli/runChangesetAsync.ts:152:1</code></p>
+    <p class="muted"><code>src/cli/runChangesetAsync.ts:177:1</code></p>
     <p>Confirm that Changesets planned a release for the current renamed root package.</p>
 </article>
     </section>
