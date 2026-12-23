@@ -1,5 +1,11 @@
 # Changelog
 
+## 3.4.16
+
+### Patch Changes
+
+- 3dd3c61: Update Devtools-owned dependencies: `@ankhorage/doctor`, `@ankhorage/repository`, `@ankhorage/templates`.
+
 ## 3.4.15
 
 ### Patch Changes
