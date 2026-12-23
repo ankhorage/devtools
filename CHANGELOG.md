@@ -1,5 +1,11 @@
 # Changelog
 
+## 3.4.21
+
+### Patch Changes
+
+- f5db4a4: Update Devtools-owned dependencies: `@ankhorage/contracts`.
+
 ## 3.4.20
 
 ### Patch Changes
