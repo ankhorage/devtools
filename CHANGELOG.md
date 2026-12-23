@@ -1,5 +1,11 @@
 # Changelog
 
+## 3.4.13
+
+### Patch Changes
+
+- fda1356: Update Devtools-owned dependencies: `@ankhorage/templates`.
+
 ## 3.4.12
 
 ### Patch Changes
