@@ -1,5 +1,12 @@
 # Changelog
 
+## 3.4.14
+
+### Patch Changes
+
+- a75f348: Update Devtools-owned dependencies: `@ankhorage/templates`.
+- df57c1a: Update Devtools-owned dependencies: `@ankhorage/contracts`.
+
 ## 3.4.13
 
 ### Patch Changes
