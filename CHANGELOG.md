@@ -1,5 +1,11 @@
 # Changelog
 
+## 3.4.23
+
+### Patch Changes
+
+- 0bdc0e6: Update Devtools-owned dependencies: `@ankhorage/apm`, `@ankhorage/doctor`.
+
 ## 3.4.22
 
 ### Patch Changes
