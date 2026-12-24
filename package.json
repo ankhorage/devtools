@@ -567,7 +567,7 @@
     "@ankhorage/repository": "^0.15.21",
     "@ankhorage/rules-repository": "^0.9.0",
     "@ankhorage/structure": "^0.5.1",
-    "@ankhorage/templates": "13.29.11",
+    "@ankhorage/templates": "13.30.0",
     "@ankhorage/utility": "^1.14.0",
     "@changesets/cli": "^3.2.0",
     "@eslint/compat": "^2.1.1",
