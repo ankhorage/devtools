@@ -563,7 +563,7 @@
     "@ankhorage/image": "^0.4.1",
     "@ankhorage/infra": "^7.9.0",
     "@ankhorage/project-detector": "^0.3.6",
-    "@ankhorage/projects": "^1.9.0",
+    "@ankhorage/projects": "^1.9.1",
     "@ankhorage/repository": "^0.15.21",
     "@ankhorage/rules-repository": "^0.9.0",
     "@ankhorage/structure": "^0.5.1",
