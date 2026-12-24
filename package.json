@@ -596,7 +596,7 @@
   },
   "devDependencies": {
     "@ankhorage/ankh": "^0.13.48",
-    "@ankhorage/doctor": "0.16.54",
+    "@ankhorage/doctor": "0.16.55",
     "@ankhorage/paradox": "^0.7.8",
     "@types/bun": "^1.4.5",
     "@types/node": "^26.6.12",
