@@ -12,7 +12,7 @@
         "@ankhorage/infra": "^7.9.0",
         "@ankhorage/project-detector": "^0.3.6",
         "@ankhorage/projects": "^1.9.1",
-        "@ankhorage/repository": "^0.15.21",
+        "@ankhorage/repository": "^0.15.22",
         "@ankhorage/rules-repository": "^0.9.0",
         "@ankhorage/structure": "^0.5.1",
         "@ankhorage/templates": "13.30.0",
@@ -56,7 +56,7 @@
   "packages": {
     "2g": ["2g@1.0.1", "", { "peerDependencies": { "typescript": ">=5.8.0" }, "optionalPeers": ["typescript"], "bin": { "2g": "bin/cli.js" } }, "sha512-+uViadKOS/wwR4pFu5g8TPn3QHpKqoX19JHCnp8k/3cLpImdcXozwvZA6Q/5PeW3AcU8neL8faaMidBcv7o8CA=="],
 
-    "@ankhorage/ankh": ["@ankhorage/ankh@0.13.48", "", { "dependencies": { "@ankhorage/capability": "^0.2.3", "@ankhorage/contracts": "^30.2.0", "yaml": "^2.9.1" }, "bin": { "ankh": "dist/bin.js" } }, "sha512-Kzxer3P1n5Q/CvP4Cw681Pj1HJjo5RzTGrxZpiRJ/rgFEyikmZC6x+OzKNW/VpcDB19zJYnCNMsSY4nmV/iM5g=="],
+    "@ankhorage/ankh": ["@ankhorage/ankh@0.13.49", "", { "dependencies": { "@ankhorage/capability": "^0.2.3", "@ankhorage/contracts": "^30.3.0", "yaml": "^2.9.1" }, "bin": { "ankh": "dist/bin.js" } }, "sha512-C7l2BFUjTvlKQN3yYoUs323736qsO+Ej32JL4jN8GcngGnhKzNjljlZK2TM56UEiZc0c1as86COfFbb6CEkwpQ=="],
 
     "@ankhorage/api": ["@ankhorage/api@0.10.0", "", { "dependencies": { "@ankhorage/capability": "^0.2.3", "@ankhorage/contracts": "^29.6.1" } }, "sha512-qR8DTxqIUPKfG8M0wC/djZStctoCOAsdJ+B/BKT7SGPeR1HUlukAnv2PMT74QhfE54NNCAeJ1NYnXOurYxsSCg=="],
 
@@ -76,7 +76,7 @@
 
     "@ankhorage/contracts": ["@ankhorage/contracts@30.3.0", "", { "dependencies": { "@ankhorage/color-theory": "^0.5.0", "@ankhorage/structure": "^0.5.1", "@ankhorage/utility": "^1.14.0" } }, "sha512-5jmIyJIER6FkVKCZ8XZtko+qydhyKm1g0bXmcEOH+OSvMSHX9/Owe1GYqjDcNpQupxG/3vEMGTV1AGszlvbyag=="],
 
-    "@ankhorage/data-sources": ["@ankhorage/data-sources@2.6.18", "", { "dependencies": { "@ankhorage/contracts": "^30.2.0" } }, "sha512-ed0NFyPDoX2WHncQDsxxrcaH/BMXrirT49dYrXGUIKOGSOe9v2z8tAku0fP1tKC9DmubsZixWLvKgMfFTY94kA=="],
+    "@ankhorage/data-sources": ["@ankhorage/data-sources@2.6.19", "", { "dependencies": { "@ankhorage/contracts": "^30.3.0" } }, "sha512-vocHfq564Bmlkiy/tNupKhQBcm7BPrhwvHsZHccOagjQvyQiNj5Zh2roqQCccTddi5iAggSwZoSHNx7gaSf6nw=="],
 
     "@ankhorage/db-fs": ["@ankhorage/db-fs@0.2.1", "", { "dependencies": { "@ankhorage/contracts": "^28.7.1", "@ankhorage/utility": "^1.14.0" } }, "sha512-vu1r7wLbWHBINXkDjA1i9lrJ/HPcelo0f3QvU53fwslfWeTy1DmXmZuqgisIlTAsMC209Nicx5XCnwCay6P7vw=="],
 
@@ -114,7 +114,7 @@
 
     "@ankhorage/reader": ["@ankhorage/reader@0.1.5", "", { "dependencies": { "@readium/navigator": "2.11.1", "@readium/shared": "2.6.0", "@zip.js/zip.js": "2.23.0", "pdfjs-dist": "6.4.299" }, "peerDependencies": { "expo": "^57.0.0 || ^58.0.0", "react": "19.2.3 || 19.3.x", "react-dom": "19.2.3 || 19.3.x", "react-native": "0.86.x || 0.88.x", "react-native-web": "~0.21.3" }, "optionalPeers": ["expo", "react-dom", "react-native", "react-native-web"] }, "sha512-nKnRHa0yTnWJcTfHyCaxfdJOJPVH8JRWm1uQKOoRIL4pOGXNTHNhBII63xdC0tU1BOQ2/iXvOuVor8fsC26gEQ=="],
 
-    "@ankhorage/repository": ["@ankhorage/repository@0.15.21", "", { "dependencies": { "@ankhorage/ankh": "^0.13.8", "@ankhorage/capability": "^0.2.3", "@ankhorage/contracts": "^30.2.0", "ignore": "^7.0.18" } }, "sha512-Y50ALgUP1/e1OtrcmRTjqd415VqDZoajKFtKYAQ7YGNoVTchpfpD5Xx6efrUc3YYkHIxauWTX/0ZgXwEgXjtdw=="],
+    "@ankhorage/repository": ["@ankhorage/repository@0.15.22", "", { "dependencies": { "@ankhorage/ankh": "^0.13.8", "@ankhorage/capability": "^0.2.3", "@ankhorage/contracts": "^30.3.0", "ignore": "^7.0.18" } }, "sha512-hCBiGGWmigUfCQwEbNT/A9KrpWQitQJS0jnl/Hh9/2YpkdG84NSXHX3wi1INu7PtwrE0H9QtZWRXgb7Lq+VyZA=="],
 
     "@ankhorage/rules": ["@ankhorage/rules@0.2.2", "", { "dependencies": { "@ankhorage/ankh": "^0.13.1", "@ankhorage/capability": "^0.2.1", "@ankhorage/contracts": "^26.0.0", "@ankhorage/utility": "^1.9.0" }, "bin": { "ankhorage-rules": "dist/cli/standalone.js" } }, "sha512-gVd9PHcqiUVZ/Xu291U6FG2zMxjA9Sy9hrqIKzPgwXYeqJHUSyVaFgPnhlIF1nBfF4mh19m112qenno21B0R1g=="],
 
