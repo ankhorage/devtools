@@ -42,6 +42,33 @@ and setup scripts trigger full tests. Missing or invalid Git history, renames, a
 also trigger full tests. PRs with documentation-only changes skip unit and smoke suites.
 The plan and reasons are published in the GitHub Actions run summary.
 
+### Mandatory unit tests
+
+Tests that read the file system, such as architecture, ownership or export tests, have
+dependencies that Bun's static import graph cannot see. Declare them as explicit files:
+
+```json
+{
+  "ankh": {
+    "ciImpact": {
+      "unit": {
+        "roots": ["src"],
+        "always": ["src/architecture/ownership.test.ts"]
+      }
+    }
+  }
+}
+```
+
+A changed run first executes the graph-selected tests and then every `always` file, with the
+same flags. A file that the graph also selects therefore runs twice. Documentation-only PRs
+still skip both, and full runs do not execute the list separately.
+
+Each entry must be a repository-relative Bun test file (`*.test.*`, `*.spec.*`, `*_test.*` or
+`*_spec.*`) below one of the `roots`, so that full runs cover it. A listed file that does not
+exist fails the changed run. An invalid `unit` declaration that contains `always` runs the
+full `test` script instead of relying on the import graph.
+
 ## E2E and Smoke
 
 By default, declared `test:e2e`, `test:smoke` and `test:standalone` scripts run in full
