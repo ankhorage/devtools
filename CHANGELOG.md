@@ -1,5 +1,11 @@
 # Changelog
 
+## 3.4.56
+
+### Patch Changes
+
+- 2c81558: Update Devtools-owned dependencies: `@ankhorage/projects`.
+
 ## 3.4.55
 
 ### Patch Changes
