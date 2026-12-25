@@ -20,13 +20,13 @@ const fallowCheckDependencies: FallowCheckDependencies = {
   readConfiguration: async (context) =>
     await runExternalToolCapturingOutput(
       getDevtoolsToolCommand('fallow', 'check'),
-      ['config', '--format', 'json', '--quiet'],
+      ['config', 'show', '--format', 'json', '--quiet'],
       { cwd: context.cwd, env: { ...context.env } },
     ),
   runDuplicateCheck: async (context) =>
     await runExternalTool(
       getDevtoolsToolCommand('fallow', 'check'),
-      ['dupes', '--fail-on-issues'],
+      ['duplication', '--fail-on-findings'],
       { cwd: context.cwd, env: { ...context.env } },
     ),
 };
@@ -54,7 +54,7 @@ export async function runFallowCheckAsync(
     return { exitCode: 1 };
   }
   if (!enabled) {
-    context.writeStdout('Fallow duplicate check skipped because duplicates.enabled is false.\n');
+    context.writeStdout('Fallow duplicate check skipped because duplication.enabled is false.\n');
     return { exitCode: 0 };
   }
 
@@ -80,8 +80,8 @@ function writeConfigurationFailure(
 function parseDuplicatesEnabled(output: string): boolean | null {
   try {
     const parsed = JSON.parse(output) as unknown;
-    if (!isRecord(parsed) || !isRecord(parsed.duplicates)) return null;
-    return typeof parsed.duplicates.enabled === 'boolean' ? parsed.duplicates.enabled : null;
+    if (!isRecord(parsed) || !isRecord(parsed.duplication)) return null;
+    return typeof parsed.duplication.enabled === 'boolean' ? parsed.duplication.enabled : null;
   } catch {
     return null;
   }

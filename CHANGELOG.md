@@ -1,5 +1,17 @@
 # Changelog
 
+## 3.4.43
+
+### Patch Changes
+
+- 30a7679: Update Devtools-owned dependencies: `fallow`, `knip`.
+
+  Run duplicate-code validation with the Fallow 4 CLI (`fallow config show` and
+  `fallow duplication --fail-on-findings`). Repositories with their own Fallow configuration must
+  rename `duplicates` to `duplication`; `fallow migrate v4` previews the change.
+
+- 9379cf0: Update Devtools-owned dependencies: `@ankhorage/templates`.
+
 ## 3.4.42
 
 ### Patch Changes

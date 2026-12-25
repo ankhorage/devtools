@@ -4,7 +4,7 @@ import type { DevtoolsProviderCommandContext } from '../../../types/provider-com
 
 import { runFallowCheckAsync } from './runFallowCheckAsync.js';
 
-test('runs Fallow dupes with its blocking native gate when duplication is enabled', async () => {
+test('runs Fallow duplication with its blocking native gate when duplication is enabled', async () => {
   const calls: string[] = [];
   const context = createContext();
 
@@ -13,20 +13,20 @@ test('runs Fallow dupes with its blocking native gate when duplication is enable
       Promise.resolve({
         exitCode: 0,
         stderr: '',
-        stdout: JSON.stringify({ duplicates: { enabled: true } }),
+        stdout: JSON.stringify({ duplication: { enabled: true } }),
       }),
     runDuplicateCheck: () => {
-      calls.push('dupes --fail-on-issues');
+      calls.push('duplication --fail-on-findings');
       return Promise.resolve({ exitCode: 0 });
     },
   });
 
   expect(result).toEqual({ exitCode: 0 });
-  expect(calls).toEqual(['dupes --fail-on-issues']);
+  expect(calls).toEqual(['duplication --fail-on-findings']);
   expect(context.stdout).toEqual([]);
 });
 
-test('reports the explicit repository-owned disabled state without invoking dupes', async () => {
+test('reports the explicit repository-owned disabled state without invoking duplication', async () => {
   const context = createContext();
 
   const result = await runFallowCheckAsync([], context, {
@@ -34,16 +34,16 @@ test('reports the explicit repository-owned disabled state without invoking dupe
       Promise.resolve({
         exitCode: 0,
         stderr: '',
-        stdout: JSON.stringify({ duplicates: { enabled: false } }),
+        stdout: JSON.stringify({ duplication: { enabled: false } }),
       }),
     runDuplicateCheck: () => {
-      throw new Error('dupes must not run when duplicates.enabled is false');
+      throw new Error('duplication must not run when duplication.enabled is false');
     },
   });
 
   expect(result).toEqual({ exitCode: 0 });
   expect(context.stdout).toEqual([
-    'Fallow duplicate check skipped because duplicates.enabled is false.\n',
+    'Fallow duplicate check skipped because duplication.enabled is false.\n',
   ]);
 });
 
@@ -58,7 +58,7 @@ test('rejects invalid Fallow configuration instead of skipping duplicate validat
         stdout: '',
       }),
     runDuplicateCheck: () => {
-      throw new Error('dupes must not run after invalid configuration');
+      throw new Error('duplication must not run after invalid configuration');
     },
   });
 
