@@ -1,5 +1,11 @@
 # Changelog
 
+## 3.4.44
+
+### Patch Changes
+
+- 6d92104: Run the test files declared in `ankh.ciImpact.unit.always` on every relevant pull request, independently of the Bun import graph.
+
 ## 3.4.43
 
 ### Patch Changes

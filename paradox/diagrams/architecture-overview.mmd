@@ -260,13 +260,17 @@ graph TD
   module_src_features_ci_impact_ciImpact_ts["src/features/ci-impact/ciImpact.ts"]
   package__ankhorage_devtools -.-> module_src_features_ci_impact_ciImpact_ts
   module_src_features_ci_impact_ciImpact_ts --> module_src_features_ci_impact_ciImpactGitHub_ts
+  module_src_features_ci_impact_ciImpact_ts --> module_src_features_ci_impact_declaresMandatoryTests_ts
   module_src_features_ci_impact_ciImpact_ts --> module_src_features_ci_impact_hasValidCiImpactBunTest_ts
   module_src_features_ci_impact_ciImpact_ts --> module_src_features_ci_impact_hasValidCiImpactSuites_ts
   module_src_features_ci_impact_ciImpact_ts --> module_src_features_ci_impact_parseCiImpactConfiguration_ts
   module_src_features_ci_impact_ciImpact_ts --> module_src_features_ci_impact_resolveCiValidationReuse_ts
+  module_src_features_ci_impact_ciImpact_ts --> module_src_features_ci_impact_runConfiguredUnitTests_ts
   module_src_features_ci_impact_ciImpactGitHub_ts["src/features/ci-impact/ciImpactGitHub.ts"]
   package__ankhorage_devtools -.-> module_src_features_ci_impact_ciImpactGitHub_ts
   module_src_features_ci_impact_ciImpactGitHub_ts --> module_src_features_ci_impact_ciImpact_ts
+  module_src_features_ci_impact_declaresMandatoryTests_ts["src/features/ci-impact/declaresMandatoryTests.ts"]
+  package__ankhorage_devtools -.-> module_src_features_ci_impact_declaresMandatoryTests_ts
   module_src_features_ci_impact_hasValidCiImpactBunTest_ts["src/features/ci-impact/hasValidCiImpactBunTest.ts"]
   package__ankhorage_devtools -.-> module_src_features_ci_impact_hasValidCiImpactBunTest_ts
   module_src_features_ci_impact_hasValidCiImpactBunTest_ts --> module_src_features_ci_impact_ciImpact_ts
@@ -283,6 +287,9 @@ graph TD
   package__ankhorage_devtools -.-> module_src_features_ci_impact_resolveCiValidationReuse_ts
   module_src_features_ci_impact_resolveCiValidationReuse_ts --> module_src_features_ci_impact_ciImpact_ts
   module_src_features_ci_impact_resolveCiValidationReuse_ts --> module_src_features_ci_impact_isEquivalentCiSource_ts
+  module_src_features_ci_impact_runConfiguredUnitTests_ts["src/features/ci-impact/runConfiguredUnitTests.ts"]
+  package__ankhorage_devtools -.-> module_src_features_ci_impact_runConfiguredUnitTests_ts
+  module_src_features_ci_impact_runConfiguredUnitTests_ts --> module_src_features_ci_impact_ciImpact_ts
   module_src_features_managed_files_managedFiles_ts["src/features/managed-files/managedFiles.ts"]
   package__ankhorage_devtools -.-> module_src_features_managed_files_managedFiles_ts
   module_src_features_repository_bootstrap_bootstrapFiles_ts["src/features/repository-bootstrap/bootstrapFiles.ts"]

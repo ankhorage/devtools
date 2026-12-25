@@ -18,7 +18,7 @@
     {
       "id": "npm",
       "label": "npm",
-      "value": "v3.4.43",
+      "value": "v3.4.44",
       "color": "cb3837"
     },
     {
@@ -767,10 +767,12 @@
       "isEntrypoint": false,
       "dependencies": [
         "src/features/ci-impact/ciImpactGitHub.ts",
+        "src/features/ci-impact/declaresMandatoryTests.ts",
         "src/features/ci-impact/hasValidCiImpactBunTest.ts",
         "src/features/ci-impact/hasValidCiImpactSuites.ts",
         "src/features/ci-impact/parseCiImpactConfiguration.ts",
-        "src/features/ci-impact/resolveCiValidationReuse.ts"
+        "src/features/ci-impact/resolveCiValidationReuse.ts",
+        "src/features/ci-impact/runConfiguredUnitTests.ts"
       ],
       "exports": [
         "CiImpactBunTest",
@@ -796,6 +798,14 @@
       "exports": [
         "writeCiImpactGitHubOutputs",
         "writeCiImpactGitHubSummary"
+      ]
+    },
+    {
+      "path": "src/features/ci-impact/declaresMandatoryTests.ts",
+      "isEntrypoint": false,
+      "dependencies": [],
+      "exports": [
+        "declaresMandatoryTests"
       ]
     },
     {
@@ -846,6 +856,16 @@
       ],
       "exports": [
         "resolveCiValidationReuse"
+      ]
+    },
+    {
+      "path": "src/features/ci-impact/runConfiguredUnitTests.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/features/ci-impact/ciImpact.ts"
+      ],
+      "exports": [
+        "runConfiguredUnitTests"
       ]
     },
     {
@@ -4206,7 +4226,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/ci-impact/ciImpact.ts",
-        "line": 70,
+        "line": 76,
         "column": 1
       }
     },
@@ -4217,7 +4237,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/ci-impact/ciImpact.ts",
-        "line": 107,
+        "line": 115,
         "column": 1
       }
     },
@@ -4228,7 +4248,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/ci-impact/ciImpact.ts",
-        "line": 116,
+        "line": 124,
         "column": 1
       }
     },
@@ -4239,7 +4259,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/ci-impact/ciImpact.ts",
-        "line": 133,
+        "line": 141,
         "column": 1
       }
     },
@@ -4250,7 +4270,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/ci-impact/ciImpact.ts",
-        "line": 170,
+        "line": 178,
         "column": 1
       }
     },
@@ -4261,7 +4281,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/ci-impact/ciImpact.ts",
-        "line": 214,
+        "line": 222,
         "column": 1
       }
     },
@@ -4272,7 +4292,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/ci-impact/ciImpact.ts",
-        "line": 222,
+        "line": 230,
         "column": 1
       }
     },
@@ -4283,7 +4303,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/ci-impact/ciImpact.ts",
-        "line": 235,
+        "line": 243,
         "column": 1
       }
     },
@@ -4294,7 +4314,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/ci-impact/ciImpact.ts",
-        "line": 249,
+        "line": 257,
         "column": 1
       }
     },
@@ -4305,7 +4325,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/ci-impact/ciImpact.ts",
-        "line": 259,
+        "line": 267,
         "column": 1
       }
     },
@@ -4316,7 +4336,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/ci-impact/ciImpact.ts",
-        "line": 264,
+        "line": 272,
         "column": 1
       }
     },
@@ -4327,7 +4347,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/ci-impact/ciImpact.ts",
-        "line": 288,
+        "line": 296,
         "column": 1
       }
     },
@@ -4338,7 +4358,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/ci-impact/ciImpact.ts",
-        "line": 304,
+        "line": 324,
         "column": 1
       }
     },
@@ -4349,7 +4369,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/ci-impact/ciImpact.ts",
-        "line": 329,
+        "line": 341,
         "column": 1
       }
     },
@@ -4376,6 +4396,17 @@
       }
     },
     {
+      "name": "declaresMandatoryTests",
+      "description": "Detect a mandatory-test declaration even when the surrounding unit metadata is invalid.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/ci-impact/declaresMandatoryTests.ts",
+        "line": 2,
+        "column": 1
+      }
+    },
+    {
       "name": "hasValidCiImpactBunTest",
       "description": "Accept only Bun test roots and flags whose direct execution is shell-free.",
       "see": [],
@@ -4393,7 +4424,18 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/ci-impact/hasValidCiImpactBunTest.ts",
-        "line": 17,
+        "line": 24,
+        "column": 1
+      }
+    },
+    {
+      "name": "isRootedTestFile",
+      "description": "Require an explicit Bun test file that full runs already cover through a configured root.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/ci-impact/hasValidCiImpactBunTest.ts",
+        "line": 34,
         "column": 1
       }
     },
@@ -4404,7 +4446,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/ci-impact/hasValidCiImpactBunTest.ts",
-        "line": 27,
+        "line": 43,
         "column": 1
       }
     },
@@ -4603,6 +4645,17 @@
       "sourceLocation": {
         "filePath": "src/features/ci-impact/resolveCiValidationReuse.ts",
         "line": 290,
+        "column": 1
+      }
+    },
+    {
+      "name": "runConfiguredUnitTests",
+      "description": "Run configured roots, then mandatory files that Bun's changed filter could otherwise omit.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/ci-impact/runConfiguredUnitTests.ts",
+        "line": 6,
         "column": 1
       }
     },
@@ -8566,6 +8619,11 @@
       },
       {
         "fromPath": "src/features/ci-impact/ciImpact.ts",
+        "toPath": "src/features/ci-impact/declaresMandatoryTests.ts",
+        "sourcePath": "src/features/ci-impact/ciImpact.ts"
+      },
+      {
+        "fromPath": "src/features/ci-impact/ciImpact.ts",
         "toPath": "src/features/ci-impact/hasValidCiImpactBunTest.ts",
         "sourcePath": "src/features/ci-impact/ciImpact.ts"
       },
@@ -8582,6 +8640,11 @@
       {
         "fromPath": "src/features/ci-impact/ciImpact.ts",
         "toPath": "src/features/ci-impact/resolveCiValidationReuse.ts",
+        "sourcePath": "src/features/ci-impact/ciImpact.ts"
+      },
+      {
+        "fromPath": "src/features/ci-impact/ciImpact.ts",
+        "toPath": "src/features/ci-impact/runConfiguredUnitTests.ts",
         "sourcePath": "src/features/ci-impact/ciImpact.ts"
       },
       {
@@ -8618,6 +8681,11 @@
         "fromPath": "src/features/ci-impact/resolveCiValidationReuse.ts",
         "toPath": "src/features/ci-impact/isEquivalentCiSource.ts",
         "sourcePath": "src/features/ci-impact/resolveCiValidationReuse.ts"
+      },
+      {
+        "fromPath": "src/features/ci-impact/runConfiguredUnitTests.ts",
+        "toPath": "src/features/ci-impact/ciImpact.ts",
+        "sourcePath": "src/features/ci-impact/runConfiguredUnitTests.ts"
       },
       {
         "fromPath": "src/features/repository-bootstrap/bootstrapFiles.ts",
@@ -10658,6 +10726,12 @@
       },
       {
         "fromSymbol": "planCiImpact",
+        "toSymbol": "declaresMandatoryTests",
+        "callExpression": "declaresMandatoryTests",
+        "sourcePath": "src/features/ci-impact/ciImpact.ts"
+      },
+      {
+        "fromSymbol": "planCiImpact",
         "toSymbol": "selectSuites",
         "callExpression": "selectSuites",
         "sourcePath": "src/features/ci-impact/ciImpact.ts"
@@ -10807,6 +10881,18 @@
         "sourcePath": "src/features/ci-impact/ciImpact.ts"
       },
       {
+        "fromSymbol": "createPlan",
+        "toSymbol": "declaresMandatoryTests",
+        "callExpression": "declaresMandatoryTests",
+        "sourcePath": "src/features/ci-impact/ciImpact.ts"
+      },
+      {
+        "fromSymbol": "runPlan",
+        "toSymbol": "runConfiguredUnitTests",
+        "callExpression": "runConfiguredUnitTests",
+        "sourcePath": "src/features/ci-impact/ciImpact.ts"
+      },
+      {
         "fromSymbol": "runPlan",
         "toSymbol": "execFileSync",
         "callExpression": "execFileSync",
@@ -10823,6 +10909,18 @@
         "toSymbol": "appendFileSync",
         "callExpression": "appendFileSync",
         "sourcePath": "src/features/ci-impact/ciImpactGitHub.ts"
+      },
+      {
+        "fromSymbol": "src/features/ci-impact/hasValidCiImpactBunTest.ts",
+        "toSymbol": "isRootedTestFile",
+        "callExpression": "isRootedTestFile",
+        "sourcePath": "src/features/ci-impact/hasValidCiImpactBunTest.ts"
+      },
+      {
+        "fromSymbol": "isRootedTestFile",
+        "toSymbol": "isSafePath",
+        "callExpression": "isSafePath",
+        "sourcePath": "src/features/ci-impact/hasValidCiImpactBunTest.ts"
       },
       {
         "fromSymbol": "isEquivalentCiSource",
@@ -10997,6 +11095,12 @@
         "toSymbol": "execFileSync",
         "callExpression": "execFileSync",
         "sourcePath": "src/features/ci-impact/resolveCiValidationReuse.ts"
+      },
+      {
+        "fromSymbol": "runConfiguredUnitTests",
+        "toSymbol": "execFileSync",
+        "callExpression": "execFileSync",
+        "sourcePath": "src/features/ci-impact/runConfiguredUnitTests.ts"
       },
       {
         "fromSymbol": "resolveManagedTargetDirectory",
