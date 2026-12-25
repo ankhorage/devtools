@@ -47,7 +47,13 @@ export function writeCiImpactGitHubSummary(
             ' | ' +
             selection.reason +
             ' | ' +
-            (selection.scripts.join(', ') || '—') +
+            (selection.scripts
+              .map((script) =>
+                selection.externalScripts?.includes(script) === true
+                  ? script + ' (external)'
+                  : script,
+              )
+              .join(', ') || '—') +
             ' |',
         )
         .join('\n') +

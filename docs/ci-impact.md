@@ -110,6 +110,50 @@ Do not automatically run only changed E2E test files as a release gate.
 The workflow keeps one `validate` job. Individual test steps show skipped or passed status;
 the planner prints the reason, mode, and selected scripts for each family.
 
+### Execution ownership
+
+Each suite may declare `execution`. `managed`, the default, runs the script in the `validate`
+job. `external` means a repository-owned workflow job runs it, for example because it needs
+another runner or platform:
+
+```json
+{
+  "ankh": {
+    "ciImpact": {
+      "complete": { "e2e": true },
+      "suites": [
+        { "kind": "e2e", "script": "test:e2e:web", "paths": ["src/**", "e2e/web/**"] },
+        {
+          "kind": "e2e",
+          "script": "test:e2e:ios",
+          "execution": "external",
+          "paths": ["src/native/**", "e2e/ios/**"]
+        }
+      ]
+    }
+  }
+}
+```
+
+The same impact analysis decides both kinds. External suites keep their own `selected`,
+`skipped`, or `full` entry in `jobs`; the managed runner only omits their execution and marks
+them `(external)` in the run summary. The family `mode` still describes the analysis, so a test
+step can pass without running anything when only external suites are selected.
+
+Delegation needs a family with `complete: true` and a valid mapping. A family with at least one
+external suite then runs its listed suites in full runs **instead of** the aggregate `test:e2e`
+or `test:smoke` script, which could execute external suites again. List every suite of that
+family. A declared `test:standalone` script still runs unless it is itself an external suite.
+
+Nothing is delegated if the family is incomplete or invalid. This includes an unknown
+`execution` value and an external script that is declared more than once, also across families.
+The family then runs in full as if no suite were external, so a mandatory suite is never
+skipped, although the managed job may run a script that an external job also runs.
+
+Devtools does not create or check external jobs. The repository must run every external suite
+on pull requests according to its `jobs` decision, and on `main`, manual, and release runs,
+where each decision is `full`.
+
 ## External workflow jobs
 
 `@ankhorage/devtools` publishes the planner as both the `@ankhorage/devtools/ci-impact`
