@@ -215,11 +215,27 @@ test('skips React-only Next.js applications without a declared React Native cont
 });
 
 test('selects the compatible temporary community CLI for React Native 0.81 through 0.88', () => {
-  expect(selectReactNativeVerificationDependencies('0.88.1')).toEqual({
-    code: 0,
-    output: '@react-native-community/cli@^20.0.0\n@react-native/metro-config@0.88.1',
-    stderr: '',
-  });
+  for (const version of ['0.81.0', '0.88.1']) {
+    expect(selectReactNativeVerificationDependencies(version)).toEqual({
+      code: 0,
+      output: `@react-native-community/cli@^20.0.0\n@react-native/metro-config@${version}`,
+      stderr: '',
+    });
+  }
+});
+
+test('selects the community CLI plugin as a direct dependency for React Native 0.89', () => {
+  for (const version of ['0.89.0', '0.89.1']) {
+    expect(selectReactNativeVerificationDependencies(version)).toEqual({
+      code: 0,
+      output: [
+        '@react-native-community/cli@^21.1.2',
+        `@react-native/community-cli-plugin@${version}`,
+        `@react-native/metro-config@${version}`,
+      ].join('\n'),
+      stderr: '',
+    });
+  }
 });
 
 test('installs declared optional peers before compiling a packed React Native export', () => {
@@ -243,9 +259,11 @@ test('installs declared optional peers before compiling a packed React Native ex
 });
 
 test('fails closed when the resolved React Native version has no declared community CLI contract', () => {
-  const result = selectReactNativeVerificationDependencies('0.89.0');
-  expect(result.code).not.toBe(0);
-  expect(result.stderr).toContain('supports resolved React Native 0.81 through 0.88');
+  for (const version of ['0.80.3', '0.90.0', '1.0.0']) {
+    const result = selectReactNativeVerificationDependencies(version);
+    expect(result.code).not.toBe(0);
+    expect(result.stderr).toContain('supports resolved React Native 0.81 through 0.89');
+  }
 });
 
 test('keeps unrelated packages and both packed Expo verification gates', () => {
