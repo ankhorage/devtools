@@ -340,12 +340,17 @@
   </li><li>
     <button class="nav-button" type="button" data-target="src/features/ci-impact/ciImpact.ts">
       src/features/ci-impact/ciImpact.ts
-      <small>15 functions</small>
+      <small>14 functions</small>
     </button>
   </li><li>
     <button class="nav-button" type="button" data-target="src/features/ci-impact/ciImpactGitHub.ts">
       src/features/ci-impact/ciImpactGitHub.ts
       <small>2 functions</small>
+    </button>
+  </li><li>
+    <button class="nav-button" type="button" data-target="src/features/ci-impact/hasValidCiImpactBunTest.ts">
+      src/features/ci-impact/hasValidCiImpactBunTest.ts
+      <small>3 functions</small>
     </button>
   </li><li>
     <button class="nav-button" type="button" data-target="src/features/ci-impact/hasValidCiImpactSuites.ts">
@@ -356,6 +361,11 @@
     <button class="nav-button" type="button" data-target="src/features/ci-impact/isEquivalentCiSource.ts">
       src/features/ci-impact/isEquivalentCiSource.ts
       <small>4 functions</small>
+    </button>
+  </li><li>
+    <button class="nav-button" type="button" data-target="src/features/ci-impact/parseCiImpactConfiguration.ts">
+      src/features/ci-impact/parseCiImpactConfiguration.ts
+      <small>2 functions</small>
     </button>
   </li><li>
     <button class="nav-button" type="button" data-target="src/features/ci-impact/resolveCiValidationReuse.ts">
@@ -704,7 +714,7 @@
       <div class="summary">
         <div><strong>21</strong><span class="muted">public exports</span></div>
         <div><strong>0</strong><span class="muted">components</span></div>
-        <div><strong>136</strong><span class="muted">modules</span></div>
+        <div><strong>138</strong><span class="muted">modules</span></div>
         <div><strong>5</strong><span class="muted">entrypoints</span></div>
       </div>
       <h3>Entrypoints</h3>
@@ -751,11 +761,11 @@
     <p class="muted">Referenced module</p>
     <p><strong>Dependencies:</strong> <span class="empty">None</span></p>
     <p><strong>Exports:</strong> <code>CAPABILITIES</code></p>
-  </article><article class="item" data-search="src/ci-impact.ts CiImpactConfiguration CiImpactJobDecision CiImpactKind CiImpactMode CiImpactPlan CiImpactSelection CiImpactSuite CiImpactWorkflowOutput createCiImpactWorkflowOutput planCiImpact runCiImpact">
+  </article><article class="item" data-search="src/ci-impact.ts CiImpactBunTest CiImpactConfiguration CiImpactJobDecision CiImpactKind CiImpactMode CiImpactPlan CiImpactSelection CiImpactSuite CiImpactWorkflowOutput createCiImpactWorkflowOutput planCiImpact runCiImpact">
     <h3>src/ci-impact.ts</h3>
     <p class="muted">Referenced module</p>
     <p><strong>Dependencies:</strong> <span class="empty">None</span></p>
-    <p><strong>Exports:</strong> <code>CiImpactConfiguration</code>, <code>CiImpactJobDecision</code>, <code>CiImpactKind</code>, <code>CiImpactMode</code>, <code>CiImpactPlan</code>, <code>CiImpactSelection</code>, <code>CiImpactSuite</code>, <code>CiImpactWorkflowOutput</code>, <code>createCiImpactWorkflowOutput</code>, <code>planCiImpact</code>, <code>runCiImpact</code></p>
+    <p><strong>Exports:</strong> <code>CiImpactBunTest</code>, <code>CiImpactConfiguration</code>, <code>CiImpactJobDecision</code>, <code>CiImpactKind</code>, <code>CiImpactMode</code>, <code>CiImpactPlan</code>, <code>CiImpactSelection</code>, <code>CiImpactSuite</code>, <code>CiImpactWorkflowOutput</code>, <code>createCiImpactWorkflowOutput</code>, <code>planCiImpact</code>, <code>runCiImpact</code></p>
   </article><article class="item" data-search="src/cli/bin/apm-release.ts src/cli/commands/apm/runApmReleaseCommandAsync.ts src/cli/createCliProcessContext.ts">
     <h3>src/cli/bin/apm-release.ts</h3>
     <p class="muted">Referenced module</p>
@@ -1031,16 +1041,21 @@
     <p class="muted">Referenced module</p>
     <p><strong>Dependencies:</strong> <code>src/features/build-targets/application/assertSourceCompilerConfigAsync.ts</code>, <code>src/features/build-targets/application/managedTypeScriptConfigPaths.ts</code>, <code>src/features/build-targets/application/renderExtends.ts</code>, <code>src/features/managed-files/managedFiles.ts</code>, <code>src/features/repository-metadata/application/readRepositoryMetadataFactAsync.ts</code>, <code>src/tools/prettier/formatJsonAsync.ts</code></p>
     <p><strong>Exports:</strong> <code>resolveBuildTargetManagedFilesAsync</code></p>
-  </article><article class="item" data-search="src/features/ci-impact/ciImpact.ts src/features/ci-impact/ciImpactGitHub.ts src/features/ci-impact/hasValidCiImpactSuites.ts src/features/ci-impact/resolveCiValidationReuse.ts CiImpactConfiguration CiImpactJobDecision CiImpactKind CiImpactMode CiImpactPlan CiImpactSelection CiImpactSuite CiImpactWorkflowOutput createCiImpactWorkflowOutput planCiImpact runCiImpact">
+  </article><article class="item" data-search="src/features/ci-impact/ciImpact.ts src/features/ci-impact/ciImpactGitHub.ts src/features/ci-impact/hasValidCiImpactBunTest.ts src/features/ci-impact/hasValidCiImpactSuites.ts src/features/ci-impact/parseCiImpactConfiguration.ts src/features/ci-impact/resolveCiValidationReuse.ts CiImpactBunTest CiImpactConfiguration CiImpactJobDecision CiImpactKind CiImpactMode CiImpactPlan CiImpactSelection CiImpactSuite CiImpactWorkflowOutput createCiImpactWorkflowOutput planCiImpact runCiImpact">
     <h3>src/features/ci-impact/ciImpact.ts</h3>
     <p class="muted">Referenced module</p>
-    <p><strong>Dependencies:</strong> <code>src/features/ci-impact/ciImpactGitHub.ts</code>, <code>src/features/ci-impact/hasValidCiImpactSuites.ts</code>, <code>src/features/ci-impact/resolveCiValidationReuse.ts</code></p>
-    <p><strong>Exports:</strong> <code>CiImpactConfiguration</code>, <code>CiImpactJobDecision</code>, <code>CiImpactKind</code>, <code>CiImpactMode</code>, <code>CiImpactPlan</code>, <code>CiImpactSelection</code>, <code>CiImpactSuite</code>, <code>CiImpactWorkflowOutput</code>, <code>createCiImpactWorkflowOutput</code>, <code>planCiImpact</code>, <code>runCiImpact</code></p>
+    <p><strong>Dependencies:</strong> <code>src/features/ci-impact/ciImpactGitHub.ts</code>, <code>src/features/ci-impact/hasValidCiImpactBunTest.ts</code>, <code>src/features/ci-impact/hasValidCiImpactSuites.ts</code>, <code>src/features/ci-impact/parseCiImpactConfiguration.ts</code>, <code>src/features/ci-impact/resolveCiValidationReuse.ts</code></p>
+    <p><strong>Exports:</strong> <code>CiImpactBunTest</code>, <code>CiImpactConfiguration</code>, <code>CiImpactJobDecision</code>, <code>CiImpactKind</code>, <code>CiImpactMode</code>, <code>CiImpactPlan</code>, <code>CiImpactSelection</code>, <code>CiImpactSuite</code>, <code>CiImpactWorkflowOutput</code>, <code>createCiImpactWorkflowOutput</code>, <code>planCiImpact</code>, <code>runCiImpact</code></p>
   </article><article class="item" data-search="src/features/ci-impact/ciImpactGitHub.ts src/features/ci-impact/ciImpact.ts writeCiImpactGitHubOutputs writeCiImpactGitHubSummary">
     <h3>src/features/ci-impact/ciImpactGitHub.ts</h3>
     <p class="muted">Referenced module</p>
     <p><strong>Dependencies:</strong> <code>src/features/ci-impact/ciImpact.ts</code></p>
     <p><strong>Exports:</strong> <code>writeCiImpactGitHubOutputs</code>, <code>writeCiImpactGitHubSummary</code></p>
+  </article><article class="item" data-search="src/features/ci-impact/hasValidCiImpactBunTest.ts src/features/ci-impact/ciImpact.ts hasValidCiImpactBunTest">
+    <h3>src/features/ci-impact/hasValidCiImpactBunTest.ts</h3>
+    <p class="muted">Referenced module</p>
+    <p><strong>Dependencies:</strong> <code>src/features/ci-impact/ciImpact.ts</code></p>
+    <p><strong>Exports:</strong> <code>hasValidCiImpactBunTest</code></p>
   </article><article class="item" data-search="src/features/ci-impact/hasValidCiImpactSuites.ts src/features/ci-impact/ciImpact.ts hasValidCiImpactSuites">
     <h3>src/features/ci-impact/hasValidCiImpactSuites.ts</h3>
     <p class="muted">Referenced module</p>
@@ -1051,6 +1066,11 @@
     <p class="muted">Referenced module</p>
     <p><strong>Dependencies:</strong> <span class="empty">None</span></p>
     <p><strong>Exports:</strong> <code>isEquivalentCiSource</code></p>
+  </article><article class="item" data-search="src/features/ci-impact/parseCiImpactConfiguration.ts src/features/ci-impact/ciImpact.ts src/features/ci-impact/hasValidCiImpactBunTest.ts parseCiImpactConfiguration">
+    <h3>src/features/ci-impact/parseCiImpactConfiguration.ts</h3>
+    <p class="muted">Referenced module</p>
+    <p><strong>Dependencies:</strong> <code>src/features/ci-impact/ciImpact.ts</code>, <code>src/features/ci-impact/hasValidCiImpactBunTest.ts</code></p>
+    <p><strong>Exports:</strong> <code>parseCiImpactConfiguration</code></p>
   </article><article class="item" data-search="src/features/ci-impact/resolveCiValidationReuse.ts src/features/ci-impact/ciImpact.ts src/features/ci-impact/isEquivalentCiSource.ts resolveCiValidationReuse">
     <h3>src/features/ci-impact/resolveCiValidationReuse.ts</h3>
     <p class="muted">Referenced module</p>
@@ -2392,16 +2412,25 @@ lifecycle scripts. expectedIntegrity rejects a stale candidate before any owner 
   module_src_features_ci_impact_ciImpact_ts[&quot;src/features/ci-impact/ciImpact.ts&quot;]
   package__ankhorage_devtools -.-&gt; module_src_features_ci_impact_ciImpact_ts
   module_src_features_ci_impact_ciImpact_ts --&gt; module_src_features_ci_impact_ciImpactGitHub_ts
+  module_src_features_ci_impact_ciImpact_ts --&gt; module_src_features_ci_impact_hasValidCiImpactBunTest_ts
   module_src_features_ci_impact_ciImpact_ts --&gt; module_src_features_ci_impact_hasValidCiImpactSuites_ts
+  module_src_features_ci_impact_ciImpact_ts --&gt; module_src_features_ci_impact_parseCiImpactConfiguration_ts
   module_src_features_ci_impact_ciImpact_ts --&gt; module_src_features_ci_impact_resolveCiValidationReuse_ts
   module_src_features_ci_impact_ciImpactGitHub_ts[&quot;src/features/ci-impact/ciImpactGitHub.ts&quot;]
   package__ankhorage_devtools -.-&gt; module_src_features_ci_impact_ciImpactGitHub_ts
   module_src_features_ci_impact_ciImpactGitHub_ts --&gt; module_src_features_ci_impact_ciImpact_ts
+  module_src_features_ci_impact_hasValidCiImpactBunTest_ts[&quot;src/features/ci-impact/hasValidCiImpactBunTest.ts&quot;]
+  package__ankhorage_devtools -.-&gt; module_src_features_ci_impact_hasValidCiImpactBunTest_ts
+  module_src_features_ci_impact_hasValidCiImpactBunTest_ts --&gt; module_src_features_ci_impact_ciImpact_ts
   module_src_features_ci_impact_hasValidCiImpactSuites_ts[&quot;src/features/ci-impact/hasValidCiImpactSuites.ts&quot;]
   package__ankhorage_devtools -.-&gt; module_src_features_ci_impact_hasValidCiImpactSuites_ts
   module_src_features_ci_impact_hasValidCiImpactSuites_ts --&gt; module_src_features_ci_impact_ciImpact_ts
   module_src_features_ci_impact_isEquivalentCiSource_ts[&quot;src/features/ci-impact/isEquivalentCiSource.ts&quot;]
   package__ankhorage_devtools -.-&gt; module_src_features_ci_impact_isEquivalentCiSource_ts
+  module_src_features_ci_impact_parseCiImpactConfiguration_ts[&quot;src/features/ci-impact/parseCiImpactConfiguration.ts&quot;]
+  package__ankhorage_devtools -.-&gt; module_src_features_ci_impact_parseCiImpactConfiguration_ts
+  module_src_features_ci_impact_parseCiImpactConfiguration_ts --&gt; module_src_features_ci_impact_ciImpact_ts
+  module_src_features_ci_impact_parseCiImpactConfiguration_ts --&gt; module_src_features_ci_impact_hasValidCiImpactBunTest_ts
   module_src_features_ci_impact_resolveCiValidationReuse_ts[&quot;src/features/ci-impact/resolveCiValidationReuse.ts&quot;]
   package__ankhorage_devtools -.-&gt; module_src_features_ci_impact_resolveCiValidationReuse_ts
   module_src_features_ci_impact_resolveCiValidationReuse_ts --&gt; module_src_features_ci_impact_ciImpact_ts
@@ -2908,16 +2937,25 @@ lifecycle scripts. expectedIntegrity rejects a stale candidate before any owner 
   module_src_features_ci_impact_ciImpact_ts[&quot;src/features/ci-impact/ciImpact.ts&quot;]
   package__ankhorage_devtools -.-&gt; module_src_features_ci_impact_ciImpact_ts
   module_src_features_ci_impact_ciImpact_ts --&gt; module_src_features_ci_impact_ciImpactGitHub_ts
+  module_src_features_ci_impact_ciImpact_ts --&gt; module_src_features_ci_impact_hasValidCiImpactBunTest_ts
   module_src_features_ci_impact_ciImpact_ts --&gt; module_src_features_ci_impact_hasValidCiImpactSuites_ts
+  module_src_features_ci_impact_ciImpact_ts --&gt; module_src_features_ci_impact_parseCiImpactConfiguration_ts
   module_src_features_ci_impact_ciImpact_ts --&gt; module_src_features_ci_impact_resolveCiValidationReuse_ts
   module_src_features_ci_impact_ciImpactGitHub_ts[&quot;src/features/ci-impact/ciImpactGitHub.ts&quot;]
   package__ankhorage_devtools -.-&gt; module_src_features_ci_impact_ciImpactGitHub_ts
   module_src_features_ci_impact_ciImpactGitHub_ts --&gt; module_src_features_ci_impact_ciImpact_ts
+  module_src_features_ci_impact_hasValidCiImpactBunTest_ts[&quot;src/features/ci-impact/hasValidCiImpactBunTest.ts&quot;]
+  package__ankhorage_devtools -.-&gt; module_src_features_ci_impact_hasValidCiImpactBunTest_ts
+  module_src_features_ci_impact_hasValidCiImpactBunTest_ts --&gt; module_src_features_ci_impact_ciImpact_ts
   module_src_features_ci_impact_hasValidCiImpactSuites_ts[&quot;src/features/ci-impact/hasValidCiImpactSuites.ts&quot;]
   package__ankhorage_devtools -.-&gt; module_src_features_ci_impact_hasValidCiImpactSuites_ts
   module_src_features_ci_impact_hasValidCiImpactSuites_ts --&gt; module_src_features_ci_impact_ciImpact_ts
   module_src_features_ci_impact_isEquivalentCiSource_ts[&quot;src/features/ci-impact/isEquivalentCiSource.ts&quot;]
   package__ankhorage_devtools -.-&gt; module_src_features_ci_impact_isEquivalentCiSource_ts
+  module_src_features_ci_impact_parseCiImpactConfiguration_ts[&quot;src/features/ci-impact/parseCiImpactConfiguration.ts&quot;]
+  package__ankhorage_devtools -.-&gt; module_src_features_ci_impact_parseCiImpactConfiguration_ts
+  module_src_features_ci_impact_parseCiImpactConfiguration_ts --&gt; module_src_features_ci_impact_ciImpact_ts
+  module_src_features_ci_impact_parseCiImpactConfiguration_ts --&gt; module_src_features_ci_impact_hasValidCiImpactBunTest_ts
   module_src_features_ci_impact_resolveCiValidationReuse_ts[&quot;src/features/ci-impact/resolveCiValidationReuse.ts&quot;]
   package__ankhorage_devtools -.-&gt; module_src_features_ci_impact_resolveCiValidationReuse_ts
   module_src_features_ci_impact_resolveCiValidationReuse_ts --&gt; module_src_features_ci_impact_ciImpact_ts
@@ -3225,8 +3263,10 @@ lifecycle scripts. expectedIntegrity rejects a stale candidate before any owner 
   module_src_features_build_targets_application_resolveBuildTargetManagedFilesAsync_ts[&quot;src/features/build-targets/application/resolveBuildTargetManagedFilesAsync.ts&quot;]
   module_src_features_ci_impact_ciImpact_ts[&quot;src/features/ci-impact/ciImpact.ts&quot;]
   module_src_features_ci_impact_ciImpactGitHub_ts[&quot;src/features/ci-impact/ciImpactGitHub.ts&quot;]
+  module_src_features_ci_impact_hasValidCiImpactBunTest_ts[&quot;src/features/ci-impact/hasValidCiImpactBunTest.ts&quot;]
   module_src_features_ci_impact_hasValidCiImpactSuites_ts[&quot;src/features/ci-impact/hasValidCiImpactSuites.ts&quot;]
   module_src_features_ci_impact_isEquivalentCiSource_ts[&quot;src/features/ci-impact/isEquivalentCiSource.ts&quot;]
+  module_src_features_ci_impact_parseCiImpactConfiguration_ts[&quot;src/features/ci-impact/parseCiImpactConfiguration.ts&quot;]
   module_src_features_ci_impact_resolveCiValidationReuse_ts[&quot;src/features/ci-impact/resolveCiValidationReuse.ts&quot;]
   module_src_features_managed_files_managedFiles_ts[&quot;src/features/managed-files/managedFiles.ts&quot;]
   module_src_features_repository_bootstrap_bootstrapFiles_ts[&quot;src/features/repository-bootstrap/bootstrapFiles.ts&quot;]
@@ -3435,10 +3475,15 @@ lifecycle scripts. expectedIntegrity rejects a stale candidate before any owner 
   module_src_features_build_targets_application_resolveBuildTargetManagedFilesAsync_ts --&gt; module_src_features_repository_metadata_application_readRepositoryMetadataFactAsync_ts
   module_src_features_build_targets_application_resolveBuildTargetManagedFilesAsync_ts --&gt; module_src_tools_prettier_formatJsonAsync_ts
   module_src_features_ci_impact_ciImpact_ts --&gt; module_src_features_ci_impact_ciImpactGitHub_ts
+  module_src_features_ci_impact_ciImpact_ts --&gt; module_src_features_ci_impact_hasValidCiImpactBunTest_ts
   module_src_features_ci_impact_ciImpact_ts --&gt; module_src_features_ci_impact_hasValidCiImpactSuites_ts
+  module_src_features_ci_impact_ciImpact_ts --&gt; module_src_features_ci_impact_parseCiImpactConfiguration_ts
   module_src_features_ci_impact_ciImpact_ts --&gt; module_src_features_ci_impact_resolveCiValidationReuse_ts
   module_src_features_ci_impact_ciImpactGitHub_ts --&gt; module_src_features_ci_impact_ciImpact_ts
+  module_src_features_ci_impact_hasValidCiImpactBunTest_ts --&gt; module_src_features_ci_impact_ciImpact_ts
   module_src_features_ci_impact_hasValidCiImpactSuites_ts --&gt; module_src_features_ci_impact_ciImpact_ts
+  module_src_features_ci_impact_parseCiImpactConfiguration_ts --&gt; module_src_features_ci_impact_ciImpact_ts
+  module_src_features_ci_impact_parseCiImpactConfiguration_ts --&gt; module_src_features_ci_impact_hasValidCiImpactBunTest_ts
   module_src_features_ci_impact_resolveCiValidationReuse_ts --&gt; module_src_features_ci_impact_ciImpact_ts
   module_src_features_ci_impact_resolveCiValidationReuse_ts --&gt; module_src_features_ci_impact_isEquivalentCiSource_ts
   module_src_features_repository_bootstrap_bootstrapFiles_ts --&gt; module_src_features_managed_files_managedFiles_ts
@@ -3599,8 +3644,10 @@ lifecycle scripts. expectedIntegrity rejects a stale candidate before any owner 
   module_src_features_build_targets_application_resolveBuildTargetManagedFilesAsync_ts[&quot;src/features/build-targets/application/resolveBuildTargetManagedFilesAsync.ts&quot;]
   module_src_features_ci_impact_ciImpact_ts[&quot;src/features/ci-impact/ciImpact.ts&quot;]
   module_src_features_ci_impact_ciImpactGitHub_ts[&quot;src/features/ci-impact/ciImpactGitHub.ts&quot;]
+  module_src_features_ci_impact_hasValidCiImpactBunTest_ts[&quot;src/features/ci-impact/hasValidCiImpactBunTest.ts&quot;]
   module_src_features_ci_impact_hasValidCiImpactSuites_ts[&quot;src/features/ci-impact/hasValidCiImpactSuites.ts&quot;]
   module_src_features_ci_impact_isEquivalentCiSource_ts[&quot;src/features/ci-impact/isEquivalentCiSource.ts&quot;]
+  module_src_features_ci_impact_parseCiImpactConfiguration_ts[&quot;src/features/ci-impact/parseCiImpactConfiguration.ts&quot;]
   module_src_features_ci_impact_resolveCiValidationReuse_ts[&quot;src/features/ci-impact/resolveCiValidationReuse.ts&quot;]
   module_src_features_managed_files_managedFiles_ts[&quot;src/features/managed-files/managedFiles.ts&quot;]
   module_src_features_repository_bootstrap_bootstrapFiles_ts[&quot;src/features/repository-bootstrap/bootstrapFiles.ts&quot;]
@@ -3809,10 +3856,15 @@ lifecycle scripts. expectedIntegrity rejects a stale candidate before any owner 
   module_src_features_build_targets_application_resolveBuildTargetManagedFilesAsync_ts --&gt; module_src_features_repository_metadata_application_readRepositoryMetadataFactAsync_ts
   module_src_features_build_targets_application_resolveBuildTargetManagedFilesAsync_ts --&gt; module_src_tools_prettier_formatJsonAsync_ts
   module_src_features_ci_impact_ciImpact_ts --&gt; module_src_features_ci_impact_ciImpactGitHub_ts
+  module_src_features_ci_impact_ciImpact_ts --&gt; module_src_features_ci_impact_hasValidCiImpactBunTest_ts
   module_src_features_ci_impact_ciImpact_ts --&gt; module_src_features_ci_impact_hasValidCiImpactSuites_ts
+  module_src_features_ci_impact_ciImpact_ts --&gt; module_src_features_ci_impact_parseCiImpactConfiguration_ts
   module_src_features_ci_impact_ciImpact_ts --&gt; module_src_features_ci_impact_resolveCiValidationReuse_ts
   module_src_features_ci_impact_ciImpactGitHub_ts --&gt; module_src_features_ci_impact_ciImpact_ts
+  module_src_features_ci_impact_hasValidCiImpactBunTest_ts --&gt; module_src_features_ci_impact_ciImpact_ts
   module_src_features_ci_impact_hasValidCiImpactSuites_ts --&gt; module_src_features_ci_impact_ciImpact_ts
+  module_src_features_ci_impact_parseCiImpactConfiguration_ts --&gt; module_src_features_ci_impact_ciImpact_ts
+  module_src_features_ci_impact_parseCiImpactConfiguration_ts --&gt; module_src_features_ci_impact_hasValidCiImpactBunTest_ts
   module_src_features_ci_impact_resolveCiValidationReuse_ts --&gt; module_src_features_ci_impact_ciImpact_ts
   module_src_features_ci_impact_resolveCiValidationReuse_ts --&gt; module_src_features_ci_impact_isEquivalentCiSource_ts
   module_src_features_repository_bootstrap_bootstrapFiles_ts --&gt; module_src_features_managed_files_managedFiles_ts
@@ -3975,8 +4027,10 @@ lifecycle scripts. expectedIntegrity rejects a stale candidate before any owner 
   module_src_features_build_targets_application_resolveBuildTargetManagedFilesAsync_ts[&quot;src/features/build-targets/application/resolveBuildTargetManagedFilesAsync.ts&quot;]
   module_src_features_ci_impact_ciImpact_ts[&quot;src/features/ci-impact/ciImpact.ts&quot;]
   module_src_features_ci_impact_ciImpactGitHub_ts[&quot;src/features/ci-impact/ciImpactGitHub.ts&quot;]
+  module_src_features_ci_impact_hasValidCiImpactBunTest_ts[&quot;src/features/ci-impact/hasValidCiImpactBunTest.ts&quot;]
   module_src_features_ci_impact_hasValidCiImpactSuites_ts[&quot;src/features/ci-impact/hasValidCiImpactSuites.ts&quot;]
   module_src_features_ci_impact_isEquivalentCiSource_ts[&quot;src/features/ci-impact/isEquivalentCiSource.ts&quot;]
+  module_src_features_ci_impact_parseCiImpactConfiguration_ts[&quot;src/features/ci-impact/parseCiImpactConfiguration.ts&quot;]
   module_src_features_ci_impact_resolveCiValidationReuse_ts[&quot;src/features/ci-impact/resolveCiValidationReuse.ts&quot;]
   module_src_features_managed_files_managedFiles_ts[&quot;src/features/managed-files/managedFiles.ts&quot;]
   module_src_features_repository_bootstrap_bootstrapFiles_ts[&quot;src/features/repository-bootstrap/bootstrapFiles.ts&quot;]
@@ -4171,8 +4225,10 @@ lifecycle scripts. expectedIntegrity rejects a stale candidate before any owner 
   module_src_features_build_targets_application_resolveBuildTargetManagedFilesAsync_ts[&quot;src/features/build-targets/application/resolveBuildTargetManagedFilesAsync.ts&quot;]
   module_src_features_ci_impact_ciImpact_ts[&quot;src/features/ci-impact/ciImpact.ts&quot;]
   module_src_features_ci_impact_ciImpactGitHub_ts[&quot;src/features/ci-impact/ciImpactGitHub.ts&quot;]
+  module_src_features_ci_impact_hasValidCiImpactBunTest_ts[&quot;src/features/ci-impact/hasValidCiImpactBunTest.ts&quot;]
   module_src_features_ci_impact_hasValidCiImpactSuites_ts[&quot;src/features/ci-impact/hasValidCiImpactSuites.ts&quot;]
   module_src_features_ci_impact_isEquivalentCiSource_ts[&quot;src/features/ci-impact/isEquivalentCiSource.ts&quot;]
+  module_src_features_ci_impact_parseCiImpactConfiguration_ts[&quot;src/features/ci-impact/parseCiImpactConfiguration.ts&quot;]
   module_src_features_ci_impact_resolveCiValidationReuse_ts[&quot;src/features/ci-impact/resolveCiValidationReuse.ts&quot;]
   module_src_features_managed_files_managedFiles_ts[&quot;src/features/managed-files/managedFiles.ts&quot;]
   module_src_features_repository_bootstrap_bootstrapFiles_ts[&quot;src/features/repository-bootstrap/bootstrapFiles.ts&quot;]
@@ -5133,63 +5189,59 @@ lifecycle scripts. expectedIntegrity rejects a stale candidate before any owner 
       <h2>src/features/ci-impact/ciImpact.ts</h2>
       <article class="item" data-search="planCiImpact src/features/ci-impact/ciImpact.ts Select safe CI checks, using explicit suite ownership and Bun&#39;s dependency graph.">
     <h3>planCiImpact</h3>
-    <p class="muted"><code>src/features/ci-impact/ciImpact.ts:61:1</code></p>
+    <p class="muted"><code>src/features/ci-impact/ciImpact.ts:70:1</code></p>
     <p>Select safe CI checks, using explicit suite ownership and Bun&#39;s dependency graph.</p>
+</article><article class="item" data-search="selectUnit src/features/ci-impact/ciImpact.ts Keep direct Bun invocation separate from a repository&#39;s convenience test script.">
+    <h3>selectUnit</h3>
+    <p class="muted"><code>src/features/ci-impact/ciImpact.ts:107:1</code></p>
+    <p>Keep direct Bun invocation separate from a repository&#39;s convenience test script.</p>
 </article><article class="item" data-search="createCiImpactWorkflowOutput src/features/ci-impact/ciImpact.ts Create safe, per-script GitHub Actions decisions from the canonical aggregate plan.">
     <h3>createCiImpactWorkflowOutput</h3>
-    <p class="muted"><code>src/features/ci-impact/ciImpact.ts:94:1</code></p>
+    <p class="muted"><code>src/features/ci-impact/ciImpact.ts:116:1</code></p>
     <p>Create safe, per-script GitHub Actions decisions from the canonical aggregate plan.</p>
 </article><article class="item" data-search="runCiImpact src/features/ci-impact/ciImpact.ts Run the published CI impact command without evaluating repository values as shell commands.">
     <h3>runCiImpact</h3>
-    <p class="muted"><code>src/features/ci-impact/ciImpact.ts:111:1</code></p>
+    <p class="muted"><code>src/features/ci-impact/ciImpact.ts:133:1</code></p>
     <p>Run the published CI impact command without evaluating repository values as shell commands.</p>
 </article><article class="item" data-search="selectSuites src/features/ci-impact/ciImpact.ts Select scoped suites only when an exhaustive and unambiguous repository declaration is valid.">
     <h3>selectSuites</h3>
-    <p class="muted"><code>src/features/ci-impact/ciImpact.ts:148:1</code></p>
+    <p class="muted"><code>src/features/ci-impact/ciImpact.ts:170:1</code></p>
     <p>Select scoped suites only when an exhaustive and unambiguous repository declaration is valid.</p>
 </article><article class="item" data-search="suitesForKind src/features/ci-impact/ciImpact.ts Read only well-formed suite declarations from untrusted package metadata.">
     <h3>suitesForKind</h3>
-    <p class="muted"><code>src/features/ci-impact/ciImpact.ts:191:1</code></p>
+    <p class="muted"><code>src/features/ci-impact/ciImpact.ts:214:1</code></p>
     <p>Read only well-formed suite declarations from untrusted package metadata.</p>
 </article><article class="item" data-search="createJobDecision src/features/ci-impact/ciImpact.ts Classify a declared script from the aggregate selection without allowing an implied pass.">
     <h3>createJobDecision</h3>
-    <p class="muted"><code>src/features/ci-impact/ciImpact.ts:199:1</code></p>
+    <p class="muted"><code>src/features/ci-impact/ciImpact.ts:222:1</code></p>
     <p>Classify a declared script from the aggregate selection without allowing an implied pass.</p>
 </article><article class="item" data-search="isUnsafeChange src/features/ci-impact/ciImpact.ts Conservatively identify changes that invalidate impact pruning.">
     <h3>isUnsafeChange</h3>
-    <p class="muted"><code>src/features/ci-impact/ciImpact.ts:212:1</code></p>
+    <p class="muted"><code>src/features/ci-impact/ciImpact.ts:235:1</code></p>
     <p>Conservatively identify changes that invalidate impact pruning.</p>
 </article><article class="item" data-search="isDocumentation src/features/ci-impact/ciImpact.ts Classify files whose changes cannot influence runtime test execution.">
     <h3>isDocumentation</h3>
-    <p class="muted"><code>src/features/ci-impact/ciImpact.ts:226:1</code></p>
+    <p class="muted"><code>src/features/ci-impact/ciImpact.ts:249:1</code></p>
     <p>Classify files whose changes cannot influence runtime test execution.</p>
 </article><article class="item" data-search="matchesPath src/features/ci-impact/ciImpact.ts Match one declared path or its explicit recursive directory ownership.">
     <h3>matchesPath</h3>
-    <p class="muted"><code>src/features/ci-impact/ciImpact.ts:236:1</code></p>
+    <p class="muted"><code>src/features/ci-impact/ciImpact.ts:259:1</code></p>
     <p>Match one declared path or its explicit recursive directory ownership.</p>
 </article><article class="item" data-search="readChangedFiles src/features/ci-impact/ciImpact.ts Read Git&#39;s binary-safe status output, failing closed for removals, renames, and invalid refs.">
     <h3>readChangedFiles</h3>
-    <p class="muted"><code>src/features/ci-impact/ciImpact.ts:241:1</code></p>
+    <p class="muted"><code>src/features/ci-impact/ciImpact.ts:264:1</code></p>
     <p>Read Git&#39;s binary-safe status output, failing closed for removals, renames, and invalid refs.</p>
 </article><article class="item" data-search="createPlan src/features/ci-impact/ciImpact.ts Produce a full plan when the workflow cannot prove a trustworthy PR delta.">
     <h3>createPlan</h3>
-    <p class="muted"><code>src/features/ci-impact/ciImpact.ts:265:1</code></p>
+    <p class="muted"><code>src/features/ci-impact/ciImpact.ts:288:1</code></p>
     <p>Produce a full plan when the workflow cannot prove a trustworthy PR delta.</p>
-</article><article class="item" data-search="parseCiImpactConfiguration src/features/ci-impact/ciImpact.ts Reject malformed package metadata before it can become a scoped ownership declaration.">
-    <h3>parseCiImpactConfiguration</h3>
-    <p class="muted"><code>src/features/ci-impact/ciImpact.ts:281:1</code></p>
-    <p>Reject malformed package metadata before it can become a scoped ownership declaration.</p>
-</article><article class="item" data-search="isCiImpactSuite src/features/ci-impact/ciImpact.ts Validate untrusted JSON suite data before constructing the typed configuration.">
-    <h3>isCiImpactSuite</h3>
-    <p class="muted"><code>src/features/ci-impact/ciImpact.ts:299:1</code></p>
-    <p>Validate untrusted JSON suite data before constructing the typed configuration.</p>
 </article><article class="item" data-search="runPlan src/features/ci-impact/ciImpact.ts Execute an already saved CI plan without shell interpolation.">
     <h3>runPlan</h3>
-    <p class="muted"><code>src/features/ci-impact/ciImpact.ts:315:1</code></p>
+    <p class="muted"><code>src/features/ci-impact/ciImpact.ts:304:1</code></p>
     <p>Execute an already saved CI plan without shell interpolation.</p>
 </article><article class="item" data-search="parseOperation src/features/ci-impact/ciImpact.ts Restrict the public command to known operations before it reads or executes repository state.">
     <h3>parseOperation</h3>
-    <p class="muted"><code>src/features/ci-impact/ciImpact.ts:328:1</code></p>
+    <p class="muted"><code>src/features/ci-impact/ciImpact.ts:329:1</code></p>
     <p>Restrict the public command to known operations before it reads or executes repository state.</p>
 </article>
     </section>
@@ -5204,6 +5256,23 @@ lifecycle scripts. expectedIntegrity rejects a stale candidate before any owner 
     <h3>writeCiImpactGitHubSummary</h3>
     <p class="muted"><code>src/features/ci-impact/ciImpactGitHub.ts:26:1</code></p>
     <p>Render the existing aggregate plan in the GitHub Actions step summary.</p>
+</article>
+    </section>
+  </section><section id="view-src-features-ci-impact-hasvalidciimpactbuntest-ts" class="view" data-view="src/features/ci-impact/hasValidCiImpactBunTest.ts" hidden>
+    <section class="panel">
+      <h2>src/features/ci-impact/hasValidCiImpactBunTest.ts</h2>
+      <article class="item" data-search="hasValidCiImpactBunTest src/features/ci-impact/hasValidCiImpactBunTest.ts Accept only Bun test roots and flags whose direct execution is shell-free.">
+    <h3>hasValidCiImpactBunTest</h3>
+    <p class="muted"><code>src/features/ci-impact/hasValidCiImpactBunTest.ts:4:1</code></p>
+    <p>Accept only Bun test roots and flags whose direct execution is shell-free.</p>
+</article><article class="item" data-search="isSafePath src/features/ci-impact/hasValidCiImpactBunTest.ts Restrict configured Bun roots to repository-relative paths.">
+    <h3>isSafePath</h3>
+    <p class="muted"><code>src/features/ci-impact/hasValidCiImpactBunTest.ts:17:1</code></p>
+    <p>Restrict configured Bun roots to repository-relative paths.</p>
+</article><article class="item" data-search="isSupportedBunTestFlag src/features/ci-impact/hasValidCiImpactBunTest.ts Permit supported test controls without enabling arbitrary Bun execution options.">
+    <h3>isSupportedBunTestFlag</h3>
+    <p class="muted"><code>src/features/ci-impact/hasValidCiImpactBunTest.ts:27:1</code></p>
+    <p>Permit supported test controls without enabling arbitrary Bun execution options.</p>
 </article>
     </section>
   </section><section id="view-src-features-ci-impact-hasvalidciimpactsuites-ts" class="view" data-view="src/features/ci-impact/hasValidCiImpactSuites.ts" hidden>
@@ -5238,6 +5307,19 @@ lifecycle scripts. expectedIntegrity rejects a stale candidate before any owner 
     <h3>readSyntax</h3>
     <p class="muted"><code>src/features/ci-impact/isEquivalentCiSource.ts:43:1</code></p>
     <p>Parse before printing to distinguish formatting from syntax and ASI changes.</p>
+</article>
+    </section>
+  </section><section id="view-src-features-ci-impact-parseciimpactconfiguration-ts" class="view" data-view="src/features/ci-impact/parseCiImpactConfiguration.ts" hidden>
+    <section class="panel">
+      <h2>src/features/ci-impact/parseCiImpactConfiguration.ts</h2>
+      <article class="item" data-search="parseCiImpactConfiguration src/features/ci-impact/parseCiImpactConfiguration.ts Reject malformed package metadata before it can become a scoped ownership declaration.">
+    <h3>parseCiImpactConfiguration</h3>
+    <p class="muted"><code>src/features/ci-impact/parseCiImpactConfiguration.ts:5:1</code></p>
+    <p>Reject malformed package metadata before it can become a scoped ownership declaration.</p>
+</article><article class="item" data-search="isCiImpactSuite src/features/ci-impact/parseCiImpactConfiguration.ts Validate untrusted JSON suite data before constructing the typed configuration.">
+    <h3>isCiImpactSuite</h3>
+    <p class="muted"><code>src/features/ci-impact/parseCiImpactConfiguration.ts:27:1</code></p>
+    <p>Validate untrusted JSON suite data before constructing the typed configuration.</p>
 </article>
     </section>
   </section><section id="view-src-features-ci-impact-resolvecivalidationreuse-ts" class="view" data-view="src/features/ci-impact/resolveCiValidationReuse.ts" hidden>

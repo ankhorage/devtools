@@ -1,5 +1,55 @@
 # Changelog
 
+## 3.4.42
+
+### Patch Changes
+
+- e2859bc: Add the missing shebang to the `ankhorage-ci-impact` binary so it can be executed directly instead of failing with `ENOEXEC`.
+
+## 3.4.41
+
+### Patch Changes
+
+- de0ee75: Add safe configured Bun changed-test selection to CI impact planning.
+
+  Correct exact-version npm publication verification to read nested distribution metadata.
+
+## 3.4.40
+
+### Patch Changes
+
+- 886c1b6: Compile all React Native entrypoints of a packed release candidate with one platform host and one Metro run per isolation scope, fail closed when platform setup fails, and verify publication through cache-revalidated exact-version metadata without redundant npm initialization.
+
+## 3.4.39
+
+### Patch Changes
+
+- aeab02c: Update Devtools-owned dependencies: `@ankhorage/templates`.
+
+## 3.4.38
+
+### Patch Changes
+
+- d2fabb7: Update Devtools-owned dependencies: `@ankhorage/templates`.
+
+## 3.4.37
+
+### Patch Changes
+
+- 0cb2572: Update Devtools-owned dependencies: `@ankhorage/projects`.
+
+## 3.4.36
+
+### Patch Changes
+
+- b63d702: Update Devtools-owned dependencies: `@ankhorage/repository`.
+
+## 3.4.35
+
+### Patch Changes
+
+- 4a12c23: Update Devtools-owned dependencies: `@ankhorage/contracts`.
+
 ## 3.4.34
 
 ### Patch Changes
