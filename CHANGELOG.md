@@ -1,5 +1,11 @@
 # Changelog
 
+## 3.4.38
+
+### Patch Changes
+
+- d2fabb7: Update Devtools-owned dependencies: `@ankhorage/templates`.
+
 ## 3.4.37
 
 ### Patch Changes
