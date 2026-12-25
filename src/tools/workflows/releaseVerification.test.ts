@@ -206,20 +206,16 @@ function expectReactNativePlatformFallback(release: string): void {
   expect(release).toContain("join(appDir, 'package.json')");
   expect(release).toContain("main: './App.tsx'");
   expect(release)
-    .toContain(`APP_DIR="$platform_dir" PACKAGE_SPECIFIER="$specifier" PLATFORM_TOOLCHAIN_DEPENDENCIES="$platform_toolchain_dependencies" node - <<'NODE'
-          const { writeFileSync } = require('node:fs');`);
+    .toContain(`APP_DIR="$platform_dir" SPECIFIERS_FILE="$specifiers_file" PLATFORM_TOOLCHAIN_DEPENDENCIES="$platform_toolchain_dependencies" node - <<'NODE'
+          const { readFileSync, writeFileSync } = require('node:fs');`);
   expect(release).toContain(
-    "writeFileSync(join(appDir, 'App.tsx'), `export * from ${JSON.stringify(specifier)};\\n`);",
+    '(specifier, index) => `import * as entrypoint${index} from ${JSON.stringify(specifier)};`,',
   );
+  expect(release).toContain('Packed runtime export failed::$specifier could not load with Bun.');
   expect(release).toContain(
-    'Packed runtime export failed::$specifier could not load with Bun or compile with Expo.',
+    'Packed optional-isolation root export failed::$root_runtime_specifier could not load with Bun.',
   );
-  expect(release).toContain(
-    'Packed optional-isolation root export failed::$root_runtime_specifier could not load with Bun or compile with Expo.',
-  );
-  expect(release).toContain(
-    'Packed optional-isolation React Native export failed::$root_runtime_specifier could not compile with Expo.',
-  );
+  expect(release).toContain('Packed $3React Native export failed::Could not compile with Metro:');
 }
 /*** Assert capability parity uses the release validator instead of a package dependency. */
 function expectCapabilityParityVerification(release: string): void {

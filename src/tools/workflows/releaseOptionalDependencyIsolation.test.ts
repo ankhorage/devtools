@@ -133,8 +133,9 @@ async function createPackedRootConsumerAsync(): Promise<{
 /*** Create a local declared Expo toolchain so the rendered platform probe stays offline. */
 async function createExpoToolchainAsync(directory: string): Promise<string> {
   const packages = ['expo', 'react', 'react-native'] as const;
-  await Promise.all(
-    packages.map(async (name) => {
+  const metroRuntimeDirectory = join(directory, 'metro-runtime');
+  await Promise.all([
+    ...packages.map(async (name) => {
       const packageDirectory = join(directory, name);
       await mkdir(packageDirectory);
       await writeFile(
@@ -142,16 +143,28 @@ async function createExpoToolchainAsync(directory: string): Promise<string> {
         JSON.stringify({
           bin: name === 'expo' ? { expo: './expo' } : undefined,
           name,
+          peerDependencies: name === 'expo' ? { '@expo/metro-runtime': '*' } : undefined,
           version: '0.0.0',
         }),
       );
       if (name === 'expo') {
+        await writeFile(
+          join(packageDirectory, 'bundledNativeModules.json'),
+          JSON.stringify({ '@expo/metro-runtime': `file:${metroRuntimeDirectory}` }),
+        );
         const binary = join(packageDirectory, 'expo');
         await writeFile(binary, '#!/bin/sh\nexit 0\n');
         await chmod(binary, 0o755);
       }
     }),
-  );
+    (async () => {
+      await mkdir(metroRuntimeDirectory);
+      await writeFile(
+        join(metroRuntimeDirectory, 'package.json'),
+        '{"name":"@expo/metro-runtime","version":"0.0.0"}\n',
+      );
+    })(),
+  ]);
   return JSON.stringify(
     Object.fromEntries(packages.map((name) => [name, `file:${join(directory, name)}`])),
   );

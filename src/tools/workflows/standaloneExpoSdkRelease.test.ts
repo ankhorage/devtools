@@ -262,5 +262,5 @@ test('keeps unrelated packages and both packed Expo verification gates', () => {
   expect(workflow).toContain('react_native_verification_dependencies');
   expect(workflow).toContain("require('@react-native/metro-config')");
   expect(workflow).toContain('"$platform_dir/node_modules/.bin/react-native" bundle');
-  expect(workflow).toContain('verify_react_native_export "$optional_install_dir"');
+  expect(workflow).toContain('verify_react_native_exports_or_fail "$optional_install_dir"');
 });
