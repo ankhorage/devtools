@@ -166,11 +166,7 @@ if [ "$1" = api ]; then
     echo 'HTTP 404: Not Found' >&2
     exit 1
   fi
-  if [ "$GH_RELEASE_MODE" = concurrent-release-creation ] && [ ! -f "$GH_STATE/release-created" ]; then
-    echo 'HTTP 404: Not Found' >&2
-    exit 1
-  fi
-  if [ "$GH_RELEASE_MODE" = concurrent-release-mismatch ] && [ ! -f "$GH_STATE/release-created" ]; then
+  if [[ "$GH_RELEASE_MODE" = concurrent-release-* ]] && [ ! -f "$GH_STATE/release-created" ]; then
     echo 'HTTP 404: Not Found' >&2
     exit 1
   fi
