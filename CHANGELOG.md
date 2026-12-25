@@ -1,5 +1,11 @@
 # Changelog
 
+## 3.4.60
+
+### Patch Changes
+
+- 996e366: Update Devtools-owned dependencies: `@ankhorage/apm`.
+
 ## 3.4.59
 
 ### Patch Changes
