@@ -564,7 +564,7 @@
     "@ankhorage/infra": "^7.9.0",
     "@ankhorage/project-detector": "^0.3.6",
     "@ankhorage/projects": "^1.9.4",
-    "@ankhorage/repository": "^0.15.23",
+    "@ankhorage/repository": "^0.15.24",
     "@ankhorage/rules-repository": "^0.9.0",
     "@ankhorage/structure": "^0.5.1",
     "@ankhorage/templates": "13.32.11",
