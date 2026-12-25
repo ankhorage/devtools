@@ -1,5 +1,6 @@
 /*** Public CI-impact planning and GitHub Actions output boundary. */
 export {
+  type CiImpactBunTest,
   type CiImpactConfiguration,
   type CiImpactJobDecision,
   type CiImpactKind,

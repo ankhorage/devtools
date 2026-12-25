@@ -3,7 +3,9 @@ import { appendFileSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 
 import { writeCiImpactGitHubOutputs, writeCiImpactGitHubSummary } from './ciImpactGitHub.js';
+import { hasValidCiImpactBunTest } from './hasValidCiImpactBunTest.js';
 import { hasValidCiImpactSuites } from './hasValidCiImpactSuites.js';
+import { parseCiImpactConfiguration } from './parseCiImpactConfiguration.js';
 import { resolveCiValidationReuse } from './resolveCiValidationReuse.js';
 
 export type CiImpactKind = 'e2e' | 'smoke';
@@ -13,6 +15,12 @@ export interface CiImpactSelection {
   readonly mode: CiImpactMode;
   readonly reason: string;
   readonly scripts: readonly string[];
+  readonly bunTest?: CiImpactBunTest;
+}
+
+export interface CiImpactBunTest {
+  readonly roots: readonly string[];
+  readonly flags?: readonly string[];
 }
 
 export interface CiImpactPlan {
@@ -31,6 +39,7 @@ export interface CiImpactSuite {
 export interface CiImpactConfiguration {
   readonly complete?: Partial<Record<CiImpactKind, boolean>>;
   readonly suites?: readonly CiImpactSuite[];
+  readonly unit?: CiImpactBunTest;
 }
 
 export interface CiImpactJobDecision {
@@ -66,6 +75,8 @@ export function planCiImpact(
 ): CiImpactPlan {
   const full = files === null || files.some(isUnsafeChange);
   const docs = files?.every(isDocumentation) === true;
+  const unitTest = configuration?.unit;
+  const validUnitTest = unitTest !== undefined && hasValidCiImpactBunTest(unitTest);
   const baseSelection: CiImpactSelection = {
     mode: full ? 'full' : 'skip',
     reason: full ? 'Unsafe or unavailable diff' : 'Documentation only',
@@ -75,12 +86,14 @@ export function planCiImpact(
     scripts.test === undefined
       ? { mode: 'skip', reason: 'No test script', scripts: [] }
       : full
-        ? { mode: 'full', reason: 'Unsafe or unavailable diff', scripts: ['test'] }
+        ? selectUnit('full', 'Unsafe or unavailable diff', validUnitTest ? unitTest : undefined)
         : docs
           ? baseSelection
-          : scripts.test.trim() === 'bun test'
-            ? { mode: 'changed', reason: 'Bun transitive import graph', scripts: ['test'] }
-            : { mode: 'full', reason: 'Unrecognized test runner', scripts: ['test'] };
+          : validUnitTest
+            ? selectUnit('changed', 'Configured Bun transitive import graph', unitTest)
+            : scripts.test.trim() === 'bun test'
+              ? selectUnit('changed', 'Bun transitive import graph')
+              : { mode: 'full', reason: 'Unrecognized test runner', scripts: ['test'] };
 
   return {
     base,
@@ -88,6 +101,15 @@ export function planCiImpact(
     smoke: selectSuites('smoke', files, scripts, configuration, full, docs),
     unit,
   };
+}
+
+/*** Keep direct Bun invocation separate from a repository's convenience test script. */
+function selectUnit(
+  mode: Extract<CiImpactMode, 'changed' | 'full'>,
+  reason: string,
+  bunTest?: CiImpactBunTest,
+): CiImpactSelection {
+  return { bunTest, mode, reason, scripts: ['test'] };
 }
 
 /*** Create safe, per-script GitHub Actions decisions from the canonical aggregate plan. */
@@ -174,10 +196,11 @@ function selectSuites(
   ) {
     return { mode: 'full', reason: 'No complete suite mapping', scripts: fallbackScripts };
   }
-  const matches = (files ?? []).map((file) =>
+  const runtimeFiles = (files ?? []).filter((file) => !isDocumentation(file));
+  const matches = runtimeFiles.map((file) =>
     suites.filter((suite) => suite.paths.some((pattern) => matchesPath(file, pattern))),
   );
-  if (matches.some((found) => found.length !== 1)) {
+  if (matches.some((found) => found.length === 0)) {
     return { mode: 'full', reason: 'Ambiguous or unmapped changed file', scripts: fallbackScripts };
   }
   return {
@@ -277,44 +300,22 @@ function createPlan(
   return { configuration, plan: planCiImpact(files, manifest.scripts ?? {}, configuration, base) };
 }
 
-/*** Reject malformed package metadata before it can become a scoped ownership declaration. */
-function parseCiImpactConfiguration(value: unknown): CiImpactConfiguration | undefined {
-  if (
-    typeof value !== 'object' ||
-    value === null ||
-    !Array.isArray((value as { suites?: unknown }).suites)
-  ) {
-    return undefined;
-  }
-  const { suites } = value as { readonly suites: readonly unknown[] };
-  if (!suites.every(isCiImpactSuite)) return undefined;
-  const { complete } = value as { readonly complete?: unknown };
-  return {
-    complete: typeof complete === 'object' && complete !== null ? complete : undefined,
-    suites,
-  };
-}
-
-/*** Validate untrusted JSON suite data before constructing the typed configuration. */
-function isCiImpactSuite(value: unknown): value is CiImpactSuite {
-  if (typeof value !== 'object' || value === null) return false;
-  const suite = value as {
-    readonly kind?: unknown;
-    readonly paths?: unknown;
-    readonly script?: unknown;
-  };
-  return (
-    (suite.kind === 'e2e' || suite.kind === 'smoke') &&
-    typeof suite.script === 'string' &&
-    Array.isArray(suite.paths) &&
-    suite.paths.every((path) => typeof path === 'string')
-  );
-}
-
 /*** Execute an already saved CI plan without shell interpolation. */
 function runPlan(plan: CiImpactPlan, kind: 'unit' | CiImpactKind, cwd: string): void {
   const selection = kind === 'unit' ? plan.unit : kind === 'e2e' ? plan.e2e : plan.smoke;
   if (selection.mode === 'skip') return;
+  if (kind === 'unit' && selection.bunTest !== undefined) {
+    const changed = selection.mode === 'changed' ? ['--changed=' + plan.base] : [];
+    execFileSync(
+      'bun',
+      ['test', ...selection.bunTest.roots, ...(selection.bunTest.flags ?? []), ...changed],
+      {
+        cwd,
+        stdio: 'inherit',
+      },
+    );
+    return;
+  }
   if (kind === 'unit' && selection.mode === 'changed') {
     execFileSync('bun', ['test', '--changed=' + plan.base], { cwd, stdio: 'inherit' });
     return;
