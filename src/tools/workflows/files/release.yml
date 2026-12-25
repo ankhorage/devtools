@@ -569,23 +569,28 @@ jobs:
           process.stdout.write(output.length === 0 ? '' : `${output.join('\n')}\n`);
           NODE
 
+            # One host and one Metro run per isolation scope compile every collected entrypoint.
             verify_react_native_export() {
               consumer_dir="$1"
-              specifier="$2"
+              specifiers_file="$2"
               platform_dir="$(mktemp -d "${consumer_dir}/packed-platform.XXXXXX")"
               platform_output_dir="$(mktemp -d "${RUNNER_TEMP}/standalone-platform-output.XXXXXX")"
               platform_temporary_directory="$(mktemp -d "${platform_dir}/tmp.XXXXXX")"
               printf '{"expo":{"name":"packed-platform-verification","slug":"packed-platform-verification"}}\n' > "$platform_dir/app.json"
-              APP_DIR="$platform_dir" PACKAGE_SPECIFIER="$specifier" PLATFORM_TOOLCHAIN_DEPENDENCIES="$platform_toolchain_dependencies" node - <<'NODE'
-          const { writeFileSync } = require('node:fs');
+              APP_DIR="$platform_dir" SPECIFIERS_FILE="$specifiers_file" PLATFORM_TOOLCHAIN_DEPENDENCIES="$platform_toolchain_dependencies" node - <<'NODE'
+          const { readFileSync, writeFileSync } = require('node:fs');
           const { join } = require('node:path');
           const appDir = process.env.APP_DIR;
-          const specifier = process.env.PACKAGE_SPECIFIER;
+          const specifiersFile = process.env.SPECIFIERS_FILE;
           const dependencies = process.env.PLATFORM_TOOLCHAIN_DEPENDENCIES;
-          if (typeof appDir !== 'string' || typeof specifier !== 'string' || typeof dependencies !== 'string') {
-            throw new Error('The platform verification app, package specifier, and toolchain are required.');
+          if (typeof appDir !== 'string' || typeof specifiersFile !== 'string' || typeof dependencies !== 'string') {
+            throw new Error('The platform verification app, package specifiers, and toolchain are required.');
           }
           const toolchain = JSON.parse(dependencies);
+          const specifiers = readFileSync(specifiersFile, 'utf8').split('\n').filter(Boolean);
+          if (specifiers.length === 0) {
+            throw new Error('Platform verification requires at least one package specifier.');
+          }
           writeFileSync(
             join(appDir, 'package.json'),
             `${JSON.stringify({
@@ -596,7 +601,15 @@ jobs:
               version: '0.0.0',
             })}\n`,
           );
-          writeFileSync(join(appDir, 'App.tsx'), `export * from ${JSON.stringify(specifier)};\n`);
+          // Exported namespace bindings keep every import in the graph and avoid export name clashes.
+          const imports = specifiers.map(
+            (specifier, index) => `import * as entrypoint${index} from ${JSON.stringify(specifier)};`,
+          );
+          const bindings = specifiers.map((_, index) => `entrypoint${index}`).join(', ');
+          writeFileSync(
+            join(appDir, 'App.tsx'),
+            `${imports.join('\n')}\nexport const entrypoints = [${bindings}];\n`,
+          );
           if (typeof toolchain.expo !== 'string') {
             writeFileSync(
               join(appDir, 'metro.config.js'),
@@ -632,9 +645,7 @@ jobs:
           process.stdout.write(`@react-native-community/cli@^20.0.0\n@react-native/metro-config@${reactNative.version}`);
           NODE
                   )"
-                  printf '%s\n' "$react_native_verification_dependencies" | while IFS= read -r dependency; do
-                    bun add "$dependency" --ignore-scripts
-                  done
+                  printf '%s\n' "$react_native_verification_dependencies" | tr '\n' '\0' | xargs -0 bun add --ignore-scripts
                 fi
                 bun add "$artifact" --ignore-scripts
                 optional_platform_peer_dependencies="$(PACKAGE_NAME="$package_name" node - <<'NODE'
@@ -663,9 +674,7 @@ jobs:
           NODE
                 )"
                 if [ -n "$optional_platform_peer_dependencies" ]; then
-                  printf '%s\n' "$optional_platform_peer_dependencies" | while IFS= read -r dependency; do
-                    bun add "$dependency" --ignore-scripts
-                  done
+                  printf '%s\n' "$optional_platform_peer_dependencies" | tr '\n' '\0' | xargs -0 bun add --ignore-scripts
                 fi
                 if node -e "const dependencies=JSON.parse(process.argv[1]); process.exit(typeof dependencies.expo === 'string' ? 0 : 1)" "$platform_toolchain_dependencies"; then
                   node -e 'const p=require("./package.json"); for (const name of ["expo", "react", "react-native", "@expo/metro-runtime"]) { const resolved=require(`./node_modules/${name}/package.json`).version; console.log(`Expo platform toolchain ${name}: declared ${p.dependencies[name]}, resolved ${resolved}`); }'
@@ -677,21 +686,29 @@ jobs:
               )
             }
 
+            verify_react_native_exports_or_fail() {
+              if [ ! -s "$2" ]; then
+                return 0
+              fi
+              if verify_react_native_export "$1" "$2"; then
+                echo "Verified $3React Native exports with Metro: $(tr '\n' ' ' < "$2")"
+                return 0
+              fi
+              echo "::error title=Packed $3React Native export failed::Could not compile with Metro: $(tr '\n' ' ' < "$2")"
+              exit 1
+            }
+
             root_runtime_entrypoints="$(awk -F '|' -v package_name="$package_name" '$2 == package_name { print }' runtime-entrypoints.txt)"
             if [ -n "$root_runtime_entrypoints" ]; then
               (
                 cd "$optional_install_dir"
                 printf '{"name":"standalone-optional-consumer","private":true,"version":"0.0.0"}\n' > package.json
                 bun add "$artifact" --ignore-scripts --omit optional
+                root_react_native_specifiers="$(mktemp "${RUNNER_TEMP}/standalone-optional-react-native.XXXXXX")"
                 printf '%s\n' "$root_runtime_entrypoints" | while IFS='|' read -r root_runtime_loader root_runtime_specifier; do
                   case "$root_runtime_loader" in
                     react-native)
-                      if verify_react_native_export "$optional_install_dir" "$root_runtime_specifier"; then
-                        echo "Verified React Native optional-isolation export $root_runtime_specifier with Expo."
-                        continue
-                      fi
-                      echo "::error title=Packed optional-isolation React Native export failed::$root_runtime_specifier could not compile with Expo."
-                      exit 1
+                      printf '%s\n' "$root_runtime_specifier" >> "$root_react_native_specifiers"
                       ;;
                     import)
                       root_runtime_log="$(mktemp "${RUNNER_TEMP}/standalone-optional-runtime.XXXXXX")"
@@ -700,14 +717,12 @@ jobs:
                       fi
 
                       if grep -Fq 'react-native/index.js' "$root_runtime_log" && grep -Fq 'Unexpected typeof' "$root_runtime_log"; then
-                        if verify_react_native_export "$optional_install_dir" "$root_runtime_specifier"; then
-                          echo "Verified React Native optional-isolation export $root_runtime_specifier with Expo."
-                          continue
-                        fi
+                        printf '%s\n' "$root_runtime_specifier" >> "$root_react_native_specifiers"
+                        continue
                       fi
 
                       cat "$root_runtime_log"
-                      echo "::error title=Packed optional-isolation root export failed::$root_runtime_specifier could not load with Bun or compile with Expo."
+                      echo "::error title=Packed optional-isolation root export failed::$root_runtime_specifier could not load with Bun."
                       exit 1
                       ;;
                     require)
@@ -719,6 +734,7 @@ jobs:
                       ;;
                   esac
                 done
+                verify_react_native_exports_or_fail "$optional_install_dir" "$root_react_native_specifiers" 'optional-isolation '
               )
             fi
 
@@ -749,18 +765,14 @@ jobs:
           }
           NODE
 
+            react_native_specifiers="$(mktemp "${RUNNER_TEMP}/standalone-react-native.XXXXXX")"
             while IFS='|' read -r loader specifier; do
               if [ -z "$specifier" ]; then
                 continue
               fi
               case "$loader" in
                 react-native)
-                  if verify_react_native_export "$install_dir" "$specifier"; then
-                    echo "Verified React Native export $specifier with Expo."
-                    continue
-                  fi
-                  echo "::error title=Packed React Native export failed::$specifier could not compile with Expo."
-                  exit 1
+                  printf '%s\n' "$specifier" >> "$react_native_specifiers"
                   ;;
                 import)
                   runtime_log="$(mktemp "${RUNNER_TEMP}/standalone-runtime.XXXXXX")"
@@ -769,14 +781,12 @@ jobs:
                   fi
 
                   if grep -Fq 'react-native/index.js' "$runtime_log" && grep -Fq 'Unexpected typeof' "$runtime_log"; then
-                    if verify_react_native_export "$install_dir" "$specifier"; then
-                      echo "Verified React Native export $specifier with Expo."
-                      continue
-                    fi
+                    printf '%s\n' "$specifier" >> "$react_native_specifiers"
+                    continue
                   fi
 
                   cat "$runtime_log"
-                  echo "::error title=Packed runtime export failed::$specifier could not load with Bun or compile with Expo."
+                  echo "::error title=Packed runtime export failed::$specifier could not load with Bun."
                   exit 1
                   ;;
                 require)
@@ -788,6 +798,7 @@ jobs:
                   ;;
               esac
             done < runtime-entrypoints.txt
+            verify_react_native_exports_or_fail "$install_dir" "$react_native_specifiers" ''
 
             PACKAGE_NAME="$package_name" node - <<'NODE' > binary-paths.txt
           const { readFileSync } = require('node:fs');

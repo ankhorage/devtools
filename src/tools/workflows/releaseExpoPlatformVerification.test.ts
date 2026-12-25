@@ -19,8 +19,10 @@ test('managed React Native fallback materializes a standalone Expo package', asy
   const source = extractExpoFallbackSource(release);
   const directory = await mkdtemp('/tmp/devtools-release-expo-');
   temporaryDirectories.push(directory);
+  const specifiersFile = join(directory, 'specifiers.txt');
+  await writeFile(specifiersFile, '@example/packed\n');
   const command = [
-    `APP_DIR=${JSON.stringify(directory)} PACKAGE_SPECIFIER='@example/packed' PLATFORM_TOOLCHAIN_DEPENDENCIES='{}' node - <<'NODE'`,
+    `APP_DIR=${JSON.stringify(directory)} SPECIFIERS_FILE=${JSON.stringify(specifiersFile)} PLATFORM_TOOLCHAIN_DEPENDENCIES='{}' node - <<'NODE'`,
     source,
     'NODE',
   ].join('\n');
@@ -122,7 +124,7 @@ async function renderReleaseWorkflowAsync(): Promise<string> {
 /*** Extract the Expo fallback heredoc from the rendered release workflow. */
 function extractExpoFallbackSource(release: string): string {
   const match =
-    /APP_DIR="\$platform_dir" PACKAGE_SPECIFIER="\$specifier"(?: PLATFORM_TOOLCHAIN_DEPENDENCIES="\$platform_toolchain_dependencies")? node - <<'NODE'\n(?<source>[\s\S]*?)\n +NODE/u.exec(
+    /APP_DIR="\$platform_dir" SPECIFIERS_FILE="\$specifiers_file"(?: PLATFORM_TOOLCHAIN_DEPENDENCIES="\$platform_toolchain_dependencies")? node - <<'NODE'\n(?<source>[\s\S]*?)\n +NODE/u.exec(
       release,
     );
   const source = match?.groups?.source;
@@ -154,7 +156,7 @@ async function expectExpoPackageFilesAsync(directory: string): Promise<void> {
     version: '0.0.0',
   });
   expect(await readFile(join(directory, 'App.tsx'), 'utf8')).toBe(
-    'export * from "@example/packed";\n',
+    'import * as entrypoint0 from "@example/packed";\nexport const entrypoints = [entrypoint0];\n',
   );
 }
 
