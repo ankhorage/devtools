@@ -1,5 +1,11 @@
 # Changelog
 
+## 3.4.50
+
+### Patch Changes
+
+- 6309da9: Finalize releases whose historical GitHub release targets a branch, when the release tag, the branch history and the published npm gitHead all prove the exact release commit.
+
 ## 3.4.49
 
 ### Patch Changes
