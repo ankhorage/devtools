@@ -262,10 +262,10 @@ graph TD
   module_src_features_ci_impact_ciImpact_ts --> module_src_features_ci_impact_ciImpactGitHub_ts
   module_src_features_ci_impact_ciImpact_ts --> module_src_features_ci_impact_declaresMandatoryTests_ts
   module_src_features_ci_impact_ciImpact_ts --> module_src_features_ci_impact_hasValidCiImpactBunTest_ts
-  module_src_features_ci_impact_ciImpact_ts --> module_src_features_ci_impact_hasValidCiImpactSuites_ts
   module_src_features_ci_impact_ciImpact_ts --> module_src_features_ci_impact_parseCiImpactConfiguration_ts
   module_src_features_ci_impact_ciImpact_ts --> module_src_features_ci_impact_resolveCiValidationReuse_ts
-  module_src_features_ci_impact_ciImpact_ts --> module_src_features_ci_impact_runConfiguredUnitTests_ts
+  module_src_features_ci_impact_ciImpact_ts --> module_src_features_ci_impact_resolveSuiteExecution_ts
+  module_src_features_ci_impact_ciImpact_ts --> module_src_features_ci_impact_runCiImpactPlan_ts
   module_src_features_ci_impact_ciImpactGitHub_ts["src/features/ci-impact/ciImpactGitHub.ts"]
   package__ankhorage_devtools -.-> module_src_features_ci_impact_ciImpactGitHub_ts
   module_src_features_ci_impact_ciImpactGitHub_ts --> module_src_features_ci_impact_ciImpact_ts
@@ -287,6 +287,14 @@ graph TD
   package__ankhorage_devtools -.-> module_src_features_ci_impact_resolveCiValidationReuse_ts
   module_src_features_ci_impact_resolveCiValidationReuse_ts --> module_src_features_ci_impact_ciImpact_ts
   module_src_features_ci_impact_resolveCiValidationReuse_ts --> module_src_features_ci_impact_isEquivalentCiSource_ts
+  module_src_features_ci_impact_resolveSuiteExecution_ts["src/features/ci-impact/resolveSuiteExecution.ts"]
+  package__ankhorage_devtools -.-> module_src_features_ci_impact_resolveSuiteExecution_ts
+  module_src_features_ci_impact_resolveSuiteExecution_ts --> module_src_features_ci_impact_ciImpact_ts
+  module_src_features_ci_impact_resolveSuiteExecution_ts --> module_src_features_ci_impact_hasValidCiImpactSuites_ts
+  module_src_features_ci_impact_runCiImpactPlan_ts["src/features/ci-impact/runCiImpactPlan.ts"]
+  package__ankhorage_devtools -.-> module_src_features_ci_impact_runCiImpactPlan_ts
+  module_src_features_ci_impact_runCiImpactPlan_ts --> module_src_features_ci_impact_ciImpact_ts
+  module_src_features_ci_impact_runCiImpactPlan_ts --> module_src_features_ci_impact_runConfiguredUnitTests_ts
   module_src_features_ci_impact_runConfiguredUnitTests_ts["src/features/ci-impact/runConfiguredUnitTests.ts"]
   package__ankhorage_devtools -.-> module_src_features_ci_impact_runConfiguredUnitTests_ts
   module_src_features_ci_impact_runConfiguredUnitTests_ts --> module_src_features_ci_impact_ciImpact_ts

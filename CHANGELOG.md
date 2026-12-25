@@ -1,5 +1,11 @@
 # Changelog
 
+## 3.4.46
+
+### Patch Changes
+
+- 5c8dc75: Let CI impact suites declare `execution: "external"` so the managed `validate` job no longer runs suites that a repository-owned job executes.
+
 ## 3.4.45
 
 ### Patch Changes
