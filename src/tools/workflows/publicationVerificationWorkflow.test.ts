@@ -36,15 +36,23 @@ test('managed workflows freeze initial installs and independently verify npm pub
   );
   expect(release).toContain('          bun install --ignore-scripts');
   expect(release).toContain('timeout-minutes: 40');
-  expect(release).toContain('max_attempts=60');
-  expect(release).toContain('retry_seconds=30');
+  expect(release).toContain('max_attempts=120');
+  expect(release).toContain('retry_seconds=15');
   expect(release).toContain(
-    'npm view "$package_spec" name version dist.tarball dist.integrity --json',
+    'metadata_url="https://registry.npmjs.org/${registry_package_name}/${PUBLISHED_PACKAGE_VERSION}"',
+  );
+  expect(release).toContain(
+    'node -p \'encodeURIComponent(process.argv[1])\' "$PUBLISHED_PACKAGE_NAME"',
+  );
+  expect(release).toContain('--retry 0 --connect-timeout 10 --max-time 30');
+  expect(release).toContain("--header 'Cache-Control: no-cache'");
+  expect(release.slice(release.indexOf('  verify-publication:'))).not.toContain(
+    '      - name: Update npm\n        run: npm install -g npm@11.5.1',
   );
   expect(release).toContain('if [ "$package_name" != "$PUBLISHED_PACKAGE_NAME" ]');
   expect(release).toContain('[[ "$integrity" != sha512-* ]]');
   expect(release).toContain(
-    'curl --fail --location --silent --show-error --output "$artifact" "$tarball"',
+    'curl --fail --location --silent --show-error --retry 0 --connect-timeout 10 --max-time 60 --header \'Cache-Control: no-cache\' --output "$artifact" "$tarball"',
   );
   expect(release).toContain('createHash("sha512")');
   expect(release).toContain('npm registry authorization failed');
@@ -102,9 +110,7 @@ async function runPublicationVerification(
     join(directory, 'verify.sh'),
     `set -euo pipefail\n${extractPublicationVerification(release)}\n`,
   );
-  await Bun.write(join(binDirectory, 'npm'), createNpmFixture());
   await Bun.write(join(binDirectory, 'curl'), createCurlFixture());
-  await chmod(join(binDirectory, 'npm'), 0o755);
   await chmod(join(binDirectory, 'curl'), 0o755);
 
   const subprocess = Bun.spawn(['bash', join(directory, 'verify.sh')], {
@@ -144,17 +150,12 @@ function extractPublicationVerification(release: string): string {
     .split('\n')
     .map((line) => line.slice(10))
     .join('\n')
-    .replace('max_attempts=60', 'max_attempts=1')
-    .replace('retry_seconds=30', 'retry_seconds=0');
+    .replace('max_attempts=120', 'max_attempts=1')
+    .replace('retry_seconds=15', 'retry_seconds=0');
 }
 
-/*** Create an npm command fixture for valid, malformed, and propagation-pending metadata. */
-function createNpmFixture(): string {
-  const integrity = createHash('sha512').update('fixture artifact').digest('base64');
-  return `#!/usr/bin/env bash\ncase "${'$'}VERIFICATION_SCENARIO" in\n  valid) printf '%s' '${JSON.stringify({ 'dist.integrity': `sha512-${integrity}`, 'dist.tarball': 'https://registry.example.test/fixture.tgz', name: '@scope/fixture', version: '1.2.3' })}' ;;\n  incomplete-metadata) printf '%s' '${JSON.stringify({ 'dist.integrity': `sha512-${integrity}`, name: '@scope/fixture', version: '1.2.3' })}' ;;\n  wrong-metadata) printf '%s' '${JSON.stringify({ 'dist.integrity': `sha512-${integrity}`, 'dist.tarball': 'https://registry.example.test/fixture.tgz', name: '@scope/other', version: '1.2.3' })}' ;;\n  wrong-integrity) printf '%s' '${JSON.stringify({ 'dist.integrity': 'sha512-invalid', 'dist.tarball': 'https://registry.example.test/fixture.tgz', name: '@scope/fixture', version: '1.2.3' })}' ;;\n  registry-propagation) printf '%s\\n' 'npm error code E404' >&2; exit 1 ;;\nesac\n`;
-}
-
-/*** Create a curl fixture that writes the exact deterministic tarball bytes requested by the workflow. */
+/*** Create a cache-bypassing registry fixture for metadata, propagation, and tarball retrieval. */
 function createCurlFixture(): string {
-  return `#!/usr/bin/env bash\nwhile [ "${'$'}#" -gt 0 ]; do\n  if [ "${'$'}1" = '--output' ]; then output="${'$'}2"; shift 2; continue; fi\n  shift\ndone\ncp "${'$'}FIXTURE_TARBALL" "${'$'}output"\n`;
+  const integrity = createHash('sha512').update('fixture artifact').digest('base64');
+  return `#!/usr/bin/env bash\nwhile [ "${'$'}#" -gt 0 ]; do\n  if [ "${'$'}1" = '--output' ]; then output="${'$'}2"; shift 2; continue; fi\n  url="${'$'}1"; shift\ndone\nif [[ "${'$'}url" == https://registry.npmjs.org/* ]]; then\n  case "${'$'}VERIFICATION_SCENARIO" in\n    valid) printf '%s' '${JSON.stringify({ 'dist.integrity': `sha512-${integrity}`, 'dist.tarball': 'https://registry.example.test/fixture.tgz', name: '@scope/fixture', version: '1.2.3' })}' > "${'$'}output" ;;\n    incomplete-metadata) printf '%s' '${JSON.stringify({ 'dist.integrity': `sha512-${integrity}`, name: '@scope/fixture', version: '1.2.3' })}' > "${'$'}output" ;;\n    wrong-metadata) printf '%s' '${JSON.stringify({ 'dist.integrity': `sha512-${integrity}`, 'dist.tarball': 'https://registry.example.test/fixture.tgz', name: '@scope/other', version: '1.2.3' })}' > "${'$'}output" ;;\n    wrong-integrity) printf '%s' '${JSON.stringify({ 'dist.integrity': 'sha512-invalid', 'dist.tarball': 'https://registry.example.test/fixture.tgz', name: '@scope/fixture', version: '1.2.3' })}' > "${'$'}output" ;;\n    registry-propagation) printf '%s\\n' 'curl: (22) The requested URL returned error: 404' >&2; exit 22 ;;\n  esac\nelse\n  cp "${'$'}FIXTURE_TARBALL" "${'$'}output"\nfi\n`;
 }

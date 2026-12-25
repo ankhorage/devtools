@@ -44,6 +44,15 @@ test('fails with every compiled specifier when the aggregated bundle fails', asy
   );
 });
 
+for (const failingPrerequisite of ['install', 'add', 'metadata'] as const) {
+  test(`fails before Metro when ${failingPrerequisite} platform setup fails`, async () => {
+    const result = await runRenderedVerificationAsync({ failingPrerequisite });
+
+    expect(result.exitCode).not.toBe(0);
+    expect(result.log).not.toContain('expo export');
+  });
+}
+
 test('skips the platform host when no React Native entrypoint was collected', async () => {
   const result = await runRenderedVerificationAsync({ specifiers: [] });
 
@@ -66,6 +75,7 @@ test('keeps one aggregated verification for each independent isolation scope', (
 /*** Run the managed platform verification functions against recording Bun and Expo stubs. */
 async function runRenderedVerificationAsync(input: {
   readonly failingCommand?: string;
+  readonly failingPrerequisite?: 'add' | 'install' | 'metadata';
   readonly specifiers?: readonly string[];
 }): Promise<{
   readonly app: string;
@@ -94,6 +104,7 @@ async function runRenderedVerificationAsync(input: {
       artifact: './packed.tgz',
       consumer_dir: directory,
       FAILING_COMMAND: input.failingCommand ?? '',
+      FAILING_PREREQUISITE: input.failingPrerequisite ?? '',
       package_name: '@example/packed',
       PATH: `${join(directory, 'bin')}:${process.env.PATH ?? ''}`,
       platform_toolchain_dependencies: '{"expo":"~1.0.0","react":"1.0.0","react-native":"1.0.0"}',
@@ -135,11 +146,12 @@ set -eu
 for argument in "$@"; do
   if [ "$argument" = "$FAILING_COMMAND" ]; then exit 1; fi
 done
+if [ "$1" = "$FAILING_PREREQUISITE" ]; then exit 1; fi
 if [ "$1" != install ]; then exit 0; fi
 mkdir -p node_modules/.bin node_modules/expo node_modules/react node_modules/react-native
 mkdir -p node_modules/@expo/metro-runtime node_modules/@example/packed
 printf '{"version":"1.0.0","peerDependencies":{"@expo/metro-runtime":"*"}}' > node_modules/expo/package.json
-printf '{"@expo/metro-runtime":"~1.0.0"}' > node_modules/expo/bundledNativeModules.json
+[ "$FAILING_PREREQUISITE" = metadata ] || printf '{"@expo/metro-runtime":"~1.0.0"}' > node_modules/expo/bundledNativeModules.json
 for name in react react-native @expo/metro-runtime; do
   printf '{"version":"1.0.0"}' > "node_modules/$name/package.json"
 done
