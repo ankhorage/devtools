@@ -1,5 +1,13 @@
 # Changelog
 
+## 3.4.41
+
+### Patch Changes
+
+- de0ee75: Add safe configured Bun changed-test selection to CI impact planning.
+
+  Correct exact-version npm publication verification to read nested distribution metadata.
+
 ## 3.4.40
 
 ### Patch Changes

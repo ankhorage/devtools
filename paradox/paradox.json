@@ -18,7 +18,7 @@
     {
       "id": "npm",
       "label": "npm",
-      "value": "v3.4.40",
+      "value": "v3.4.41",
       "color": "cb3837"
     },
     {
@@ -126,6 +126,7 @@
       "isEntrypoint": false,
       "dependencies": [],
       "exports": [
+        "CiImpactBunTest",
         "CiImpactConfiguration",
         "CiImpactJobDecision",
         "CiImpactKind",
@@ -766,10 +767,13 @@
       "isEntrypoint": false,
       "dependencies": [
         "src/features/ci-impact/ciImpactGitHub.ts",
+        "src/features/ci-impact/hasValidCiImpactBunTest.ts",
         "src/features/ci-impact/hasValidCiImpactSuites.ts",
+        "src/features/ci-impact/parseCiImpactConfiguration.ts",
         "src/features/ci-impact/resolveCiValidationReuse.ts"
       ],
       "exports": [
+        "CiImpactBunTest",
         "CiImpactConfiguration",
         "CiImpactJobDecision",
         "CiImpactKind",
@@ -795,6 +799,16 @@
       ]
     },
     {
+      "path": "src/features/ci-impact/hasValidCiImpactBunTest.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/features/ci-impact/ciImpact.ts"
+      ],
+      "exports": [
+        "hasValidCiImpactBunTest"
+      ]
+    },
+    {
       "path": "src/features/ci-impact/hasValidCiImpactSuites.ts",
       "isEntrypoint": false,
       "dependencies": [
@@ -810,6 +824,17 @@
       "dependencies": [],
       "exports": [
         "isEquivalentCiSource"
+      ]
+    },
+    {
+      "path": "src/features/ci-impact/parseCiImpactConfiguration.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/features/ci-impact/ciImpact.ts",
+        "src/features/ci-impact/hasValidCiImpactBunTest.ts"
+      ],
+      "exports": [
+        "parseCiImpactConfiguration"
       ]
     },
     {
@@ -4181,7 +4206,18 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/ci-impact/ciImpact.ts",
-        "line": 61,
+        "line": 70,
+        "column": 1
+      }
+    },
+    {
+      "name": "selectUnit",
+      "description": "Keep direct Bun invocation separate from a repository's convenience test script.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/ci-impact/ciImpact.ts",
+        "line": 107,
         "column": 1
       }
     },
@@ -4192,7 +4228,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/ci-impact/ciImpact.ts",
-        "line": 94,
+        "line": 116,
         "column": 1
       }
     },
@@ -4203,7 +4239,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/ci-impact/ciImpact.ts",
-        "line": 111,
+        "line": 133,
         "column": 1
       }
     },
@@ -4214,7 +4250,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/ci-impact/ciImpact.ts",
-        "line": 148,
+        "line": 170,
         "column": 1
       }
     },
@@ -4225,7 +4261,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/ci-impact/ciImpact.ts",
-        "line": 191,
+        "line": 214,
         "column": 1
       }
     },
@@ -4236,7 +4272,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/ci-impact/ciImpact.ts",
-        "line": 199,
+        "line": 222,
         "column": 1
       }
     },
@@ -4247,7 +4283,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/ci-impact/ciImpact.ts",
-        "line": 212,
+        "line": 235,
         "column": 1
       }
     },
@@ -4258,7 +4294,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/ci-impact/ciImpact.ts",
-        "line": 226,
+        "line": 249,
         "column": 1
       }
     },
@@ -4269,7 +4305,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/ci-impact/ciImpact.ts",
-        "line": 236,
+        "line": 259,
         "column": 1
       }
     },
@@ -4280,7 +4316,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/ci-impact/ciImpact.ts",
-        "line": 241,
+        "line": 264,
         "column": 1
       }
     },
@@ -4291,29 +4327,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/ci-impact/ciImpact.ts",
-        "line": 265,
-        "column": 1
-      }
-    },
-    {
-      "name": "parseCiImpactConfiguration",
-      "description": "Reject malformed package metadata before it can become a scoped ownership declaration.",
-      "see": [],
-      "security": [],
-      "sourceLocation": {
-        "filePath": "src/features/ci-impact/ciImpact.ts",
-        "line": 281,
-        "column": 1
-      }
-    },
-    {
-      "name": "isCiImpactSuite",
-      "description": "Validate untrusted JSON suite data before constructing the typed configuration.",
-      "see": [],
-      "security": [],
-      "sourceLocation": {
-        "filePath": "src/features/ci-impact/ciImpact.ts",
-        "line": 299,
+        "line": 288,
         "column": 1
       }
     },
@@ -4324,7 +4338,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/ci-impact/ciImpact.ts",
-        "line": 315,
+        "line": 304,
         "column": 1
       }
     },
@@ -4335,7 +4349,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/ci-impact/ciImpact.ts",
-        "line": 328,
+        "line": 329,
         "column": 1
       }
     },
@@ -4358,6 +4372,39 @@
       "sourceLocation": {
         "filePath": "src/features/ci-impact/ciImpactGitHub.ts",
         "line": 26,
+        "column": 1
+      }
+    },
+    {
+      "name": "hasValidCiImpactBunTest",
+      "description": "Accept only Bun test roots and flags whose direct execution is shell-free.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/ci-impact/hasValidCiImpactBunTest.ts",
+        "line": 4,
+        "column": 1
+      }
+    },
+    {
+      "name": "isSafePath",
+      "description": "Restrict configured Bun roots to repository-relative paths.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/ci-impact/hasValidCiImpactBunTest.ts",
+        "line": 17,
+        "column": 1
+      }
+    },
+    {
+      "name": "isSupportedBunTestFlag",
+      "description": "Permit supported test controls without enabling arbitrary Bun execution options.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/ci-impact/hasValidCiImpactBunTest.ts",
+        "line": 27,
         "column": 1
       }
     },
@@ -4424,6 +4471,28 @@
       "sourceLocation": {
         "filePath": "src/features/ci-impact/isEquivalentCiSource.ts",
         "line": 43,
+        "column": 1
+      }
+    },
+    {
+      "name": "parseCiImpactConfiguration",
+      "description": "Reject malformed package metadata before it can become a scoped ownership declaration.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/ci-impact/parseCiImpactConfiguration.ts",
+        "line": 5,
+        "column": 1
+      }
+    },
+    {
+      "name": "isCiImpactSuite",
+      "description": "Validate untrusted JSON suite data before constructing the typed configuration.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/ci-impact/parseCiImpactConfiguration.ts",
+        "line": 27,
         "column": 1
       }
     },
@@ -8497,7 +8566,17 @@
       },
       {
         "fromPath": "src/features/ci-impact/ciImpact.ts",
+        "toPath": "src/features/ci-impact/hasValidCiImpactBunTest.ts",
+        "sourcePath": "src/features/ci-impact/ciImpact.ts"
+      },
+      {
+        "fromPath": "src/features/ci-impact/ciImpact.ts",
         "toPath": "src/features/ci-impact/hasValidCiImpactSuites.ts",
+        "sourcePath": "src/features/ci-impact/ciImpact.ts"
+      },
+      {
+        "fromPath": "src/features/ci-impact/ciImpact.ts",
+        "toPath": "src/features/ci-impact/parseCiImpactConfiguration.ts",
         "sourcePath": "src/features/ci-impact/ciImpact.ts"
       },
       {
@@ -8511,9 +8590,24 @@
         "sourcePath": "src/features/ci-impact/ciImpactGitHub.ts"
       },
       {
+        "fromPath": "src/features/ci-impact/hasValidCiImpactBunTest.ts",
+        "toPath": "src/features/ci-impact/ciImpact.ts",
+        "sourcePath": "src/features/ci-impact/hasValidCiImpactBunTest.ts"
+      },
+      {
         "fromPath": "src/features/ci-impact/hasValidCiImpactSuites.ts",
         "toPath": "src/features/ci-impact/ciImpact.ts",
         "sourcePath": "src/features/ci-impact/hasValidCiImpactSuites.ts"
+      },
+      {
+        "fromPath": "src/features/ci-impact/parseCiImpactConfiguration.ts",
+        "toPath": "src/features/ci-impact/ciImpact.ts",
+        "sourcePath": "src/features/ci-impact/parseCiImpactConfiguration.ts"
+      },
+      {
+        "fromPath": "src/features/ci-impact/parseCiImpactConfiguration.ts",
+        "toPath": "src/features/ci-impact/hasValidCiImpactBunTest.ts",
+        "sourcePath": "src/features/ci-impact/parseCiImpactConfiguration.ts"
       },
       {
         "fromPath": "src/features/ci-impact/resolveCiValidationReuse.ts",
@@ -10552,6 +10646,18 @@
       },
       {
         "fromSymbol": "planCiImpact",
+        "toSymbol": "hasValidCiImpactBunTest",
+        "callExpression": "hasValidCiImpactBunTest",
+        "sourcePath": "src/features/ci-impact/ciImpact.ts"
+      },
+      {
+        "fromSymbol": "planCiImpact",
+        "toSymbol": "selectUnit",
+        "callExpression": "selectUnit",
+        "sourcePath": "src/features/ci-impact/ciImpact.ts"
+      },
+      {
+        "fromSymbol": "planCiImpact",
         "toSymbol": "selectSuites",
         "callExpression": "selectSuites",
         "sourcePath": "src/features/ci-impact/ciImpact.ts"
@@ -10648,6 +10754,12 @@
       },
       {
         "fromSymbol": "src/features/ci-impact/ciImpact.ts",
+        "toSymbol": "isDocumentation",
+        "callExpression": "isDocumentation",
+        "sourcePath": "src/features/ci-impact/ciImpact.ts"
+      },
+      {
+        "fromSymbol": "src/features/ci-impact/ciImpact.ts",
         "toSymbol": "matchesPath",
         "callExpression": "matchesPath",
         "sourcePath": "src/features/ci-impact/ciImpact.ts"
@@ -10735,6 +10847,12 @@
         "toSymbol": "normalize",
         "callExpression": "normalize",
         "sourcePath": "src/features/ci-impact/isEquivalentCiSource.ts"
+      },
+      {
+        "fromSymbol": "parseCiImpactConfiguration",
+        "toSymbol": "hasValidCiImpactBunTest",
+        "callExpression": "hasValidCiImpactBunTest",
+        "sourcePath": "src/features/ci-impact/parseCiImpactConfiguration.ts"
       },
       {
         "fromSymbol": "resolveCiValidationReuse",
