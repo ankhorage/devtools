@@ -1,5 +1,11 @@
 # Changelog
 
+## 3.4.48
+
+### Patch Changes
+
+- 3f7678d: Require `@ankhorage/projects@^1.9.3`, which removes the production dependency path to `@ankhorage/studio-authoring`.
+
 ## 3.4.47
 
 ### Patch Changes
