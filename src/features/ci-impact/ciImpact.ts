@@ -5,10 +5,10 @@ import { join } from 'node:path';
 import { writeCiImpactGitHubOutputs, writeCiImpactGitHubSummary } from './ciImpactGitHub.js';
 import { declaresMandatoryTests } from './declaresMandatoryTests.js';
 import { hasValidCiImpactBunTest } from './hasValidCiImpactBunTest.js';
-import { hasValidCiImpactSuites } from './hasValidCiImpactSuites.js';
 import { parseCiImpactConfiguration } from './parseCiImpactConfiguration.js';
 import { resolveCiValidationReuse } from './resolveCiValidationReuse.js';
-import { runConfiguredUnitTests } from './runConfiguredUnitTests.js';
+import { resolveSuiteExecution } from './resolveSuiteExecution.js';
+import { runCiImpactPlan } from './runCiImpactPlan.js';
 
 export type CiImpactKind = 'e2e' | 'smoke';
 export type CiImpactMode = 'changed' | 'full' | 'scoped' | 'skip';
@@ -18,6 +18,8 @@ export interface CiImpactSelection {
   readonly reason: string;
   readonly scripts: readonly string[];
   readonly bunTest?: CiImpactBunTest;
+  /** Scripts owned by external workflow jobs; the managed runner never executes them. */
+  readonly externalScripts?: readonly string[];
 }
 
 export interface CiImpactBunTest {
@@ -38,6 +40,8 @@ export interface CiImpactSuite {
   readonly kind: CiImpactKind;
   readonly paths: readonly string[];
   readonly script: string;
+  /** `managed` (default) runs in the `validate` job; `external` runs in a repository-owned job. */
+  readonly execution?: 'external' | 'managed';
 }
 
 export interface CiImpactConfiguration {
@@ -171,7 +175,7 @@ export function runCiImpact(argv: readonly string[], context: CiImpactExecutionC
   }
 
   const plan = JSON.parse(readFileSync(planPath, 'utf8')) as CiImpactPlan;
-  runPlan(plan, operation, cwd);
+  runCiImpactPlan(plan, operation, cwd);
 }
 
 /*** Select scoped suites only when an exhaustive and unambiguous repository declaration is valid. */
@@ -188,33 +192,37 @@ function selectSuites(
     (name) => scriptMap.get(name) !== undefined,
   );
   const suites = suitesForKind(configuration, kind);
-  const validSuites = hasValidCiImpactSuites(suites, scriptMap);
-  const fallbackScripts =
-    defaults.length > 0
-      ? defaults
-      : suites.map((suite) => suite.script).filter((script) => scriptMap.get(script) !== undefined);
+  const { completeMapping, delegation, fallbackScripts } = resolveSuiteExecution(
+    kind,
+    suites,
+    defaults,
+    scriptMap,
+    configuration,
+  );
 
   if (fallbackScripts.length === 0)
     return { mode: 'skip', reason: 'No suite scripts', scripts: [] };
   if (docs) return { mode: 'skip', reason: 'Documentation only', scripts: [] };
-  if (full) return { mode: 'full', reason: 'Unsafe or unavailable diff', scripts: fallbackScripts };
-  if (
-    (kind === 'e2e' ? configuration?.complete?.e2e : configuration?.complete?.smoke) !== true ||
-    !validSuites
-  ) {
-    return { mode: 'full', reason: 'No complete suite mapping', scripts: fallbackScripts };
-  }
+  const fullSelection = (reason: string): CiImpactSelection => ({
+    mode: 'full',
+    reason,
+    scripts: fallbackScripts,
+    ...delegation,
+  });
+  if (full) return fullSelection('Unsafe or unavailable diff');
+  if (!completeMapping) return fullSelection('No complete suite mapping');
   const runtimeFiles = (files ?? []).filter((file) => !isDocumentation(file));
   const matches = runtimeFiles.map((file) =>
     suites.filter((suite) => suite.paths.some((pattern) => matchesPath(file, pattern))),
   );
   if (matches.some((found) => found.length === 0)) {
-    return { mode: 'full', reason: 'Ambiguous or unmapped changed file', scripts: fallbackScripts };
+    return fullSelection('Ambiguous or unmapped changed file');
   }
   return {
     mode: 'scoped',
     reason: 'Explicit complete suite mapping',
     scripts: [...new Set(matches.flat().map((suite) => suite.script))],
+    ...delegation,
   };
 }
 
@@ -318,23 +326,6 @@ function createPlan(
       ? { ...plan, unit: { mode: 'full', reason: INVALID_MANDATORY_TESTS, scripts: ['test'] } }
       : plan,
   };
-}
-
-/*** Execute an already saved CI plan without shell interpolation. */
-function runPlan(plan: CiImpactPlan, kind: 'unit' | CiImpactKind, cwd: string): void {
-  const selection = kind === 'unit' ? plan.unit : kind === 'e2e' ? plan.e2e : plan.smoke;
-  if (selection.mode === 'skip') return;
-  if (kind === 'unit' && selection.bunTest !== undefined) {
-    runConfiguredUnitTests(selection.bunTest, selection.mode, plan.base, cwd);
-    return;
-  }
-  if (kind === 'unit' && selection.mode === 'changed') {
-    execFileSync('bun', ['test', '--changed=' + plan.base], { cwd, stdio: 'inherit' });
-    return;
-  }
-  for (const script of selection.scripts) {
-    execFileSync('bun', ['run', script], { cwd, stdio: 'inherit' });
-  }
 }
 
 /*** Restrict the public command to known operations before it reads or executes repository state. */
