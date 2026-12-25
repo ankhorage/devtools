@@ -1,5 +1,11 @@
 # Changelog
 
+## 3.4.42
+
+### Patch Changes
+
+- e2859bc: Add the missing shebang to the `ankhorage-ci-impact` binary so it can be executed directly instead of failing with `ENOEXEC`.
+
 ## 3.4.41
 
 ### Patch Changes
