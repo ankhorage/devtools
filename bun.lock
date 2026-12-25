@@ -5,7 +5,7 @@
     "": {
       "name": "@ankhorage/devtools",
       "dependencies": {
-        "@ankhorage/apm": "^0.8.89",
+        "@ankhorage/apm": "^0.8.90",
         "@ankhorage/capability": "^0.2.3",
         "@ankhorage/contracts": "^31.1.0",
         "@ankhorage/image": "^0.4.1",
