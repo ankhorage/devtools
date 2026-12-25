@@ -80,6 +80,51 @@ test.each([
   expect(() => runFinalization(fixture, script, releaseMode)).toThrow();
 });
 
+test('accepts a historical branch target proven by the tag and npm gitHead', async () => {
+  const fixture = await createFixtureAsync();
+  createExistingTag(fixture, 'annotated', fixture.releaseSha);
+  const tagBefore = git(fixture.remote, ['show-ref', '--hash', 'refs/tags/v1.0.0']);
+  await advanceMainAsync(fixture);
+
+  runFinalization(fixture, await extractFinalizationScript(), 'branch-target');
+
+  expect(git(fixture.remote, ['show-ref', '--hash', 'refs/tags/v1.0.0'])).toBe(tagBefore);
+});
+
+test.each([
+  'missing-git-head',
+  'different-git-head',
+  'registry-lookup-failure',
+  'branch-without-release-commit',
+  'different-tag',
+] as const)('fails closed for a branch target with %s', async (mode) => {
+  const fixture = await createFixtureAsync();
+  if (mode === 'different-tag') {
+    await advanceMainAsync(fixture);
+    createExistingTag(fixture, 'annotated', 'HEAD');
+  } else {
+    createExistingTag(fixture, 'annotated', fixture.releaseSha);
+  }
+  if (mode === 'branch-without-release-commit') {
+    const tree = git(fixture.directory, ['rev-parse', 'HEAD^{tree}']).trim();
+    const unrelated = git(fixture.directory, ['commit-tree', tree, '-m', 'unrelated']).trim();
+    git(fixture.directory, ['push', '--force', 'origin', `${unrelated}:refs/heads/main`]);
+  }
+  const script = await extractFinalizationScript();
+
+  expect(() => runFinalization(fixture, script, 'branch-target', mode)).toThrow();
+});
+
+/*** Moves the fixture's main branch past the release commit. */
+async function advanceMainAsync(
+  fixture: Awaited<ReturnType<typeof createFixtureAsync>>,
+): Promise<void> {
+  await writeFile(join(fixture.directory, 'later'), 'later\n');
+  git(fixture.directory, ['add', '.']);
+  git(fixture.directory, ['commit', '-m', 'feat: later']);
+  git(fixture.directory, ['push', 'origin', 'HEAD:main']);
+}
+
 /*** Creates a local Git repository and bare origin for one release-finalization test. */
 async function createFixtureAsync(): Promise<{
   readonly bin: string;
@@ -103,6 +148,8 @@ async function createFixtureAsync(): Promise<{
   git(directory, ['push', 'origin', 'HEAD:main']);
   await writeFile(join(bin, 'gh'), createGitHubCliFixtureScript());
   await chmod(join(bin, 'gh'), 0o755);
+  await writeFile(join(bin, 'npm'), createNpmFixtureScript());
+  await chmod(join(bin, 'npm'), 0o755);
   return { bin, directory, releaseSha, remote };
 }
 
@@ -119,11 +166,7 @@ if [ "$1" = api ]; then
     echo 'HTTP 404: Not Found' >&2
     exit 1
   fi
-  if [ "$GH_RELEASE_MODE" = concurrent-release-creation ] && [ ! -f "$GH_STATE/release-created" ]; then
-    echo 'HTTP 404: Not Found' >&2
-    exit 1
-  fi
-  if [ "$GH_RELEASE_MODE" = concurrent-release-mismatch ] && [ ! -f "$GH_STATE/release-created" ]; then
+  if [[ "$GH_RELEASE_MODE" = concurrent-release-* ]] && [ ! -f "$GH_STATE/release-created" ]; then
     echo 'HTTP 404: Not Found' >&2
     exit 1
   fi
@@ -132,6 +175,7 @@ if [ "$1" = api ]; then
     exit 1
   fi
   if [[ "$*" == *.target_commitish ]]; then
+    [ "$GH_RELEASE_MODE" != branch-target ] || { echo main; exit; }
     if [ "$GH_RELEASE_MODE" = concurrent-release-mismatch ]; then
       echo "$(git rev-parse HEAD^ 2>/dev/null || echo deadbeef)"
     else
@@ -155,6 +199,20 @@ if [ "$1" = release ] && [ "$2" = create ]; then
   exit 0
 fi
 exit 0
+`;
+}
+
+/*** Creates the fake npm registry lookup for the published release commit. */
+function createNpmFixtureScript(): string {
+  return `#!/usr/bin/env bash
+set -euo pipefail
+[ "$*" = 'view fixture@1.0.0 gitHead' ]
+case "$NPM_MODE" in
+  missing-git-head) ;;
+  different-git-head) echo 0000000000000000000000000000000000000000 ;;
+  registry-lookup-failure) exit 1 ;;
+  *) echo "$RELEASE_SHA" ;;
+esac
 `;
 }
 
@@ -206,6 +264,7 @@ function runFinalization(
   fixture: Awaited<ReturnType<typeof createFixtureAsync>>,
   script: string,
   releaseMode = 'missing-release',
+  npmMode = 'published',
 ): void {
   execFileSync('bash', ['-e', '-c', script], {
     cwd: fixture.directory,
@@ -216,7 +275,9 @@ function runFinalization(
       GH_STATE: fixture.bin,
       GH_TOKEN: 'fixture-token',
       GITHUB_REPOSITORY: 'fixture/repository',
+      NPM_MODE: npmMode,
       PATH: `${fixture.bin}:${process.env.PATH}`,
+      PUBLISHED_PACKAGE_NAME: 'fixture',
       PUBLISHED_PACKAGE_VERSION: '1.0.0',
       RELEASE_SHA: fixture.releaseSha,
     },
