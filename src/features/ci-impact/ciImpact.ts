@@ -3,10 +3,12 @@ import { appendFileSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 
 import { writeCiImpactGitHubOutputs, writeCiImpactGitHubSummary } from './ciImpactGitHub.js';
+import { declaresMandatoryTests } from './declaresMandatoryTests.js';
 import { hasValidCiImpactBunTest } from './hasValidCiImpactBunTest.js';
 import { hasValidCiImpactSuites } from './hasValidCiImpactSuites.js';
 import { parseCiImpactConfiguration } from './parseCiImpactConfiguration.js';
 import { resolveCiValidationReuse } from './resolveCiValidationReuse.js';
+import { runConfiguredUnitTests } from './runConfiguredUnitTests.js';
 
 export type CiImpactKind = 'e2e' | 'smoke';
 export type CiImpactMode = 'changed' | 'full' | 'scoped' | 'skip';
@@ -20,6 +22,8 @@ export interface CiImpactSelection {
 
 export interface CiImpactBunTest {
   readonly roots: readonly string[];
+  /** Test files below `roots` that changed runs execute regardless of the import graph. */
+  readonly always?: readonly string[];
   readonly flags?: readonly string[];
 }
 
@@ -66,6 +70,8 @@ interface CiImpactExecutionContext {
 
 type CiImpactOperation = 'plan' | 'unit' | CiImpactKind;
 
+const INVALID_MANDATORY_TESTS = 'Invalid mandatory unit test declaration';
+
 /*** Select safe CI checks, using explicit suite ownership and Bun's dependency graph. */
 export function planCiImpact(
   files: null | readonly string[],
@@ -89,11 +95,13 @@ export function planCiImpact(
         ? selectUnit('full', 'Unsafe or unavailable diff', validUnitTest ? unitTest : undefined)
         : docs
           ? baseSelection
-          : validUnitTest
-            ? selectUnit('changed', 'Configured Bun transitive import graph', unitTest)
-            : scripts.test.trim() === 'bun test'
-              ? selectUnit('changed', 'Bun transitive import graph')
-              : { mode: 'full', reason: 'Unrecognized test runner', scripts: ['test'] };
+          : !validUnitTest && declaresMandatoryTests(unitTest)
+            ? { mode: 'full', reason: INVALID_MANDATORY_TESTS, scripts: ['test'] }
+            : validUnitTest
+              ? selectUnit('changed', 'Configured Bun transitive import graph', unitTest)
+              : scripts.test.trim() === 'bun test'
+                ? selectUnit('changed', 'Bun transitive import graph')
+                : { mode: 'full', reason: 'Unrecognized test runner', scripts: ['test'] };
 
   return {
     base,
@@ -296,8 +304,20 @@ function createPlan(
   const base =
     environment.GITHUB_EVENT_NAME === 'pull_request' ? (environment.ANKH_CI_BASE_SHA ?? '') : '';
   const files = base ? readChangedFiles(base, cwd) : null;
-  const configuration = parseCiImpactConfiguration(manifest.ankh?.ciImpact);
-  return { configuration, plan: planCiImpact(files, manifest.scripts ?? {}, configuration, base) };
+  const declaration = manifest.ankh?.ciImpact;
+  const configuration = parseCiImpactConfiguration(declaration);
+  const plan = planCiImpact(files, manifest.scripts ?? {}, configuration, base);
+  // Parsing drops a malformed declaration, so inspect the raw metadata before trusting the graph.
+  const lostMandatoryTests =
+    plan.unit.mode === 'changed' &&
+    configuration?.unit === undefined &&
+    declaresMandatoryTests((declaration as undefined | { readonly unit?: unknown })?.unit);
+  return {
+    configuration,
+    plan: lostMandatoryTests
+      ? { ...plan, unit: { mode: 'full', reason: INVALID_MANDATORY_TESTS, scripts: ['test'] } }
+      : plan,
+  };
 }
 
 /*** Execute an already saved CI plan without shell interpolation. */
@@ -305,15 +325,7 @@ function runPlan(plan: CiImpactPlan, kind: 'unit' | CiImpactKind, cwd: string): 
   const selection = kind === 'unit' ? plan.unit : kind === 'e2e' ? plan.e2e : plan.smoke;
   if (selection.mode === 'skip') return;
   if (kind === 'unit' && selection.bunTest !== undefined) {
-    const changed = selection.mode === 'changed' ? ['--changed=' + plan.base] : [];
-    execFileSync(
-      'bun',
-      ['test', ...selection.bunTest.roots, ...(selection.bunTest.flags ?? []), ...changed],
-      {
-        cwd,
-        stdio: 'inherit',
-      },
-    );
+    runConfiguredUnitTests(selection.bunTest, selection.mode, plan.base, cwd);
     return;
   }
   if (kind === 'unit' && selection.mode === 'changed') {
