@@ -21,10 +21,7 @@ import {
   syncPackageManifest,
 } from '../tools/package/index.js';
 import { inspectMissingPackageScriptsAsync } from '../tools/package/inspectMissingPackageScriptsAsync.js';
-import {
-  planBunDependencySync,
-  syncBunDependencies,
-} from '../tools/package/syncBunDependencies.js';
+import { resolveDependencySyncAsync } from '../tools/package/resolveDependencySyncAsync.js';
 import { prettierManagedFiles } from '../tools/prettier/managed.js';
 import { inspectManagedSkills, syncManagedSkills } from '../tools/skills/managed.js';
 import { vscodeManagedFiles } from '../tools/vscode/index.js';
@@ -41,6 +38,7 @@ export interface DevtoolsRepositoryCommandResult {
 interface ParsedRepositoryArguments {
   readonly dryRun: boolean;
   readonly releaseTokenPermissionsOnly: boolean;
+  readonly skipDependencies: boolean;
   readonly targetPath: string | undefined;
 }
 
@@ -59,7 +57,7 @@ export async function runRepositoryCommand(
     }
     return command.operation === 'status'
       ? await runStatus(command.scope, targetDirectory, devtoolsVersion, context)
-      : await runSync(command.scope, targetDirectory, devtoolsVersion, parsed.dryRun, context);
+      : await runSync(command.scope, targetDirectory, devtoolsVersion, parsed, context);
   } catch (error) {
     context.writeStderr(`${getErrorMessage(error)}\n`);
     return { exitCode: 1 };
@@ -73,6 +71,7 @@ export function parseRepositoryArguments(
 ): ParsedRepositoryArguments {
   let dryRun = false;
   let releaseTokenPermissionsOnly = false;
+  let skipDependencies = false;
   let targetPath: string | undefined;
 
   for (const argument of argv) {
@@ -81,6 +80,13 @@ export function parseRepositoryArguments(
         throw new Error('--dry-run is only valid for sync commands.');
       }
       dryRun = true;
+      continue;
+    }
+    if (argument === '--skip-dependencies') {
+      if (!allowDryRun || scope !== 'package') {
+        throw new Error('--skip-dependencies is only valid for package sync.');
+      }
+      skipDependencies = true;
       continue;
     }
     if (argument === '--release-token-permissions-only') {
@@ -100,7 +106,7 @@ export function parseRepositoryArguments(
     targetPath = argument;
   }
 
-  return { dryRun, releaseTokenPermissionsOnly, targetPath };
+  return { dryRun, releaseTokenPermissionsOnly, skipDependencies, targetPath };
 }
 
 /*** Run the opt-in release-token permission repair without synchronizing unrelated workflow files. */
@@ -154,7 +160,7 @@ async function runSync(
   scope: DevtoolsRepositoryCommandDefinition['scope'],
   targetDirectory: string,
   devtoolsVersion: string,
-  dryRun: boolean,
+  { dryRun, skipDependencies }: ParsedRepositoryArguments,
   context: DevtoolsRepositoryCommandContext,
 ): Promise<DevtoolsRepositoryCommandResult> {
   const results: ManagedFileSyncResult[] = [];
@@ -172,13 +178,8 @@ async function runSync(
     results.push(...(await syncManagedSkills(targetDirectory, devtoolsVersion, { dryRun })));
   }
   const shouldSyncDependencies = scope === 'all' || scope === 'package';
-  if (shouldSyncDependencies) {
-    if (dryRun) {
-      results.push(planBunDependencySync(targetDirectory));
-    } else {
-      const syncDependencies = context.syncDependencies ?? syncBunDependencies;
-      results.push(await syncDependencies(targetDirectory));
-    }
+  if (shouldSyncDependencies && !skipDependencies) {
+    results.push(await resolveDependencySyncAsync(targetDirectory, dryRun, context));
   }
 
   writeSyncOutput(results, context);

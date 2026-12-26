@@ -18,7 +18,7 @@
     {
       "id": "npm",
       "label": "npm",
-      "value": "v3.4.60",
+      "value": "v3.4.62",
       "color": "cb3837"
     },
     {
@@ -576,7 +576,7 @@
         "src/tools/knip/managed.ts",
         "src/tools/package/index.ts",
         "src/tools/package/inspectMissingPackageScriptsAsync.ts",
-        "src/tools/package/syncBunDependencies.ts",
+        "src/tools/package/resolveDependencySyncAsync.ts",
         "src/tools/prettier/managed.ts",
         "src/tools/skills/managed.ts",
         "src/tools/vscode/index.ts",
@@ -1375,6 +1375,18 @@
       ],
       "exports": [
         "refreshAnkhorageBunResolutionsAsync"
+      ]
+    },
+    {
+      "path": "src/tools/package/resolveDependencySyncAsync.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/features/managed-files/managedFiles.ts",
+        "src/tools/package/syncBunDependencies.ts",
+        "src/types/provider-command.ts"
+      ],
+      "exports": [
+        "resolveDependencySyncAsync"
       ]
     },
     {
@@ -3665,7 +3677,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/cli/runRepositoryCommand.ts",
-        "line": 47,
+        "line": 45,
         "column": 1
       }
     },
@@ -3676,7 +3688,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/cli/runRepositoryCommand.ts",
-        "line": 69,
+        "line": 67,
         "column": 1
       }
     },
@@ -3687,7 +3699,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/cli/runRepositoryCommand.ts",
-        "line": 107,
+        "line": 113,
         "column": 1
       }
     },
@@ -3698,7 +3710,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/cli/runRepositoryCommand.ts",
-        "line": 126,
+        "line": 132,
         "column": 1
       }
     },
@@ -3709,7 +3721,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/cli/runRepositoryCommand.ts",
-        "line": 153,
+        "line": 159,
         "column": 1
       }
     },
@@ -3720,7 +3732,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/cli/runRepositoryCommand.ts",
-        "line": 195,
+        "line": 196,
         "column": 1
       }
     },
@@ -3731,7 +3743,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/cli/runRepositoryCommand.ts",
-        "line": 237,
+        "line": 238,
         "column": 1
       }
     },
@@ -3742,7 +3754,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/cli/runRepositoryCommand.ts",
-        "line": 255,
+        "line": 256,
         "column": 1
       }
     },
@@ -3753,7 +3765,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/cli/runRepositoryCommand.ts",
-        "line": 260,
+        "line": 261,
         "column": 1
       }
     },
@@ -3764,7 +3776,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/cli/runRepositoryCommand.ts",
-        "line": 268,
+        "line": 269,
         "column": 1
       }
     },
@@ -3775,7 +3787,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/cli/runRepositoryCommand.ts",
-        "line": 275,
+        "line": 276,
         "column": 1
       }
     },
@@ -3786,7 +3798,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/cli/runRepositoryCommand.ts",
-        "line": 285,
+        "line": 286,
         "column": 1
       }
     },
@@ -3797,7 +3809,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/cli/runRepositoryCommand.ts",
-        "line": 298,
+        "line": 299,
         "column": 1
       }
     },
@@ -3808,7 +3820,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/cli/runRepositoryCommand.ts",
-        "line": 317,
+        "line": 318,
         "column": 1
       }
     },
@@ -7113,6 +7125,17 @@
       }
     },
     {
+      "name": "resolveDependencySyncAsync",
+      "description": "Plan or apply the dependency resolution refresh of a package synchronization.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/tools/package/resolveDependencySyncAsync.ts",
+        "line": 7,
+        "column": 1
+      }
+    },
+    {
       "name": "resolvePackageCapabilitiesAsync",
       "description": "Resolve, validate, and normalize one opted-in package's canonical capability catalog.",
       "see": [],
@@ -8374,7 +8397,7 @@
       },
       {
         "fromPath": "src/cli/runRepositoryCommand.ts",
-        "toPath": "src/tools/package/syncBunDependencies.ts",
+        "toPath": "src/tools/package/resolveDependencySyncAsync.ts",
         "sourcePath": "src/cli/runRepositoryCommand.ts"
       },
       {
@@ -9006,6 +9029,21 @@
         "fromPath": "src/tools/package/refreshAnkhorageBunResolutionsAsync.ts",
         "toPath": "src/tools/package/runBunCommandAsync.ts",
         "sourcePath": "src/tools/package/refreshAnkhorageBunResolutionsAsync.ts"
+      },
+      {
+        "fromPath": "src/tools/package/resolveDependencySyncAsync.ts",
+        "toPath": "src/features/managed-files/managedFiles.ts",
+        "sourcePath": "src/tools/package/resolveDependencySyncAsync.ts"
+      },
+      {
+        "fromPath": "src/tools/package/resolveDependencySyncAsync.ts",
+        "toPath": "src/types/provider-command.ts",
+        "sourcePath": "src/tools/package/resolveDependencySyncAsync.ts"
+      },
+      {
+        "fromPath": "src/tools/package/resolveDependencySyncAsync.ts",
+        "toPath": "src/tools/package/syncBunDependencies.ts",
+        "sourcePath": "src/tools/package/resolveDependencySyncAsync.ts"
       },
       {
         "fromPath": "src/tools/package/syncBunDependencies.ts",
@@ -10051,14 +10089,8 @@
       },
       {
         "fromSymbol": "runSync",
-        "toSymbol": "planBunDependencySync",
-        "callExpression": "planBunDependencySync",
-        "sourcePath": "src/cli/runRepositoryCommand.ts"
-      },
-      {
-        "fromSymbol": "runSync",
-        "toSymbol": "syncDependencies",
-        "callExpression": "syncDependencies",
+        "toSymbol": "resolveDependencySyncAsync",
+        "callExpression": "resolveDependencySyncAsync",
         "sourcePath": "src/cli/runRepositoryCommand.ts"
       },
       {
@@ -12880,6 +12912,18 @@
         "toSymbol": "writeFile",
         "callExpression": "writeFile",
         "sourcePath": "src/tools/package/refreshAnkhorageBunResolutionsAsync.ts"
+      },
+      {
+        "fromSymbol": "resolveDependencySyncAsync",
+        "toSymbol": "planBunDependencySync",
+        "callExpression": "planBunDependencySync",
+        "sourcePath": "src/tools/package/resolveDependencySyncAsync.ts"
+      },
+      {
+        "fromSymbol": "resolveDependencySyncAsync",
+        "toSymbol": "syncDependencies",
+        "callExpression": "syncDependencies",
+        "sourcePath": "src/tools/package/resolveDependencySyncAsync.ts"
       },
       {
         "fromSymbol": "resolvePackageCapabilitiesAsync",

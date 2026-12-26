@@ -216,12 +216,10 @@ jobs:
         run: |
           if node -e "const p=require('./package.json'); process.exit(p.ankh === undefined ? 1 : 0)"; then
             if node -e "const p=require('./package.json'); process.exit(p.name === '@ankhorage/devtools' ? 0 : 1)"; then
-              bun ./dist/cli/bin/repository.js package sync .
-              bun ./dist/cli/bin/repository.js package sync .
+              bun ./dist/cli/bin/repository.js package sync . --skip-dependencies
               bun ./dist/cli/bin/repository.js package status .
             else
-              bun ./node_modules/.bin/ankhorage-repository package sync .
-              bun ./node_modules/.bin/ankhorage-repository package sync .
+              bun ./node_modules/.bin/ankhorage-repository package sync . --skip-dependencies
               bun ./node_modules/.bin/ankhorage-repository package status .
             fi
           else
@@ -860,6 +858,15 @@ jobs:
               echo "Declared binary $binary_path started without a missing-runtime-dependency failure (exit $binary_status)."
             done < binary-paths.txt
           )
+
+      - name: Enforce release candidate managed skill integrity
+        if: hashFiles('.changeset/config.json') != '' && steps.published-release-recovery.outputs.recovery != 'true'
+        run: |
+          if node -e "const p=require('./package.json'); process.exit(p.name === '@ankhorage/devtools' ? 0 : 1)"; then
+            bun ./dist/cli/bin/repository.js skills status .
+          else
+            bun ./node_modules/.bin/ankhorage-repository skills status .
+          fi
 
       - name: Commit verified release candidate
         id: commit-release
