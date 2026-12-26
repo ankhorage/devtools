@@ -21,10 +21,7 @@ import {
   syncPackageManifest,
 } from '../tools/package/index.js';
 import { inspectMissingPackageScriptsAsync } from '../tools/package/inspectMissingPackageScriptsAsync.js';
-import {
-  planBunDependencySync,
-  syncBunDependencies,
-} from '../tools/package/syncBunDependencies.js';
+import { resolveDependencySyncAsync } from '../tools/package/resolveDependencySyncAsync.js';
 import { prettierManagedFiles } from '../tools/prettier/managed.js';
 import { inspectManagedSkills, syncManagedSkills } from '../tools/skills/managed.js';
 import { vscodeManagedFiles } from '../tools/vscode/index.js';
@@ -194,17 +191,6 @@ async function runSync(
     writeStatusOutput(await inspectMissingPackageScriptsAsync(targetDirectory), context);
   }
   return { exitCode: 0 };
-}
-
-/*** Plan or apply the dependency resolution refresh of a package synchronization. */
-async function resolveDependencySyncAsync(
-  targetDirectory: string,
-  dryRun: boolean,
-  context: DevtoolsRepositoryCommandContext,
-): Promise<ManagedFileSyncResult> {
-  if (dryRun) return planBunDependencySync(targetDirectory);
-  const syncDependencies = context.syncDependencies ?? syncBunDependencies;
-  return await syncDependencies(targetDirectory);
 }
 
 async function getManagedFilesAsync(
