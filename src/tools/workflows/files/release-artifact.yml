@@ -122,6 +122,17 @@ jobs:
       - name: Install dependencies
         if: steps.release.outputs.versioned == 'true'
         run: bun install --frozen-lockfile
+      - name: Require successful external acceptance
+        if: steps.release.outputs.versioned == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if node -e "const s=require('./package.json').ankh?.ciImpact?.suites; process.exit(Array.isArray(s) && s.some((x) => x?.execution !== undefined && x.execution !== 'managed') ? 0 : 1)"; then
+            bun ./node_modules/.bin/ankhorage-ci-impact verify-release
+          else
+            echo "No external suites declared; skipping."
+          fi
+
       - name: Build and verify exact artifact
         if: steps.release.outputs.versioned == 'true'
         env:
