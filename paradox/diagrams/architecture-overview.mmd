@@ -190,7 +190,7 @@ graph TD
   module_src_cli_runRepositoryCommand_ts --> module_src_tools_knip_managed_ts
   module_src_cli_runRepositoryCommand_ts --> module_src_tools_package_index_ts
   module_src_cli_runRepositoryCommand_ts --> module_src_tools_package_inspectMissingPackageScriptsAsync_ts
-  module_src_cli_runRepositoryCommand_ts --> module_src_tools_package_syncBunDependencies_ts
+  module_src_cli_runRepositoryCommand_ts --> module_src_tools_package_resolveDependencySyncAsync_ts
   module_src_cli_runRepositoryCommand_ts --> module_src_tools_prettier_managed_ts
   module_src_cli_runRepositoryCommand_ts --> module_src_tools_skills_managed_ts
   module_src_cli_runRepositoryCommand_ts --> module_src_tools_vscode_index_ts
@@ -455,6 +455,11 @@ graph TD
   module_src_tools_package_refreshAnkhorageBunResolutionsAsync_ts["src/tools/package/refreshAnkhorageBunResolutionsAsync.ts"]
   package__ankhorage_devtools -.-> module_src_tools_package_refreshAnkhorageBunResolutionsAsync_ts
   module_src_tools_package_refreshAnkhorageBunResolutionsAsync_ts --> module_src_tools_package_runBunCommandAsync_ts
+  module_src_tools_package_resolveDependencySyncAsync_ts["src/tools/package/resolveDependencySyncAsync.ts"]
+  package__ankhorage_devtools -.-> module_src_tools_package_resolveDependencySyncAsync_ts
+  module_src_tools_package_resolveDependencySyncAsync_ts --> module_src_features_managed_files_managedFiles_ts
+  module_src_tools_package_resolveDependencySyncAsync_ts --> module_src_tools_package_syncBunDependencies_ts
+  module_src_tools_package_resolveDependencySyncAsync_ts --> module_src_types_provider_command_ts
   module_src_tools_package_resolvePackageCapabilitiesAsync_ts["src/tools/package/resolvePackageCapabilitiesAsync.ts"]
   package__ankhorage_devtools -.-> module_src_tools_package_resolvePackageCapabilitiesAsync_ts
   module_src_tools_package_runBunCommandAsync_ts["src/tools/package/runBunCommandAsync.ts"]
