@@ -7,7 +7,7 @@ export default createKnipConfig({
     'src/tools/skills/assets/**/scripts/**/*.ts',
     'paradox.config.ts',
   ],
-  ignoreBinaries: ['ankhorage-repository'],
+  ignoreBinaries: ['ankhorage-ci-impact', 'ankhorage-repository'],
   ignoreDependencies: ['fallow'],
   ignoreFiles: [
     'examples/package/prettier.config.cjs',

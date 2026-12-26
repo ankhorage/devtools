@@ -150,9 +150,33 @@ Nothing is delegated if the family is incomplete or invalid. This includes an un
 The family then runs in full as if no suite were external, so a mandatory suite is never
 skipped, although the managed job may run a script that an external job also runs.
 
-Devtools does not create or check external jobs. The repository must run every external suite
-on pull requests according to its `jobs` decision, and on `main`, manual, and release runs,
-where each decision is `full`.
+Devtools does not create external jobs. The repository must run every external suite on pull
+requests according to its `jobs` decision, and on pushes to `main` and manual runs, where each
+decision is `full`. The managed Release workflow reads those results before it publishes.
+
+### Release gate
+
+`ankhorage-ci-impact verify-release` runs in the managed Release workflow before the release
+commit is pushed. It starts no tests. It waits for the push runs that already exist for the
+release source commit and blocks publication unless every declared external suite passed there.
+
+A step counts as evidence for a suite only when:
+
+- its workflow runs on `push`, its job checks out the triggering commit (no `ref` or
+  `repository`), and neither job nor step sets `continue-on-error`;
+- `bun run <script>` is its own unguarded line: no `&&`, `||`, pipe, enclosing shell block,
+  `set +e`, custom `shell` or `working-directory`;
+- the step, and every matrix job that carries it, concluded `success`. A missing, skipped,
+  cancelled or unmatched job or step blocks.
+
+A run that has not appeared after about five minutes, or not completed after about an hour,
+blocks. Rerun Release once acceptance is green for that commit.
+
+The source commit is the synchronized `main` commit, or the parent of a
+`chore(release): version packages [skip ci]` commit during recovery. The candidate may differ
+from it only in the `version` field of `package.json`, `.changeset/*.md`, `CHANGELOG.md`,
+`README.md` and `paradox/`. Any other difference, including every `bun.lock` change, blocks:
+acceptance never ran against it. An already published version needs no evidence.
 
 ## External workflow jobs
 

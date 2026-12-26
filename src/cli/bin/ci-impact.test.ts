@@ -21,6 +21,11 @@ test('the compiled ci-impact binary is directly executable', async () => {
       join(directory, 'ci-impact.js'),
       'export const runCiImpact = (argv) => console.log(JSON.stringify(argv));\n',
     );
+    await mkdir(join(directory, 'features', 'ci-impact'), { recursive: true });
+    await writeFile(
+      join(directory, 'features', 'ci-impact', 'verifyExternalAcceptanceAsync.js'),
+      'export const verifyExternalAcceptanceAsync = async () => {};\n',
+    );
     await writeFile(binary, outputText);
     await chmod(binary, 0o755);
 
