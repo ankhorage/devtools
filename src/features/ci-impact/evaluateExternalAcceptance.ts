@@ -1,7 +1,6 @@
 import type {
   AcceptanceJob,
   AcceptanceRun,
-  ExternalAcceptanceVerdict,
   ExternalSuiteInvocation,
 } from '../../types/external-acceptance.js';
 
@@ -38,6 +37,11 @@ export function evaluateExternalAcceptance(
     failures: results.flatMap((result) => result.failure ?? []),
     pending: results.flatMap((result) => result.pending ?? []),
   };
+}
+
+interface ExternalAcceptanceVerdict {
+  readonly failures: readonly string[];
+  readonly pending: readonly string[];
 }
 
 /*** Require a successful job of the source commit that successfully executed the suite step. */

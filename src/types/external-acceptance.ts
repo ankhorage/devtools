@@ -22,8 +22,3 @@ export interface AcceptanceJob {
   readonly name: string;
   readonly steps?: readonly { readonly conclusion: null | string; readonly name: string }[];
 }
-
-export interface ExternalAcceptanceVerdict {
-  readonly failures: readonly string[];
-  readonly pending: readonly string[];
-}
