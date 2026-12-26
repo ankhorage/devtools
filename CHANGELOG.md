@@ -1,5 +1,53 @@
 # Changelog
 
+## 3.4.60
+
+### Patch Changes
+
+- 996e366: Update Devtools-owned dependencies: `@ankhorage/apm`.
+
+## 3.4.59
+
+### Patch Changes
+
+- 9f5e135: Update Devtools-owned dependencies: `@ankhorage/apm`.
+
+## 3.4.58
+
+### Patch Changes
+
+- 8994806: Update Devtools-owned dependencies: `@ankhorage/repository`.
+
+## 3.4.57
+
+### Patch Changes
+
+- 234a980: Update Devtools-owned dependencies: `@ankhorage/contracts`.
+
+## 3.4.56
+
+### Patch Changes
+
+- 2c81558: Update Devtools-owned dependencies: `@ankhorage/projects`.
+
+## 3.4.55
+
+### Patch Changes
+
+- d4edc92: Update Devtools-owned dependencies: `@ankhorage/apm`.
+
+## 3.4.54
+
+### Patch Changes
+
+- fcfc60f: Update Devtools-owned dependencies: `@ankhorage/apm`.
+
+## 3.4.53
+
+### Patch Changes
+
+- 263f22d: Update Devtools-owned dependencies: `@ankhorage/templates`.
+
 ## 3.4.52
 
 ### Patch Changes
