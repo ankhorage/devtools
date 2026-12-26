@@ -1,5 +1,11 @@
 # Changelog
 
+## 3.4.68
+
+### Patch Changes
+
+- edf70a2: Update Devtools-owned dependencies: `@ankhorage/projects`.
+
 ## 3.4.67
 
 ### Patch Changes
