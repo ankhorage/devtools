@@ -25,6 +25,7 @@ graph TD
   module_src_cli_bin_ci_impact_ts["src/cli/bin/ci-impact.ts"]
   package__ankhorage_devtools -.-> module_src_cli_bin_ci_impact_ts
   module_src_cli_bin_ci_impact_ts --> module_src_ci_impact_ts
+  module_src_cli_bin_ci_impact_ts --> module_src_features_ci_impact_verifyExternalAcceptanceAsync_ts
   module_src_cli_bin_eslint_ts["src/cli/bin/eslint.ts"]
   package__ankhorage_devtools -.-> module_src_cli_bin_eslint_ts
   module_src_cli_bin_eslint_ts --> module_src_cli_runStandaloneTool_ts
@@ -271,6 +272,9 @@ graph TD
   module_src_features_ci_impact_ciImpactGitHub_ts --> module_src_features_ci_impact_ciImpact_ts
   module_src_features_ci_impact_declaresMandatoryTests_ts["src/features/ci-impact/declaresMandatoryTests.ts"]
   package__ankhorage_devtools -.-> module_src_features_ci_impact_declaresMandatoryTests_ts
+  module_src_features_ci_impact_evaluateExternalAcceptance_ts["src/features/ci-impact/evaluateExternalAcceptance.ts"]
+  package__ankhorage_devtools -.-> module_src_features_ci_impact_evaluateExternalAcceptance_ts
+  module_src_features_ci_impact_evaluateExternalAcceptance_ts --> module_src_types_external_acceptance_ts
   module_src_features_ci_impact_hasValidCiImpactBunTest_ts["src/features/ci-impact/hasValidCiImpactBunTest.ts"]
   package__ankhorage_devtools -.-> module_src_features_ci_impact_hasValidCiImpactBunTest_ts
   module_src_features_ci_impact_hasValidCiImpactBunTest_ts --> module_src_features_ci_impact_ciImpact_ts
@@ -283,10 +287,23 @@ graph TD
   package__ankhorage_devtools -.-> module_src_features_ci_impact_parseCiImpactConfiguration_ts
   module_src_features_ci_impact_parseCiImpactConfiguration_ts --> module_src_features_ci_impact_ciImpact_ts
   module_src_features_ci_impact_parseCiImpactConfiguration_ts --> module_src_features_ci_impact_hasValidCiImpactBunTest_ts
+  module_src_features_ci_impact_readAcceptanceEvidenceAsync_ts["src/features/ci-impact/readAcceptanceEvidenceAsync.ts"]
+  package__ankhorage_devtools -.-> module_src_features_ci_impact_readAcceptanceEvidenceAsync_ts
+  module_src_features_ci_impact_readAcceptanceEvidenceAsync_ts --> module_src_features_ci_impact_readGitHubListAsync_ts
+  module_src_features_ci_impact_readAcceptanceEvidenceAsync_ts --> module_src_types_external_acceptance_ts
+  module_src_features_ci_impact_readGitHubListAsync_ts["src/features/ci-impact/readGitHubListAsync.ts"]
+  package__ankhorage_devtools -.-> module_src_features_ci_impact_readGitHubListAsync_ts
+  module_src_features_ci_impact_resolveAcceptedSourceCommit_ts["src/features/ci-impact/resolveAcceptedSourceCommit.ts"]
+  package__ankhorage_devtools -.-> module_src_features_ci_impact_resolveAcceptedSourceCommit_ts
   module_src_features_ci_impact_resolveCiValidationReuse_ts["src/features/ci-impact/resolveCiValidationReuse.ts"]
   package__ankhorage_devtools -.-> module_src_features_ci_impact_resolveCiValidationReuse_ts
   module_src_features_ci_impact_resolveCiValidationReuse_ts --> module_src_features_ci_impact_ciImpact_ts
   module_src_features_ci_impact_resolveCiValidationReuse_ts --> module_src_features_ci_impact_isEquivalentCiSource_ts
+  module_src_features_ci_impact_resolveExternalSuiteInvocations_ts["src/features/ci-impact/resolveExternalSuiteInvocations.ts"]
+  package__ankhorage_devtools -.-> module_src_features_ci_impact_resolveExternalSuiteInvocations_ts
+  module_src_features_ci_impact_resolveExternalSuiteInvocations_ts --> module_src_types_external_acceptance_ts
+  module_src_features_ci_impact_resolveRequiredExternalScripts_ts["src/features/ci-impact/resolveRequiredExternalScripts.ts"]
+  package__ankhorage_devtools -.-> module_src_features_ci_impact_resolveRequiredExternalScripts_ts
   module_src_features_ci_impact_resolveSuiteExecution_ts["src/features/ci-impact/resolveSuiteExecution.ts"]
   package__ankhorage_devtools -.-> module_src_features_ci_impact_resolveSuiteExecution_ts
   module_src_features_ci_impact_resolveSuiteExecution_ts --> module_src_features_ci_impact_ciImpact_ts
@@ -298,6 +315,14 @@ graph TD
   module_src_features_ci_impact_runConfiguredUnitTests_ts["src/features/ci-impact/runConfiguredUnitTests.ts"]
   package__ankhorage_devtools -.-> module_src_features_ci_impact_runConfiguredUnitTests_ts
   module_src_features_ci_impact_runConfiguredUnitTests_ts --> module_src_features_ci_impact_ciImpact_ts
+  module_src_features_ci_impact_verifyExternalAcceptanceAsync_ts["src/features/ci-impact/verifyExternalAcceptanceAsync.ts"]
+  package__ankhorage_devtools -.-> module_src_features_ci_impact_verifyExternalAcceptanceAsync_ts
+  module_src_features_ci_impact_verifyExternalAcceptanceAsync_ts --> module_src_features_ci_impact_evaluateExternalAcceptance_ts
+  module_src_features_ci_impact_verifyExternalAcceptanceAsync_ts --> module_src_features_ci_impact_readAcceptanceEvidenceAsync_ts
+  module_src_features_ci_impact_verifyExternalAcceptanceAsync_ts --> module_src_features_ci_impact_resolveAcceptedSourceCommit_ts
+  module_src_features_ci_impact_verifyExternalAcceptanceAsync_ts --> module_src_features_ci_impact_resolveExternalSuiteInvocations_ts
+  module_src_features_ci_impact_verifyExternalAcceptanceAsync_ts --> module_src_features_ci_impact_resolveRequiredExternalScripts_ts
+  module_src_features_ci_impact_verifyExternalAcceptanceAsync_ts --> module_src_types_external_acceptance_ts
   module_src_features_managed_files_managedFiles_ts["src/features/managed-files/managedFiles.ts"]
   package__ankhorage_devtools -.-> module_src_features_managed_files_managedFiles_ts
   module_src_features_repository_bootstrap_bootstrapFiles_ts["src/features/repository-bootstrap/bootstrapFiles.ts"]
@@ -534,6 +559,8 @@ graph TD
   package__ankhorage_devtools -.-> module_src_tools_workflows_synchronizeReleaseTokenPermissionsAsync_ts
   module_src_types_apm_release_validation_ts["src/types/apm-release-validation.ts"]
   package__ankhorage_devtools -.-> module_src_types_apm_release_validation_ts
+  module_src_types_external_acceptance_ts["src/types/external-acceptance.ts"]
+  package__ankhorage_devtools -.-> module_src_types_external_acceptance_ts
   module_src_types_provider_command_ts["src/types/provider-command.ts"]
   package__ankhorage_devtools -.-> module_src_types_provider_command_ts
   module_src_types_provider_command_ts --> module_src_features_managed_files_managedFiles_ts

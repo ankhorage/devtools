@@ -18,7 +18,7 @@
     {
       "id": "npm",
       "label": "npm",
-      "value": "v3.4.62",
+      "value": "v3.4.63",
       "color": "cb3837"
     },
     {
@@ -161,7 +161,8 @@
       "path": "src/cli/bin/ci-impact.ts",
       "isEntrypoint": false,
       "dependencies": [
-        "src/ci-impact.ts"
+        "src/ci-impact.ts",
+        "src/features/ci-impact/verifyExternalAcceptanceAsync.ts"
       ],
       "exports": []
     },
@@ -809,6 +810,16 @@
       ]
     },
     {
+      "path": "src/features/ci-impact/evaluateExternalAcceptance.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/types/external-acceptance.ts"
+      ],
+      "exports": [
+        "evaluateExternalAcceptance"
+      ]
+    },
+    {
       "path": "src/features/ci-impact/hasValidCiImpactBunTest.ts",
       "isEntrypoint": false,
       "dependencies": [
@@ -848,6 +859,33 @@
       ]
     },
     {
+      "path": "src/features/ci-impact/readAcceptanceEvidenceAsync.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/features/ci-impact/readGitHubListAsync.ts",
+        "src/types/external-acceptance.ts"
+      ],
+      "exports": [
+        "readAcceptanceEvidenceAsync"
+      ]
+    },
+    {
+      "path": "src/features/ci-impact/readGitHubListAsync.ts",
+      "isEntrypoint": false,
+      "dependencies": [],
+      "exports": [
+        "readGitHubListAsync"
+      ]
+    },
+    {
+      "path": "src/features/ci-impact/resolveAcceptedSourceCommit.ts",
+      "isEntrypoint": false,
+      "dependencies": [],
+      "exports": [
+        "resolveAcceptedSourceCommit"
+      ]
+    },
+    {
       "path": "src/features/ci-impact/resolveCiValidationReuse.ts",
       "isEntrypoint": false,
       "dependencies": [
@@ -856,6 +894,24 @@
       ],
       "exports": [
         "resolveCiValidationReuse"
+      ]
+    },
+    {
+      "path": "src/features/ci-impact/resolveExternalSuiteInvocations.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/types/external-acceptance.ts"
+      ],
+      "exports": [
+        "resolveExternalSuiteInvocations"
+      ]
+    },
+    {
+      "path": "src/features/ci-impact/resolveRequiredExternalScripts.ts",
+      "isEntrypoint": false,
+      "dependencies": [],
+      "exports": [
+        "resolveRequiredExternalScripts"
       ]
     },
     {
@@ -888,6 +944,21 @@
       ],
       "exports": [
         "runConfiguredUnitTests"
+      ]
+    },
+    {
+      "path": "src/features/ci-impact/verifyExternalAcceptanceAsync.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/features/ci-impact/evaluateExternalAcceptance.ts",
+        "src/features/ci-impact/readAcceptanceEvidenceAsync.ts",
+        "src/features/ci-impact/resolveAcceptedSourceCommit.ts",
+        "src/features/ci-impact/resolveExternalSuiteInvocations.ts",
+        "src/features/ci-impact/resolveRequiredExternalScripts.ts",
+        "src/types/external-acceptance.ts"
+      ],
+      "exports": [
+        "verifyExternalAcceptanceAsync"
       ]
     },
     {
@@ -1649,6 +1720,16 @@
         "ApmReleaseDescriptorPort",
         "ApmReleaseValidationOptions",
         "ApmReleaseValidationResult"
+      ]
+    },
+    {
+      "path": "src/types/external-acceptance.ts",
+      "isEntrypoint": false,
+      "dependencies": [],
+      "exports": [
+        "AcceptanceJob",
+        "AcceptanceRun",
+        "ExternalSuiteInvocation"
       ]
     },
     {
@@ -4441,6 +4522,28 @@
       }
     },
     {
+      "name": "evaluateExternalAcceptance",
+      "description": "Judge the push runs of one commit; anything but an executed, successful step is not a pass.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/ci-impact/evaluateExternalAcceptance.ts",
+        "line": 8,
+        "column": 1
+      }
+    },
+    {
+      "name": "hasPassed",
+      "description": "Require a successful job of the source commit that successfully executed the suite step.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/ci-impact/evaluateExternalAcceptance.ts",
+        "line": 48,
+        "column": 1
+      }
+    },
+    {
       "name": "hasValidCiImpactBunTest",
       "description": "Accept only Bun test roots and flags whose direct execution is shell-free.",
       "see": [],
@@ -4584,6 +4687,94 @@
       }
     },
     {
+      "name": "readAcceptanceEvidenceAsync",
+      "description": "Read the push runs of one commit and the latest jobs of every completed run.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/ci-impact/readAcceptanceEvidenceAsync.ts",
+        "line": 6,
+        "column": 1
+      }
+    },
+    {
+      "name": "readAll",
+      "description": null,
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/ci-impact/readAcceptanceEvidenceAsync.ts",
+        "line": 19,
+        "column": 9
+      }
+    },
+    {
+      "name": "readGitHubListAsync",
+      "description": "Read every page of one GitHub REST list, refusing truncated or unexpected responses.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/ci-impact/readGitHubListAsync.ts",
+        "line": 4,
+        "column": 1
+      }
+    },
+    {
+      "name": "resolveAcceptedSourceCommit",
+      "description": "Name the tested commit behind a release candidate that only adds release metadata to it.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/ci-impact/resolveAcceptedSourceCommit.ts",
+        "line": 9,
+        "column": 1
+      }
+    },
+    {
+      "name": "git",
+      "description": null,
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/ci-impact/resolveAcceptedSourceCommit.ts",
+        "line": 10,
+        "column": 9
+      }
+    },
+    {
+      "name": "onlyVersioned",
+      "description": null,
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/ci-impact/resolveAcceptedSourceCommit.ts",
+        "line": 19,
+        "column": 9
+      }
+    },
+    {
+      "name": "isReleaseMetadata",
+      "description": "Recognize the files that versioning and documentation generation own.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/ci-impact/resolveAcceptedSourceCommit.ts",
+        "line": 41,
+        "column": 1
+      }
+    },
+    {
+      "name": "readUnversionedManifest",
+      "description": "Drop the release version, the only manifest field versioning may change.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/ci-impact/resolveAcceptedSourceCommit.ts",
+        "line": 50,
+        "column": 1
+      }
+    },
+    {
       "name": "resolveCiValidationReuse",
       "description": "Reuse only directly successful checks from the preceding equivalent PR validation.",
       "see": [],
@@ -4694,6 +4885,138 @@
       }
     },
     {
+      "name": "resolveExternalSuiteInvocations",
+      "description": "Find the push workflow steps whose success proves that a declared script passed.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/ci-impact/resolveExternalSuiteInvocations.ts",
+        "line": 8,
+        "column": 1
+      }
+    },
+    {
+      "name": "propagatesScriptFailure",
+      "description": "Accept only a plain top-level command line, so that a failing script always fails its step.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/ci-impact/resolveExternalSuiteInvocations.ts",
+        "line": 38,
+        "column": 1
+      }
+    },
+    {
+      "name": "countMatches",
+      "description": "Count shell block keywords on one line.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/ci-impact/resolveExternalSuiteInvocations.ts",
+        "line": 63,
+        "column": 1
+      }
+    },
+    {
+      "name": "toDisplayNamePattern",
+      "description": "Turn a YAML display name into the names GitHub reports, including matrix expansions.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/ci-impact/resolveExternalSuiteInvocations.ts",
+        "line": 68,
+        "column": 1
+      }
+    },
+    {
+      "name": "escapePattern",
+      "description": "Escape a literal for use inside a regular expression.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/ci-impact/resolveExternalSuiteInvocations.ts",
+        "line": 77,
+        "column": 1
+      }
+    },
+    {
+      "name": "runsOnPush",
+      "description": "Recognize the three YAML spellings of a push trigger.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/ci-impact/resolveExternalSuiteInvocations.ts",
+        "line": 82,
+        "column": 1
+      }
+    },
+    {
+      "name": "checksOutTriggeringCommit",
+      "description": "Require a checkout of the triggering commit, which is the revision the run is filed under.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/ci-impact/resolveExternalSuiteInvocations.ts",
+        "line": 89,
+        "column": 1
+      }
+    },
+    {
+      "name": "readSteps",
+      "description": "Read the well-formed steps of one job.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/ci-impact/resolveExternalSuiteInvocations.ts",
+        "line": 103,
+        "column": 1
+      }
+    },
+    {
+      "name": "readRunDefaults",
+      "description": "Read inherited `defaults.run` settings.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/ci-impact/resolveExternalSuiteInvocations.ts",
+        "line": 108,
+        "column": 1
+      }
+    },
+    {
+      "name": "isTolerated",
+      "description": "A tolerated failure is reported as success and therefore proves nothing.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/ci-impact/resolveExternalSuiteInvocations.ts",
+        "line": 114,
+        "column": 1
+      }
+    },
+    {
+      "name": "isFailFast",
+      "description": "Require the default bash error handling in the repository root.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/ci-impact/resolveExternalSuiteInvocations.ts",
+        "line": 120,
+        "column": 1
+      }
+    },
+    {
+      "name": "resolveRequiredExternalScripts",
+      "description": "Read every suite declared as externally executed and refuse declarations nobody can verify.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/ci-impact/resolveRequiredExternalScripts.ts",
+        "line": 4,
+        "column": 1
+      }
+    },
+    {
       "name": "resolveSuiteExecution",
       "description": "Decide whether a family's mapping is trustworthy and which scripts external jobs own.",
       "see": [],
@@ -4723,6 +5046,39 @@
       "sourceLocation": {
         "filePath": "src/features/ci-impact/runConfiguredUnitTests.ts",
         "line": 6,
+        "column": 1
+      }
+    },
+    {
+      "name": "verifyExternalAcceptanceAsync",
+      "description": "Block publication until the already running external suites passed for the release source.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/ci-impact/verifyExternalAcceptanceAsync.ts",
+        "line": 28,
+        "column": 1
+      }
+    },
+    {
+      "name": "readInvocationsAsync",
+      "description": "Collect invocations from every workflow except the running release workflow itself.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/ci-impact/verifyExternalAcceptanceAsync.ts",
+        "line": 65,
+        "column": 1
+      }
+    },
+    {
+      "name": "waitForAcceptanceAsync",
+      "description": "Poll until every invocation is proven, failing on the first final or unavailable result.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/ci-impact/verifyExternalAcceptanceAsync.ts",
+        "line": 85,
         "column": 1
       }
     },
@@ -8521,6 +8877,11 @@
         "sourcePath": "src/cli/bin/ci-impact.ts"
       },
       {
+        "fromPath": "src/cli/bin/ci-impact.ts",
+        "toPath": "src/features/ci-impact/verifyExternalAcceptanceAsync.ts",
+        "sourcePath": "src/cli/bin/ci-impact.ts"
+      },
+      {
         "fromPath": "src/cli/bin/eslint.ts",
         "toPath": "src/cli/runStandaloneTool.ts",
         "sourcePath": "src/cli/bin/eslint.ts"
@@ -8731,6 +9092,11 @@
         "sourcePath": "src/features/ci-impact/ciImpactGitHub.ts"
       },
       {
+        "fromPath": "src/features/ci-impact/evaluateExternalAcceptance.ts",
+        "toPath": "src/types/external-acceptance.ts",
+        "sourcePath": "src/features/ci-impact/evaluateExternalAcceptance.ts"
+      },
+      {
         "fromPath": "src/features/ci-impact/hasValidCiImpactBunTest.ts",
         "toPath": "src/features/ci-impact/ciImpact.ts",
         "sourcePath": "src/features/ci-impact/hasValidCiImpactBunTest.ts"
@@ -8751,6 +9117,16 @@
         "sourcePath": "src/features/ci-impact/parseCiImpactConfiguration.ts"
       },
       {
+        "fromPath": "src/features/ci-impact/readAcceptanceEvidenceAsync.ts",
+        "toPath": "src/types/external-acceptance.ts",
+        "sourcePath": "src/features/ci-impact/readAcceptanceEvidenceAsync.ts"
+      },
+      {
+        "fromPath": "src/features/ci-impact/readAcceptanceEvidenceAsync.ts",
+        "toPath": "src/features/ci-impact/readGitHubListAsync.ts",
+        "sourcePath": "src/features/ci-impact/readAcceptanceEvidenceAsync.ts"
+      },
+      {
         "fromPath": "src/features/ci-impact/resolveCiValidationReuse.ts",
         "toPath": "src/features/ci-impact/ciImpact.ts",
         "sourcePath": "src/features/ci-impact/resolveCiValidationReuse.ts"
@@ -8759,6 +9135,11 @@
         "fromPath": "src/features/ci-impact/resolveCiValidationReuse.ts",
         "toPath": "src/features/ci-impact/isEquivalentCiSource.ts",
         "sourcePath": "src/features/ci-impact/resolveCiValidationReuse.ts"
+      },
+      {
+        "fromPath": "src/features/ci-impact/resolveExternalSuiteInvocations.ts",
+        "toPath": "src/types/external-acceptance.ts",
+        "sourcePath": "src/features/ci-impact/resolveExternalSuiteInvocations.ts"
       },
       {
         "fromPath": "src/features/ci-impact/resolveSuiteExecution.ts",
@@ -8784,6 +9165,36 @@
         "fromPath": "src/features/ci-impact/runConfiguredUnitTests.ts",
         "toPath": "src/features/ci-impact/ciImpact.ts",
         "sourcePath": "src/features/ci-impact/runConfiguredUnitTests.ts"
+      },
+      {
+        "fromPath": "src/features/ci-impact/verifyExternalAcceptanceAsync.ts",
+        "toPath": "src/types/external-acceptance.ts",
+        "sourcePath": "src/features/ci-impact/verifyExternalAcceptanceAsync.ts"
+      },
+      {
+        "fromPath": "src/features/ci-impact/verifyExternalAcceptanceAsync.ts",
+        "toPath": "src/features/ci-impact/evaluateExternalAcceptance.ts",
+        "sourcePath": "src/features/ci-impact/verifyExternalAcceptanceAsync.ts"
+      },
+      {
+        "fromPath": "src/features/ci-impact/verifyExternalAcceptanceAsync.ts",
+        "toPath": "src/features/ci-impact/readAcceptanceEvidenceAsync.ts",
+        "sourcePath": "src/features/ci-impact/verifyExternalAcceptanceAsync.ts"
+      },
+      {
+        "fromPath": "src/features/ci-impact/verifyExternalAcceptanceAsync.ts",
+        "toPath": "src/features/ci-impact/resolveAcceptedSourceCommit.ts",
+        "sourcePath": "src/features/ci-impact/verifyExternalAcceptanceAsync.ts"
+      },
+      {
+        "fromPath": "src/features/ci-impact/verifyExternalAcceptanceAsync.ts",
+        "toPath": "src/features/ci-impact/resolveExternalSuiteInvocations.ts",
+        "sourcePath": "src/features/ci-impact/verifyExternalAcceptanceAsync.ts"
+      },
+      {
+        "fromPath": "src/features/ci-impact/verifyExternalAcceptanceAsync.ts",
+        "toPath": "src/features/ci-impact/resolveRequiredExternalScripts.ts",
+        "sourcePath": "src/features/ci-impact/verifyExternalAcceptanceAsync.ts"
       },
       {
         "fromPath": "src/features/repository-bootstrap/bootstrapFiles.ts",
@@ -10443,6 +10854,12 @@
       },
       {
         "fromSymbol": "src/cli/bin/ci-impact.ts",
+        "toSymbol": "verifyExternalAcceptanceAsync",
+        "callExpression": "verifyExternalAcceptanceAsync",
+        "sourcePath": "src/cli/bin/ci-impact.ts"
+      },
+      {
+        "fromSymbol": "src/cli/bin/ci-impact.ts",
         "toSymbol": "runCiImpact",
         "callExpression": "runCiImpact",
         "sourcePath": "src/cli/bin/ci-impact.ts"
@@ -11012,6 +11429,12 @@
         "sourcePath": "src/features/ci-impact/ciImpactGitHub.ts"
       },
       {
+        "fromSymbol": "src/features/ci-impact/evaluateExternalAcceptance.ts",
+        "toSymbol": "hasPassed",
+        "callExpression": "hasPassed",
+        "sourcePath": "src/features/ci-impact/evaluateExternalAcceptance.ts"
+      },
+      {
         "fromSymbol": "src/features/ci-impact/hasValidCiImpactBunTest.ts",
         "toSymbol": "isRootedTestFile",
         "callExpression": "isRootedTestFile",
@@ -11058,6 +11481,102 @@
         "toSymbol": "hasValidCiImpactBunTest",
         "callExpression": "hasValidCiImpactBunTest",
         "sourcePath": "src/features/ci-impact/parseCiImpactConfiguration.ts"
+      },
+      {
+        "fromSymbol": "readAll",
+        "toSymbol": "readGitHubListAsync",
+        "callExpression": "readGitHubListAsync",
+        "sourcePath": "src/features/ci-impact/readAcceptanceEvidenceAsync.ts"
+      },
+      {
+        "fromSymbol": "readAcceptanceEvidenceAsync",
+        "toSymbol": "readAll",
+        "callExpression": "readAll",
+        "sourcePath": "src/features/ci-impact/readAcceptanceEvidenceAsync.ts"
+      },
+      {
+        "fromSymbol": "src/features/ci-impact/readAcceptanceEvidenceAsync.ts",
+        "toSymbol": "readAll",
+        "callExpression": "readAll",
+        "sourcePath": "src/features/ci-impact/readAcceptanceEvidenceAsync.ts"
+      },
+      {
+        "fromSymbol": "readGitHubListAsync",
+        "toSymbol": "request",
+        "callExpression": "request",
+        "sourcePath": "src/features/ci-impact/readGitHubListAsync.ts"
+      },
+      {
+        "fromSymbol": "readGitHubListAsync",
+        "toSymbol": "isRecord",
+        "callExpression": "isRecord",
+        "sourcePath": "src/features/ci-impact/readGitHubListAsync.ts"
+      },
+      {
+        "fromSymbol": "readGitHubListAsync",
+        "toSymbol": "readGitHubListAsync",
+        "callExpression": "readGitHubListAsync",
+        "sourcePath": "src/features/ci-impact/readGitHubListAsync.ts"
+      },
+      {
+        "fromSymbol": "git",
+        "toSymbol": "execFileSync",
+        "callExpression": "execFileSync",
+        "sourcePath": "src/features/ci-impact/resolveAcceptedSourceCommit.ts"
+      },
+      {
+        "fromSymbol": "resolveAcceptedSourceCommit",
+        "toSymbol": "git",
+        "callExpression": "git",
+        "sourcePath": "src/features/ci-impact/resolveAcceptedSourceCommit.ts"
+      },
+      {
+        "fromSymbol": "onlyVersioned",
+        "toSymbol": "isDeepStrictEqual",
+        "callExpression": "isDeepStrictEqual",
+        "sourcePath": "src/features/ci-impact/resolveAcceptedSourceCommit.ts"
+      },
+      {
+        "fromSymbol": "onlyVersioned",
+        "toSymbol": "readUnversionedManifest",
+        "callExpression": "readUnversionedManifest",
+        "sourcePath": "src/features/ci-impact/resolveAcceptedSourceCommit.ts"
+      },
+      {
+        "fromSymbol": "onlyVersioned",
+        "toSymbol": "git",
+        "callExpression": "git",
+        "sourcePath": "src/features/ci-impact/resolveAcceptedSourceCommit.ts"
+      },
+      {
+        "fromSymbol": "onlyVersioned",
+        "toSymbol": "readFileSync",
+        "callExpression": "readFileSync",
+        "sourcePath": "src/features/ci-impact/resolveAcceptedSourceCommit.ts"
+      },
+      {
+        "fromSymbol": "onlyVersioned",
+        "toSymbol": "join",
+        "callExpression": "join",
+        "sourcePath": "src/features/ci-impact/resolveAcceptedSourceCommit.ts"
+      },
+      {
+        "fromSymbol": "src/features/ci-impact/resolveAcceptedSourceCommit.ts",
+        "toSymbol": "isReleaseMetadata",
+        "callExpression": "isReleaseMetadata",
+        "sourcePath": "src/features/ci-impact/resolveAcceptedSourceCommit.ts"
+      },
+      {
+        "fromSymbol": "src/features/ci-impact/resolveAcceptedSourceCommit.ts",
+        "toSymbol": "onlyVersioned",
+        "callExpression": "onlyVersioned",
+        "sourcePath": "src/features/ci-impact/resolveAcceptedSourceCommit.ts"
+      },
+      {
+        "fromSymbol": "readUnversionedManifest",
+        "toSymbol": "isRecord",
+        "callExpression": "isRecord",
+        "sourcePath": "src/features/ci-impact/resolveAcceptedSourceCommit.ts"
       },
       {
         "fromSymbol": "resolveCiValidationReuse",
@@ -11204,6 +11723,120 @@
         "sourcePath": "src/features/ci-impact/resolveCiValidationReuse.ts"
       },
       {
+        "fromSymbol": "resolveExternalSuiteInvocations",
+        "toSymbol": "parse",
+        "callExpression": "parse",
+        "sourcePath": "src/features/ci-impact/resolveExternalSuiteInvocations.ts"
+      },
+      {
+        "fromSymbol": "resolveExternalSuiteInvocations",
+        "toSymbol": "isRecord",
+        "callExpression": "isRecord",
+        "sourcePath": "src/features/ci-impact/resolveExternalSuiteInvocations.ts"
+      },
+      {
+        "fromSymbol": "resolveExternalSuiteInvocations",
+        "toSymbol": "runsOnPush",
+        "callExpression": "runsOnPush",
+        "sourcePath": "src/features/ci-impact/resolveExternalSuiteInvocations.ts"
+      },
+      {
+        "fromSymbol": "resolveExternalSuiteInvocations",
+        "toSymbol": "readRunDefaults",
+        "callExpression": "readRunDefaults",
+        "sourcePath": "src/features/ci-impact/resolveExternalSuiteInvocations.ts"
+      },
+      {
+        "fromSymbol": "src/features/ci-impact/resolveExternalSuiteInvocations.ts",
+        "toSymbol": "isRecord",
+        "callExpression": "isRecord",
+        "sourcePath": "src/features/ci-impact/resolveExternalSuiteInvocations.ts"
+      },
+      {
+        "fromSymbol": "src/features/ci-impact/resolveExternalSuiteInvocations.ts",
+        "toSymbol": "checksOutTriggeringCommit",
+        "callExpression": "checksOutTriggeringCommit",
+        "sourcePath": "src/features/ci-impact/resolveExternalSuiteInvocations.ts"
+      },
+      {
+        "fromSymbol": "src/features/ci-impact/resolveExternalSuiteInvocations.ts",
+        "toSymbol": "isTolerated",
+        "callExpression": "isTolerated",
+        "sourcePath": "src/features/ci-impact/resolveExternalSuiteInvocations.ts"
+      },
+      {
+        "fromSymbol": "src/features/ci-impact/resolveExternalSuiteInvocations.ts",
+        "toSymbol": "readRunDefaults",
+        "callExpression": "readRunDefaults",
+        "sourcePath": "src/features/ci-impact/resolveExternalSuiteInvocations.ts"
+      },
+      {
+        "fromSymbol": "src/features/ci-impact/resolveExternalSuiteInvocations.ts",
+        "toSymbol": "readSteps",
+        "callExpression": "readSteps",
+        "sourcePath": "src/features/ci-impact/resolveExternalSuiteInvocations.ts"
+      },
+      {
+        "fromSymbol": "src/features/ci-impact/resolveExternalSuiteInvocations.ts",
+        "toSymbol": "isFailFast",
+        "callExpression": "isFailFast",
+        "sourcePath": "src/features/ci-impact/resolveExternalSuiteInvocations.ts"
+      },
+      {
+        "fromSymbol": "src/features/ci-impact/resolveExternalSuiteInvocations.ts",
+        "toSymbol": "propagatesScriptFailure",
+        "callExpression": "propagatesScriptFailure",
+        "sourcePath": "src/features/ci-impact/resolveExternalSuiteInvocations.ts"
+      },
+      {
+        "fromSymbol": "src/features/ci-impact/resolveExternalSuiteInvocations.ts",
+        "toSymbol": "toDisplayNamePattern",
+        "callExpression": "toDisplayNamePattern",
+        "sourcePath": "src/features/ci-impact/resolveExternalSuiteInvocations.ts"
+      },
+      {
+        "fromSymbol": "propagatesScriptFailure",
+        "toSymbol": "escapePattern",
+        "callExpression": "escapePattern",
+        "sourcePath": "src/features/ci-impact/resolveExternalSuiteInvocations.ts"
+      },
+      {
+        "fromSymbol": "src/features/ci-impact/resolveExternalSuiteInvocations.ts",
+        "toSymbol": "countMatches",
+        "callExpression": "countMatches",
+        "sourcePath": "src/features/ci-impact/resolveExternalSuiteInvocations.ts"
+      },
+      {
+        "fromSymbol": "runsOnPush",
+        "toSymbol": "isRecord",
+        "callExpression": "isRecord",
+        "sourcePath": "src/features/ci-impact/resolveExternalSuiteInvocations.ts"
+      },
+      {
+        "fromSymbol": "checksOutTriggeringCommit",
+        "toSymbol": "readSteps",
+        "callExpression": "readSteps",
+        "sourcePath": "src/features/ci-impact/resolveExternalSuiteInvocations.ts"
+      },
+      {
+        "fromSymbol": "readRunDefaults",
+        "toSymbol": "isRecord",
+        "callExpression": "isRecord",
+        "sourcePath": "src/features/ci-impact/resolveExternalSuiteInvocations.ts"
+      },
+      {
+        "fromSymbol": "resolveRequiredExternalScripts",
+        "toSymbol": "isRecord",
+        "callExpression": "isRecord",
+        "sourcePath": "src/features/ci-impact/resolveRequiredExternalScripts.ts"
+      },
+      {
+        "fromSymbol": "src/features/ci-impact/resolveRequiredExternalScripts.ts",
+        "toSymbol": "isRecord",
+        "callExpression": "isRecord",
+        "sourcePath": "src/features/ci-impact/resolveRequiredExternalScripts.ts"
+      },
+      {
         "fromSymbol": "resolveSuiteExecution",
         "toSymbol": "hasValidCiImpactSuites",
         "callExpression": "hasValidCiImpactSuites",
@@ -11226,6 +11859,96 @@
         "toSymbol": "execFileSync",
         "callExpression": "execFileSync",
         "sourcePath": "src/features/ci-impact/runConfiguredUnitTests.ts"
+      },
+      {
+        "fromSymbol": "verifyExternalAcceptanceAsync",
+        "toSymbol": "readFile",
+        "callExpression": "readFile",
+        "sourcePath": "src/features/ci-impact/verifyExternalAcceptanceAsync.ts"
+      },
+      {
+        "fromSymbol": "verifyExternalAcceptanceAsync",
+        "toSymbol": "join",
+        "callExpression": "join",
+        "sourcePath": "src/features/ci-impact/verifyExternalAcceptanceAsync.ts"
+      },
+      {
+        "fromSymbol": "verifyExternalAcceptanceAsync",
+        "toSymbol": "isRecord",
+        "callExpression": "isRecord",
+        "sourcePath": "src/features/ci-impact/verifyExternalAcceptanceAsync.ts"
+      },
+      {
+        "fromSymbol": "verifyExternalAcceptanceAsync",
+        "toSymbol": "resolveRequiredExternalScripts",
+        "callExpression": "resolveRequiredExternalScripts",
+        "sourcePath": "src/features/ci-impact/verifyExternalAcceptanceAsync.ts"
+      },
+      {
+        "fromSymbol": "verifyExternalAcceptanceAsync",
+        "toSymbol": "resolveAcceptedSourceCommit",
+        "callExpression": "resolveAcceptedSourceCommit",
+        "sourcePath": "src/features/ci-impact/verifyExternalAcceptanceAsync.ts"
+      },
+      {
+        "fromSymbol": "verifyExternalAcceptanceAsync",
+        "toSymbol": "readInvocationsAsync",
+        "callExpression": "readInvocationsAsync",
+        "sourcePath": "src/features/ci-impact/verifyExternalAcceptanceAsync.ts"
+      },
+      {
+        "fromSymbol": "verifyExternalAcceptanceAsync",
+        "toSymbol": "waitForAcceptanceAsync",
+        "callExpression": "waitForAcceptanceAsync",
+        "sourcePath": "src/features/ci-impact/verifyExternalAcceptanceAsync.ts"
+      },
+      {
+        "fromSymbol": "readInvocationsAsync",
+        "toSymbol": "readdir",
+        "callExpression": "readdir",
+        "sourcePath": "src/features/ci-impact/verifyExternalAcceptanceAsync.ts"
+      },
+      {
+        "fromSymbol": "readInvocationsAsync",
+        "toSymbol": "join",
+        "callExpression": "join",
+        "sourcePath": "src/features/ci-impact/verifyExternalAcceptanceAsync.ts"
+      },
+      {
+        "fromSymbol": "src/features/ci-impact/verifyExternalAcceptanceAsync.ts",
+        "toSymbol": "resolveExternalSuiteInvocations",
+        "callExpression": "resolveExternalSuiteInvocations",
+        "sourcePath": "src/features/ci-impact/verifyExternalAcceptanceAsync.ts"
+      },
+      {
+        "fromSymbol": "src/features/ci-impact/verifyExternalAcceptanceAsync.ts",
+        "toSymbol": "readFile",
+        "callExpression": "readFile",
+        "sourcePath": "src/features/ci-impact/verifyExternalAcceptanceAsync.ts"
+      },
+      {
+        "fromSymbol": "src/features/ci-impact/verifyExternalAcceptanceAsync.ts",
+        "toSymbol": "join",
+        "callExpression": "join",
+        "sourcePath": "src/features/ci-impact/verifyExternalAcceptanceAsync.ts"
+      },
+      {
+        "fromSymbol": "waitForAcceptanceAsync",
+        "toSymbol": "readAcceptanceEvidenceAsync",
+        "callExpression": "readAcceptanceEvidenceAsync",
+        "sourcePath": "src/features/ci-impact/verifyExternalAcceptanceAsync.ts"
+      },
+      {
+        "fromSymbol": "src/features/ci-impact/verifyExternalAcceptanceAsync.ts",
+        "toSymbol": "evaluateExternalAcceptance",
+        "callExpression": "evaluateExternalAcceptance",
+        "sourcePath": "src/features/ci-impact/verifyExternalAcceptanceAsync.ts"
+      },
+      {
+        "fromSymbol": "waitForAcceptanceAsync",
+        "toSymbol": "waitForAcceptanceAsync",
+        "callExpression": "waitForAcceptanceAsync",
+        "sourcePath": "src/features/ci-impact/verifyExternalAcceptanceAsync.ts"
       },
       {
         "fromSymbol": "resolveManagedTargetDirectory",

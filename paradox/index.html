@@ -353,6 +353,11 @@
       <small>1 function</small>
     </button>
   </li><li>
+    <button class="nav-button" type="button" data-target="src/features/ci-impact/evaluateExternalAcceptance.ts">
+      src/features/ci-impact/evaluateExternalAcceptance.ts
+      <small>2 functions</small>
+    </button>
+  </li><li>
     <button class="nav-button" type="button" data-target="src/features/ci-impact/hasValidCiImpactBunTest.ts">
       src/features/ci-impact/hasValidCiImpactBunTest.ts
       <small>4 functions</small>
@@ -373,9 +378,34 @@
       <small>2 functions</small>
     </button>
   </li><li>
+    <button class="nav-button" type="button" data-target="src/features/ci-impact/readAcceptanceEvidenceAsync.ts">
+      src/features/ci-impact/readAcceptanceEvidenceAsync.ts
+      <small>2 functions</small>
+    </button>
+  </li><li>
+    <button class="nav-button" type="button" data-target="src/features/ci-impact/readGitHubListAsync.ts">
+      src/features/ci-impact/readGitHubListAsync.ts
+      <small>1 function</small>
+    </button>
+  </li><li>
+    <button class="nav-button" type="button" data-target="src/features/ci-impact/resolveAcceptedSourceCommit.ts">
+      src/features/ci-impact/resolveAcceptedSourceCommit.ts
+      <small>5 functions</small>
+    </button>
+  </li><li>
     <button class="nav-button" type="button" data-target="src/features/ci-impact/resolveCiValidationReuse.ts">
       src/features/ci-impact/resolveCiValidationReuse.ts
       <small>10 functions</small>
+    </button>
+  </li><li>
+    <button class="nav-button" type="button" data-target="src/features/ci-impact/resolveExternalSuiteInvocations.ts">
+      src/features/ci-impact/resolveExternalSuiteInvocations.ts
+      <small>11 functions</small>
+    </button>
+  </li><li>
+    <button class="nav-button" type="button" data-target="src/features/ci-impact/resolveRequiredExternalScripts.ts">
+      src/features/ci-impact/resolveRequiredExternalScripts.ts
+      <small>1 function</small>
     </button>
   </li><li>
     <button class="nav-button" type="button" data-target="src/features/ci-impact/resolveSuiteExecution.ts">
@@ -391,6 +421,11 @@
     <button class="nav-button" type="button" data-target="src/features/ci-impact/runConfiguredUnitTests.ts">
       src/features/ci-impact/runConfiguredUnitTests.ts
       <small>1 function</small>
+    </button>
+  </li><li>
+    <button class="nav-button" type="button" data-target="src/features/ci-impact/verifyExternalAcceptanceAsync.ts">
+      src/features/ci-impact/verifyExternalAcceptanceAsync.ts
+      <small>3 functions</small>
     </button>
   </li><li>
     <button class="nav-button" type="button" data-target="src/features/managed-files/managedFiles.ts">
@@ -739,7 +774,7 @@
       <div class="summary">
         <div><strong>21</strong><span class="muted">public exports</span></div>
         <div><strong>0</strong><span class="muted">components</span></div>
-        <div><strong>143</strong><span class="muted">modules</span></div>
+        <div><strong>151</strong><span class="muted">modules</span></div>
         <div><strong>5</strong><span class="muted">entrypoints</span></div>
       </div>
       <h3>Entrypoints</h3>
@@ -801,10 +836,10 @@
     <p class="muted">Referenced module</p>
     <p><strong>Dependencies:</strong> <code>src/cli/runStandaloneTool.ts</code></p>
     <p><strong>Exports:</strong> <span class="empty">None</span></p>
-  </article><article class="item" data-search="src/cli/bin/ci-impact.ts src/ci-impact.ts">
+  </article><article class="item" data-search="src/cli/bin/ci-impact.ts src/ci-impact.ts src/features/ci-impact/verifyExternalAcceptanceAsync.ts">
     <h3>src/cli/bin/ci-impact.ts</h3>
     <p class="muted">Referenced module</p>
-    <p><strong>Dependencies:</strong> <code>src/ci-impact.ts</code></p>
+    <p><strong>Dependencies:</strong> <code>src/ci-impact.ts</code>, <code>src/features/ci-impact/verifyExternalAcceptanceAsync.ts</code></p>
     <p><strong>Exports:</strong> <span class="empty">None</span></p>
   </article><article class="item" data-search="src/cli/bin/eslint.ts src/cli/runStandaloneTool.ts">
     <h3>src/cli/bin/eslint.ts</h3>
@@ -1081,6 +1116,11 @@
     <p class="muted">Referenced module</p>
     <p><strong>Dependencies:</strong> <span class="empty">None</span></p>
     <p><strong>Exports:</strong> <code>declaresMandatoryTests</code></p>
+  </article><article class="item" data-search="src/features/ci-impact/evaluateExternalAcceptance.ts src/types/external-acceptance.ts evaluateExternalAcceptance">
+    <h3>src/features/ci-impact/evaluateExternalAcceptance.ts</h3>
+    <p class="muted">Referenced module</p>
+    <p><strong>Dependencies:</strong> <code>src/types/external-acceptance.ts</code></p>
+    <p><strong>Exports:</strong> <code>evaluateExternalAcceptance</code></p>
   </article><article class="item" data-search="src/features/ci-impact/hasValidCiImpactBunTest.ts src/features/ci-impact/ciImpact.ts hasValidCiImpactBunTest">
     <h3>src/features/ci-impact/hasValidCiImpactBunTest.ts</h3>
     <p class="muted">Referenced module</p>
@@ -1101,11 +1141,36 @@
     <p class="muted">Referenced module</p>
     <p><strong>Dependencies:</strong> <code>src/features/ci-impact/ciImpact.ts</code>, <code>src/features/ci-impact/hasValidCiImpactBunTest.ts</code></p>
     <p><strong>Exports:</strong> <code>parseCiImpactConfiguration</code></p>
+  </article><article class="item" data-search="src/features/ci-impact/readAcceptanceEvidenceAsync.ts src/features/ci-impact/readGitHubListAsync.ts src/types/external-acceptance.ts readAcceptanceEvidenceAsync">
+    <h3>src/features/ci-impact/readAcceptanceEvidenceAsync.ts</h3>
+    <p class="muted">Referenced module</p>
+    <p><strong>Dependencies:</strong> <code>src/features/ci-impact/readGitHubListAsync.ts</code>, <code>src/types/external-acceptance.ts</code></p>
+    <p><strong>Exports:</strong> <code>readAcceptanceEvidenceAsync</code></p>
+  </article><article class="item" data-search="src/features/ci-impact/readGitHubListAsync.ts readGitHubListAsync">
+    <h3>src/features/ci-impact/readGitHubListAsync.ts</h3>
+    <p class="muted">Referenced module</p>
+    <p><strong>Dependencies:</strong> <span class="empty">None</span></p>
+    <p><strong>Exports:</strong> <code>readGitHubListAsync</code></p>
+  </article><article class="item" data-search="src/features/ci-impact/resolveAcceptedSourceCommit.ts resolveAcceptedSourceCommit">
+    <h3>src/features/ci-impact/resolveAcceptedSourceCommit.ts</h3>
+    <p class="muted">Referenced module</p>
+    <p><strong>Dependencies:</strong> <span class="empty">None</span></p>
+    <p><strong>Exports:</strong> <code>resolveAcceptedSourceCommit</code></p>
   </article><article class="item" data-search="src/features/ci-impact/resolveCiValidationReuse.ts src/features/ci-impact/ciImpact.ts src/features/ci-impact/isEquivalentCiSource.ts resolveCiValidationReuse">
     <h3>src/features/ci-impact/resolveCiValidationReuse.ts</h3>
     <p class="muted">Referenced module</p>
     <p><strong>Dependencies:</strong> <code>src/features/ci-impact/ciImpact.ts</code>, <code>src/features/ci-impact/isEquivalentCiSource.ts</code></p>
     <p><strong>Exports:</strong> <code>resolveCiValidationReuse</code></p>
+  </article><article class="item" data-search="src/features/ci-impact/resolveExternalSuiteInvocations.ts src/types/external-acceptance.ts resolveExternalSuiteInvocations">
+    <h3>src/features/ci-impact/resolveExternalSuiteInvocations.ts</h3>
+    <p class="muted">Referenced module</p>
+    <p><strong>Dependencies:</strong> <code>src/types/external-acceptance.ts</code></p>
+    <p><strong>Exports:</strong> <code>resolveExternalSuiteInvocations</code></p>
+  </article><article class="item" data-search="src/features/ci-impact/resolveRequiredExternalScripts.ts resolveRequiredExternalScripts">
+    <h3>src/features/ci-impact/resolveRequiredExternalScripts.ts</h3>
+    <p class="muted">Referenced module</p>
+    <p><strong>Dependencies:</strong> <span class="empty">None</span></p>
+    <p><strong>Exports:</strong> <code>resolveRequiredExternalScripts</code></p>
   </article><article class="item" data-search="src/features/ci-impact/resolveSuiteExecution.ts src/features/ci-impact/ciImpact.ts src/features/ci-impact/hasValidCiImpactSuites.ts resolveSuiteExecution">
     <h3>src/features/ci-impact/resolveSuiteExecution.ts</h3>
     <p class="muted">Referenced module</p>
@@ -1121,6 +1186,11 @@
     <p class="muted">Referenced module</p>
     <p><strong>Dependencies:</strong> <code>src/features/ci-impact/ciImpact.ts</code></p>
     <p><strong>Exports:</strong> <code>runConfiguredUnitTests</code></p>
+  </article><article class="item" data-search="src/features/ci-impact/verifyExternalAcceptanceAsync.ts src/features/ci-impact/evaluateExternalAcceptance.ts src/features/ci-impact/readAcceptanceEvidenceAsync.ts src/features/ci-impact/resolveAcceptedSourceCommit.ts src/features/ci-impact/resolveExternalSuiteInvocations.ts src/features/ci-impact/resolveRequiredExternalScripts.ts src/types/external-acceptance.ts verifyExternalAcceptanceAsync">
+    <h3>src/features/ci-impact/verifyExternalAcceptanceAsync.ts</h3>
+    <p class="muted">Referenced module</p>
+    <p><strong>Dependencies:</strong> <code>src/features/ci-impact/evaluateExternalAcceptance.ts</code>, <code>src/features/ci-impact/readAcceptanceEvidenceAsync.ts</code>, <code>src/features/ci-impact/resolveAcceptedSourceCommit.ts</code>, <code>src/features/ci-impact/resolveExternalSuiteInvocations.ts</code>, <code>src/features/ci-impact/resolveRequiredExternalScripts.ts</code>, <code>src/types/external-acceptance.ts</code></p>
+    <p><strong>Exports:</strong> <code>verifyExternalAcceptanceAsync</code></p>
   </article><article class="item" data-search="src/features/managed-files/managedFiles.ts inspectManagedFiles ManagedFileDefinition ManagedFileStatus ManagedFileSyncAction ManagedFileSyncResult resolveManagedTargetDirectory syncManagedFiles">
     <h3>src/features/managed-files/managedFiles.ts</h3>
     <p class="muted">Referenced module</p>
@@ -1476,6 +1546,11 @@
     <p class="muted">Referenced module</p>
     <p><strong>Dependencies:</strong> <span class="empty">None</span></p>
     <p><strong>Exports:</strong> <code>ApmPackedReleaseCandidate</code>, <code>ApmReleaseDescriptorPort</code>, <code>ApmReleaseValidationOptions</code>, <code>ApmReleaseValidationResult</code></p>
+  </article><article class="item" data-search="src/types/external-acceptance.ts AcceptanceJob AcceptanceRun ExternalSuiteInvocation">
+    <h3>src/types/external-acceptance.ts</h3>
+    <p class="muted">Referenced module</p>
+    <p><strong>Dependencies:</strong> <span class="empty">None</span></p>
+    <p><strong>Exports:</strong> <code>AcceptanceJob</code>, <code>AcceptanceRun</code>, <code>ExternalSuiteInvocation</code></p>
   </article><article class="item" data-search="src/types/provider-command.ts src/features/managed-files/managedFiles.ts DevtoolsProviderCommandContext DevtoolsRepositoryCommandContext">
     <h3>src/types/provider-command.ts</h3>
     <p class="muted">Referenced module</p>
@@ -2227,6 +2302,7 @@ lifecycle scripts. expectedIntegrity rejects a stale candidate before any owner 
   module_src_cli_bin_ci_impact_ts[&quot;src/cli/bin/ci-impact.ts&quot;]
   package__ankhorage_devtools -.-&gt; module_src_cli_bin_ci_impact_ts
   module_src_cli_bin_ci_impact_ts --&gt; module_src_ci_impact_ts
+  module_src_cli_bin_ci_impact_ts --&gt; module_src_features_ci_impact_verifyExternalAcceptanceAsync_ts
   module_src_cli_bin_eslint_ts[&quot;src/cli/bin/eslint.ts&quot;]
   package__ankhorage_devtools -.-&gt; module_src_cli_bin_eslint_ts
   module_src_cli_bin_eslint_ts --&gt; module_src_cli_runStandaloneTool_ts
@@ -2473,6 +2549,9 @@ lifecycle scripts. expectedIntegrity rejects a stale candidate before any owner 
   module_src_features_ci_impact_ciImpactGitHub_ts --&gt; module_src_features_ci_impact_ciImpact_ts
   module_src_features_ci_impact_declaresMandatoryTests_ts[&quot;src/features/ci-impact/declaresMandatoryTests.ts&quot;]
   package__ankhorage_devtools -.-&gt; module_src_features_ci_impact_declaresMandatoryTests_ts
+  module_src_features_ci_impact_evaluateExternalAcceptance_ts[&quot;src/features/ci-impact/evaluateExternalAcceptance.ts&quot;]
+  package__ankhorage_devtools -.-&gt; module_src_features_ci_impact_evaluateExternalAcceptance_ts
+  module_src_features_ci_impact_evaluateExternalAcceptance_ts --&gt; module_src_types_external_acceptance_ts
   module_src_features_ci_impact_hasValidCiImpactBunTest_ts[&quot;src/features/ci-impact/hasValidCiImpactBunTest.ts&quot;]
   package__ankhorage_devtools -.-&gt; module_src_features_ci_impact_hasValidCiImpactBunTest_ts
   module_src_features_ci_impact_hasValidCiImpactBunTest_ts --&gt; module_src_features_ci_impact_ciImpact_ts
@@ -2485,10 +2564,23 @@ lifecycle scripts. expectedIntegrity rejects a stale candidate before any owner 
   package__ankhorage_devtools -.-&gt; module_src_features_ci_impact_parseCiImpactConfiguration_ts
   module_src_features_ci_impact_parseCiImpactConfiguration_ts --&gt; module_src_features_ci_impact_ciImpact_ts
   module_src_features_ci_impact_parseCiImpactConfiguration_ts --&gt; module_src_features_ci_impact_hasValidCiImpactBunTest_ts
+  module_src_features_ci_impact_readAcceptanceEvidenceAsync_ts[&quot;src/features/ci-impact/readAcceptanceEvidenceAsync.ts&quot;]
+  package__ankhorage_devtools -.-&gt; module_src_features_ci_impact_readAcceptanceEvidenceAsync_ts
+  module_src_features_ci_impact_readAcceptanceEvidenceAsync_ts --&gt; module_src_features_ci_impact_readGitHubListAsync_ts
+  module_src_features_ci_impact_readAcceptanceEvidenceAsync_ts --&gt; module_src_types_external_acceptance_ts
+  module_src_features_ci_impact_readGitHubListAsync_ts[&quot;src/features/ci-impact/readGitHubListAsync.ts&quot;]
+  package__ankhorage_devtools -.-&gt; module_src_features_ci_impact_readGitHubListAsync_ts
+  module_src_features_ci_impact_resolveAcceptedSourceCommit_ts[&quot;src/features/ci-impact/resolveAcceptedSourceCommit.ts&quot;]
+  package__ankhorage_devtools -.-&gt; module_src_features_ci_impact_resolveAcceptedSourceCommit_ts
   module_src_features_ci_impact_resolveCiValidationReuse_ts[&quot;src/features/ci-impact/resolveCiValidationReuse.ts&quot;]
   package__ankhorage_devtools -.-&gt; module_src_features_ci_impact_resolveCiValidationReuse_ts
   module_src_features_ci_impact_resolveCiValidationReuse_ts --&gt; module_src_features_ci_impact_ciImpact_ts
   module_src_features_ci_impact_resolveCiValidationReuse_ts --&gt; module_src_features_ci_impact_isEquivalentCiSource_ts
+  module_src_features_ci_impact_resolveExternalSuiteInvocations_ts[&quot;src/features/ci-impact/resolveExternalSuiteInvocations.ts&quot;]
+  package__ankhorage_devtools -.-&gt; module_src_features_ci_impact_resolveExternalSuiteInvocations_ts
+  module_src_features_ci_impact_resolveExternalSuiteInvocations_ts --&gt; module_src_types_external_acceptance_ts
+  module_src_features_ci_impact_resolveRequiredExternalScripts_ts[&quot;src/features/ci-impact/resolveRequiredExternalScripts.ts&quot;]
+  package__ankhorage_devtools -.-&gt; module_src_features_ci_impact_resolveRequiredExternalScripts_ts
   module_src_features_ci_impact_resolveSuiteExecution_ts[&quot;src/features/ci-impact/resolveSuiteExecution.ts&quot;]
   package__ankhorage_devtools -.-&gt; module_src_features_ci_impact_resolveSuiteExecution_ts
   module_src_features_ci_impact_resolveSuiteExecution_ts --&gt; module_src_features_ci_impact_ciImpact_ts
@@ -2500,6 +2592,14 @@ lifecycle scripts. expectedIntegrity rejects a stale candidate before any owner 
   module_src_features_ci_impact_runConfiguredUnitTests_ts[&quot;src/features/ci-impact/runConfiguredUnitTests.ts&quot;]
   package__ankhorage_devtools -.-&gt; module_src_features_ci_impact_runConfiguredUnitTests_ts
   module_src_features_ci_impact_runConfiguredUnitTests_ts --&gt; module_src_features_ci_impact_ciImpact_ts
+  module_src_features_ci_impact_verifyExternalAcceptanceAsync_ts[&quot;src/features/ci-impact/verifyExternalAcceptanceAsync.ts&quot;]
+  package__ankhorage_devtools -.-&gt; module_src_features_ci_impact_verifyExternalAcceptanceAsync_ts
+  module_src_features_ci_impact_verifyExternalAcceptanceAsync_ts --&gt; module_src_features_ci_impact_evaluateExternalAcceptance_ts
+  module_src_features_ci_impact_verifyExternalAcceptanceAsync_ts --&gt; module_src_features_ci_impact_readAcceptanceEvidenceAsync_ts
+  module_src_features_ci_impact_verifyExternalAcceptanceAsync_ts --&gt; module_src_features_ci_impact_resolveAcceptedSourceCommit_ts
+  module_src_features_ci_impact_verifyExternalAcceptanceAsync_ts --&gt; module_src_features_ci_impact_resolveExternalSuiteInvocations_ts
+  module_src_features_ci_impact_verifyExternalAcceptanceAsync_ts --&gt; module_src_features_ci_impact_resolveRequiredExternalScripts_ts
+  module_src_features_ci_impact_verifyExternalAcceptanceAsync_ts --&gt; module_src_types_external_acceptance_ts
   module_src_features_managed_files_managedFiles_ts[&quot;src/features/managed-files/managedFiles.ts&quot;]
   package__ankhorage_devtools -.-&gt; module_src_features_managed_files_managedFiles_ts
   module_src_features_repository_bootstrap_bootstrapFiles_ts[&quot;src/features/repository-bootstrap/bootstrapFiles.ts&quot;]
@@ -2736,6 +2836,8 @@ lifecycle scripts. expectedIntegrity rejects a stale candidate before any owner 
   package__ankhorage_devtools -.-&gt; module_src_tools_workflows_synchronizeReleaseTokenPermissionsAsync_ts
   module_src_types_apm_release_validation_ts[&quot;src/types/apm-release-validation.ts&quot;]
   package__ankhorage_devtools -.-&gt; module_src_types_apm_release_validation_ts
+  module_src_types_external_acceptance_ts[&quot;src/types/external-acceptance.ts&quot;]
+  package__ankhorage_devtools -.-&gt; module_src_types_external_acceptance_ts
   module_src_types_provider_command_ts[&quot;src/types/provider-command.ts&quot;]
   package__ankhorage_devtools -.-&gt; module_src_types_provider_command_ts
   module_src_types_provider_command_ts --&gt; module_src_features_managed_files_managedFiles_ts
@@ -2772,6 +2874,7 @@ lifecycle scripts. expectedIntegrity rejects a stale candidate before any owner 
   module_src_cli_bin_ci_impact_ts[&quot;src/cli/bin/ci-impact.ts&quot;]
   package__ankhorage_devtools -.-&gt; module_src_cli_bin_ci_impact_ts
   module_src_cli_bin_ci_impact_ts --&gt; module_src_ci_impact_ts
+  module_src_cli_bin_ci_impact_ts --&gt; module_src_features_ci_impact_verifyExternalAcceptanceAsync_ts
   module_src_cli_bin_eslint_ts[&quot;src/cli/bin/eslint.ts&quot;]
   package__ankhorage_devtools -.-&gt; module_src_cli_bin_eslint_ts
   module_src_cli_bin_eslint_ts --&gt; module_src_cli_runStandaloneTool_ts
@@ -3018,6 +3121,9 @@ lifecycle scripts. expectedIntegrity rejects a stale candidate before any owner 
   module_src_features_ci_impact_ciImpactGitHub_ts --&gt; module_src_features_ci_impact_ciImpact_ts
   module_src_features_ci_impact_declaresMandatoryTests_ts[&quot;src/features/ci-impact/declaresMandatoryTests.ts&quot;]
   package__ankhorage_devtools -.-&gt; module_src_features_ci_impact_declaresMandatoryTests_ts
+  module_src_features_ci_impact_evaluateExternalAcceptance_ts[&quot;src/features/ci-impact/evaluateExternalAcceptance.ts&quot;]
+  package__ankhorage_devtools -.-&gt; module_src_features_ci_impact_evaluateExternalAcceptance_ts
+  module_src_features_ci_impact_evaluateExternalAcceptance_ts --&gt; module_src_types_external_acceptance_ts
   module_src_features_ci_impact_hasValidCiImpactBunTest_ts[&quot;src/features/ci-impact/hasValidCiImpactBunTest.ts&quot;]
   package__ankhorage_devtools -.-&gt; module_src_features_ci_impact_hasValidCiImpactBunTest_ts
   module_src_features_ci_impact_hasValidCiImpactBunTest_ts --&gt; module_src_features_ci_impact_ciImpact_ts
@@ -3030,10 +3136,23 @@ lifecycle scripts. expectedIntegrity rejects a stale candidate before any owner 
   package__ankhorage_devtools -.-&gt; module_src_features_ci_impact_parseCiImpactConfiguration_ts
   module_src_features_ci_impact_parseCiImpactConfiguration_ts --&gt; module_src_features_ci_impact_ciImpact_ts
   module_src_features_ci_impact_parseCiImpactConfiguration_ts --&gt; module_src_features_ci_impact_hasValidCiImpactBunTest_ts
+  module_src_features_ci_impact_readAcceptanceEvidenceAsync_ts[&quot;src/features/ci-impact/readAcceptanceEvidenceAsync.ts&quot;]
+  package__ankhorage_devtools -.-&gt; module_src_features_ci_impact_readAcceptanceEvidenceAsync_ts
+  module_src_features_ci_impact_readAcceptanceEvidenceAsync_ts --&gt; module_src_features_ci_impact_readGitHubListAsync_ts
+  module_src_features_ci_impact_readAcceptanceEvidenceAsync_ts --&gt; module_src_types_external_acceptance_ts
+  module_src_features_ci_impact_readGitHubListAsync_ts[&quot;src/features/ci-impact/readGitHubListAsync.ts&quot;]
+  package__ankhorage_devtools -.-&gt; module_src_features_ci_impact_readGitHubListAsync_ts
+  module_src_features_ci_impact_resolveAcceptedSourceCommit_ts[&quot;src/features/ci-impact/resolveAcceptedSourceCommit.ts&quot;]
+  package__ankhorage_devtools -.-&gt; module_src_features_ci_impact_resolveAcceptedSourceCommit_ts
   module_src_features_ci_impact_resolveCiValidationReuse_ts[&quot;src/features/ci-impact/resolveCiValidationReuse.ts&quot;]
   package__ankhorage_devtools -.-&gt; module_src_features_ci_impact_resolveCiValidationReuse_ts
   module_src_features_ci_impact_resolveCiValidationReuse_ts --&gt; module_src_features_ci_impact_ciImpact_ts
   module_src_features_ci_impact_resolveCiValidationReuse_ts --&gt; module_src_features_ci_impact_isEquivalentCiSource_ts
+  module_src_features_ci_impact_resolveExternalSuiteInvocations_ts[&quot;src/features/ci-impact/resolveExternalSuiteInvocations.ts&quot;]
+  package__ankhorage_devtools -.-&gt; module_src_features_ci_impact_resolveExternalSuiteInvocations_ts
+  module_src_features_ci_impact_resolveExternalSuiteInvocations_ts --&gt; module_src_types_external_acceptance_ts
+  module_src_features_ci_impact_resolveRequiredExternalScripts_ts[&quot;src/features/ci-impact/resolveRequiredExternalScripts.ts&quot;]
+  package__ankhorage_devtools -.-&gt; module_src_features_ci_impact_resolveRequiredExternalScripts_ts
   module_src_features_ci_impact_resolveSuiteExecution_ts[&quot;src/features/ci-impact/resolveSuiteExecution.ts&quot;]
   package__ankhorage_devtools -.-&gt; module_src_features_ci_impact_resolveSuiteExecution_ts
   module_src_features_ci_impact_resolveSuiteExecution_ts --&gt; module_src_features_ci_impact_ciImpact_ts
@@ -3045,6 +3164,14 @@ lifecycle scripts. expectedIntegrity rejects a stale candidate before any owner 
   module_src_features_ci_impact_runConfiguredUnitTests_ts[&quot;src/features/ci-impact/runConfiguredUnitTests.ts&quot;]
   package__ankhorage_devtools -.-&gt; module_src_features_ci_impact_runConfiguredUnitTests_ts
   module_src_features_ci_impact_runConfiguredUnitTests_ts --&gt; module_src_features_ci_impact_ciImpact_ts
+  module_src_features_ci_impact_verifyExternalAcceptanceAsync_ts[&quot;src/features/ci-impact/verifyExternalAcceptanceAsync.ts&quot;]
+  package__ankhorage_devtools -.-&gt; module_src_features_ci_impact_verifyExternalAcceptanceAsync_ts
+  module_src_features_ci_impact_verifyExternalAcceptanceAsync_ts --&gt; module_src_features_ci_impact_evaluateExternalAcceptance_ts
+  module_src_features_ci_impact_verifyExternalAcceptanceAsync_ts --&gt; module_src_features_ci_impact_readAcceptanceEvidenceAsync_ts
+  module_src_features_ci_impact_verifyExternalAcceptanceAsync_ts --&gt; module_src_features_ci_impact_resolveAcceptedSourceCommit_ts
+  module_src_features_ci_impact_verifyExternalAcceptanceAsync_ts --&gt; module_src_features_ci_impact_resolveExternalSuiteInvocations_ts
+  module_src_features_ci_impact_verifyExternalAcceptanceAsync_ts --&gt; module_src_features_ci_impact_resolveRequiredExternalScripts_ts
+  module_src_features_ci_impact_verifyExternalAcceptanceAsync_ts --&gt; module_src_types_external_acceptance_ts
   module_src_features_managed_files_managedFiles_ts[&quot;src/features/managed-files/managedFiles.ts&quot;]
   package__ankhorage_devtools -.-&gt; module_src_features_managed_files_managedFiles_ts
   module_src_features_repository_bootstrap_bootstrapFiles_ts[&quot;src/features/repository-bootstrap/bootstrapFiles.ts&quot;]
@@ -3281,6 +3408,8 @@ lifecycle scripts. expectedIntegrity rejects a stale candidate before any owner 
   package__ankhorage_devtools -.-&gt; module_src_tools_workflows_synchronizeReleaseTokenPermissionsAsync_ts
   module_src_types_apm_release_validation_ts[&quot;src/types/apm-release-validation.ts&quot;]
   package__ankhorage_devtools -.-&gt; module_src_types_apm_release_validation_ts
+  module_src_types_external_acceptance_ts[&quot;src/types/external-acceptance.ts&quot;]
+  package__ankhorage_devtools -.-&gt; module_src_types_external_acceptance_ts
   module_src_types_provider_command_ts[&quot;src/types/provider-command.ts&quot;]
   package__ankhorage_devtools -.-&gt; module_src_types_provider_command_ts
   module_src_types_provider_command_ts --&gt; module_src_features_managed_files_managedFiles_ts
@@ -3354,14 +3483,21 @@ lifecycle scripts. expectedIntegrity rejects a stale candidate before any owner 
   module_src_features_ci_impact_ciImpact_ts[&quot;src/features/ci-impact/ciImpact.ts&quot;]
   module_src_features_ci_impact_ciImpactGitHub_ts[&quot;src/features/ci-impact/ciImpactGitHub.ts&quot;]
   module_src_features_ci_impact_declaresMandatoryTests_ts[&quot;src/features/ci-impact/declaresMandatoryTests.ts&quot;]
+  module_src_features_ci_impact_evaluateExternalAcceptance_ts[&quot;src/features/ci-impact/evaluateExternalAcceptance.ts&quot;]
   module_src_features_ci_impact_hasValidCiImpactBunTest_ts[&quot;src/features/ci-impact/hasValidCiImpactBunTest.ts&quot;]
   module_src_features_ci_impact_hasValidCiImpactSuites_ts[&quot;src/features/ci-impact/hasValidCiImpactSuites.ts&quot;]
   module_src_features_ci_impact_isEquivalentCiSource_ts[&quot;src/features/ci-impact/isEquivalentCiSource.ts&quot;]
   module_src_features_ci_impact_parseCiImpactConfiguration_ts[&quot;src/features/ci-impact/parseCiImpactConfiguration.ts&quot;]
+  module_src_features_ci_impact_readAcceptanceEvidenceAsync_ts[&quot;src/features/ci-impact/readAcceptanceEvidenceAsync.ts&quot;]
+  module_src_features_ci_impact_readGitHubListAsync_ts[&quot;src/features/ci-impact/readGitHubListAsync.ts&quot;]
+  module_src_features_ci_impact_resolveAcceptedSourceCommit_ts[&quot;src/features/ci-impact/resolveAcceptedSourceCommit.ts&quot;]
   module_src_features_ci_impact_resolveCiValidationReuse_ts[&quot;src/features/ci-impact/resolveCiValidationReuse.ts&quot;]
+  module_src_features_ci_impact_resolveExternalSuiteInvocations_ts[&quot;src/features/ci-impact/resolveExternalSuiteInvocations.ts&quot;]
+  module_src_features_ci_impact_resolveRequiredExternalScripts_ts[&quot;src/features/ci-impact/resolveRequiredExternalScripts.ts&quot;]
   module_src_features_ci_impact_resolveSuiteExecution_ts[&quot;src/features/ci-impact/resolveSuiteExecution.ts&quot;]
   module_src_features_ci_impact_runCiImpactPlan_ts[&quot;src/features/ci-impact/runCiImpactPlan.ts&quot;]
   module_src_features_ci_impact_runConfiguredUnitTests_ts[&quot;src/features/ci-impact/runConfiguredUnitTests.ts&quot;]
+  module_src_features_ci_impact_verifyExternalAcceptanceAsync_ts[&quot;src/features/ci-impact/verifyExternalAcceptanceAsync.ts&quot;]
   module_src_features_managed_files_managedFiles_ts[&quot;src/features/managed-files/managedFiles.ts&quot;]
   module_src_features_repository_bootstrap_bootstrapFiles_ts[&quot;src/features/repository-bootstrap/bootstrapFiles.ts&quot;]
   module_src_features_repository_bootstrap_initializeBootstrapChangesetsAsync_ts[&quot;src/features/repository-bootstrap/initializeBootstrapChangesetsAsync.ts&quot;]
@@ -3433,6 +3569,7 @@ lifecycle scripts. expectedIntegrity rejects a stale candidate before any owner 
   module_src_tools_workflows_renderWorkflowAsync_ts[&quot;src/tools/workflows/renderWorkflowAsync.ts&quot;]
   module_src_tools_workflows_synchronizeReleaseTokenPermissionsAsync_ts[&quot;src/tools/workflows/synchronizeReleaseTokenPermissionsAsync.ts&quot;]
   module_src_types_apm_release_validation_ts[&quot;src/types/apm-release-validation.ts&quot;]
+  module_src_types_external_acceptance_ts[&quot;src/types/external-acceptance.ts&quot;]
   module_src_types_provider_command_ts[&quot;src/types/provider-command.ts&quot;]
   module_src_types_public_ts[&quot;src/types/public.ts&quot;]
   module_src_types_structure_generation_ts[&quot;src/types/structure-generation.ts&quot;]
@@ -3440,6 +3577,7 @@ lifecycle scripts. expectedIntegrity rejects a stale candidate before any owner 
   module_src_cli_bin_apm_release_ts --&gt; module_src_cli_createCliProcessContext_ts
   module_src_cli_bin_changeset_ts --&gt; module_src_cli_runStandaloneTool_ts
   module_src_cli_bin_ci_impact_ts --&gt; module_src_ci_impact_ts
+  module_src_cli_bin_ci_impact_ts --&gt; module_src_features_ci_impact_verifyExternalAcceptanceAsync_ts
   module_src_cli_bin_eslint_ts --&gt; module_src_cli_runStandaloneTool_ts
   module_src_cli_bin_fallow_ts --&gt; module_src_cli_commands_fallow_runFallowCheckAsync_ts
   module_src_cli_bin_fallow_ts --&gt; module_src_cli_createCliProcessContext_ts
@@ -3577,17 +3715,27 @@ lifecycle scripts. expectedIntegrity rejects a stale candidate before any owner 
   module_src_features_ci_impact_ciImpact_ts --&gt; module_src_features_ci_impact_resolveSuiteExecution_ts
   module_src_features_ci_impact_ciImpact_ts --&gt; module_src_features_ci_impact_runCiImpactPlan_ts
   module_src_features_ci_impact_ciImpactGitHub_ts --&gt; module_src_features_ci_impact_ciImpact_ts
+  module_src_features_ci_impact_evaluateExternalAcceptance_ts --&gt; module_src_types_external_acceptance_ts
   module_src_features_ci_impact_hasValidCiImpactBunTest_ts --&gt; module_src_features_ci_impact_ciImpact_ts
   module_src_features_ci_impact_hasValidCiImpactSuites_ts --&gt; module_src_features_ci_impact_ciImpact_ts
   module_src_features_ci_impact_parseCiImpactConfiguration_ts --&gt; module_src_features_ci_impact_ciImpact_ts
   module_src_features_ci_impact_parseCiImpactConfiguration_ts --&gt; module_src_features_ci_impact_hasValidCiImpactBunTest_ts
+  module_src_features_ci_impact_readAcceptanceEvidenceAsync_ts --&gt; module_src_features_ci_impact_readGitHubListAsync_ts
+  module_src_features_ci_impact_readAcceptanceEvidenceAsync_ts --&gt; module_src_types_external_acceptance_ts
   module_src_features_ci_impact_resolveCiValidationReuse_ts --&gt; module_src_features_ci_impact_ciImpact_ts
   module_src_features_ci_impact_resolveCiValidationReuse_ts --&gt; module_src_features_ci_impact_isEquivalentCiSource_ts
+  module_src_features_ci_impact_resolveExternalSuiteInvocations_ts --&gt; module_src_types_external_acceptance_ts
   module_src_features_ci_impact_resolveSuiteExecution_ts --&gt; module_src_features_ci_impact_ciImpact_ts
   module_src_features_ci_impact_resolveSuiteExecution_ts --&gt; module_src_features_ci_impact_hasValidCiImpactSuites_ts
   module_src_features_ci_impact_runCiImpactPlan_ts --&gt; module_src_features_ci_impact_ciImpact_ts
   module_src_features_ci_impact_runCiImpactPlan_ts --&gt; module_src_features_ci_impact_runConfiguredUnitTests_ts
   module_src_features_ci_impact_runConfiguredUnitTests_ts --&gt; module_src_features_ci_impact_ciImpact_ts
+  module_src_features_ci_impact_verifyExternalAcceptanceAsync_ts --&gt; module_src_features_ci_impact_evaluateExternalAcceptance_ts
+  module_src_features_ci_impact_verifyExternalAcceptanceAsync_ts --&gt; module_src_features_ci_impact_readAcceptanceEvidenceAsync_ts
+  module_src_features_ci_impact_verifyExternalAcceptanceAsync_ts --&gt; module_src_features_ci_impact_resolveAcceptedSourceCommit_ts
+  module_src_features_ci_impact_verifyExternalAcceptanceAsync_ts --&gt; module_src_features_ci_impact_resolveExternalSuiteInvocations_ts
+  module_src_features_ci_impact_verifyExternalAcceptanceAsync_ts --&gt; module_src_features_ci_impact_resolveRequiredExternalScripts_ts
+  module_src_features_ci_impact_verifyExternalAcceptanceAsync_ts --&gt; module_src_types_external_acceptance_ts
   module_src_features_repository_bootstrap_bootstrapFiles_ts --&gt; module_src_features_managed_files_managedFiles_ts
   module_src_features_repository_bootstrap_initializeBootstrapChangesetsAsync_ts --&gt; module_src_features_managed_files_managedFiles_ts
   module_src_features_repository_bootstrap_publishBootstrapRepositoryAsync_ts --&gt; module_src_features_build_targets_application_resolveBuildTargetManagedFilesAsync_ts
@@ -3750,14 +3898,21 @@ lifecycle scripts. expectedIntegrity rejects a stale candidate before any owner 
   module_src_features_ci_impact_ciImpact_ts[&quot;src/features/ci-impact/ciImpact.ts&quot;]
   module_src_features_ci_impact_ciImpactGitHub_ts[&quot;src/features/ci-impact/ciImpactGitHub.ts&quot;]
   module_src_features_ci_impact_declaresMandatoryTests_ts[&quot;src/features/ci-impact/declaresMandatoryTests.ts&quot;]
+  module_src_features_ci_impact_evaluateExternalAcceptance_ts[&quot;src/features/ci-impact/evaluateExternalAcceptance.ts&quot;]
   module_src_features_ci_impact_hasValidCiImpactBunTest_ts[&quot;src/features/ci-impact/hasValidCiImpactBunTest.ts&quot;]
   module_src_features_ci_impact_hasValidCiImpactSuites_ts[&quot;src/features/ci-impact/hasValidCiImpactSuites.ts&quot;]
   module_src_features_ci_impact_isEquivalentCiSource_ts[&quot;src/features/ci-impact/isEquivalentCiSource.ts&quot;]
   module_src_features_ci_impact_parseCiImpactConfiguration_ts[&quot;src/features/ci-impact/parseCiImpactConfiguration.ts&quot;]
+  module_src_features_ci_impact_readAcceptanceEvidenceAsync_ts[&quot;src/features/ci-impact/readAcceptanceEvidenceAsync.ts&quot;]
+  module_src_features_ci_impact_readGitHubListAsync_ts[&quot;src/features/ci-impact/readGitHubListAsync.ts&quot;]
+  module_src_features_ci_impact_resolveAcceptedSourceCommit_ts[&quot;src/features/ci-impact/resolveAcceptedSourceCommit.ts&quot;]
   module_src_features_ci_impact_resolveCiValidationReuse_ts[&quot;src/features/ci-impact/resolveCiValidationReuse.ts&quot;]
+  module_src_features_ci_impact_resolveExternalSuiteInvocations_ts[&quot;src/features/ci-impact/resolveExternalSuiteInvocations.ts&quot;]
+  module_src_features_ci_impact_resolveRequiredExternalScripts_ts[&quot;src/features/ci-impact/resolveRequiredExternalScripts.ts&quot;]
   module_src_features_ci_impact_resolveSuiteExecution_ts[&quot;src/features/ci-impact/resolveSuiteExecution.ts&quot;]
   module_src_features_ci_impact_runCiImpactPlan_ts[&quot;src/features/ci-impact/runCiImpactPlan.ts&quot;]
   module_src_features_ci_impact_runConfiguredUnitTests_ts[&quot;src/features/ci-impact/runConfiguredUnitTests.ts&quot;]
+  module_src_features_ci_impact_verifyExternalAcceptanceAsync_ts[&quot;src/features/ci-impact/verifyExternalAcceptanceAsync.ts&quot;]
   module_src_features_managed_files_managedFiles_ts[&quot;src/features/managed-files/managedFiles.ts&quot;]
   module_src_features_repository_bootstrap_bootstrapFiles_ts[&quot;src/features/repository-bootstrap/bootstrapFiles.ts&quot;]
   module_src_features_repository_bootstrap_initializeBootstrapChangesetsAsync_ts[&quot;src/features/repository-bootstrap/initializeBootstrapChangesetsAsync.ts&quot;]
@@ -3829,6 +3984,7 @@ lifecycle scripts. expectedIntegrity rejects a stale candidate before any owner 
   module_src_tools_workflows_renderWorkflowAsync_ts[&quot;src/tools/workflows/renderWorkflowAsync.ts&quot;]
   module_src_tools_workflows_synchronizeReleaseTokenPermissionsAsync_ts[&quot;src/tools/workflows/synchronizeReleaseTokenPermissionsAsync.ts&quot;]
   module_src_types_apm_release_validation_ts[&quot;src/types/apm-release-validation.ts&quot;]
+  module_src_types_external_acceptance_ts[&quot;src/types/external-acceptance.ts&quot;]
   module_src_types_provider_command_ts[&quot;src/types/provider-command.ts&quot;]
   module_src_types_public_ts[&quot;src/types/public.ts&quot;]
   module_src_types_structure_generation_ts[&quot;src/types/structure-generation.ts&quot;]
@@ -3836,6 +3992,7 @@ lifecycle scripts. expectedIntegrity rejects a stale candidate before any owner 
   module_src_cli_bin_apm_release_ts --&gt; module_src_cli_createCliProcessContext_ts
   module_src_cli_bin_changeset_ts --&gt; module_src_cli_runStandaloneTool_ts
   module_src_cli_bin_ci_impact_ts --&gt; module_src_ci_impact_ts
+  module_src_cli_bin_ci_impact_ts --&gt; module_src_features_ci_impact_verifyExternalAcceptanceAsync_ts
   module_src_cli_bin_eslint_ts --&gt; module_src_cli_runStandaloneTool_ts
   module_src_cli_bin_fallow_ts --&gt; module_src_cli_commands_fallow_runFallowCheckAsync_ts
   module_src_cli_bin_fallow_ts --&gt; module_src_cli_createCliProcessContext_ts
@@ -3973,17 +4130,27 @@ lifecycle scripts. expectedIntegrity rejects a stale candidate before any owner 
   module_src_features_ci_impact_ciImpact_ts --&gt; module_src_features_ci_impact_resolveSuiteExecution_ts
   module_src_features_ci_impact_ciImpact_ts --&gt; module_src_features_ci_impact_runCiImpactPlan_ts
   module_src_features_ci_impact_ciImpactGitHub_ts --&gt; module_src_features_ci_impact_ciImpact_ts
+  module_src_features_ci_impact_evaluateExternalAcceptance_ts --&gt; module_src_types_external_acceptance_ts
   module_src_features_ci_impact_hasValidCiImpactBunTest_ts --&gt; module_src_features_ci_impact_ciImpact_ts
   module_src_features_ci_impact_hasValidCiImpactSuites_ts --&gt; module_src_features_ci_impact_ciImpact_ts
   module_src_features_ci_impact_parseCiImpactConfiguration_ts --&gt; module_src_features_ci_impact_ciImpact_ts
   module_src_features_ci_impact_parseCiImpactConfiguration_ts --&gt; module_src_features_ci_impact_hasValidCiImpactBunTest_ts
+  module_src_features_ci_impact_readAcceptanceEvidenceAsync_ts --&gt; module_src_features_ci_impact_readGitHubListAsync_ts
+  module_src_features_ci_impact_readAcceptanceEvidenceAsync_ts --&gt; module_src_types_external_acceptance_ts
   module_src_features_ci_impact_resolveCiValidationReuse_ts --&gt; module_src_features_ci_impact_ciImpact_ts
   module_src_features_ci_impact_resolveCiValidationReuse_ts --&gt; module_src_features_ci_impact_isEquivalentCiSource_ts
+  module_src_features_ci_impact_resolveExternalSuiteInvocations_ts --&gt; module_src_types_external_acceptance_ts
   module_src_features_ci_impact_resolveSuiteExecution_ts --&gt; module_src_features_ci_impact_ciImpact_ts
   module_src_features_ci_impact_resolveSuiteExecution_ts --&gt; module_src_features_ci_impact_hasValidCiImpactSuites_ts
   module_src_features_ci_impact_runCiImpactPlan_ts --&gt; module_src_features_ci_impact_ciImpact_ts
   module_src_features_ci_impact_runCiImpactPlan_ts --&gt; module_src_features_ci_impact_runConfiguredUnitTests_ts
   module_src_features_ci_impact_runConfiguredUnitTests_ts --&gt; module_src_features_ci_impact_ciImpact_ts
+  module_src_features_ci_impact_verifyExternalAcceptanceAsync_ts --&gt; module_src_features_ci_impact_evaluateExternalAcceptance_ts
+  module_src_features_ci_impact_verifyExternalAcceptanceAsync_ts --&gt; module_src_features_ci_impact_readAcceptanceEvidenceAsync_ts
+  module_src_features_ci_impact_verifyExternalAcceptanceAsync_ts --&gt; module_src_features_ci_impact_resolveAcceptedSourceCommit_ts
+  module_src_features_ci_impact_verifyExternalAcceptanceAsync_ts --&gt; module_src_features_ci_impact_resolveExternalSuiteInvocations_ts
+  module_src_features_ci_impact_verifyExternalAcceptanceAsync_ts --&gt; module_src_features_ci_impact_resolveRequiredExternalScripts_ts
+  module_src_features_ci_impact_verifyExternalAcceptanceAsync_ts --&gt; module_src_types_external_acceptance_ts
   module_src_features_repository_bootstrap_bootstrapFiles_ts --&gt; module_src_features_managed_files_managedFiles_ts
   module_src_features_repository_bootstrap_initializeBootstrapChangesetsAsync_ts --&gt; module_src_features_managed_files_managedFiles_ts
   module_src_features_repository_bootstrap_publishBootstrapRepositoryAsync_ts --&gt; module_src_features_build_targets_application_resolveBuildTargetManagedFilesAsync_ts
@@ -4148,14 +4315,21 @@ lifecycle scripts. expectedIntegrity rejects a stale candidate before any owner 
   module_src_features_ci_impact_ciImpact_ts[&quot;src/features/ci-impact/ciImpact.ts&quot;]
   module_src_features_ci_impact_ciImpactGitHub_ts[&quot;src/features/ci-impact/ciImpactGitHub.ts&quot;]
   module_src_features_ci_impact_declaresMandatoryTests_ts[&quot;src/features/ci-impact/declaresMandatoryTests.ts&quot;]
+  module_src_features_ci_impact_evaluateExternalAcceptance_ts[&quot;src/features/ci-impact/evaluateExternalAcceptance.ts&quot;]
   module_src_features_ci_impact_hasValidCiImpactBunTest_ts[&quot;src/features/ci-impact/hasValidCiImpactBunTest.ts&quot;]
   module_src_features_ci_impact_hasValidCiImpactSuites_ts[&quot;src/features/ci-impact/hasValidCiImpactSuites.ts&quot;]
   module_src_features_ci_impact_isEquivalentCiSource_ts[&quot;src/features/ci-impact/isEquivalentCiSource.ts&quot;]
   module_src_features_ci_impact_parseCiImpactConfiguration_ts[&quot;src/features/ci-impact/parseCiImpactConfiguration.ts&quot;]
+  module_src_features_ci_impact_readAcceptanceEvidenceAsync_ts[&quot;src/features/ci-impact/readAcceptanceEvidenceAsync.ts&quot;]
+  module_src_features_ci_impact_readGitHubListAsync_ts[&quot;src/features/ci-impact/readGitHubListAsync.ts&quot;]
+  module_src_features_ci_impact_resolveAcceptedSourceCommit_ts[&quot;src/features/ci-impact/resolveAcceptedSourceCommit.ts&quot;]
   module_src_features_ci_impact_resolveCiValidationReuse_ts[&quot;src/features/ci-impact/resolveCiValidationReuse.ts&quot;]
+  module_src_features_ci_impact_resolveExternalSuiteInvocations_ts[&quot;src/features/ci-impact/resolveExternalSuiteInvocations.ts&quot;]
+  module_src_features_ci_impact_resolveRequiredExternalScripts_ts[&quot;src/features/ci-impact/resolveRequiredExternalScripts.ts&quot;]
   module_src_features_ci_impact_resolveSuiteExecution_ts[&quot;src/features/ci-impact/resolveSuiteExecution.ts&quot;]
   module_src_features_ci_impact_runCiImpactPlan_ts[&quot;src/features/ci-impact/runCiImpactPlan.ts&quot;]
   module_src_features_ci_impact_runConfiguredUnitTests_ts[&quot;src/features/ci-impact/runConfiguredUnitTests.ts&quot;]
+  module_src_features_ci_impact_verifyExternalAcceptanceAsync_ts[&quot;src/features/ci-impact/verifyExternalAcceptanceAsync.ts&quot;]
   module_src_features_managed_files_managedFiles_ts[&quot;src/features/managed-files/managedFiles.ts&quot;]
   module_src_features_repository_bootstrap_bootstrapFiles_ts[&quot;src/features/repository-bootstrap/bootstrapFiles.ts&quot;]
   module_src_features_repository_bootstrap_initializeBootstrapChangesetsAsync_ts[&quot;src/features/repository-bootstrap/initializeBootstrapChangesetsAsync.ts&quot;]
@@ -4227,6 +4401,7 @@ lifecycle scripts. expectedIntegrity rejects a stale candidate before any owner 
   module_src_tools_workflows_renderWorkflowAsync_ts[&quot;src/tools/workflows/renderWorkflowAsync.ts&quot;]
   module_src_tools_workflows_synchronizeReleaseTokenPermissionsAsync_ts[&quot;src/tools/workflows/synchronizeReleaseTokenPermissionsAsync.ts&quot;]
   module_src_types_apm_release_validation_ts[&quot;src/types/apm-release-validation.ts&quot;]
+  module_src_types_external_acceptance_ts[&quot;src/types/external-acceptance.ts&quot;]
   module_src_types_provider_command_ts[&quot;src/types/provider-command.ts&quot;]
   module_src_types_public_ts[&quot;src/types/public.ts&quot;]
   module_src_types_structure_generation_ts[&quot;src/types/structure-generation.ts&quot;]
@@ -4351,14 +4526,21 @@ lifecycle scripts. expectedIntegrity rejects a stale candidate before any owner 
   module_src_features_ci_impact_ciImpact_ts[&quot;src/features/ci-impact/ciImpact.ts&quot;]
   module_src_features_ci_impact_ciImpactGitHub_ts[&quot;src/features/ci-impact/ciImpactGitHub.ts&quot;]
   module_src_features_ci_impact_declaresMandatoryTests_ts[&quot;src/features/ci-impact/declaresMandatoryTests.ts&quot;]
+  module_src_features_ci_impact_evaluateExternalAcceptance_ts[&quot;src/features/ci-impact/evaluateExternalAcceptance.ts&quot;]
   module_src_features_ci_impact_hasValidCiImpactBunTest_ts[&quot;src/features/ci-impact/hasValidCiImpactBunTest.ts&quot;]
   module_src_features_ci_impact_hasValidCiImpactSuites_ts[&quot;src/features/ci-impact/hasValidCiImpactSuites.ts&quot;]
   module_src_features_ci_impact_isEquivalentCiSource_ts[&quot;src/features/ci-impact/isEquivalentCiSource.ts&quot;]
   module_src_features_ci_impact_parseCiImpactConfiguration_ts[&quot;src/features/ci-impact/parseCiImpactConfiguration.ts&quot;]
+  module_src_features_ci_impact_readAcceptanceEvidenceAsync_ts[&quot;src/features/ci-impact/readAcceptanceEvidenceAsync.ts&quot;]
+  module_src_features_ci_impact_readGitHubListAsync_ts[&quot;src/features/ci-impact/readGitHubListAsync.ts&quot;]
+  module_src_features_ci_impact_resolveAcceptedSourceCommit_ts[&quot;src/features/ci-impact/resolveAcceptedSourceCommit.ts&quot;]
   module_src_features_ci_impact_resolveCiValidationReuse_ts[&quot;src/features/ci-impact/resolveCiValidationReuse.ts&quot;]
+  module_src_features_ci_impact_resolveExternalSuiteInvocations_ts[&quot;src/features/ci-impact/resolveExternalSuiteInvocations.ts&quot;]
+  module_src_features_ci_impact_resolveRequiredExternalScripts_ts[&quot;src/features/ci-impact/resolveRequiredExternalScripts.ts&quot;]
   module_src_features_ci_impact_resolveSuiteExecution_ts[&quot;src/features/ci-impact/resolveSuiteExecution.ts&quot;]
   module_src_features_ci_impact_runCiImpactPlan_ts[&quot;src/features/ci-impact/runCiImpactPlan.ts&quot;]
   module_src_features_ci_impact_runConfiguredUnitTests_ts[&quot;src/features/ci-impact/runConfiguredUnitTests.ts&quot;]
+  module_src_features_ci_impact_verifyExternalAcceptanceAsync_ts[&quot;src/features/ci-impact/verifyExternalAcceptanceAsync.ts&quot;]
   module_src_features_managed_files_managedFiles_ts[&quot;src/features/managed-files/managedFiles.ts&quot;]
   module_src_features_repository_bootstrap_bootstrapFiles_ts[&quot;src/features/repository-bootstrap/bootstrapFiles.ts&quot;]
   module_src_features_repository_bootstrap_initializeBootstrapChangesetsAsync_ts[&quot;src/features/repository-bootstrap/initializeBootstrapChangesetsAsync.ts&quot;]
@@ -4430,6 +4612,7 @@ lifecycle scripts. expectedIntegrity rejects a stale candidate before any owner 
   module_src_tools_workflows_renderWorkflowAsync_ts[&quot;src/tools/workflows/renderWorkflowAsync.ts&quot;]
   module_src_tools_workflows_synchronizeReleaseTokenPermissionsAsync_ts[&quot;src/tools/workflows/synchronizeReleaseTokenPermissionsAsync.ts&quot;]
   module_src_types_apm_release_validation_ts[&quot;src/types/apm-release-validation.ts&quot;]
+  module_src_types_external_acceptance_ts[&quot;src/types/external-acceptance.ts&quot;]
   module_src_types_provider_command_ts[&quot;src/types/provider-command.ts&quot;]
   module_src_types_public_ts[&quot;src/types/public.ts&quot;]
   module_src_types_structure_generation_ts[&quot;src/types/structure-generation.ts&quot;]
@@ -5397,6 +5580,19 @@ lifecycle scripts. expectedIntegrity rejects a stale candidate before any owner 
     <p>Detect a mandatory-test declaration even when the surrounding unit metadata is invalid.</p>
 </article>
     </section>
+  </section><section id="view-src-features-ci-impact-evaluateexternalacceptance-ts" class="view" data-view="src/features/ci-impact/evaluateExternalAcceptance.ts" hidden>
+    <section class="panel">
+      <h2>src/features/ci-impact/evaluateExternalAcceptance.ts</h2>
+      <article class="item" data-search="evaluateExternalAcceptance src/features/ci-impact/evaluateExternalAcceptance.ts Judge the push runs of one commit; anything but an executed, successful step is not a pass.">
+    <h3>evaluateExternalAcceptance</h3>
+    <p class="muted"><code>src/features/ci-impact/evaluateExternalAcceptance.ts:8:1</code></p>
+    <p>Judge the push runs of one commit; anything but an executed, successful step is not a pass.</p>
+</article><article class="item" data-search="hasPassed src/features/ci-impact/evaluateExternalAcceptance.ts Require a successful job of the source commit that successfully executed the suite step.">
+    <h3>hasPassed</h3>
+    <p class="muted"><code>src/features/ci-impact/evaluateExternalAcceptance.ts:48:1</code></p>
+    <p>Require a successful job of the source commit that successfully executed the suite step.</p>
+</article>
+    </section>
   </section><section id="view-src-features-ci-impact-hasvalidciimpactbuntest-ts" class="view" data-view="src/features/ci-impact/hasValidCiImpactBunTest.ts" hidden>
     <section class="panel">
       <h2>src/features/ci-impact/hasValidCiImpactBunTest.ts</h2>
@@ -5469,6 +5665,53 @@ lifecycle scripts. expectedIntegrity rejects a stale candidate before any owner 
     <p>Validate untrusted JSON suite data before constructing the typed configuration.</p>
 </article>
     </section>
+  </section><section id="view-src-features-ci-impact-readacceptanceevidenceasync-ts" class="view" data-view="src/features/ci-impact/readAcceptanceEvidenceAsync.ts" hidden>
+    <section class="panel">
+      <h2>src/features/ci-impact/readAcceptanceEvidenceAsync.ts</h2>
+      <article class="item" data-search="readAcceptanceEvidenceAsync src/features/ci-impact/readAcceptanceEvidenceAsync.ts Read the push runs of one commit and the latest jobs of every completed run.">
+    <h3>readAcceptanceEvidenceAsync</h3>
+    <p class="muted"><code>src/features/ci-impact/readAcceptanceEvidenceAsync.ts:6:1</code></p>
+    <p>Read the push runs of one commit and the latest jobs of every completed run.</p>
+</article><article class="item" data-search="readAll src/features/ci-impact/readAcceptanceEvidenceAsync.ts ">
+    <h3>readAll</h3>
+    <p class="muted"><code>src/features/ci-impact/readAcceptanceEvidenceAsync.ts:19:9</code></p>
+    <p class="empty">No description available.</p>
+</article>
+    </section>
+  </section><section id="view-src-features-ci-impact-readgithublistasync-ts" class="view" data-view="src/features/ci-impact/readGitHubListAsync.ts" hidden>
+    <section class="panel">
+      <h2>src/features/ci-impact/readGitHubListAsync.ts</h2>
+      <article class="item" data-search="readGitHubListAsync src/features/ci-impact/readGitHubListAsync.ts Read every page of one GitHub REST list, refusing truncated or unexpected responses.">
+    <h3>readGitHubListAsync</h3>
+    <p class="muted"><code>src/features/ci-impact/readGitHubListAsync.ts:4:1</code></p>
+    <p>Read every page of one GitHub REST list, refusing truncated or unexpected responses.</p>
+</article>
+    </section>
+  </section><section id="view-src-features-ci-impact-resolveacceptedsourcecommit-ts" class="view" data-view="src/features/ci-impact/resolveAcceptedSourceCommit.ts" hidden>
+    <section class="panel">
+      <h2>src/features/ci-impact/resolveAcceptedSourceCommit.ts</h2>
+      <article class="item" data-search="resolveAcceptedSourceCommit src/features/ci-impact/resolveAcceptedSourceCommit.ts Name the tested commit behind a release candidate that only adds release metadata to it.">
+    <h3>resolveAcceptedSourceCommit</h3>
+    <p class="muted"><code>src/features/ci-impact/resolveAcceptedSourceCommit.ts:9:1</code></p>
+    <p>Name the tested commit behind a release candidate that only adds release metadata to it.</p>
+</article><article class="item" data-search="git src/features/ci-impact/resolveAcceptedSourceCommit.ts ">
+    <h3>git</h3>
+    <p class="muted"><code>src/features/ci-impact/resolveAcceptedSourceCommit.ts:10:9</code></p>
+    <p class="empty">No description available.</p>
+</article><article class="item" data-search="onlyVersioned src/features/ci-impact/resolveAcceptedSourceCommit.ts ">
+    <h3>onlyVersioned</h3>
+    <p class="muted"><code>src/features/ci-impact/resolveAcceptedSourceCommit.ts:19:9</code></p>
+    <p class="empty">No description available.</p>
+</article><article class="item" data-search="isReleaseMetadata src/features/ci-impact/resolveAcceptedSourceCommit.ts Recognize the files that versioning and documentation generation own.">
+    <h3>isReleaseMetadata</h3>
+    <p class="muted"><code>src/features/ci-impact/resolveAcceptedSourceCommit.ts:41:1</code></p>
+    <p>Recognize the files that versioning and documentation generation own.</p>
+</article><article class="item" data-search="readUnversionedManifest src/features/ci-impact/resolveAcceptedSourceCommit.ts Drop the release version, the only manifest field versioning may change.">
+    <h3>readUnversionedManifest</h3>
+    <p class="muted"><code>src/features/ci-impact/resolveAcceptedSourceCommit.ts:50:1</code></p>
+    <p>Drop the release version, the only manifest field versioning may change.</p>
+</article>
+    </section>
   </section><section id="view-src-features-ci-impact-resolvecivalidationreuse-ts" class="view" data-view="src/features/ci-impact/resolveCiValidationReuse.ts" hidden>
     <section class="panel">
       <h2>src/features/ci-impact/resolveCiValidationReuse.ts</h2>
@@ -5514,6 +5757,64 @@ lifecycle scripts. expectedIntegrity rejects a stale candidate before any owner 
     <p>Use the runner&#39;s read-only Actions token and a bounded GitHub CLI request.</p>
 </article>
     </section>
+  </section><section id="view-src-features-ci-impact-resolveexternalsuiteinvocations-ts" class="view" data-view="src/features/ci-impact/resolveExternalSuiteInvocations.ts" hidden>
+    <section class="panel">
+      <h2>src/features/ci-impact/resolveExternalSuiteInvocations.ts</h2>
+      <article class="item" data-search="resolveExternalSuiteInvocations src/features/ci-impact/resolveExternalSuiteInvocations.ts Find the push workflow steps whose success proves that a declared script passed.">
+    <h3>resolveExternalSuiteInvocations</h3>
+    <p class="muted"><code>src/features/ci-impact/resolveExternalSuiteInvocations.ts:8:1</code></p>
+    <p>Find the push workflow steps whose success proves that a declared script passed.</p>
+</article><article class="item" data-search="propagatesScriptFailure src/features/ci-impact/resolveExternalSuiteInvocations.ts Accept only a plain top-level command line, so that a failing script always fails its step.">
+    <h3>propagatesScriptFailure</h3>
+    <p class="muted"><code>src/features/ci-impact/resolveExternalSuiteInvocations.ts:38:1</code></p>
+    <p>Accept only a plain top-level command line, so that a failing script always fails its step.</p>
+</article><article class="item" data-search="countMatches src/features/ci-impact/resolveExternalSuiteInvocations.ts Count shell block keywords on one line.">
+    <h3>countMatches</h3>
+    <p class="muted"><code>src/features/ci-impact/resolveExternalSuiteInvocations.ts:63:1</code></p>
+    <p>Count shell block keywords on one line.</p>
+</article><article class="item" data-search="toDisplayNamePattern src/features/ci-impact/resolveExternalSuiteInvocations.ts Turn a YAML display name into the names GitHub reports, including matrix expansions.">
+    <h3>toDisplayNamePattern</h3>
+    <p class="muted"><code>src/features/ci-impact/resolveExternalSuiteInvocations.ts:68:1</code></p>
+    <p>Turn a YAML display name into the names GitHub reports, including matrix expansions.</p>
+</article><article class="item" data-search="escapePattern src/features/ci-impact/resolveExternalSuiteInvocations.ts Escape a literal for use inside a regular expression.">
+    <h3>escapePattern</h3>
+    <p class="muted"><code>src/features/ci-impact/resolveExternalSuiteInvocations.ts:77:1</code></p>
+    <p>Escape a literal for use inside a regular expression.</p>
+</article><article class="item" data-search="runsOnPush src/features/ci-impact/resolveExternalSuiteInvocations.ts Recognize the three YAML spellings of a push trigger.">
+    <h3>runsOnPush</h3>
+    <p class="muted"><code>src/features/ci-impact/resolveExternalSuiteInvocations.ts:82:1</code></p>
+    <p>Recognize the three YAML spellings of a push trigger.</p>
+</article><article class="item" data-search="checksOutTriggeringCommit src/features/ci-impact/resolveExternalSuiteInvocations.ts Require a checkout of the triggering commit, which is the revision the run is filed under.">
+    <h3>checksOutTriggeringCommit</h3>
+    <p class="muted"><code>src/features/ci-impact/resolveExternalSuiteInvocations.ts:89:1</code></p>
+    <p>Require a checkout of the triggering commit, which is the revision the run is filed under.</p>
+</article><article class="item" data-search="readSteps src/features/ci-impact/resolveExternalSuiteInvocations.ts Read the well-formed steps of one job.">
+    <h3>readSteps</h3>
+    <p class="muted"><code>src/features/ci-impact/resolveExternalSuiteInvocations.ts:103:1</code></p>
+    <p>Read the well-formed steps of one job.</p>
+</article><article class="item" data-search="readRunDefaults src/features/ci-impact/resolveExternalSuiteInvocations.ts Read inherited `defaults.run` settings.">
+    <h3>readRunDefaults</h3>
+    <p class="muted"><code>src/features/ci-impact/resolveExternalSuiteInvocations.ts:108:1</code></p>
+    <p>Read inherited `defaults.run` settings.</p>
+</article><article class="item" data-search="isTolerated src/features/ci-impact/resolveExternalSuiteInvocations.ts A tolerated failure is reported as success and therefore proves nothing.">
+    <h3>isTolerated</h3>
+    <p class="muted"><code>src/features/ci-impact/resolveExternalSuiteInvocations.ts:114:1</code></p>
+    <p>A tolerated failure is reported as success and therefore proves nothing.</p>
+</article><article class="item" data-search="isFailFast src/features/ci-impact/resolveExternalSuiteInvocations.ts Require the default bash error handling in the repository root.">
+    <h3>isFailFast</h3>
+    <p class="muted"><code>src/features/ci-impact/resolveExternalSuiteInvocations.ts:120:1</code></p>
+    <p>Require the default bash error handling in the repository root.</p>
+</article>
+    </section>
+  </section><section id="view-src-features-ci-impact-resolverequiredexternalscripts-ts" class="view" data-view="src/features/ci-impact/resolveRequiredExternalScripts.ts" hidden>
+    <section class="panel">
+      <h2>src/features/ci-impact/resolveRequiredExternalScripts.ts</h2>
+      <article class="item" data-search="resolveRequiredExternalScripts src/features/ci-impact/resolveRequiredExternalScripts.ts Read every suite declared as externally executed and refuse declarations nobody can verify.">
+    <h3>resolveRequiredExternalScripts</h3>
+    <p class="muted"><code>src/features/ci-impact/resolveRequiredExternalScripts.ts:4:1</code></p>
+    <p>Read every suite declared as externally executed and refuse declarations nobody can verify.</p>
+</article>
+    </section>
   </section><section id="view-src-features-ci-impact-resolvesuiteexecution-ts" class="view" data-view="src/features/ci-impact/resolveSuiteExecution.ts" hidden>
     <section class="panel">
       <h2>src/features/ci-impact/resolveSuiteExecution.ts</h2>
@@ -5539,6 +5840,23 @@ lifecycle scripts. expectedIntegrity rejects a stale candidate before any owner 
     <h3>runConfiguredUnitTests</h3>
     <p class="muted"><code>src/features/ci-impact/runConfiguredUnitTests.ts:6:1</code></p>
     <p>Run configured roots, then mandatory files that Bun&#39;s changed filter could otherwise omit.</p>
+</article>
+    </section>
+  </section><section id="view-src-features-ci-impact-verifyexternalacceptanceasync-ts" class="view" data-view="src/features/ci-impact/verifyExternalAcceptanceAsync.ts" hidden>
+    <section class="panel">
+      <h2>src/features/ci-impact/verifyExternalAcceptanceAsync.ts</h2>
+      <article class="item" data-search="verifyExternalAcceptanceAsync src/features/ci-impact/verifyExternalAcceptanceAsync.ts Block publication until the already running external suites passed for the release source.">
+    <h3>verifyExternalAcceptanceAsync</h3>
+    <p class="muted"><code>src/features/ci-impact/verifyExternalAcceptanceAsync.ts:28:1</code></p>
+    <p>Block publication until the already running external suites passed for the release source.</p>
+</article><article class="item" data-search="readInvocationsAsync src/features/ci-impact/verifyExternalAcceptanceAsync.ts Collect invocations from every workflow except the running release workflow itself.">
+    <h3>readInvocationsAsync</h3>
+    <p class="muted"><code>src/features/ci-impact/verifyExternalAcceptanceAsync.ts:65:1</code></p>
+    <p>Collect invocations from every workflow except the running release workflow itself.</p>
+</article><article class="item" data-search="waitForAcceptanceAsync src/features/ci-impact/verifyExternalAcceptanceAsync.ts Poll until every invocation is proven, failing on the first final or unavailable result.">
+    <h3>waitForAcceptanceAsync</h3>
+    <p class="muted"><code>src/features/ci-impact/verifyExternalAcceptanceAsync.ts:85:1</code></p>
+    <p>Poll until every invocation is proven, failing on the first final or unavailable result.</p>
 </article>
     </section>
   </section><section id="view-src-features-managed-files-managedfiles-ts" class="view" data-view="src/features/managed-files/managedFiles.ts" hidden>

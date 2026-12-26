@@ -1,5 +1,11 @@
 # Changelog
 
+## 3.4.63
+
+### Patch Changes
+
+- da3162f: Block publication in the managed Release workflows until every declared external acceptance suite passed for the release source commit.
+
 ## 3.4.62
 
 ### Patch Changes
