@@ -228,3 +228,15 @@ function runDocumentationGate(
     env: { ...process.env, BASE_SHA: fixture.baseSha, HEAD_SHA: fixture.headSha },
   }).status;
 }
+
+test('authenticates the first Ankh provider discovery of each managed job', async () => {
+  const target = await createWorkflowTarget();
+  const ci = await workflowManagedFiles[0].render?.(target);
+  const release = await workflowManagedFiles[1].render?.(target);
+  const authentication = 'env:\n          GH_TOKEN: ${{ github.token }}\n        run: |';
+
+  expect(ci).toContain(`- name: Enforce managed file ownership\n        ${authentication}`);
+  expect(release).toContain(
+    `- name: Publish unpublished packages\n        if: hashFiles('.changeset/config.json') != ''\n        ${authentication}`,
+  );
+});
