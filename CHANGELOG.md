@@ -1,5 +1,11 @@
 # Changelog
 
+## 3.4.64
+
+### Patch Changes
+
+- 232bff7: Authenticate Ankh provider discovery in the managed CI ownership check and release publish steps.
+
 ## 3.4.63
 
 ### Patch Changes
