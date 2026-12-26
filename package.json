@@ -559,7 +559,7 @@
   "dependencies": {
     "@ankhorage/apm": "^0.8.97",
     "@ankhorage/capability": "^0.2.4",
-    "@ankhorage/contracts": "^31.3.0",
+    "@ankhorage/contracts": "^31.4.0",
     "@ankhorage/image": "^0.4.1",
     "@ankhorage/infra": "^7.9.0",
     "@ankhorage/project-detector": "^0.3.6",
