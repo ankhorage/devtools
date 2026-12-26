@@ -1,5 +1,11 @@
 # Changelog
 
+## 3.4.70
+
+### Patch Changes
+
+- bc52173: Update Devtools-owned dependencies: `@ankhorage/templates`.
+
 ## 3.4.69
 
 ### Patch Changes
