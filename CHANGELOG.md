@@ -1,5 +1,11 @@
 # Changelog
 
+## 3.4.61
+
+### Patch Changes
+
+- f1de4b0: Update Devtools-owned dependencies: `@ankhorage/capability`.
+
 ## 3.4.60
 
 ### Patch Changes
