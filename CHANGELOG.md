@@ -1,5 +1,11 @@
 # Changelog
 
+## 3.4.74
+
+### Patch Changes
+
+- f0f0eda: Fix managed Bun runtime dependency sorting to match canonical package JSON ordering.
+
 ## 3.4.73
 
 ### Patch Changes

@@ -18,7 +18,7 @@
     {
       "id": "npm",
       "label": "npm",
-      "value": "v3.4.73",
+      "value": "v3.4.74",
       "color": "cb3837"
     },
     {
@@ -1179,7 +1179,9 @@
     {
       "path": "src/policy/applyBunRuntimePolicy.ts",
       "isEntrypoint": false,
-      "dependencies": [],
+      "dependencies": [
+        "src/tools/package/sortScripts.ts"
+      ],
       "exports": [
         "applyBunRuntimePolicy"
       ]
@@ -6200,7 +6202,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/policy/applyBunRuntimePolicy.ts",
-        "line": 4,
+        "line": 6,
         "column": 1
       }
     },
@@ -6211,7 +6213,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/policy/applyBunRuntimePolicy.ts",
-        "line": 38,
+        "line": 42,
         "column": 1
       }
     },
@@ -6222,7 +6224,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/policy/applyBunRuntimePolicy.ts",
-        "line": 43,
+        "line": 47,
         "column": 1
       }
     },
@@ -6233,7 +6235,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/policy/applyBunRuntimePolicy.ts",
-        "line": 48,
+        "line": 52,
         "column": 1
       }
     },
@@ -8847,6 +8849,11 @@
         "sourcePath": "src/owner/synchronizeRenovateOwnerAsync.ts"
       },
       {
+        "fromPath": "src/policy/applyBunRuntimePolicy.ts",
+        "toPath": "src/tools/package/sortScripts.ts",
+        "sourcePath": "src/policy/applyBunRuntimePolicy.ts"
+      },
+      {
         "fromPath": "src/types/provider-command.ts",
         "toPath": "src/features/managed-files/managedFiles.ts",
         "sourcePath": "src/types/provider-command.ts"
@@ -10785,6 +10792,12 @@
         "toSymbol": "writeFile",
         "callExpression": "writeFile",
         "sourcePath": "src/owner/synchronizeRenovateOwnerAsync.ts"
+      },
+      {
+        "fromSymbol": "applyBunRuntimePolicy",
+        "toSymbol": "sortScripts",
+        "callExpression": "sortScripts",
+        "sourcePath": "src/policy/applyBunRuntimePolicy.ts"
       },
       {
         "fromSymbol": "applyBunRuntimePolicy",

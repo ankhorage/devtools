@@ -1291,10 +1291,10 @@
     <p class="muted">Referenced module</p>
     <p><strong>Dependencies:</strong> <code>src/features/apm-release-validation/adapters/outbound/resolveApmReleaseCommandAsync.ts</code>, <code>src/features/structure-descriptor-generation/adapters/outbound/resolveStructureReleaseCommandAsync.ts</code>, <code>src/policy/applyBunRuntimePolicy.ts</code>, <code>src/policy/resolveAtlasAuditPolicyAsync.ts</code>, <code>src/tools/package/refreshAnkhorageBunResolutionsAsync.ts</code>, <code>src/tools/workflows/readCurrentDoctorVersion.ts</code>, <code>src/tools/workflows/renderRenovateWorkflowAsync.ts</code>, <code>src/tools/workflows/renderWorkflowAsync.ts</code></p>
     <p><strong>Exports:</strong> <code>synchronizeRenovateOwnerAsync</code></p>
-  </article><article class="item" data-search="src/policy/applyBunRuntimePolicy.ts applyBunRuntimePolicy">
+  </article><article class="item" data-search="src/policy/applyBunRuntimePolicy.ts src/tools/package/sortScripts.ts applyBunRuntimePolicy">
     <h3>src/policy/applyBunRuntimePolicy.ts</h3>
     <p class="muted">Referenced module</p>
-    <p><strong>Dependencies:</strong> <span class="empty">None</span></p>
+    <p><strong>Dependencies:</strong> <code>src/tools/package/sortScripts.ts</code></p>
     <p><strong>Exports:</strong> <code>applyBunRuntimePolicy</code></p>
   </article><article class="item" data-search="src/policy/renderBunPolicyDocumentation.ts renderBunPolicyDocumentation">
     <h3>src/policy/renderBunPolicyDocumentation.ts</h3>
@@ -2676,6 +2676,7 @@ lifecycle scripts. expectedIntegrity rejects a stale candidate before any owner 
   module_src_owner_synchronizeRenovateOwnerAsync_ts --&gt; module_src_tools_workflows_renderWorkflowAsync_ts
   module_src_policy_applyBunRuntimePolicy_ts[&quot;src/policy/applyBunRuntimePolicy.ts&quot;]
   package__ankhorage_devtools -.-&gt; module_src_policy_applyBunRuntimePolicy_ts
+  module_src_policy_applyBunRuntimePolicy_ts --&gt; module_src_tools_package_sortScripts_ts
   module_src_policy_renderBunPolicyDocumentation_ts[&quot;src/policy/renderBunPolicyDocumentation.ts&quot;]
   package__ankhorage_devtools -.-&gt; module_src_policy_renderBunPolicyDocumentation_ts
   module_src_policy_resolveAtlasAuditPolicyAsync_ts[&quot;src/policy/resolveAtlasAuditPolicyAsync.ts&quot;]
@@ -3248,6 +3249,7 @@ lifecycle scripts. expectedIntegrity rejects a stale candidate before any owner 
   module_src_owner_synchronizeRenovateOwnerAsync_ts --&gt; module_src_tools_workflows_renderWorkflowAsync_ts
   module_src_policy_applyBunRuntimePolicy_ts[&quot;src/policy/applyBunRuntimePolicy.ts&quot;]
   package__ankhorage_devtools -.-&gt; module_src_policy_applyBunRuntimePolicy_ts
+  module_src_policy_applyBunRuntimePolicy_ts --&gt; module_src_tools_package_sortScripts_ts
   module_src_policy_renderBunPolicyDocumentation_ts[&quot;src/policy/renderBunPolicyDocumentation.ts&quot;]
   package__ankhorage_devtools -.-&gt; module_src_policy_renderBunPolicyDocumentation_ts
   module_src_policy_resolveAtlasAuditPolicyAsync_ts[&quot;src/policy/resolveAtlasAuditPolicyAsync.ts&quot;]
@@ -3770,6 +3772,7 @@ lifecycle scripts. expectedIntegrity rejects a stale candidate before any owner 
   module_src_owner_synchronizeRenovateOwnerAsync_ts --&gt; module_src_tools_workflows_readCurrentDoctorVersion_ts
   module_src_owner_synchronizeRenovateOwnerAsync_ts --&gt; module_src_tools_workflows_renderRenovateWorkflowAsync_ts
   module_src_owner_synchronizeRenovateOwnerAsync_ts --&gt; module_src_tools_workflows_renderWorkflowAsync_ts
+  module_src_policy_applyBunRuntimePolicy_ts --&gt; module_src_tools_package_sortScripts_ts
   module_src_tools_agents_index_ts --&gt; module_src_features_managed_files_managedFiles_ts
   module_src_tools_agents_index_ts --&gt; module_src_tools_agents_renderAgentGovernanceProtection_ts
   module_src_tools_agents_index_ts --&gt; module_src_tools_agents_renderRepositorySectionsAsync_ts
@@ -4185,6 +4188,7 @@ lifecycle scripts. expectedIntegrity rejects a stale candidate before any owner 
   module_src_owner_synchronizeRenovateOwnerAsync_ts --&gt; module_src_tools_workflows_readCurrentDoctorVersion_ts
   module_src_owner_synchronizeRenovateOwnerAsync_ts --&gt; module_src_tools_workflows_renderRenovateWorkflowAsync_ts
   module_src_owner_synchronizeRenovateOwnerAsync_ts --&gt; module_src_tools_workflows_renderWorkflowAsync_ts
+  module_src_policy_applyBunRuntimePolicy_ts --&gt; module_src_tools_package_sortScripts_ts
   module_src_tools_agents_index_ts --&gt; module_src_features_managed_files_managedFiles_ts
   module_src_tools_agents_index_ts --&gt; module_src_tools_agents_renderAgentGovernanceProtection_ts
   module_src_tools_agents_index_ts --&gt; module_src_tools_agents_renderRepositorySectionsAsync_ts
@@ -6368,19 +6372,19 @@ lifecycle scripts. expectedIntegrity rejects a stale candidate before any owner 
       <h2>src/policy/applyBunRuntimePolicy.ts</h2>
       <article class="item" data-search="applyBunRuntimePolicy src/policy/applyBunRuntimePolicy.ts Apply the Rules-owned Bun runtime contract to one package manifest.">
     <h3>applyBunRuntimePolicy</h3>
-    <p class="muted"><code>src/policy/applyBunRuntimePolicy.ts:4:1</code></p>
+    <p class="muted"><code>src/policy/applyBunRuntimePolicy.ts:6:1</code></p>
     <p>Apply the Rules-owned Bun runtime contract to one package manifest.</p>
 </article><article class="item" data-search="isRecord src/policy/applyBunRuntimePolicy.ts Narrow an unknown JSON-like value to a non-array record.">
     <h3>isRecord</h3>
-    <p class="muted"><code>src/policy/applyBunRuntimePolicy.ts:38:1</code></p>
+    <p class="muted"><code>src/policy/applyBunRuntimePolicy.ts:42:1</code></p>
     <p>Narrow an unknown JSON-like value to a non-array record.</p>
 </article><article class="item" data-search="toRecord src/policy/applyBunRuntimePolicy.ts Copy a JSON-like value to a mutable record or return an empty record.">
     <h3>toRecord</h3>
-    <p class="muted"><code>src/policy/applyBunRuntimePolicy.ts:43:1</code></p>
+    <p class="muted"><code>src/policy/applyBunRuntimePolicy.ts:47:1</code></p>
     <p>Copy a JSON-like value to a mutable record or return an empty record.</p>
 </article><article class="item" data-search="insertPropertyBefore src/policy/applyBunRuntimePolicy.ts Insert or replace a manifest property immediately before a canonical successor when present.">
     <h3>insertPropertyBefore</h3>
-    <p class="muted"><code>src/policy/applyBunRuntimePolicy.ts:48:1</code></p>
+    <p class="muted"><code>src/policy/applyBunRuntimePolicy.ts:52:1</code></p>
     <p>Insert or replace a manifest property immediately before a canonical successor when present.</p>
 </article>
     </section>
