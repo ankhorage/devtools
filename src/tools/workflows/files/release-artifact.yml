@@ -125,9 +125,14 @@ jobs:
       - name: Require successful external acceptance
         if: steps.release.outputs.versioned == 'true'
         env:
+          ASSET_NAME: ${{ steps.release.outputs.asset_name }}
           GH_TOKEN: ${{ github.token }}
+          RELEASE_VERSION: ${{ steps.release.outputs.package_version }}
         run: |
-          if node -e "const s=require('./package.json').ankh?.ciImpact?.suites; process.exit(Array.isArray(s) && s.some((x) => x?.execution !== undefined && x.execution !== 'managed') ? 0 : 1)"; then
+          published="$(gh api "repos/${GITHUB_REPOSITORY}/releases/tags/v${RELEASE_VERSION}" --jq '.draft == false and ([env.ASSET_NAME, env.ASSET_NAME + ".sha256", env.ASSET_NAME + ".provenance.json"] - [.assets[].name] | length == 0)' 2>/dev/null || true)"
+          if [ "$published" = true ]; then
+            echo "v${RELEASE_VERSION} is already published; skipping the pre-publish gate."
+          elif node -e "const s=require('./package.json').ankh?.ciImpact?.suites; process.exit(Array.isArray(s) && s.some((x) => x?.execution !== undefined && x.execution !== 'managed') ? 0 : 1)"; then
             bun ./node_modules/.bin/ankhorage-ci-impact verify-release
           else
             echo "No external suites declared; skipping."

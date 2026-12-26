@@ -17,3 +17,14 @@ test('managed release gates publication on external acceptance of the candidate'
   expect(gate).toBeLessThan(position('Commit verified release candidate'));
   expect(gate).toBeLessThan(position('Publish unpublished packages'));
 });
+
+test('managed release skips the external acceptance gate for published recoveries only', async () => {
+  const release = await workflowManagedFiles
+    .find(({ relativePath }) => relativePath === '.github/workflows/release.yml')
+    ?.render?.('.');
+  if (release === undefined) throw new Error('Missing managed release workflow renderer.');
+
+  expect(release).toContain(
+    "- name: Require successful external acceptance\n        if: hashFiles('.changeset/config.json') != '' && steps.published-release-recovery.outputs.recovery != 'true'\n",
+  );
+});

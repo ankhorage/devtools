@@ -178,6 +178,10 @@ from it only in the `version` field of `package.json`, `.changeset/*.md`, `CHANG
 `README.md` and `paradox/`. Any other difference, including every `bun.lock` change, blocks:
 acceptance never ran against it. An already published version needs no evidence.
 
+A proven published recovery does not run the gate at all, because the historical release commit may
+install a Devtools version without `verify-release`. The npm lane requires the published release
+recovery detection; the artifact lane requires a non-draft GitHub release with all release assets.
+
 ## External workflow jobs
 
 `@ankhorage/devtools` publishes the planner as both the `@ankhorage/devtools/ci-impact`
