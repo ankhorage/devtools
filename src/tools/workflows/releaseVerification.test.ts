@@ -45,6 +45,14 @@ function expectReleaseOrdering(release: string): void {
   expect(publishIndex).toBeGreaterThan(candidateCommitIndex);
   const candidatePreparation = release.slice(candidatePreparationIndex, packedVerificationIndex);
   const candidateCommit = release.slice(candidateCommitIndex, publishIndex);
+  const integrityIndex = release.indexOf(
+    '      - name: Enforce release candidate managed skill integrity',
+  );
+  expect(integrityIndex).toBeGreaterThan(packedVerificationIndex);
+  expect(integrityIndex).toBeLessThan(candidateCommitIndex);
+  expect(release.slice(integrityIndex, candidateCommitIndex)).toContain(
+    'bun ./node_modules/.bin/ankhorage-repository skills status .',
+  );
   expect(candidatePreparation).toContain('bun run devtools:changeset:version');
   expect(candidatePreparation).not.toContain('git commit');
   expect(candidatePreparation).not.toContain('git push');
@@ -87,12 +95,10 @@ function expectRepositoryCapabilityMaterialization(release: string): void {
   expect(release).toContain('Synchronize package capability metadata');
   expect(release)
     .toContain(`if node -e "const p=require('./package.json'); process.exit(p.name === '@ankhorage/devtools' ? 0 : 1)"; then
-              bun ./dist/cli/bin/repository.js package sync .
-              bun ./dist/cli/bin/repository.js package sync .
+              bun ./dist/cli/bin/repository.js package sync . --skip-dependencies
               bun ./dist/cli/bin/repository.js package status .
             else
-              bun ./node_modules/.bin/ankhorage-repository package sync .
-              bun ./node_modules/.bin/ankhorage-repository package sync .
+              bun ./node_modules/.bin/ankhorage-repository package sync . --skip-dependencies
               bun ./node_modules/.bin/ankhorage-repository package status .
             fi`);
 }

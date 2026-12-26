@@ -126,8 +126,10 @@ function assertRecoveryWorkflow(release: string): void {
   expect(syncIndex).toBeLessThan(buildIndex);
   expect(release.match(/git checkout -B main origin\/main/gu)).toHaveLength(1);
   expect(
-    release.match(/bun \.\/node_modules\/.bin\/ankhorage-repository package sync \./gu),
-  ).toHaveLength(2);
+    release.match(
+      /bun \.\/node_modules\/.bin\/ankhorage-repository package sync \. --skip-dependencies$/gmu,
+    ),
+  ).toHaveLength(1);
   expect(release).toContain('bun ./node_modules/.bin/ankhorage-repository package status .');
   expect(release).not.toContain('bunx --bun --no-install ankhorage-repository');
   expect(release).toContain('Release tag mismatch');
