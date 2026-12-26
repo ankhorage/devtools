@@ -1,5 +1,12 @@
 # Changelog
 
+## 3.4.66
+
+### Patch Changes
+
+- 37eaebd: Skip the external acceptance gate for proven published release recoveries, whose historical release
+  commit may install a Devtools version without `ankhorage-ci-impact verify-release`.
+
 ## 3.4.65
 
 ### Patch Changes
