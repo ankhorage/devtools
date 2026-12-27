@@ -1,4 +1,4 @@
-import { afterEach, describe, expect, it } from 'bun:test';
+import { afterEach, describe, expect, it, test } from 'bun:test';
 import { mkdir, mkdtemp, readdir, readFile, rm, symlink, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 
@@ -184,52 +184,68 @@ describe('managed repository skill ownership', () => {
   });
 });
 
-describe('managed profile-specific skill ownership', () => {
-  it('selects zora-designer for authoring profiles and removes it after profile drift', async () => {
+test('references the official Expo skill without authorizing a ZORA runtime migration', async () => {
+  const skill = await readFile(
+    join(import.meta.dir, 'assets/ankhorage-project-structure/SKILL.md'),
+    'utf8',
+  );
+
+  expect(skill).toContain('official Expo `expo-native-ui` skill');
+  expect(skill).toContain(
+    'https://github.com/expo/skills/tree/main/plugins/expo/skills/expo-native-ui',
+  );
+  expect(skill).toContain('not an authorization to migrate ZORA components to `@expo/ui`');
+});
+
+describe('managed retired skill ownership', () => {
+  it('removes manifest-owned zora-designer files while preserving unowned external skills', async () => {
     const target = await createTarget();
-    await writeFile(
-      join(target, 'package.json'),
-      `${JSON.stringify({ name: '@ankhorage/zora' }, null, 2)}\n`,
-    );
-
-    await syncManagedSkills(target, devtoolsVersion, { dryRun: false });
     const skillRoot = join(target, '.agents/skills/zora-designer');
-    const artifactReference = join(skillRoot, 'references/artifact.md');
-    expect(await Bun.file(join(skillRoot, 'SKILL.md')).exists()).toBe(true);
-    expect(await Bun.file(artifactReference).exists()).toBe(true);
-    expect(await readFile(join(skillRoot, 'agents/openai.yaml'), 'utf8')).toContain(
-      'allow_implicit_invocation: false',
-    );
-    const manifest = JSON.parse(
-      await readFile(join(target, '.agents/.devtools-manifest.json'), 'utf8'),
-    ) as { skills: Record<string, { files: Record<string, string> }> };
-    const managedPaths = Object.keys(manifest.skills['zora-designer'].files);
-    const sourceScriptPaths = await collectRelativeFiles(
-      join(import.meta.dir, 'assets/zora-designer/scripts'),
-    );
-    expect(sourceScriptPaths.length).toBeGreaterThan(0);
-    expect(sourceScriptPaths.every((path) => path.endsWith('.ts'))).toBe(true);
-    expect(
-      managedPaths
-        .filter((path) => path.startsWith('.agents/skills/zora-designer/scripts/'))
-        .map((path) => path.slice('.agents/skills/zora-designer/scripts/'.length))
-        .sort(),
-    ).toEqual(sourceScriptPaths);
-    expect(managedPaths).toContain('.agents/skills/zora-designer/references/screens.md');
-    expect(managedPaths.every((path) => path.startsWith('.agents/skills/zora-designer/'))).toBe(
-      true,
+    const externalSkill = join(target, '.agents/skills/expo-native-ui');
+    const ownedFiles = {
+      '.agents/skills/zora-designer/SKILL.md': `sha256:${'0'.repeat(64)}`,
+      '.agents/skills/zora-designer/agents/openai.yaml': `sha256:${'1'.repeat(64)}`,
+    };
+    await mkdir(join(skillRoot, 'agents'), { recursive: true });
+    await mkdir(externalSkill, { recursive: true });
+    await writeFile(join(skillRoot, 'SKILL.md'), 'retired Devtools skill\n');
+    await writeFile(join(skillRoot, 'agents/openai.yaml'), 'retired Devtools configuration\n');
+    await writeFile(join(skillRoot, 'external-note.md'), 'keep me\n');
+    await writeFile(join(externalSkill, 'SKILL.md'), 'official external skill\n');
+    await writeFile(
+      join(target, '.agents/.devtools-manifest.json'),
+      `${JSON.stringify(
+        {
+          schemaVersion: 1,
+          skills: { 'zora-designer': { files: ownedFiles } },
+          sourceDevtoolsVersion: 'previous',
+        },
+        null,
+        2,
+      )}\n`,
     );
 
-    await writeFile(
-      join(target, 'package.json'),
-      `${JSON.stringify({ name: '@ankhorage/contracts' }, null, 2)}\n`,
-    );
+    const dryRunResults = await syncManagedSkills(target, devtoolsVersion, { dryRun: true });
+    expect(dryRunResults).toContainEqual({
+      action: 'would-remove',
+      relativePath: '.agents/skills/zora-designer/SKILL.md',
+    });
+    expect(await Bun.file(join(skillRoot, 'SKILL.md')).exists()).toBe(true);
+
     const results = await syncManagedSkills(target, devtoolsVersion, { dryRun: false });
     expect(results).toContainEqual({
       action: 'removed',
       relativePath: '.agents/skills/zora-designer/SKILL.md',
     });
-    expect(await Bun.file(skillRoot).exists()).toBe(false);
+    expect(await Bun.file(join(skillRoot, 'agents/openai.yaml')).exists()).toBe(false);
+    expect(await readFile(join(skillRoot, 'external-note.md'), 'utf8')).toBe('keep me\n');
+    expect(await readFile(join(externalSkill, 'SKILL.md'), 'utf8')).toBe(
+      'official external skill\n',
+    );
+    const manifest = JSON.parse(
+      await readFile(join(target, '.agents/.devtools-manifest.json'), 'utf8'),
+    ) as { skills: Record<string, unknown> };
+    expect(manifest.skills).not.toHaveProperty('zora-designer');
   });
 });
 
