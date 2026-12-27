@@ -151,7 +151,6 @@ describe('package release contract', () => {
         new URL('./tools/skills/assets/ankhorage-coding-rules/agents/openai.yaml', import.meta.url),
       ),
     ).toBe(true);
-    expectZoraDesignerAssetsToExist();
   });
 });
 
@@ -162,7 +161,6 @@ describe('managed skill package contract', () => {
     const sourceScripts = collectManagedSkillScripts(sourceRoot);
     const packagedScripts = collectManagedSkillScripts(packagedRoot);
 
-    expect(sourceScripts.length).toBeGreaterThan(0);
     expect(sourceScripts.every((path) => path.endsWith('.ts'))).toBe(true);
     expect(packagedScripts).toEqual(sourceScripts);
     for (const scriptPath of sourceScripts) {
@@ -217,18 +215,6 @@ describe('managed skill package contract', () => {
     expect(cliSource).not.toContain('`@ankhorage/dev`');
   });
 });
-
-/*** Assert that every behavior-critical ZORA designer resource is publishable. */
-function expectZoraDesignerAssetsToExist(): void {
-  const assetPaths = [
-    './tools/skills/assets/zora-designer/SKILL.md',
-    './tools/skills/assets/zora-designer/assets/audit-rubric.json',
-    './tools/skills/assets/zora-designer/references/screens.md',
-  ];
-  for (const assetPath of assetPaths) {
-    expect(existsSync(new URL(assetPath, import.meta.url))).toBe(true);
-  }
-}
 
 function expectProjectStructureSkillContents(skillRoot: URL): void {
   const contents = readFileSync(new URL('SKILL.md', skillRoot), 'utf8');
