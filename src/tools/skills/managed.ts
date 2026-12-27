@@ -158,7 +158,7 @@ async function createManagedSkillPlan(
   devtoolsVersion: string,
 ): Promise<ManagedSkillPlan> {
   const previousManifest = await readManagedSkillsManifest(targetDirectory);
-  const skillNames = await selectManagedSkillNames();
+  const skillNames = selectManagedSkillNames();
   const contentsByPath = await collectCanonicalSkillFiles(skillNames);
   const desiredPaths = new Set(contentsByPath.keys());
   const manifestContents = createManifestContents(contentsByPath, devtoolsVersion, skillNames);
