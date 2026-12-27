@@ -557,16 +557,16 @@
     "typecheck": "bun run check-types"
   },
   "dependencies": {
-    "@ankhorage/apm": "^0.8.98",
+    "@ankhorage/apm": "^0.8.99",
     "@ankhorage/capability": "^0.2.4",
     "@ankhorage/contracts": "^31.5.0",
     "@ankhorage/infra": "^7.9.0",
     "@ankhorage/project-detector": "^0.3.6",
     "@ankhorage/projects": "^2.6.2",
-    "@ankhorage/repository": "^0.15.28",
+    "@ankhorage/repository": "^0.15.29",
     "@ankhorage/rules-repository": "^0.9.0",
     "@ankhorage/structure": "^0.5.1",
-    "@ankhorage/templates": "13.41.0",
+    "@ankhorage/templates": "13.43.0",
     "@ankhorage/utility": "^1.15.0",
     "@changesets/cli": "^3.2.0",
     "@eslint/compat": "^2.1.1",
@@ -594,8 +594,8 @@
     "yaml": "^2.9.1"
   },
   "devDependencies": {
-    "@ankhorage/ankh": "^0.13.55",
-    "@ankhorage/doctor": "0.16.62",
+    "@ankhorage/ankh": "^0.13.56",
+    "@ankhorage/doctor": "0.16.63",
     "@ankhorage/paradox": "^0.7.8",
     "@types/bun": "^1.4.5",
     "@types/node": "^26.6.12",
