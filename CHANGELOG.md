@@ -1,5 +1,11 @@
 # Changelog
 
+## 4.0.0
+
+### Major Changes
+
+- 2ad9e72: Remove the managed `zora-designer` skill and its profile-based distribution. Managed skill sync now retires manifest-owned `zora-designer` files while retaining external skills; use the official Expo `expo-native-ui` skill for native UI-design guidance.
+
 ## 3.4.77
 
 ### Patch Changes

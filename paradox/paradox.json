@@ -18,7 +18,7 @@
     {
       "id": "npm",
       "label": "npm",
-      "value": "v3.4.77",
+      "value": "v4.0.0",
       "color": "cb3837"
     },
     {
@@ -1535,17 +1535,6 @@
       ]
     },
     {
-      "path": "src/tools/skills/assetTestFixture.ts",
-      "isEntrypoint": false,
-      "dependencies": [],
-      "exports": [
-        "createAssetFixture",
-        "createFixtureManifest",
-        "ICON_SVG",
-        "IMAGE_PNG"
-      ]
-    },
-    {
       "path": "src/tools/skills/managed.ts",
       "isEntrypoint": false,
       "dependencies": [
@@ -1576,28 +1565,11 @@
     {
       "path": "src/tools/skills/selection.ts",
       "isEntrypoint": false,
-      "dependencies": [
-        "src/tools/package/readPackageManifestAsync.ts"
-      ],
-      "exports": [
-        "BASELINE_SKILL_NAMES",
-        "isZoraDesignerContext",
-        "ManagedSkillName",
-        "PROFILE_SKILL_NAMES",
-        "selectManagedSkillNames"
-      ]
-    },
-    {
-      "path": "src/tools/skills/zoraDesignerOwnerFixtures.ts",
-      "isEntrypoint": false,
       "dependencies": [],
       "exports": [
-        "COLOR_THEORY_FIXTURE_SOURCE",
-        "CONTRACTS_FIXTURE_SOURCE",
-        "createThemeConfig",
-        "TEMPLATES_FIXTURE_SOURCE",
-        "ZORA_METADATA_FIXTURE_SOURCE",
-        "ZORA_THEME_FIXTURE_SOURCE"
+        "BASELINE_SKILL_NAMES",
+        "ManagedSkillName",
+        "selectManagedSkillNames"
       ]
     },
     {
@@ -7725,39 +7697,6 @@
       }
     },
     {
-      "name": "createFixtureManifest",
-      "description": "Create manifest configuration shared by the asset scaffolding fixture.",
-      "see": [],
-      "security": [],
-      "sourceLocation": {
-        "filePath": "src/tools/skills/assetTestFixture.ts",
-        "line": 12,
-        "column": 1
-      }
-    },
-    {
-      "name": "createAssetFixture",
-      "description": "Create separate screen evidence, image content and SVG with runtime references.",
-      "see": [],
-      "security": [],
-      "sourceLocation": {
-        "filePath": "src/tools/skills/assetTestFixture.ts",
-        "line": 29,
-        "column": 1
-      }
-    },
-    {
-      "name": "createAssetEntries",
-      "description": "Describe the reusable icon and image inputs independently of filesystem setup.",
-      "see": [],
-      "security": [],
-      "sourceLocation": {
-        "filePath": "src/tools/skills/assetTestFixture.ts",
-        "line": 72,
-        "column": 1
-      }
-    },
-    {
       "name": "inspectManagedSkills",
       "description": null,
       "see": [],
@@ -8023,45 +7962,12 @@
     },
     {
       "name": "selectManagedSkillNames",
-      "description": "Select baseline and profile-specific managed skills from current repository traits.",
+      "description": "Select the invariant Devtools-managed skills.",
       "see": [],
       "security": [],
       "sourceLocation": {
         "filePath": "src/tools/skills/selection.ts",
-        "line": 30,
-        "column": 1
-      }
-    },
-    {
-      "name": "isZoraDesignerContext",
-      "description": "Identify ZORA owners and generated-app authoring repositories without explicit skill lists.",
-      "see": [],
-      "security": [],
-      "sourceLocation": {
-        "filePath": "src/tools/skills/selection.ts",
-        "line": 44,
-        "column": 1
-      }
-    },
-    {
-      "name": "collectDependencyNames",
-      "description": "Combine all dependency sections that describe the repository's current package context.",
-      "see": [],
-      "security": [],
-      "sourceLocation": {
-        "filePath": "src/tools/skills/selection.ts",
-        "line": 58,
-        "column": 1
-      }
-    },
-    {
-      "name": "createThemeConfig",
-      "description": null,
-      "see": [],
-      "security": [],
-      "sourceLocation": {
-        "filePath": "src/tools/skills/zoraDesignerOwnerFixtures.ts",
-        "line": 1,
+        "line": 9,
         "column": 1
       }
     },
@@ -9497,11 +9403,6 @@
         "fromPath": "src/tools/skills/managed.ts",
         "toPath": "src/tools/skills/selection.ts",
         "sourcePath": "src/tools/skills/managed.ts"
-      },
-      {
-        "fromPath": "src/tools/skills/selection.ts",
-        "toPath": "src/tools/package/readPackageManifestAsync.ts",
-        "sourcePath": "src/tools/skills/selection.ts"
       },
       {
         "fromPath": "src/tools/vscode/index.ts",
@@ -13902,30 +13803,6 @@
         "sourcePath": "src/tools/prettier/managed.ts"
       },
       {
-        "fromSymbol": "createAssetFixture",
-        "toSymbol": "mkdir",
-        "callExpression": "mkdir",
-        "sourcePath": "src/tools/skills/assetTestFixture.ts"
-      },
-      {
-        "fromSymbol": "createAssetFixture",
-        "toSymbol": "join",
-        "callExpression": "join",
-        "sourcePath": "src/tools/skills/assetTestFixture.ts"
-      },
-      {
-        "fromSymbol": "createAssetFixture",
-        "toSymbol": "writeFile",
-        "callExpression": "writeFile",
-        "sourcePath": "src/tools/skills/assetTestFixture.ts"
-      },
-      {
-        "fromSymbol": "createAssetFixture",
-        "toSymbol": "createAssetEntries",
-        "callExpression": "createAssetEntries",
-        "sourcePath": "src/tools/skills/assetTestFixture.ts"
-      },
-      {
         "fromSymbol": "inspectManagedSkills",
         "toSymbol": "createManagedSkillPlan",
         "callExpression": "createManagedSkillPlan",
@@ -14290,42 +14167,6 @@
         "toSymbol": "createHash",
         "callExpression": "createHash",
         "sourcePath": "src/tools/skills/manifest.ts"
-      },
-      {
-        "fromSymbol": "selectManagedSkillNames",
-        "toSymbol": "readPackageManifestAsync",
-        "callExpression": "readPackageManifestAsync",
-        "sourcePath": "src/tools/skills/selection.ts"
-      },
-      {
-        "fromSymbol": "selectManagedSkillNames",
-        "toSymbol": "isZoraDesignerContext",
-        "callExpression": "isZoraDesignerContext",
-        "sourcePath": "src/tools/skills/selection.ts"
-      },
-      {
-        "fromSymbol": "isZoraDesignerContext",
-        "toSymbol": "asNonEmptyString",
-        "callExpression": "asNonEmptyString",
-        "sourcePath": "src/tools/skills/selection.ts"
-      },
-      {
-        "fromSymbol": "isZoraDesignerContext",
-        "toSymbol": "collectDependencyNames",
-        "callExpression": "collectDependencyNames",
-        "sourcePath": "src/tools/skills/selection.ts"
-      },
-      {
-        "fromSymbol": "collectDependencyNames",
-        "toSymbol": "isRecord",
-        "callExpression": "isRecord",
-        "sourcePath": "src/tools/skills/selection.ts"
-      },
-      {
-        "fromSymbol": "src/tools/skills/zoraDesignerOwnerFixtures.ts",
-        "toSymbol": "createThemeConfig",
-        "callExpression": "createThemeConfig",
-        "sourcePath": "src/tools/skills/zoraDesignerOwnerFixtures.ts"
       },
       {
         "fromSymbol": "renderLaunchConfigAsync",
