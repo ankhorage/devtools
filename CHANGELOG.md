@@ -1,5 +1,11 @@
 # Changelog
 
+## 4.0.22
+
+### Patch Changes
+
+- db5a96b: Update Devtools-owned dependencies: `@ankhorage/templates`.
+
 ## 4.0.21
 
 ### Patch Changes
