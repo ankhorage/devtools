@@ -1,5 +1,11 @@
 # Changelog
 
+## 4.0.37
+
+### Patch Changes
+
+- 4d29722: Update Devtools-owned dependencies: `@ankhorage/contracts`.
+
 ## 4.0.36
 
 ### Patch Changes
