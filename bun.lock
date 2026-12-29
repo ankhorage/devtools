@@ -8,7 +8,7 @@
         "@ankhorage/apm": "^0.8.115",
         "@ankhorage/capability": "^0.2.4",
         "@ankhorage/contracts": "^31.12.0",
-        "@ankhorage/infra": "^7.10.1",
+        "@ankhorage/infra": "^7.11.0",
         "@ankhorage/project-detector": "^0.3.6",
         "@ankhorage/projects": "^2.20.0",
         "@ankhorage/repository": "^0.15.35",
