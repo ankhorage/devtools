@@ -1,5 +1,11 @@
 # Changelog
 
+## 4.0.47
+
+### Patch Changes
+
+- feef460: Update Devtools-owned dependencies: `@ankhorage/repository`.
+
 ## 4.0.46
 
 ### Patch Changes
