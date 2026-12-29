@@ -1,5 +1,11 @@
 # Changelog
 
+## 4.0.45
+
+### Patch Changes
+
+- c280d68: Update Devtools-owned dependencies: `@ankhorage/projects`.
+
 ## 4.0.44
 
 ### Patch Changes
