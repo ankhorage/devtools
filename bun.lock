@@ -14,7 +14,7 @@
         "@ankhorage/repository": "^0.15.32",
         "@ankhorage/rules-repository": "^0.9.0",
         "@ankhorage/structure": "^0.5.1",
-        "@ankhorage/templates": "13.54.2",
+        "@ankhorage/templates": "13.55.0",
         "@ankhorage/utility": "^1.15.0",
         "@changesets/cli": "^3.2.0",
         "@eslint/compat": "^2.1.1",
@@ -134,7 +134,7 @@
 
     "@ankhorage/surface": ["@ankhorage/surface@17.1.30", "", { "dependencies": { "@ankhorage/color-theory": "^0.5.0", "@ankhorage/contracts": "^31.8.0", "@ankhorage/runtime": "^6.12.1", "@ankhorage/utility": "^1.15.0", "@gorhom/bottom-sheet": "^5.2.14" }, "peerDependencies": { "@react-native-vector-icons/fontawesome": "^13.1.4 || 14.0.0", "@react-native-vector-icons/fontawesome5": "^13.1.3 || 14.0.0", "@react-native-vector-icons/fontawesome6": "^13.1.3 || 14.0.0", "@react-native-vector-icons/ionicons": "^13.1.3 || 14.0.0", "@react-native-vector-icons/material-design-icons": "^13.1.3 || 14.0.0", "react": "19.2.3 || 19.3.0 || 19.3", "react-dom": "19.2.3 || 19.3.0 || 19.3", "react-native": "0.86.x || 0.87.x || 0.88.x", "react-native-gesture-handler": "~2.32.0 || ~3.3.0 || ~3.5.0", "react-native-reanimated": "4.5.1 || 4.7.0 || 4.7 || 4.8", "react-native-safe-area-context": "~5.7.0 || ~5.10.0 || ~5.11.0", "react-native-svg": "15.15.4 || 15.15.5 || 15.16.0 || 15.16", "react-native-web": "~0.21.0", "react-native-worklets": "0.10.1 || 0.13.0 || 0.13.3 || 0.14" }, "optionalPeers": ["react-dom"] }, "sha512-uUz/YHocpvcATkENiavNigCH+/NjTV4dVLWSmoQP/LlTackGLuo0x+kTHgTfd966V0No8UPgxem+jZm39mMMxQ=="],
 
-    "@ankhorage/templates": ["@ankhorage/templates@13.54.2", "", { "dependencies": { "@ankhorage/capability": "^0.2.4", "@ankhorage/color-theory": "^0.5.0", "@ankhorage/contracts": "^31.8.0", "@ankhorage/data-sources": "^2.17.0", "@ankhorage/navigator": "^3.17.5", "@ankhorage/runtime": "^6.12.1", "@ankhorage/structure": "^0.5.1", "@ankhorage/utility": "^1.15.0", "@ankhorage/zora": "^36.11.1" }, "bin": { "ankhorage-templates": "dist/cli/standalone.js" } }, "sha512-hsJjh2+egX/B180T1TdAa4VqJshb4TzYXVQPP4t3knKsHJQcnS4bpnrl8Ce3aB8w2C/F/HT236onS3X+isMT3A=="],
+    "@ankhorage/templates": ["@ankhorage/templates@13.55.0", "", { "dependencies": { "@ankhorage/capability": "^0.2.4", "@ankhorage/color-theory": "^0.5.0", "@ankhorage/contracts": "^31.8.0", "@ankhorage/data-sources": "^2.17.0", "@ankhorage/navigator": "^3.17.5", "@ankhorage/runtime": "^6.12.1", "@ankhorage/structure": "^0.5.1", "@ankhorage/utility": "^1.15.0", "@ankhorage/zora": "^36.11.1" }, "bin": { "ankhorage-templates": "dist/cli/standalone.js" } }, "sha512-8Mdjbl6zGZhVUPdEngM0h4ORSBo5RT1eJ17YELzuz/7PqPQCAJX6VPjC/nPY33QebKmoB4u6uOPwvuXAKrumNg=="],
 
     "@ankhorage/utility": ["@ankhorage/utility@1.15.0", "", { "dependencies": { "read-excel-file": "9.3.32", "write-excel-file": "4.1.23" }, "peerDependencies": { "fastify": "^5.12.5" }, "optionalPeers": ["fastify"] }, "sha512-xgTWzEHIO+sLGk8pfowQ+bHIr9vwQUM3S5bhqwPNsCpIvtqH6NwPHZLbiiDjEiJdtkC/A+pN+Dz7dsuOF9jWAQ=="],
 
