@@ -1,5 +1,11 @@
 # Changelog
 
+## 4.0.64
+
+### Patch Changes
+
+- f2d0191: Update Devtools-owned dependencies: `@ankhorage/apm`, `@ankhorage/templates`.
+
 ## 4.0.63
 
 ### Patch Changes
