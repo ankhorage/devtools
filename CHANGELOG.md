@@ -1,5 +1,11 @@
 # Changelog
 
+## 4.0.53
+
+### Patch Changes
+
+- d64b07f: Update Devtools-owned dependencies: `@ankhorage/infra`.
+
 ## 4.0.52
 
 ### Patch Changes
