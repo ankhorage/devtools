@@ -1,5 +1,11 @@
 # Changelog
 
+## 4.0.54
+
+### Patch Changes
+
+- dbfbb8d: Update Devtools-owned dependencies: `@ankhorage/projects`.
+
 ## 4.0.53
 
 ### Patch Changes
