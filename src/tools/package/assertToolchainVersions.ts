@@ -2,14 +2,16 @@ import { REPOSITORY_RULE_METADATA } from '@ankhorage/rules-repository';
 import { isRecord } from '@ankhorage/utility/object';
 import { compareSemanticVersions, parseSemanticVersion } from '@ankhorage/utility/semver';
 
+import type { BunRuntimePolicy } from '../../policy/resolveBunRuntimePolicyAsync.js';
+
 /*** Reject a synchronized toolchain plan that would lower an authored version floor. */
 export function assertToolchainVersions(
   manifest: Record<string, unknown>,
   devtoolsVersion: string,
+  bun: BunRuntimePolicy = REPOSITORY_RULE_METADATA.runtime.bun,
 ): void {
   const devDependencies = isRecord(manifest.devDependencies) ? manifest.devDependencies : {};
   const dependencies = isRecord(manifest.dependencies) ? manifest.dependencies : {};
-  const { bun } = REPOSITORY_RULE_METADATA.runtime;
   assertVersionFloor('packageManager', manifest.packageManager, bun.packageManager);
   assertVersionFloor('@types/bun', devDependencies['@types/bun'], bun.typesRange);
   assertVersionFloor(
