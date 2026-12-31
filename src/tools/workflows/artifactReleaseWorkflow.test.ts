@@ -65,13 +65,15 @@ test('does not manage a release workflow without Changesets or an artifact descr
   const definition = releaseDefinition();
   const directory = await mkdtemp('/tmp/devtools-no-release-');
   directories.push(directory);
-  expect(definition.isApplicable?.(directory)).resolves.toBe(false);
+  await expect(definition.isApplicable?.(directory)).resolves.toBe(false);
 });
 
 test('refuses forged traversal paths before emitting a managed workflow', async () => {
   const directory = await createArtifactConsumerAsync({ assetPath: '../plugin.zip' });
   const definition = releaseDefinition();
-  expect(definition.render?.(directory)).rejects.toThrow('must remain below the repository root');
+  await expect(definition.render?.(directory)).rejects.toThrow(
+    'must remain below the repository root',
+  );
 });
 
 test('does not render descriptor command or expression data into YAML', async () => {

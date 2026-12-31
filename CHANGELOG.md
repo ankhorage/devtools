@@ -1,5 +1,35 @@
 # Changelog
 
+## 4.0.79
+
+### Patch Changes
+
+- 159eaba: Update Devtools-owned dependencies: `@ankhorage/contracts`.
+
+## 4.0.78
+
+### Patch Changes
+
+- 45f8444: Update Devtools-owned dependencies: `@ankhorage/utility`.
+
+## 4.0.77
+
+### Patch Changes
+
+- 8e7a6a9: Update Devtools-owned dependencies: `@ankhorage/templates`.
+
+## 4.0.76
+
+### Patch Changes
+
+- 9fe252e: Update Devtools-owned dependencies: `@ankhorage/projects`.
+
+## 4.0.75
+
+### Patch Changes
+
+- 6549189: Update Devtools-owned dependencies: `@ankhorage/templates`.
+
 ## 4.0.74
 
 ### Patch Changes

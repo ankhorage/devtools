@@ -317,7 +317,7 @@ test('rejects mutable and ambiguous Renovate workflow references', async () => {
 
   for (const reference of invalidReferences) {
     await writeFile(workflowPath, reference);
-    expect(definition.render?.(target)).rejects.toThrow(
+    await expect(definition.render?.(target)).rejects.toThrow(
       'Expected exactly one immutable Renovate workflow release in the target workflow.',
     );
   }

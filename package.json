@@ -1,6 +1,6 @@
 {
   "name": "@ankhorage/devtools",
-  "version": "4.0.74",
+  "version": "4.0.79",
   "description": "Shared tooling, repository automation, and agent standards for Ankhorage TypeScript projects",
   "keywords": [
     "ankhorage",
@@ -559,15 +559,15 @@
   "dependencies": {
     "@ankhorage/apm": "^0.8.127",
     "@ankhorage/capability": "^0.2.4",
-    "@ankhorage/contracts": "^31.17.0",
+    "@ankhorage/contracts": "^31.17.1",
     "@ankhorage/infra": "^7.11.2",
     "@ankhorage/project-detector": "^0.3.7",
-    "@ankhorage/projects": "^2.23.1",
-    "@ankhorage/repository": "^0.15.42",
+    "@ankhorage/projects": "^2.24.0",
+    "@ankhorage/repository": "^0.15.43",
     "@ankhorage/rules-repository": "^0.9.0",
     "@ankhorage/structure": "^0.5.1",
-    "@ankhorage/templates": "latest",
-    "@ankhorage/utility": "^1.15.2",
+    "@ankhorage/templates": "13.64.5",
+    "@ankhorage/utility": "^1.15.3",
     "@changesets/cli": "^3.2.0",
     "@eslint/compat": "^2.1.1",
     "@eslint/js": "^10.0.1",
@@ -594,10 +594,10 @@
     "yaml": "^2.9.1"
   },
   "devDependencies": {
-    "@ankhorage/ankh": "^0.13.69",
-    "@ankhorage/doctor": "0.16.78",
+    "@ankhorage/ankh": "^0.13.70",
+    "@ankhorage/doctor": "0.16.79",
     "@ankhorage/paradox": "^0.7.8",
-    "@types/bun": "^1.5.0",
+    "@types/bun": "^1.4.5",
     "@types/node": "^26.6.12",
     "@types/prompts": "^2.4.9"
   }

@@ -10,7 +10,7 @@ function selectExpoToolchain(manifest: {
   readonly dependencies?: Readonly<Record<string, string>>;
   readonly peerDependencies?: Readonly<Record<string, string>>;
 }): {
-  readonly code: number;
+  readonly code: null | number;
   readonly output: string;
   readonly stderr: string;
 } {
@@ -43,7 +43,7 @@ function selectExpoToolchain(manifest: {
 
 /*** Execute the release workflow's React Native verification dependency selection against a resolved version. */
 function selectReactNativeVerificationDependencies(version: string): {
-  readonly code: number;
+  readonly code: null | number;
   readonly output: string;
   readonly stderr: string;
 } {
@@ -84,7 +84,7 @@ function selectOptionalPlatformPeerDependencies(manifest: {
   readonly peerDependencies?: Readonly<Record<string, string>>;
   readonly peerDependenciesMeta?: Readonly<Record<string, { readonly optional?: boolean }>>;
 }): {
-  readonly code: number;
+  readonly code: null | number;
   readonly output: string;
   readonly stderr: string;
 } {

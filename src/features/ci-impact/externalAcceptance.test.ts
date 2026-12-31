@@ -102,10 +102,10 @@ test('passes only when every matrix job of the exact source executed the suite',
     [{ ...job, steps: [{ ...passedStep, conclusion: 'skipped' }] }],
     [{ ...job, steps: [] }],
   ]) {
-    expect(verify(jobs)).rejects.toThrow('External acceptance blocked');
+    await expect(verify(jobs)).rejects.toThrow('External acceptance blocked');
   }
-  expect(verify([job], { head_sha: 'b'.repeat(40) })).rejects.toThrow('no push run');
-  expect(verify([job], { status: 'in_progress' })).rejects.toThrow('has not completed');
+  await expect(verify([job], { head_sha: 'b'.repeat(40) })).rejects.toThrow('no push run');
+  await expect(verify([job], { status: 'in_progress' })).rejects.toThrow('has not completed');
 });
 
 test('blocks candidates that change more than release metadata, including recovery', async () => {
