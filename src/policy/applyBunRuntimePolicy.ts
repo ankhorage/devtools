@@ -2,15 +2,18 @@ import { REPOSITORY_RULE_METADATA } from '@ankhorage/rules-repository';
 
 import { sortScripts } from '../tools/package/sortScripts.js';
 
+import type { BunRuntimePolicy } from './resolveBunRuntimePolicyAsync.js';
+
 /*** Apply the Rules-owned Bun runtime contract to one package manifest. */
-export function applyBunRuntimePolicy(manifest: Record<string, unknown>): Record<string, unknown> {
+export function applyBunRuntimePolicy(
+  manifest: Record<string, unknown>,
+  policy: BunRuntimePolicy = REPOSITORY_RULE_METADATA.runtime.bun,
+): Record<string, unknown> {
   const devDependencies = sortScripts(
-    insertPropertyBefore(
-      toRecord(manifest.devDependencies),
-      '@types/bun',
-      REPOSITORY_RULE_METADATA.runtime.bun.typesRange,
-      ['@types/node', 'typescript'],
-    ),
+    insertPropertyBefore(toRecord(manifest.devDependencies), '@types/bun', policy.typesRange, [
+      '@types/node',
+      'typescript',
+    ]),
   );
 
   return insertPropertyBefore(
@@ -19,7 +22,7 @@ export function applyBunRuntimePolicy(manifest: Record<string, unknown>): Record
       devDependencies,
     },
     'packageManager',
-    REPOSITORY_RULE_METADATA.runtime.bun.packageManager,
+    policy.packageManager,
     [
       'publishConfig',
       'sideEffects',

@@ -26,7 +26,7 @@ test('reads an explicit artifact-only descriptor without using package identity'
     versionCommand: ['python3', 'version.py'],
   });
 
-  expect(readGitHubArtifactReleaseDescriptorAsync(directory)).resolves.toEqual({
+  await expect(readGitHubArtifactReleaseDescriptorAsync(directory)).resolves.toEqual({
     assetName: 'plugin.zip',
     assetPath: 'dist/plugin.zip',
     buildCommand: ['python3', 'build.py'],
@@ -49,7 +49,7 @@ test('rejects path traversal and executable shell syntax in artifact descriptors
     versionCommand: ['sh', '-c', 'echo 1.0.0'],
   });
 
-  expect(readGitHubArtifactReleaseDescriptorAsync(directory)).rejects.toThrow(
+  await expect(readGitHubArtifactReleaseDescriptorAsync(directory)).rejects.toThrow(
     'buildCommand must be a non-empty array of command arguments',
   );
 });
@@ -70,7 +70,7 @@ test.each([
     versionCommand: ['node', '-e', 'console.log("1.0.0")'],
   });
 
-  expect(readGitHubArtifactReleaseDescriptorAsync(directory)).rejects.toThrow();
+  await expect(readGitHubArtifactReleaseDescriptorAsync(directory)).rejects.toThrow();
 });
 
 test.each(['ci.yml', '.github/workflows/../ci.yml', '.github/workflows/ci.txt'])(
@@ -87,7 +87,7 @@ test.each(['ci.yml', '.github/workflows/../ci.yml', '.github/workflows/ci.txt'])
       versionCommand: ['node', '-e', 'console.log("1.0.0")'],
     });
 
-    expect(readGitHubArtifactReleaseDescriptorAsync(directory)).rejects.toThrow(
+    await expect(readGitHubArtifactReleaseDescriptorAsync(directory)).rejects.toThrow(
       'requiredWorkflow must name one GitHub Actions workflow file',
     );
   },

@@ -24,8 +24,13 @@ import type {
   ManagedFileSyncResult,
 } from '../../features/managed-files/managedFiles.js';
 import { applyBunRuntimePolicy } from '../../policy/applyBunRuntimePolicy.js';
+import {
+  type BunRuntimePolicy,
+  resolveBunRuntimePolicyAsync,
+} from '../../policy/resolveBunRuntimePolicyAsync.js';
 
 import { assertToolchainVersions } from './assertToolchainVersions.js';
+import { hasCurrentBunRuntimePolicy } from './hasCurrentBunRuntimePolicy.js';
 import { isChangesetsEnabled } from './isChangesetsEnabled.js';
 import { isCompatibleDevtoolsRange } from './isCompatibleDevtoolsRange.js';
 import { migrateLegacyDevtoolsScripts } from './migrateLegacyDevtoolsScripts.js';
@@ -77,6 +82,7 @@ export async function inspectPackageManifest(
   devtoolsVersion: string,
 ): Promise<ManagedFileStatus> {
   const snapshot = await readPackageManifest(targetDirectory);
+  const bunPolicy = await resolveBunRuntimePolicyAsync(targetDirectory);
   if (!snapshot.exists) {
     return { relativePath: PACKAGE_PATH, state: 'missing' };
   }
@@ -88,6 +94,7 @@ export async function inspectPackageManifest(
       devtoolsVersion,
       snapshot.changesetsConfigExists,
       targetDirectory,
+      bunPolicy,
     ))
       ? 'current'
       : 'outdated',
@@ -101,7 +108,8 @@ export async function syncPackageManifest(
   options: { readonly dryRun: boolean },
 ): Promise<ManagedFileSyncResult> {
   const snapshot = await readPackageManifest(targetDirectory);
-  assertToolchainVersions(snapshot.manifest, devtoolsVersion);
+  const bunPolicy = await resolveBunRuntimePolicyAsync(targetDirectory);
+  assertToolchainVersions(snapshot.manifest, devtoolsVersion, bunPolicy);
   migrateLegacyDevtoolsScripts(toRecord(snapshot.manifest.scripts));
   if (
     snapshot.exists &&
@@ -110,6 +118,7 @@ export async function syncPackageManifest(
       devtoolsVersion,
       snapshot.changesetsConfigExists,
       targetDirectory,
+      bunPolicy,
     ))
   ) {
     return { action: 'unchanged', relativePath: PACKAGE_PATH };
@@ -126,6 +135,7 @@ export async function syncPackageManifest(
     snapshot.manifest,
     devtoolsVersion,
     snapshot.changesetsConfigExists,
+    bunPolicy,
   );
   if (await Bun.file(resolve(targetDirectory, 'src/index.ts')).exists()) {
     updatedManifest = applyStandaloneTypeScriptScripts(updatedManifest);
@@ -150,8 +160,9 @@ export function applyManagedPackageContract(
   manifest: Record<string, unknown>,
   devtoolsVersion: string,
   changesetsConfigExists = false,
+  bunPolicy: BunRuntimePolicy = REPOSITORY_RULE_METADATA.runtime.bun,
 ): Record<string, unknown> {
-  if (manifest.name === '@ankhorage/devtools') return applyBunRuntimePolicy(manifest);
+  if (manifest.name === '@ankhorage/devtools') return applyBunRuntimePolicy(manifest, bunPolicy);
 
   const scripts = migrateLegacyDevtoolsScripts(toRecord(manifest.scripts));
   const changesetsEnabled = isChangesetsEnabled(manifest, changesetsConfigExists);
@@ -173,12 +184,15 @@ export function applyManagedPackageContract(
 
   applyDevtoolsDependencyPlacement(dependencies, devDependencies, devtoolsVersion);
 
-  return applyBunRuntimePolicy({
-    ...manifest,
-    ...normalizedDependencies(manifest, dependencies),
-    devDependencies,
-    scripts,
-  });
+  return applyBunRuntimePolicy(
+    {
+      ...manifest,
+      ...normalizedDependencies(manifest, dependencies),
+      devDependencies,
+      scripts,
+    },
+    bunPolicy,
+  );
 }
 
 /*** Apply a canonical capability catalog without replacing authored Ankh metadata. */
@@ -195,8 +209,9 @@ export function isManagedPackageContractCurrent(
   manifest: Record<string, unknown>,
   devtoolsVersion: string,
   changesetsConfigExists = false,
+  bunPolicy: BunRuntimePolicy = REPOSITORY_RULE_METADATA.runtime.bun,
 ): boolean {
-  if (!hasCurrentBunRuntimePolicy(manifest)) {
+  if (!hasCurrentBunRuntimePolicy(manifest, bunPolicy)) {
     return false;
   }
   if (manifest.name === '@ankhorage/devtools') {
@@ -227,9 +242,12 @@ async function isManagedPackageContractCurrentAsync(
   devtoolsVersion: string,
   changesetsConfigExists: boolean,
   targetDirectory: string,
+  bunPolicy: BunRuntimePolicy,
 ): Promise<boolean> {
   const capabilities = await resolvePackageCapabilitiesAsync(targetDirectory, manifest);
-  if (!isManagedPackageContractCurrent(manifest, devtoolsVersion, changesetsConfigExists)) {
+  if (
+    !isManagedPackageContractCurrent(manifest, devtoolsVersion, changesetsConfigExists, bunPolicy)
+  ) {
     return false;
   }
   if (await Bun.file(resolve(targetDirectory, 'src/index.ts')).exists()) {
@@ -260,15 +278,6 @@ async function readPackageManifest(targetDirectory: string): Promise<PackageMani
     exists: manifest !== undefined,
     manifest: manifest ?? {},
   };
-}
-
-/*** Check the Bun package manager and Bun type dependency contract. */
-function hasCurrentBunRuntimePolicy(manifest: Record<string, unknown>): boolean {
-  const devDependencies = toRecord(manifest.devDependencies);
-  return (
-    manifest.packageManager === REPOSITORY_RULE_METADATA.runtime.bun.packageManager &&
-    devDependencies['@types/bun'] === REPOSITORY_RULE_METADATA.runtime.bun.typesRange
-  );
 }
 
 /*** Place Devtools in development dependencies for every consuming repository. */

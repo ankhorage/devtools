@@ -53,9 +53,9 @@ describe('Devtools Renovate owner synchronization', () => {
       })}\n`,
     );
 
-    expect(synchronizeRenovateOwnerAsync('status', target, { runLockfileAsync })).rejects.toThrow(
-      'Stale Devtools owner policy artifacts: package.json',
-    );
+    await expect(
+      synchronizeRenovateOwnerAsync('status', target, { runLockfileAsync }),
+    ).rejects.toThrow('Stale Devtools owner policy artifacts: package.json');
   });
 
   test('status does not reconcile the lockfile', async () => {

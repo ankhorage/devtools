@@ -7,6 +7,7 @@ import { resolveApmReleaseCommandAsync } from '../../features/apm-release-valida
 import type { ManagedFileDefinition } from '../../features/managed-files/managedFiles.js';
 import { resolveStructureReleaseCommandAsync } from '../../features/structure-descriptor-generation/adapters/outbound/resolveStructureReleaseCommandAsync.js';
 import { resolveAtlasAuditPolicyAsync } from '../../policy/resolveAtlasAuditPolicyAsync.js';
+import { resolveBunRuntimePolicyAsync } from '../../policy/resolveBunRuntimePolicyAsync.js';
 
 import { createCiImpactRunnerDefinition } from './createCiImpactRunnerDefinition.js';
 import { readCurrentDoctorVersion } from './readCurrentDoctorVersion.js';
@@ -45,7 +46,7 @@ function createWorkflowDefinition(relativePath: string, sourcePath: string): Man
       await renderWorkflowAsync(sourceUrl, {
         apmReleaseCommand: await resolveApmReleaseCommandAsync(targetDirectory),
         atlasAudit: await resolveAtlasAuditPolicyAsync(targetDirectory),
-        bunVersion: REPOSITORY_RULE_METADATA.runtime.bun.version,
+        bunVersion: (await resolveBunRuntimePolicyAsync(targetDirectory)).version,
         doctorVersion: readCurrentDoctorVersion(),
         nodeVersion: REPOSITORY_RULE_METADATA.runtime.node.setupVersion,
         structureReleaseCommand: await resolveStructureReleaseCommandAsync(targetDirectory),
@@ -70,7 +71,7 @@ function createReleaseWorkflowDefinition(): ManagedFileDefinition {
         {
           apmReleaseCommand: await resolveApmReleaseCommandAsync(targetDirectory),
           atlasAudit: await resolveAtlasAuditPolicyAsync(targetDirectory),
-          bunVersion: REPOSITORY_RULE_METADATA.runtime.bun.version,
+          bunVersion: (await resolveBunRuntimePolicyAsync(targetDirectory)).version,
           doctorVersion: readCurrentDoctorVersion(),
           nodeVersion: REPOSITORY_RULE_METADATA.runtime.node.setupVersion,
           structureReleaseCommand: await resolveStructureReleaseCommandAsync(targetDirectory),
@@ -99,7 +100,7 @@ function createRenovateWorkflowDefinition(): ManagedFileDefinition {
     render: async (targetDirectory) =>
       await renderRenovateWorkflowAsync(sourceUrl, targetDirectory, {
         apmReleaseCommand: await resolveApmReleaseCommandAsync(targetDirectory),
-        bunVersion: REPOSITORY_RULE_METADATA.runtime.bun.version,
+        bunVersion: (await resolveBunRuntimePolicyAsync(targetDirectory)).version,
         doctorVersion: readCurrentDoctorVersion(),
         nodeVersion: REPOSITORY_RULE_METADATA.runtime.node.setupVersion,
         structureReleaseCommand: await resolveStructureReleaseCommandAsync(targetDirectory),
