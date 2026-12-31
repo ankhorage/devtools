@@ -1,5 +1,11 @@
 # Changelog
 
+## 4.0.67
+
+### Patch Changes
+
+- cb6dac4: Update Devtools-owned dependencies: `@ankhorage/projects`.
+
 ## 4.0.66
 
 ### Patch Changes
