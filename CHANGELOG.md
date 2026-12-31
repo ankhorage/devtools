@@ -1,5 +1,11 @@
 # Changelog
 
+## 4.0.78
+
+### Patch Changes
+
+- 45f8444: Update Devtools-owned dependencies: `@ankhorage/utility`.
+
 ## 4.0.77
 
 ### Patch Changes
