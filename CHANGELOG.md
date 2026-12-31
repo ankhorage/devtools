@@ -1,5 +1,11 @@
 # Changelog
 
+## 4.0.84
+
+### Patch Changes
+
+- 1bb2020: Update Devtools-owned dependencies: `@ankhorage/templates`.
+
 ## 4.0.83
 
 ### Patch Changes
