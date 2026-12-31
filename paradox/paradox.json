@@ -18,7 +18,7 @@
     {
       "id": "npm",
       "label": "npm",
-      "value": "v4.0.79",
+      "value": "v4.0.80",
       "color": "cb3837"
     },
     {
@@ -1180,6 +1180,7 @@
       "path": "src/policy/applyBunRuntimePolicy.ts",
       "isEntrypoint": false,
       "dependencies": [
+        "src/policy/resolveBunRuntimePolicyAsync.ts",
         "src/tools/package/sortScripts.ts"
       ],
       "exports": [
@@ -1200,6 +1201,15 @@
       "dependencies": [],
       "exports": [
         "resolveAtlasAuditPolicyAsync"
+      ]
+    },
+    {
+      "path": "src/policy/resolveBunRuntimePolicyAsync.ts",
+      "isEntrypoint": false,
+      "dependencies": [],
+      "exports": [
+        "BunRuntimePolicy",
+        "resolveBunRuntimePolicyAsync"
       ]
     },
     {
@@ -1357,9 +1367,21 @@
     {
       "path": "src/tools/package/assertToolchainVersions.ts",
       "isEntrypoint": false,
-      "dependencies": [],
+      "dependencies": [
+        "src/policy/resolveBunRuntimePolicyAsync.ts"
+      ],
       "exports": [
         "assertToolchainVersions"
+      ]
+    },
+    {
+      "path": "src/tools/package/hasCurrentBunRuntimePolicy.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/policy/resolveBunRuntimePolicyAsync.ts"
+      ],
+      "exports": [
+        "hasCurrentBunRuntimePolicy"
       ]
     },
     {
@@ -1368,7 +1390,9 @@
       "dependencies": [
         "src/features/managed-files/managedFiles.ts",
         "src/policy/applyBunRuntimePolicy.ts",
+        "src/policy/resolveBunRuntimePolicyAsync.ts",
         "src/tools/package/assertToolchainVersions.ts",
+        "src/tools/package/hasCurrentBunRuntimePolicy.ts",
         "src/tools/package/isChangesetsEnabled.ts",
         "src/tools/package/isCompatibleDevtoolsRange.ts",
         "src/tools/package/migrateLegacyDevtoolsScripts.ts",
@@ -1617,6 +1641,7 @@
         "src/features/managed-files/managedFiles.ts",
         "src/features/structure-descriptor-generation/adapters/outbound/resolveStructureReleaseCommandAsync.ts",
         "src/policy/resolveAtlasAuditPolicyAsync.ts",
+        "src/policy/resolveBunRuntimePolicyAsync.ts",
         "src/tools/workflows/createCiImpactRunnerDefinition.ts",
         "src/tools/workflows/readCurrentDoctorVersion.ts",
         "src/tools/workflows/readGitHubArtifactReleaseDescriptorAsync.ts",
@@ -6174,7 +6199,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/policy/applyBunRuntimePolicy.ts",
-        "line": 6,
+        "line": 8,
         "column": 1
       }
     },
@@ -6185,7 +6210,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/policy/applyBunRuntimePolicy.ts",
-        "line": 42,
+        "line": 45,
         "column": 1
       }
     },
@@ -6196,7 +6221,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/policy/applyBunRuntimePolicy.ts",
-        "line": 47,
+        "line": 50,
         "column": 1
       }
     },
@@ -6207,7 +6232,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/policy/applyBunRuntimePolicy.ts",
-        "line": 52,
+        "line": 55,
         "column": 1
       }
     },
@@ -6263,6 +6288,50 @@
       "sourceLocation": {
         "filePath": "src/policy/resolveAtlasAuditPolicyAsync.ts",
         "line": 33,
+        "column": 1
+      }
+    },
+    {
+      "name": "resolveBunRuntimePolicyAsync",
+      "description": "Resolve the repository-policy owner's validated candidate contract before publication.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/policy/resolveBunRuntimePolicyAsync.ts",
+        "line": 15,
+        "column": 1
+      }
+    },
+    {
+      "name": "isValidOwnerContract",
+      "description": "Validate the owner's public Bun values against its own manifest.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/policy/resolveBunRuntimePolicyAsync.ts",
+        "line": 48,
+        "column": 1
+      }
+    },
+    {
+      "name": "isAtLeastPublishedFloor",
+      "description": "Retain the published Rules version as the lowest allowed owner candidate.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/policy/resolveBunRuntimePolicyAsync.ts",
+        "line": 66,
+        "column": 1
+      }
+    },
+    {
+      "name": "isRecord",
+      "description": "Narrow an unknown value to a record.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/policy/resolveBunRuntimePolicyAsync.ts",
+        "line": 84,
         "column": 1
       }
     },
@@ -7142,7 +7211,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/tools/package/assertToolchainVersions.ts",
-        "line": 6,
+        "line": 8,
         "column": 1
       }
     },
@@ -7153,7 +7222,18 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/tools/package/assertToolchainVersions.ts",
-        "line": 24,
+        "line": 26,
+        "column": 1
+      }
+    },
+    {
+      "name": "hasCurrentBunRuntimePolicy",
+      "description": "Check the Bun package manager and Bun type dependency contract.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/tools/package/hasCurrentBunRuntimePolicy.ts",
+        "line": 6,
         "column": 1
       }
     },
@@ -7164,7 +7244,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/tools/package/index.ts",
-        "line": 75,
+        "line": 80,
         "column": 1
       }
     },
@@ -7175,7 +7255,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/tools/package/index.ts",
-        "line": 98,
+        "line": 105,
         "column": 1
       }
     },
@@ -7186,7 +7266,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/tools/package/index.ts",
-        "line": 149,
+        "line": 159,
         "column": 1
       }
     },
@@ -7197,7 +7277,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/tools/package/index.ts",
-        "line": 185,
+        "line": 199,
         "column": 1
       }
     },
@@ -7208,7 +7288,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/tools/package/index.ts",
-        "line": 194,
+        "line": 208,
         "column": 1
       }
     },
@@ -7219,7 +7299,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/tools/package/index.ts",
-        "line": 225,
+        "line": 240,
         "column": 1
       }
     },
@@ -7230,7 +7310,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/tools/package/index.ts",
-        "line": 245,
+        "line": 263,
         "column": 1
       }
     },
@@ -7241,18 +7321,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/tools/package/index.ts",
-        "line": 256,
-        "column": 1
-      }
-    },
-    {
-      "name": "hasCurrentBunRuntimePolicy",
-      "description": "Check the Bun package manager and Bun type dependency contract.",
-      "see": [],
-      "security": [],
-      "sourceLocation": {
-        "filePath": "src/tools/package/index.ts",
-        "line": 266,
+        "line": 274,
         "column": 1
       }
     },
@@ -7263,7 +7332,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/tools/package/index.ts",
-        "line": 275,
+        "line": 284,
         "column": 1
       }
     },
@@ -7274,7 +7343,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/tools/package/index.ts",
-        "line": 285,
+        "line": 294,
         "column": 1
       }
     },
@@ -7285,7 +7354,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/tools/package/index.ts",
-        "line": 297,
+        "line": 306,
         "column": 1
       }
     },
@@ -7296,7 +7365,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/tools/package/index.ts",
-        "line": 307,
+        "line": 316,
         "column": 1
       }
     },
@@ -7307,7 +7376,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/tools/package/index.ts",
-        "line": 317,
+        "line": 326,
         "column": 1
       }
     },
@@ -7318,7 +7387,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/tools/package/index.ts",
-        "line": 330,
+        "line": 339,
         "column": 1
       }
     },
@@ -7329,7 +7398,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/tools/package/index.ts",
-        "line": 340,
+        "line": 349,
         "column": 1
       }
     },
@@ -7340,7 +7409,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/tools/package/index.ts",
-        "line": 344,
+        "line": 353,
         "column": 1
       }
     },
@@ -8022,7 +8091,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/tools/workflows/index.ts",
-        "line": 40,
+        "line": 41,
         "column": 1
       }
     },
@@ -8033,7 +8102,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/tools/workflows/index.ts",
-        "line": 57,
+        "line": 58,
         "column": 1
       }
     },
@@ -8044,7 +8113,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/tools/workflows/index.ts",
-        "line": 84,
+        "line": 85,
         "column": 1
       }
     },
@@ -8055,7 +8124,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/tools/workflows/index.ts",
-        "line": 95,
+        "line": 96,
         "column": 1
       }
     },
@@ -8760,6 +8829,11 @@
         "sourcePath": "src/policy/applyBunRuntimePolicy.ts"
       },
       {
+        "fromPath": "src/policy/applyBunRuntimePolicy.ts",
+        "toPath": "src/policy/resolveBunRuntimePolicyAsync.ts",
+        "sourcePath": "src/policy/applyBunRuntimePolicy.ts"
+      },
+      {
         "fromPath": "src/types/provider-command.ts",
         "toPath": "src/features/managed-files/managedFiles.ts",
         "sourcePath": "src/types/provider-command.ts"
@@ -9280,6 +9354,16 @@
         "sourcePath": "src/tools/knip/managed.ts"
       },
       {
+        "fromPath": "src/tools/package/assertToolchainVersions.ts",
+        "toPath": "src/policy/resolveBunRuntimePolicyAsync.ts",
+        "sourcePath": "src/tools/package/assertToolchainVersions.ts"
+      },
+      {
+        "fromPath": "src/tools/package/hasCurrentBunRuntimePolicy.ts",
+        "toPath": "src/policy/resolveBunRuntimePolicyAsync.ts",
+        "sourcePath": "src/tools/package/hasCurrentBunRuntimePolicy.ts"
+      },
+      {
         "fromPath": "src/tools/package/index.ts",
         "toPath": "src/features/managed-files/managedFiles.ts",
         "sourcePath": "src/tools/package/index.ts"
@@ -9291,7 +9375,17 @@
       },
       {
         "fromPath": "src/tools/package/index.ts",
+        "toPath": "src/policy/resolveBunRuntimePolicyAsync.ts",
+        "sourcePath": "src/tools/package/index.ts"
+      },
+      {
+        "fromPath": "src/tools/package/index.ts",
         "toPath": "src/tools/package/assertToolchainVersions.ts",
+        "sourcePath": "src/tools/package/index.ts"
+      },
+      {
+        "fromPath": "src/tools/package/index.ts",
+        "toPath": "src/tools/package/hasCurrentBunRuntimePolicy.ts",
         "sourcePath": "src/tools/package/index.ts"
       },
       {
@@ -9437,6 +9531,11 @@
       {
         "fromPath": "src/tools/workflows/index.ts",
         "toPath": "src/policy/resolveAtlasAuditPolicyAsync.ts",
+        "sourcePath": "src/tools/workflows/index.ts"
+      },
+      {
+        "fromPath": "src/tools/workflows/index.ts",
+        "toPath": "src/policy/resolveBunRuntimePolicyAsync.ts",
         "sourcePath": "src/tools/workflows/index.ts"
       },
       {
@@ -10747,6 +10846,66 @@
         "toSymbol": "isNodeError",
         "callExpression": "isNodeError",
         "sourcePath": "src/policy/resolveAtlasAuditPolicyAsync.ts"
+      },
+      {
+        "fromSymbol": "resolveBunRuntimePolicyAsync",
+        "toSymbol": "join",
+        "callExpression": "join",
+        "sourcePath": "src/policy/resolveBunRuntimePolicyAsync.ts"
+      },
+      {
+        "fromSymbol": "resolveBunRuntimePolicyAsync",
+        "toSymbol": "readFile",
+        "callExpression": "readFile",
+        "sourcePath": "src/policy/resolveBunRuntimePolicyAsync.ts"
+      },
+      {
+        "fromSymbol": "src/policy/resolveBunRuntimePolicyAsync.ts",
+        "toSymbol": "isRecord",
+        "callExpression": "isRecord",
+        "sourcePath": "src/policy/resolveBunRuntimePolicyAsync.ts"
+      },
+      {
+        "fromSymbol": "resolveBunRuntimePolicyAsync",
+        "toSymbol": "isRecord",
+        "callExpression": "isRecord",
+        "sourcePath": "src/policy/resolveBunRuntimePolicyAsync.ts"
+      },
+      {
+        "fromSymbol": "resolveBunRuntimePolicyAsync",
+        "toSymbol": "pathToFileURL",
+        "callExpression": "pathToFileURL",
+        "sourcePath": "src/policy/resolveBunRuntimePolicyAsync.ts"
+      },
+      {
+        "fromSymbol": "resolveBunRuntimePolicyAsync",
+        "toSymbol": "isValidOwnerContract",
+        "callExpression": "isValidOwnerContract",
+        "sourcePath": "src/policy/resolveBunRuntimePolicyAsync.ts"
+      },
+      {
+        "fromSymbol": "resolveBunRuntimePolicyAsync",
+        "toSymbol": "isAtLeastPublishedFloor",
+        "callExpression": "isAtLeastPublishedFloor",
+        "sourcePath": "src/policy/resolveBunRuntimePolicyAsync.ts"
+      },
+      {
+        "fromSymbol": "isValidOwnerContract",
+        "toSymbol": "isRecord",
+        "callExpression": "isRecord",
+        "sourcePath": "src/policy/resolveBunRuntimePolicyAsync.ts"
+      },
+      {
+        "fromSymbol": "isAtLeastPublishedFloor",
+        "toSymbol": "parseSemanticVersion",
+        "callExpression": "parseSemanticVersion",
+        "sourcePath": "src/policy/resolveBunRuntimePolicyAsync.ts"
+      },
+      {
+        "fromSymbol": "isAtLeastPublishedFloor",
+        "toSymbol": "compareSemanticVersions",
+        "callExpression": "compareSemanticVersions",
+        "sourcePath": "src/policy/resolveBunRuntimePolicyAsync.ts"
       },
       {
         "fromSymbol": "src/cli/bin/apm-release.ts",
@@ -13203,9 +13362,21 @@
         "sourcePath": "src/tools/package/assertToolchainVersions.ts"
       },
       {
+        "fromSymbol": "hasCurrentBunRuntimePolicy",
+        "toSymbol": "isRecord",
+        "callExpression": "isRecord",
+        "sourcePath": "src/tools/package/hasCurrentBunRuntimePolicy.ts"
+      },
+      {
         "fromSymbol": "inspectPackageManifest",
         "toSymbol": "readPackageManifest",
         "callExpression": "readPackageManifest",
+        "sourcePath": "src/tools/package/index.ts"
+      },
+      {
+        "fromSymbol": "inspectPackageManifest",
+        "toSymbol": "resolveBunRuntimePolicyAsync",
+        "callExpression": "resolveBunRuntimePolicyAsync",
         "sourcePath": "src/tools/package/index.ts"
       },
       {
@@ -13218,6 +13389,12 @@
         "fromSymbol": "syncPackageManifest",
         "toSymbol": "readPackageManifest",
         "callExpression": "readPackageManifest",
+        "sourcePath": "src/tools/package/index.ts"
+      },
+      {
+        "fromSymbol": "syncPackageManifest",
+        "toSymbol": "resolveBunRuntimePolicyAsync",
+        "callExpression": "resolveBunRuntimePolicyAsync",
         "sourcePath": "src/tools/package/index.ts"
       },
       {
@@ -13422,12 +13599,6 @@
         "fromSymbol": "readPackageManifest",
         "toSymbol": "resolve",
         "callExpression": "resolve",
-        "sourcePath": "src/tools/package/index.ts"
-      },
-      {
-        "fromSymbol": "hasCurrentBunRuntimePolicy",
-        "toSymbol": "toRecord",
-        "callExpression": "toRecord",
         "sourcePath": "src/tools/package/index.ts"
       },
       {
@@ -14244,6 +14415,12 @@
         "fromSymbol": "render",
         "toSymbol": "resolveAtlasAuditPolicyAsync",
         "callExpression": "resolveAtlasAuditPolicyAsync",
+        "sourcePath": "src/tools/workflows/index.ts"
+      },
+      {
+        "fromSymbol": "render",
+        "toSymbol": "resolveBunRuntimePolicyAsync",
+        "callExpression": "resolveBunRuntimePolicyAsync",
         "sourcePath": "src/tools/workflows/index.ts"
       },
       {

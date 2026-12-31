@@ -1,5 +1,11 @@
 # Changelog
 
+## 4.0.80
+
+### Patch Changes
+
+- 758dec1: Use the validated repository-policy owner's candidate Bun contract when synchronizing its package and workflows, while other repositories continue to use the published Rules policy.
+
 ## 4.0.79
 
 ### Patch Changes
