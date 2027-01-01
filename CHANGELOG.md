@@ -1,5 +1,11 @@
 # Changelog
 
+## 4.0.88
+
+### Patch Changes
+
+- 0819393: Update Devtools-owned dependencies: `@ankhorage/repository`.
+
 ## 4.0.87
 
 ### Patch Changes
