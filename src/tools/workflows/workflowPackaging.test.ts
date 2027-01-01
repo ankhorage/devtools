@@ -17,7 +17,10 @@ test('packs managed assets at canonical paths when TypeScript already emitted wo
     ['src/tools/prettier/index.cjs', 'dist/tools/prettier/index.cjs'],
     ['src/tools/workflows/files/ci.yml', 'dist/tools/workflows/files/ci.yml'],
     ['src/tools/workflows/files/release.yml', 'dist/tools/workflows/files/release.yml'],
-    ['src/tools/workflows/files/renovate.yml', 'dist/tools/workflows/files/renovate.yml'],
+    [
+      'src/tools/workflows/files/release-artifact.yml',
+      'dist/tools/workflows/files/release-artifact.yml',
+    ],
     ['src/tools/vscode/files/settings.json', 'dist/tools/vscode/files/settings.json'],
     ['src/tools/skills/assets/base/SKILL.md', 'dist/tools/skills/assets/base/SKILL.md'],
   ] as const;

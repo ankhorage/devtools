@@ -4,10 +4,7 @@ import { join } from 'node:path';
 
 import { REPOSITORY_RULE_METADATA } from '@ankhorage/rules-repository';
 
-import {
-  inspectManagedFiles,
-  syncManagedFiles,
-} from '../../features/managed-files/managedFiles.js';
+import { syncManagedFiles } from '../../features/managed-files/managedFiles.js';
 
 import { readCurrentDoctorVersion } from './readCurrentDoctorVersion.js';
 
@@ -84,7 +81,7 @@ function expectVerifiedReleaseCandidateWorkflow(release: string): void {
   expect(release).not.toContain('git rebase origin/main');
 }
 
-test('dispatches every published Ankhorage package to the trusted Renovate rollout', async () => {
+test('dispatches every published Ankhorage package to APM', async () => {
   const release = await workflowManagedFiles[1].render?.('.');
 
   if (release === undefined) throw new Error('Expected the managed release workflow renderer.');
@@ -92,7 +89,7 @@ test('dispatches every published Ankhorage package to the trusted Renovate rollo
   expect(release).toContain(
     'actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc',
   );
-  expect(release).toContain('repositories: renovate');
+  expect(release).toContain('repositories: apm');
   expect(release).toContain('permission-contents: write');
   expect(release).toContain('permission-workflows: write');
   expect(release.match(/permission-workflows: write/gu)).toHaveLength(2);
@@ -105,7 +102,8 @@ test('dispatches every published Ankhorage package to the trusted Renovate rollo
   expect(release).toContain('version: release.version');
   expect(release).toContain('source_repository: release.sourceRepository');
   expect(release).toContain('PUBLISHED_SOURCE_REPOSITORY: ${{ github.repository }}');
-  expect(release).toContain("repo: 'renovate'");
+  expect(release).toContain("repo: 'apm'");
+  expect(release).not.toContain('release-wave');
   expect(release).toContain(
     'Changesets must report one exact published Ankhorage package identity.',
   );
@@ -216,120 +214,31 @@ describe('managed CI Changesets contract', () => {
   });
 });
 
-describe('managed Renovate workflow', () => {
-  test('pins the Renovate workflow and passes scoped App credentials', async () => {
-    const definition = getRenovateWorkflowDefinition();
-    const rendered = await definition.render?.('.');
-
-    expect(rendered).toMatch(
-      /ankhorage\/renovate\/\.github\/workflows\/changeset\.yml@[0-9a-f]{40}/u,
-    );
-    expect(rendered).toContain("github.event.pull_request.user.login == 'renovate[bot]'");
-    expect(rendered).toContain(
-      "github.event.pull_request.user.login == 'ankhorage-renovate-sync[bot]'",
-    );
-    expect(rendered).toContain('      - labeled');
-    expect(rendered).toContain(
-      'group: renovate-${{ github.repository }}-${{ github.event.pull_request.number }}',
-    );
-    expect(rendered).toContain('cancel-in-progress: true');
-    const template = await readFile(new URL('./files/renovate.yml', import.meta.url), 'utf8');
-    const ownerWorkflow = await readFile(
-      new URL('../../../.github/workflows/renovate.yml', import.meta.url),
-      'utf8',
-    );
-    const digestPattern =
-      /ankhorage\/renovate\/\.github\/workflows\/changeset\.yml@([0-9a-f]{40})/u;
-    const ownerDigest = digestPattern.exec(ownerWorkflow)?.[1];
-    expect(ownerDigest).toBeDefined();
-    expect(digestPattern.exec(template)?.[1]).toBe(ownerDigest);
-    expect(rendered).toContain('contents: read');
-    expect(rendered).toContain('checks: read');
-    expect(rendered).toContain('issues: read');
-    expect(rendered).toContain('statuses: read');
-    expect(rendered).not.toContain('actions: write');
-    expect(rendered).toContain(
-      'renovate_sync_client_id: ${{ vars.ANKHORAGE_RENOVATE_SYNC_CLIENT_ID }}',
-    );
-    expect(rendered).toContain(
-      'renovate_sync_private_key: ${{ secrets.ANKHORAGE_RENOVATE_SYNC_PRIVATE_KEY }}',
-    );
-
-    const ci = await workflowManagedFiles[0].render?.('.');
-    expect(ci).toContain('workflow_dispatch:');
-  });
-});
-
-test('preserves a valid Renovate-managed digest across status, dry-run, and sync', async () => {
+test('removes the retired managed Renovate caller and config', async () => {
   const target = await createWorkflowTarget();
-  const definition = getRenovateWorkflowDefinition();
-  const bootstrap = await definition.render?.(target);
-  if (bootstrap === undefined) throw new Error('Expected the Renovate workflow renderer.');
-
-  const preserved = bootstrap.replace(
-    /(changeset\.yml@)[0-9a-f]{40}/u,
-    `$1${PRESERVED_RENOVATE_DIGEST}`,
+  const workflowPath = join(target, '.github/workflows/renovate.yml');
+  const configPath = join(target, 'renovate.json5');
+  await writeFile(workflowPath, 'name: Renovate\n\non:\n  pull_request_target:\n');
+  await writeFile(
+    configPath,
+    '/**\n * Repository configuration\n *\n * Loads the canonical Ankhorage dependency-update policy from its default branch.\n */\n{}\n',
   );
-  const workflowPath = join(target, definition.relativePath);
-  const legacy = bootstrap.replace(/ # renovate: workflow=v\d+\.\d+\.\d+/u, '');
-  const outdated = preserved.replace('contents: read', 'contents: none');
-  await writeFile(workflowPath, outdated);
 
-  expect(await inspectManagedFiles(target, [definition])).toEqual([
-    { relativePath: definition.relativePath, state: 'outdated' },
-  ]);
-  expect(await syncManagedFiles(target, [definition], { dryRun: true })).toEqual([
-    { action: 'would-update', relativePath: definition.relativePath },
-  ]);
-  expect(await readFile(workflowPath, 'utf8')).toBe(outdated);
-  expect(await syncManagedFiles(target, [definition], { dryRun: false })).toEqual([
-    { action: 'updated', relativePath: definition.relativePath },
-  ]);
-  expect(await readFile(workflowPath, 'utf8')).toBe(preserved);
-  expect(await syncManagedFiles(target, [definition], { dryRun: false })).toEqual([
-    { action: 'unchanged', relativePath: definition.relativePath },
-  ]);
-  await writeFile(workflowPath, legacy);
-  expect(await syncManagedFiles(target, [definition], { dryRun: false })).toEqual([
-    { action: 'updated', relativePath: definition.relativePath },
-  ]);
-  expect(await readFile(workflowPath, 'utf8')).toBe(bootstrap);
-  expect(await syncManagedFiles(target, [definition], { dryRun: false })).toEqual([
-    { action: 'unchanged', relativePath: definition.relativePath },
-  ]);
+  await syncManagedFiles(target, workflowManagedFiles, { dryRun: false });
+
+  expect(await Bun.file(workflowPath).exists()).toBe(false);
+  expect(await Bun.file(configPath).exists()).toBe(false);
 });
 
-test('rejects mutable and ambiguous Renovate workflow references', async () => {
+test('keeps a repository-owned Renovate config', async () => {
   const target = await createWorkflowTarget();
-  const definition = getRenovateWorkflowDefinition();
-  const bootstrap = await definition.render?.(target);
-  if (bootstrap === undefined) throw new Error('Expected the Renovate workflow renderer.');
-  const workflowPath = join(target, definition.relativePath);
-  const legacy = bootstrap.replace(/ # renovate: workflow=v\d+\.\d+\.\d+/u, '');
+  const configPath = join(target, 'renovate.json5');
+  await writeFile(configPath, '{}\n');
 
-  const invalidReferences = [
-    bootstrap.replace(/changeset\.yml@[0-9a-f]{40}/u, 'changeset.yml@main'),
-    `${bootstrap}    uses: ankhorage/renovate/.github/workflows/changeset.yml@${PRESERVED_RENOVATE_DIGEST} # renovate: workflow=v0.3.17\n`,
-    `${bootstrap}${legacy}`,
-    `${bootstrap}    uses: ankhorage/renovate/.github/workflows/changeset.yml@main\n`,
-    bootstrap.replace(/workflow=v(?=\d+\.\d+\.\d+)/u, 'workflow='),
-  ];
+  await syncManagedFiles(target, workflowManagedFiles, { dryRun: false });
 
-  for (const reference of invalidReferences) {
-    await writeFile(workflowPath, reference);
-    await expect(definition.render?.(target)).rejects.toThrow(
-      'Expected exactly one immutable Renovate workflow release in the target workflow.',
-    );
-  }
+  expect(await readFile(configPath, 'utf8')).toBe('{}\n');
 });
-
-function getRenovateWorkflowDefinition() {
-  const definition = workflowManagedFiles.find(
-    ({ relativePath }) => relativePath === '.github/workflows/renovate.yml',
-  );
-  if (definition === undefined) throw new Error('Missing managed Renovate workflow definition.');
-  return definition;
-}
 
 async function createWorkflowTarget(): Promise<string> {
   const target = await mkdtemp('/tmp/devtools-workflow-');
@@ -337,5 +246,3 @@ async function createWorkflowTarget(): Promise<string> {
   await mkdir(join(target, '.github/workflows'), { recursive: true });
   return target;
 }
-
-const PRESERVED_RENOVATE_DIGEST = 'f'.repeat(40);

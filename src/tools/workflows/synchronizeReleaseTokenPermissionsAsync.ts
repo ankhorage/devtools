@@ -148,9 +148,9 @@ function assertReleaseToken(step: string): void {
   assertPermissionLines(step, true);
 }
 
-/*** Validate that the rollout token remains limited to the dedicated Renovate repository. */
+/*** Validate that the rollout token remains limited to the APM repository. */
 function assertRolloutToken(step: string): void {
-  assertStepValues(step, ROLLOUT_TOKEN_NAME, 'rollout-token', 'renovate');
+  assertStepValues(step, ROLLOUT_TOKEN_NAME, 'rollout-token', 'apm');
   assertPermissionLines(step, false);
 }
 

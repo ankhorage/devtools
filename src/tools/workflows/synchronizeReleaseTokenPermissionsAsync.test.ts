@@ -52,12 +52,12 @@ test('selectively repairs the actual Studio release topology without changing ow
   expect(synchronized).toContain('  studio-published-acceptance:');
   expect(synchronized).toContain('run: bun run test:acceptance:expo57-studio-standalone');
   expect(synchronized).toContain('      - studio-published-acceptance');
-  expect(synchronized).toContain("repo: 'renovate'");
+  expect(synchronized).toContain("repo: 'apm'");
   expect(synchronized).toContain(
-    '          repositories: renovate\n          permission-contents: write',
+    '          repositories: apm\n          permission-contents: write',
   );
   expect(synchronized).not.toContain(
-    '          repositories: renovate\n          permission-contents: write\n          permission-workflows: write',
+    '          repositories: apm\n          permission-contents: write\n          permission-workflows: write',
   );
   expect(
     await synchronizeReleaseTokenPermissionsAsync({
@@ -183,12 +183,12 @@ jobs:
           client-id: \${{ vars.ANKHORAGE_RENOVATE_SYNC_CLIENT_ID }}
           private-key: \${{ secrets.ANKHORAGE_RENOVATE_SYNC_PRIVATE_KEY }}
           owner: ankhorage
-          repositories: renovate
+          repositories: apm
           permission-contents: write
 
       - name: Trigger the package consumer rollout
         run: |
-          echo "repo: 'renovate'"
+          echo "repo: 'apm'"
 `;
 
 const MALFORMED_WORKFLOWS = [
