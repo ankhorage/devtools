@@ -18,7 +18,7 @@
     {
       "id": "npm",
       "label": "npm",
-      "value": "v4.0.91",
+      "value": "v4.0.92",
       "color": "cb3837"
     },
     {
@@ -1160,23 +1160,6 @@
       ]
     },
     {
-      "path": "src/owner/synchronizeRenovateOwnerAsync.ts",
-      "isEntrypoint": false,
-      "dependencies": [
-        "src/features/apm-release-validation/adapters/outbound/resolveApmReleaseCommandAsync.ts",
-        "src/features/structure-descriptor-generation/adapters/outbound/resolveStructureReleaseCommandAsync.ts",
-        "src/policy/applyBunRuntimePolicy.ts",
-        "src/policy/resolveAtlasAuditPolicyAsync.ts",
-        "src/tools/package/refreshAnkhorageBunResolutionsAsync.ts",
-        "src/tools/workflows/readCurrentDoctorVersion.ts",
-        "src/tools/workflows/renderRenovateWorkflowAsync.ts",
-        "src/tools/workflows/renderWorkflowAsync.ts"
-      ],
-      "exports": [
-        "synchronizeRenovateOwnerAsync"
-      ]
-    },
-    {
       "path": "src/policy/applyBunRuntimePolicy.ts",
       "isEntrypoint": false,
       "dependencies": [
@@ -1645,8 +1628,6 @@
         "src/tools/workflows/createCiImpactRunnerDefinition.ts",
         "src/tools/workflows/readCurrentDoctorVersion.ts",
         "src/tools/workflows/readGitHubArtifactReleaseDescriptorAsync.ts",
-        "src/tools/workflows/renderRenovateConfigAsync.ts",
-        "src/tools/workflows/renderRenovateWorkflowAsync.ts",
         "src/tools/workflows/renderWorkflowAsync.ts"
       ],
       "exports": [
@@ -1659,8 +1640,7 @@
       "isEntrypoint": false,
       "dependencies": [],
       "exports": [
-        "readCurrentDoctorVersion",
-        "readDoctorVersionFromManifest"
+        "readCurrentDoctorVersion"
       ]
     },
     {
@@ -1671,24 +1651,6 @@
         "GitHubArtifactReleaseDescriptor",
         "hasGitHubArtifactReleaseDescriptorAsync",
         "readGitHubArtifactReleaseDescriptorAsync"
-      ]
-    },
-    {
-      "path": "src/tools/workflows/renderRenovateConfigAsync.ts",
-      "isEntrypoint": false,
-      "dependencies": [],
-      "exports": [
-        "renderRenovateConfigAsync"
-      ]
-    },
-    {
-      "path": "src/tools/workflows/renderRenovateWorkflowAsync.ts",
-      "isEntrypoint": false,
-      "dependencies": [
-        "src/tools/workflows/renderWorkflowAsync.ts"
-      ],
-      "exports": [
-        "renderRenovateWorkflowAsync"
       ]
     },
     {
@@ -6105,94 +6067,6 @@
       }
     },
     {
-      "name": "synchronizeRenovateOwnerAsync",
-      "description": "Synchronize or validate Renovate-owned Devtools artifacts from Devtools-owned policy.",
-      "see": [],
-      "security": [],
-      "sourceLocation": {
-        "filePath": "src/owner/synchronizeRenovateOwnerAsync.ts",
-        "line": 21,
-        "column": 1
-      }
-    },
-    {
-      "name": "assertDevtoolsTargetAsync",
-      "description": "Assert that Renovate owner synchronization targets the Devtools repository.",
-      "see": [],
-      "security": [],
-      "sourceLocation": {
-        "filePath": "src/owner/synchronizeRenovateOwnerAsync.ts",
-        "line": 56,
-        "column": 1
-      }
-    },
-    {
-      "name": "createManagedDefinitionsAsync",
-      "description": "Build the owner-managed artifact definitions from released central policy.",
-      "see": [],
-      "security": [],
-      "sourceLocation": {
-        "filePath": "src/owner/synchronizeRenovateOwnerAsync.ts",
-        "line": 66,
-        "column": 1
-      }
-    },
-    {
-      "name": "createWorkflowPolicyAsync",
-      "description": "Build the self-hosted workflow policy from the target manifest, which is the owner of the Doctor pin being synchronized.",
-      "see": [],
-      "security": [],
-      "sourceLocation": {
-        "filePath": "src/owner/synchronizeRenovateOwnerAsync.ts",
-        "line": 116,
-        "column": 1
-      }
-    },
-    {
-      "name": "getOutdatedPathsAsync",
-      "description": "Return owner-managed artifact paths whose current bytes differ from policy output.",
-      "see": [],
-      "security": [],
-      "sourceLocation": {
-        "filePath": "src/owner/synchronizeRenovateOwnerAsync.ts",
-        "line": 131,
-        "column": 1
-      }
-    },
-    {
-      "name": "runBunLockfileAsync",
-      "description": "Synchronize the target Bun lock while refreshing every Ankhorage package within its declared range.",
-      "see": [],
-      "security": [],
-      "sourceLocation": {
-        "filePath": "src/owner/synchronizeRenovateOwnerAsync.ts",
-        "line": 150,
-        "column": 1
-      }
-    },
-    {
-      "name": "serializePackageManifest",
-      "description": "Serialize a package manifest using repository formatting.",
-      "see": [],
-      "security": [],
-      "sourceLocation": {
-        "filePath": "src/owner/synchronizeRenovateOwnerAsync.ts",
-        "line": 158,
-        "column": 1
-      }
-    },
-    {
-      "name": "syncDefinitionsAsync",
-      "description": "Write changed owner-managed artifacts while preserving byte-identical files.",
-      "see": [],
-      "security": [],
-      "sourceLocation": {
-        "filePath": "src/owner/synchronizeRenovateOwnerAsync.ts",
-        "line": 163,
-        "column": 1
-      }
-    },
-    {
       "name": "applyBunRuntimePolicy",
       "description": "Apply the Rules-owned Bun runtime contract to one package manifest.",
       "see": [],
@@ -8091,7 +7965,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/tools/workflows/index.ts",
-        "line": 41,
+        "line": 39,
         "column": 1
       }
     },
@@ -8102,7 +7976,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/tools/workflows/index.ts",
-        "line": 58,
+        "line": 56,
         "column": 1
       }
     },
@@ -8113,18 +7987,18 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/tools/workflows/index.ts",
-        "line": 85,
+        "line": 83,
         "column": 1
       }
     },
     {
-      "name": "createRenovateWorkflowDefinition",
-      "description": "Creates the managed workflow whose immutable digest remains Renovate-owned.",
+      "name": "createRetiredDefinition",
+      "description": "Remove a formerly managed file which still carries its canonical header.",
       "see": [],
       "security": [],
       "sourceLocation": {
         "filePath": "src/tools/workflows/index.ts",
-        "line": 96,
+        "line": 94,
         "column": 1
       }
     },
@@ -8250,61 +8124,6 @@
       }
     },
     {
-      "name": "renderRenovateConfigAsync",
-      "description": "Render the current Renovate config while preserving supported repository-owned rules.",
-      "see": [],
-      "security": [],
-      "sourceLocation": {
-        "filePath": "src/tools/workflows/renderRenovateConfigAsync.ts",
-        "line": 7,
-        "column": 1
-      }
-    },
-    {
-      "name": "renderRenovateWorkflowAsync",
-      "description": "Renders the canonical workflow while retaining Renovate's exact trusted release.",
-      "see": [],
-      "security": [],
-      "sourceLocation": {
-        "filePath": "src/tools/workflows/renderRenovateWorkflowAsync.ts",
-        "line": 7,
-        "column": 1
-      }
-    },
-    {
-      "name": "readSingleRenovateWorkflowRelease",
-      "description": "Reads one exact immutable Renovate release from the canonical workflow reference.",
-      "see": [],
-      "security": [],
-      "sourceLocation": {
-        "filePath": "src/tools/workflows/renderRenovateWorkflowAsync.ts",
-        "line": 29,
-        "column": 1
-      }
-    },
-    {
-      "name": "readOptionalWorkflowAsync",
-      "description": "Reads an existing managed workflow without treating first-time creation as an error.",
-      "see": [],
-      "security": [],
-      "sourceLocation": {
-        "filePath": "src/tools/workflows/renderRenovateWorkflowAsync.ts",
-        "line": 49,
-        "column": 1
-      }
-    },
-    {
-      "name": "isNodeError",
-      "description": "Narrows filesystem failures to Node errors with stable codes.",
-      "see": [],
-      "security": [],
-      "sourceLocation": {
-        "filePath": "src/tools/workflows/renderRenovateWorkflowAsync.ts",
-        "line": 59,
-        "column": 1
-      }
-    },
-    {
       "name": "renderWorkflowAsync",
       "description": "Renders one workflow template with the canonical runtime, Doctor, and Changesets policy.",
       "see": [],
@@ -8416,7 +8235,7 @@
     },
     {
       "name": "assertRolloutToken",
-      "description": "Validate that the rollout token remains limited to the dedicated Renovate repository.",
+      "description": "Validate that the rollout token remains limited to the APM repository.",
       "see": [],
       "security": [],
       "sourceLocation": {
@@ -8782,46 +8601,6 @@
         "fromPath": "src/cli/runStandaloneTool.ts",
         "toPath": "src/cli/runExternalTool.ts",
         "sourcePath": "src/cli/runStandaloneTool.ts"
-      },
-      {
-        "fromPath": "src/owner/synchronizeRenovateOwnerAsync.ts",
-        "toPath": "src/features/apm-release-validation/adapters/outbound/resolveApmReleaseCommandAsync.ts",
-        "sourcePath": "src/owner/synchronizeRenovateOwnerAsync.ts"
-      },
-      {
-        "fromPath": "src/owner/synchronizeRenovateOwnerAsync.ts",
-        "toPath": "src/features/structure-descriptor-generation/adapters/outbound/resolveStructureReleaseCommandAsync.ts",
-        "sourcePath": "src/owner/synchronizeRenovateOwnerAsync.ts"
-      },
-      {
-        "fromPath": "src/owner/synchronizeRenovateOwnerAsync.ts",
-        "toPath": "src/policy/applyBunRuntimePolicy.ts",
-        "sourcePath": "src/owner/synchronizeRenovateOwnerAsync.ts"
-      },
-      {
-        "fromPath": "src/owner/synchronizeRenovateOwnerAsync.ts",
-        "toPath": "src/policy/resolveAtlasAuditPolicyAsync.ts",
-        "sourcePath": "src/owner/synchronizeRenovateOwnerAsync.ts"
-      },
-      {
-        "fromPath": "src/owner/synchronizeRenovateOwnerAsync.ts",
-        "toPath": "src/tools/package/refreshAnkhorageBunResolutionsAsync.ts",
-        "sourcePath": "src/owner/synchronizeRenovateOwnerAsync.ts"
-      },
-      {
-        "fromPath": "src/owner/synchronizeRenovateOwnerAsync.ts",
-        "toPath": "src/tools/workflows/readCurrentDoctorVersion.ts",
-        "sourcePath": "src/owner/synchronizeRenovateOwnerAsync.ts"
-      },
-      {
-        "fromPath": "src/owner/synchronizeRenovateOwnerAsync.ts",
-        "toPath": "src/tools/workflows/renderRenovateWorkflowAsync.ts",
-        "sourcePath": "src/owner/synchronizeRenovateOwnerAsync.ts"
-      },
-      {
-        "fromPath": "src/owner/synchronizeRenovateOwnerAsync.ts",
-        "toPath": "src/tools/workflows/renderWorkflowAsync.ts",
-        "sourcePath": "src/owner/synchronizeRenovateOwnerAsync.ts"
       },
       {
         "fromPath": "src/policy/applyBunRuntimePolicy.ts",
@@ -9555,23 +9334,8 @@
       },
       {
         "fromPath": "src/tools/workflows/index.ts",
-        "toPath": "src/tools/workflows/renderRenovateConfigAsync.ts",
-        "sourcePath": "src/tools/workflows/index.ts"
-      },
-      {
-        "fromPath": "src/tools/workflows/index.ts",
-        "toPath": "src/tools/workflows/renderRenovateWorkflowAsync.ts",
-        "sourcePath": "src/tools/workflows/index.ts"
-      },
-      {
-        "fromPath": "src/tools/workflows/index.ts",
         "toPath": "src/tools/workflows/renderWorkflowAsync.ts",
         "sourcePath": "src/tools/workflows/index.ts"
-      },
-      {
-        "fromPath": "src/tools/workflows/renderRenovateWorkflowAsync.ts",
-        "toPath": "src/tools/workflows/renderWorkflowAsync.ts",
-        "sourcePath": "src/tools/workflows/renderRenovateWorkflowAsync.ts"
       },
       {
         "fromPath": "src/tools/workflows/renderWorkflowAsync.ts",
@@ -10612,186 +10376,6 @@
         "toSymbol": "runExternalTool",
         "callExpression": "runExternalTool",
         "sourcePath": "src/cli/runStandaloneTool.ts"
-      },
-      {
-        "fromSymbol": "synchronizeRenovateOwnerAsync",
-        "toSymbol": "resolve",
-        "callExpression": "resolve",
-        "sourcePath": "src/owner/synchronizeRenovateOwnerAsync.ts"
-      },
-      {
-        "fromSymbol": "synchronizeRenovateOwnerAsync",
-        "toSymbol": "createManagedDefinitionsAsync",
-        "callExpression": "createManagedDefinitionsAsync",
-        "sourcePath": "src/owner/synchronizeRenovateOwnerAsync.ts"
-      },
-      {
-        "fromSymbol": "synchronizeRenovateOwnerAsync",
-        "toSymbol": "assertDevtoolsTargetAsync",
-        "callExpression": "assertDevtoolsTargetAsync",
-        "sourcePath": "src/owner/synchronizeRenovateOwnerAsync.ts"
-      },
-      {
-        "fromSymbol": "synchronizeRenovateOwnerAsync",
-        "toSymbol": "syncDefinitionsAsync",
-        "callExpression": "syncDefinitionsAsync",
-        "sourcePath": "src/owner/synchronizeRenovateOwnerAsync.ts"
-      },
-      {
-        "fromSymbol": "synchronizeRenovateOwnerAsync",
-        "toSymbol": "__type",
-        "callExpression": "(options.runLockfileAsync ?? runBunLockfileAsync)",
-        "sourcePath": "src/owner/synchronizeRenovateOwnerAsync.ts"
-      },
-      {
-        "fromSymbol": "synchronizeRenovateOwnerAsync",
-        "toSymbol": "getOutdatedPathsAsync",
-        "callExpression": "getOutdatedPathsAsync",
-        "sourcePath": "src/owner/synchronizeRenovateOwnerAsync.ts"
-      },
-      {
-        "fromSymbol": "assertDevtoolsTargetAsync",
-        "toSymbol": "readFile",
-        "callExpression": "readFile",
-        "sourcePath": "src/owner/synchronizeRenovateOwnerAsync.ts"
-      },
-      {
-        "fromSymbol": "assertDevtoolsTargetAsync",
-        "toSymbol": "resolve",
-        "callExpression": "resolve",
-        "sourcePath": "src/owner/synchronizeRenovateOwnerAsync.ts"
-      },
-      {
-        "fromSymbol": "assertDevtoolsTargetAsync",
-        "toSymbol": "isRecord",
-        "callExpression": "isRecord",
-        "sourcePath": "src/owner/synchronizeRenovateOwnerAsync.ts"
-      },
-      {
-        "fromSymbol": "createManagedDefinitionsAsync",
-        "toSymbol": "readFile",
-        "callExpression": "readFile",
-        "sourcePath": "src/owner/synchronizeRenovateOwnerAsync.ts"
-      },
-      {
-        "fromSymbol": "createManagedDefinitionsAsync",
-        "toSymbol": "resolve",
-        "callExpression": "resolve",
-        "sourcePath": "src/owner/synchronizeRenovateOwnerAsync.ts"
-      },
-      {
-        "fromSymbol": "createManagedDefinitionsAsync",
-        "toSymbol": "isRecord",
-        "callExpression": "isRecord",
-        "sourcePath": "src/owner/synchronizeRenovateOwnerAsync.ts"
-      },
-      {
-        "fromSymbol": "createManagedDefinitionsAsync",
-        "toSymbol": "createWorkflowPolicyAsync",
-        "callExpression": "createWorkflowPolicyAsync",
-        "sourcePath": "src/owner/synchronizeRenovateOwnerAsync.ts"
-      },
-      {
-        "fromSymbol": "createManagedDefinitionsAsync",
-        "toSymbol": "serializePackageManifest",
-        "callExpression": "serializePackageManifest",
-        "sourcePath": "src/owner/synchronizeRenovateOwnerAsync.ts"
-      },
-      {
-        "fromSymbol": "createManagedDefinitionsAsync",
-        "toSymbol": "applyBunRuntimePolicy",
-        "callExpression": "applyBunRuntimePolicy",
-        "sourcePath": "src/owner/synchronizeRenovateOwnerAsync.ts"
-      },
-      {
-        "fromSymbol": "createManagedDefinitionsAsync",
-        "toSymbol": "renderWorkflowAsync",
-        "callExpression": "renderWorkflowAsync",
-        "sourcePath": "src/owner/synchronizeRenovateOwnerAsync.ts"
-      },
-      {
-        "fromSymbol": "createManagedDefinitionsAsync",
-        "toSymbol": "renderRenovateWorkflowAsync",
-        "callExpression": "renderRenovateWorkflowAsync",
-        "sourcePath": "src/owner/synchronizeRenovateOwnerAsync.ts"
-      },
-      {
-        "fromSymbol": "createWorkflowPolicyAsync",
-        "toSymbol": "resolveApmReleaseCommandAsync",
-        "callExpression": "resolveApmReleaseCommandAsync",
-        "sourcePath": "src/owner/synchronizeRenovateOwnerAsync.ts"
-      },
-      {
-        "fromSymbol": "createWorkflowPolicyAsync",
-        "toSymbol": "resolveAtlasAuditPolicyAsync",
-        "callExpression": "resolveAtlasAuditPolicyAsync",
-        "sourcePath": "src/owner/synchronizeRenovateOwnerAsync.ts"
-      },
-      {
-        "fromSymbol": "createWorkflowPolicyAsync",
-        "toSymbol": "readDoctorVersionFromManifest",
-        "callExpression": "readDoctorVersionFromManifest",
-        "sourcePath": "src/owner/synchronizeRenovateOwnerAsync.ts"
-      },
-      {
-        "fromSymbol": "createWorkflowPolicyAsync",
-        "toSymbol": "resolveStructureReleaseCommandAsync",
-        "callExpression": "resolveStructureReleaseCommandAsync",
-        "sourcePath": "src/owner/synchronizeRenovateOwnerAsync.ts"
-      },
-      {
-        "fromSymbol": "src/owner/synchronizeRenovateOwnerAsync.ts",
-        "toSymbol": "readFile",
-        "callExpression": "readFile",
-        "sourcePath": "src/owner/synchronizeRenovateOwnerAsync.ts"
-      },
-      {
-        "fromSymbol": "src/owner/synchronizeRenovateOwnerAsync.ts",
-        "toSymbol": "resolve",
-        "callExpression": "resolve",
-        "sourcePath": "src/owner/synchronizeRenovateOwnerAsync.ts"
-      },
-      {
-        "fromSymbol": "src/owner/synchronizeRenovateOwnerAsync.ts",
-        "toSymbol": "isMissingPathError",
-        "callExpression": "isMissingPathError",
-        "sourcePath": "src/owner/synchronizeRenovateOwnerAsync.ts"
-      },
-      {
-        "fromSymbol": "runBunLockfileAsync",
-        "toSymbol": "refreshAnkhorageBunResolutionsAsync",
-        "callExpression": "refreshAnkhorageBunResolutionsAsync",
-        "sourcePath": "src/owner/synchronizeRenovateOwnerAsync.ts"
-      },
-      {
-        "fromSymbol": "syncDefinitionsAsync",
-        "toSymbol": "resolve",
-        "callExpression": "resolve",
-        "sourcePath": "src/owner/synchronizeRenovateOwnerAsync.ts"
-      },
-      {
-        "fromSymbol": "syncDefinitionsAsync",
-        "toSymbol": "readFile",
-        "callExpression": "readFile",
-        "sourcePath": "src/owner/synchronizeRenovateOwnerAsync.ts"
-      },
-      {
-        "fromSymbol": "syncDefinitionsAsync",
-        "toSymbol": "mkdir",
-        "callExpression": "mkdir",
-        "sourcePath": "src/owner/synchronizeRenovateOwnerAsync.ts"
-      },
-      {
-        "fromSymbol": "syncDefinitionsAsync",
-        "toSymbol": "dirname",
-        "callExpression": "dirname",
-        "sourcePath": "src/owner/synchronizeRenovateOwnerAsync.ts"
-      },
-      {
-        "fromSymbol": "syncDefinitionsAsync",
-        "toSymbol": "writeFile",
-        "callExpression": "writeFile",
-        "sourcePath": "src/owner/synchronizeRenovateOwnerAsync.ts"
       },
       {
         "fromSymbol": "applyBunRuntimePolicy",
@@ -14389,8 +13973,8 @@
       },
       {
         "fromSymbol": "src/tools/workflows/index.ts",
-        "toSymbol": "createRenovateWorkflowDefinition",
-        "callExpression": "createRenovateWorkflowDefinition",
+        "toSymbol": "createRetiredDefinition",
+        "callExpression": "createRetiredDefinition",
         "sourcePath": "src/tools/workflows/index.ts"
       },
       {
@@ -14463,12 +14047,6 @@
         "fromSymbol": "hasChangesetsConfigAsync",
         "toSymbol": "join",
         "callExpression": "join",
-        "sourcePath": "src/tools/workflows/index.ts"
-      },
-      {
-        "fromSymbol": "render",
-        "toSymbol": "renderRenovateWorkflowAsync",
-        "callExpression": "renderRenovateWorkflowAsync",
         "sourcePath": "src/tools/workflows/index.ts"
       },
       {
@@ -14572,54 +14150,6 @@
         "toSymbol": "isNonEmptyStringArray",
         "callExpression": "isNonEmptyStringArray",
         "sourcePath": "src/tools/workflows/readGitHubArtifactReleaseDescriptorAsync.ts"
-      },
-      {
-        "fromSymbol": "renderRenovateConfigAsync",
-        "toSymbol": "join",
-        "callExpression": "join",
-        "sourcePath": "src/tools/workflows/renderRenovateConfigAsync.ts"
-      },
-      {
-        "fromSymbol": "renderRenovateConfigAsync",
-        "toSymbol": "readFile",
-        "callExpression": "readFile",
-        "sourcePath": "src/tools/workflows/renderRenovateConfigAsync.ts"
-      },
-      {
-        "fromSymbol": "renderRenovateWorkflowAsync",
-        "toSymbol": "renderWorkflowAsync",
-        "callExpression": "renderWorkflowAsync",
-        "sourcePath": "src/tools/workflows/renderRenovateWorkflowAsync.ts"
-      },
-      {
-        "fromSymbol": "renderRenovateWorkflowAsync",
-        "toSymbol": "readSingleRenovateWorkflowRelease",
-        "callExpression": "readSingleRenovateWorkflowRelease",
-        "sourcePath": "src/tools/workflows/renderRenovateWorkflowAsync.ts"
-      },
-      {
-        "fromSymbol": "renderRenovateWorkflowAsync",
-        "toSymbol": "readOptionalWorkflowAsync",
-        "callExpression": "readOptionalWorkflowAsync",
-        "sourcePath": "src/tools/workflows/renderRenovateWorkflowAsync.ts"
-      },
-      {
-        "fromSymbol": "renderRenovateWorkflowAsync",
-        "toSymbol": "resolve",
-        "callExpression": "resolve",
-        "sourcePath": "src/tools/workflows/renderRenovateWorkflowAsync.ts"
-      },
-      {
-        "fromSymbol": "readOptionalWorkflowAsync",
-        "toSymbol": "readFile",
-        "callExpression": "readFile",
-        "sourcePath": "src/tools/workflows/renderRenovateWorkflowAsync.ts"
-      },
-      {
-        "fromSymbol": "readOptionalWorkflowAsync",
-        "toSymbol": "isNodeError",
-        "callExpression": "isNodeError",
-        "sourcePath": "src/tools/workflows/renderRenovateWorkflowAsync.ts"
       },
       {
         "fromSymbol": "renderWorkflowAsync",

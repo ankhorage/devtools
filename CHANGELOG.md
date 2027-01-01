@@ -1,5 +1,13 @@
 # Changelog
 
+## 4.0.92
+
+### Patch Changes
+
+- 869d050: Hand dependency updates from Renovate to APM: releases dispatch `package-release` to
+  `ankhorage/apm`, synchronization removes the managed Renovate workflow and config, and the Renovate
+  release-wave gate and patch-PR validation skip are gone.
+
 ## 4.0.91
 
 ### Patch Changes
