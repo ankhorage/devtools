@@ -1,5 +1,5 @@
 import { afterEach, expect, test } from 'bun:test';
-import { mkdir, mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
+import { mkdir, mkdtemp, rm, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 
 import {
@@ -17,36 +17,16 @@ afterEach(async () => {
   );
 });
 
-test('bootstraps app repository dependency automation without package release workflow', async () => {
+test('bootstraps app repository automation without package release workflow', async () => {
   const target = await createTarget();
 
   const results = await syncManagedFiles(target, workflowManagedFiles, { dryRun: false });
 
   expect(results.map(({ relativePath }) => relativePath)).toEqual([
     '.github/workflows/ci.yml',
-    '.github/workflows/renovate.yml',
     '.github/scripts/ci-impact.ts',
-    'renovate.json5',
   ]);
   expect(await Bun.file(join(target, '.github/workflows/release.yml')).exists()).toBe(false);
-  expect(await readFile(join(target, 'renovate.json5'), 'utf8')).toContain(
-    "extends: ['github>ankhorage/renovate']",
-  );
-
-  const repositoryOwnedRenovateConfig = `{
-  extends: ['github>ankhorage/renovate'],
-  ignoreDeps: ['app-owned-example'],
-}\n`;
-  await writeFile(join(target, 'renovate.json5'), repositoryOwnedRenovateConfig);
-
-  const preservation = await syncManagedFiles(target, workflowManagedFiles, { dryRun: false });
-  expect(preservation).toContainEqual({ action: 'unchanged', relativePath: 'renovate.json5' });
-  expect(await readFile(join(target, 'renovate.json5'), 'utf8')).toBe(
-    repositoryOwnedRenovateConfig,
-  );
-
-  const secondSync = await syncManagedFiles(target, workflowManagedFiles, { dryRun: false });
-  expect(secondSync).toContainEqual({ action: 'unchanged', relativePath: 'renovate.json5' });
 });
 
 test('manages the package release workflow only for Changesets repositories', async () => {

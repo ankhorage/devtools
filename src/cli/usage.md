@@ -401,7 +401,7 @@ packageManager    bun@1.4.2
 
 <!-- devtools-bun-policy:end -->
 
-`@ankhorage/rules-repository` owns the canonical Bun and `@types/bun` literals. A released Rules update reaches Devtools as a normal dependency update; Devtools then renders that contract into `packageManager`, `@types/bun`, workflow setup versions, and `bun.lock`. The trusted owner workflow uses `bun scripts/sync-renovate-owner.ts sync repository` to regenerate those owner artifacts and `bun scripts/sync-renovate-owner.ts status repository` to reject stale rendered state. README documentation is generated separately by the release documentation pipeline through `bun run docs`; owner synchronization does not manage or validate the generated README. Do not duplicate runtime policy literals in Devtools.
+`@ankhorage/rules-repository` owns the canonical Bun and `@types/bun` literals. A released Rules update reaches Devtools as a normal dependency update; Devtools then renders that contract into `packageManager`, `@types/bun`, workflow setup versions, and `bun.lock`. README documentation is generated separately by the release documentation pipeline through `bun run docs`; repository synchronization does not manage or validate the generated README. Do not duplicate runtime policy literals in Devtools.
 
 ## Managed package contract
 
@@ -435,7 +435,6 @@ A repository participates in Changesets synchronization when `.changeset/config.
 
 ```text
 .github/workflows/ci.yml
-.github/workflows/renovate.yml
 .github/workflows/release.yml
 ```
 
@@ -443,18 +442,7 @@ CI and Release render their `bun-version` from `@ankhorage/rules-repository`, th
 
 For the **first npm publication** of a new `@ankhorage/*` package, the organization publishing credential must be able to create/publish packages in the `@ankhorage` scope. With a granular npm token, grant package permission **Read and write (publish and stage)** to the `@ankhorage` scope or **All Packages**. If initial publication fails after Changesets has already pushed the release commit, correct the npm credential and rerun Release; the current unpublished version is reused and must not be bumped again. The managed workflow diagnoses this first-publish state separately from registry/network failures.
 
-The Renovate workflow accepts only same-repository branches created by `renovate[bot]`. It calls the SHA-pinned `ankhorage/renovate` workflow to add a release Changeset for runtime Ankhorage dependency updates or an empty Changeset for dev-only updates. The trusted workflow scopes the Ankhorage Renovate Sync GitHub App token to the current repository and uses it only for the validated commit, allowing every normal pull-request CI workflow to start without manual approval. It never checks out or executes pull-request code in the privileged `pull_request_target` context.
-
-### Renovate Actions event policy
-
-The organization administrator owns the Actions event policy; Devtools does not configure it and consumers must not fork this managed workflow to work around it. Active organization policy **17974** (`Ankhorage Trusted Renovate`) applies to `~ALL` repositories and allows only the `pull_request_target` event for `.github/workflows/renovate.yml` through `restrict_action_events`. This is the reviewed exception required by the canonical Renovate workflow, not a general allowlist for privileged workflow events.
-
-The policy was active before the following representative public-consumer Renovate runs, both of which completed successfully on 2026-11-27:
-
-- [`ankhorage/permissions` run 45967122947](https://github.com/ankhorage/permissions/actions/runs/45967122947)
-- [`ankhorage/state-legend` run 45967072619](https://github.com/ankhorage/state-legend/actions/runs/45967072619)
-
-Those runs verify successful execution under the active explicit policy; they are not final verification of GitHub's December 2, 2026 default-enforcement change. After that change takes effect, the organization administrator must confirm a new public-consumer Renovate run under policy 17974 and use Policy insights to investigate any newly affected managed public repository. Retain the workflow's bot identity, same-repository head, `renovate/` branch, read-only permissions, SHA-pinned reusable workflow, and no-untrusted-checkout boundaries during that verification.
+Dependency updates are owned by `@ankhorage/apm`. After a verified npm publication, Release sends a `package-release` dispatch with `package_name`, `version`, and `source_repository` to `ankhorage/apm`. Synchronization removes the formerly managed `.github/workflows/renovate.yml` and `renovate.json5`; files without their canonical header are left untouched.
 
 ## Managed VS Code configuration
 

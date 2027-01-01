@@ -45,18 +45,12 @@ test('synchronizes CI and release as shared-Prettier-stable YAML', async () => {
   ]);
 });
 
-test('skips validation only for trusted same-repository Renovate patch PRs', async () => {
+test('validates every pull request and dependency update', async () => {
   const target = await createWorkflowTarget();
   const ci = await workflowManagedFiles[0].render?.(target);
 
-  expect(ci).toContain('  validate:');
-  expect(ci).toContain("github.event_name != 'pull_request' ||");
-  expect(ci).toContain('github.event.pull_request.head.repo.full_name != github.repository ||');
-  expect(ci).toContain(
-    `!contains(fromJSON('["renovate[bot]","ankhorage-renovate-sync[bot]"]'), github.event.pull_request.user.login) ||`,
-  );
-  expect(ci).toContain("!startsWith(github.head_ref, 'renovate/patch-') ||");
-  expect(ci).toContain("!contains(github.event.pull_request.labels.*.name, 'renovate:patch')");
+  expect(ci).toContain('  validate:\n    runs-on: ubuntu-latest');
+  expect(ci).not.toContain('renovate');
 });
 
 test('gates expensive checks on direct validation reuse without removing the validation job', async () => {

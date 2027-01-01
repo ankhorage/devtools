@@ -12,7 +12,7 @@ export function readCurrentDoctorVersion(): string {
 }
 
 /*** Read the exact Doctor version pinned by a Devtools package manifest. */
-export function readDoctorVersionFromManifest(manifest: unknown): string {
+function readDoctorVersionFromManifest(manifest: unknown): string {
   if (!isRecord(manifest) || !isRecord(manifest.devDependencies)) {
     throw new Error('Devtools package.json must define development dependencies.');
   }

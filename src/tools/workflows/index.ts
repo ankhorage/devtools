@@ -15,8 +15,6 @@ import {
   hasGitHubArtifactReleaseDescriptorAsync,
   readGitHubArtifactReleaseDescriptorAsync,
 } from './readGitHubArtifactReleaseDescriptorAsync.js';
-import { renderRenovateConfigAsync } from './renderRenovateConfigAsync.js';
-import { renderRenovateWorkflowAsync } from './renderRenovateWorkflowAsync.js';
 import { renderWorkflowAsync } from './renderWorkflowAsync.js';
 
 const ciWorkflowDefinition = createWorkflowDefinition('.github/workflows/ci.yml', './files/ci.yml');
@@ -25,12 +23,12 @@ const RELEASE_WORKFLOW = createReleaseWorkflowDefinition();
 export const workflowManagedFiles: readonly ManagedFileDefinition[] = [
   ciWorkflowDefinition,
   RELEASE_WORKFLOW,
-  createRenovateWorkflowDefinition(),
+  createRetiredDefinition('.github/workflows/renovate.yml', 'name: Renovate\n'),
   createCiImpactRunnerDefinition(ciWorkflowDefinition),
-  {
-    relativePath: 'renovate.json5',
-    render: renderRenovateConfigAsync,
-  },
+  createRetiredDefinition(
+    'renovate.json5',
+    '/**\n * Repository configuration\n *\n * Loads the canonical Ankhorage dependency-update policy',
+  ),
 ];
 
 export const releaseWorkflowForBootstrap = workflowManagedFiles.map((definition) =>
@@ -92,18 +90,10 @@ async function hasChangesetsConfigAsync(targetDirectory: string): Promise<boolea
   }
 }
 
-/*** Creates the managed workflow whose immutable digest remains Renovate-owned. */
-function createRenovateWorkflowDefinition(): ManagedFileDefinition {
-  const sourceUrl = new URL('./files/renovate.yml', import.meta.url);
-  return {
-    relativePath: '.github/workflows/renovate.yml',
-    render: async (targetDirectory) =>
-      await renderRenovateWorkflowAsync(sourceUrl, targetDirectory, {
-        apmReleaseCommand: await resolveApmReleaseCommandAsync(targetDirectory),
-        bunVersion: (await resolveBunRuntimePolicyAsync(targetDirectory)).version,
-        doctorVersion: readCurrentDoctorVersion(),
-        nodeVersion: REPOSITORY_RULE_METADATA.runtime.node.setupVersion,
-        structureReleaseCommand: await resolveStructureReleaseCommandAsync(targetDirectory),
-      }),
-  };
+/*** Remove a formerly managed file which still carries its canonical header. */
+function createRetiredDefinition(
+  relativePath: string,
+  ownershipMarker: string,
+): ManagedFileDefinition {
+  return { contents: '', isApplicable: () => false, ownershipMarker, relativePath };
 }

@@ -16,7 +16,7 @@ test('managed release keeps finalization and rollout token permissions separatel
 
   expectPackageReleaseTokenPermissions(preparationToken);
   expectPackageReleaseTokenPermissions(finalizationToken);
-  expect(rolloutToken).toContain('repositories: renovate');
+  expect(rolloutToken).toContain('repositories: apm');
   expect(rolloutToken).toContain('permission-contents: write');
   expect(rolloutToken).not.toContain('permission-workflows: write');
 });

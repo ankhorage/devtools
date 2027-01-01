@@ -1,7 +1,7 @@
 import { createKnipConfig } from './src/tools/knip/index.js';
 
 export default createKnipConfig({
-  entry: ['scripts/sync-renovate-owner.ts', 'examples/package/src/index.ts', 'paradox.config.ts'],
+  entry: ['examples/package/src/index.ts', 'paradox.config.ts'],
   ignoreBinaries: ['ankhorage-ci-impact', 'ankhorage-repository'],
   ignoreDependencies: ['fallow'],
   ignoreFiles: [
